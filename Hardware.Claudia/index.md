@@ -31,7 +31,7 @@ Version 2.0.0. Try it: order the parts below, flash Raspberry Pi OS, then run th
 
 ## Parts list
 
-Prices are approximate USD retail as of 2026-06-09; the OTG hub and USB speaker were added and priced on 2026-10-24. These tables are static: they are written by hand from [config/parts.json](https://github.com/mindattic/Hardware.Claudia/blob/main/config/parts.json) and updated by hand when the catalog changes. Check current prices before you order. Buy links follow the catalog's priority order (Amazon, then official store, then reputable sellers).
+Prices are approximate USD retail as of 2026-06-09; the OTG hub and USB speaker were added and priced on 2026-10-24. These tables are static: they are written by hand from [config/parts.json](config/parts.json) and updated by hand when the catalog changes. Check current prices before you order. Buy links follow the catalog's priority order (Amazon, then official store, then reputable sellers).
 
 ### Core parts
 
@@ -81,7 +81,7 @@ Pick one if you want voice control of a lamp or appliance without a cloud round 
 | --- | --- | --- |
 | ![Raspberry Pi Zero 2 WH board with pre-soldered GPIO header](config/images/pi-zero-2-wh.png) | ![SunFounder USB mini microphone dongle](config/images/sunfounder-mic.png) | ![Seeed reSpeaker XVF3800 round 4-mic array board](config/images/respeaker-xvf3800.png) |
 
-All part photos are in [config/images](https://github.com/mindattic/Hardware.Claudia/tree/main/config/images).
+All part photos are in [config/images](config/images).
 
 ### Before you start
 
@@ -150,7 +150,7 @@ Only the Claude API call is mandatory cloud traffic, and with the default local 
 
 ## Build options
 
-The catalog defines six choices in `configAxes` inside [config/parts.json](https://github.com/mindattic/Hardware.Claudia/blob/main/config/parts.json). The guide marks where each one changes a step. The speech options are the chatbot's `ASR_SERVER` and `TTS_SERVER` values.
+The catalog defines six choices in `configAxes` inside [config/parts.json](config/parts.json). The guide marks where each one changes a step. The speech options are the chatbot's `ASR_SERVER` and `TTS_SERVER` values.
 
 | Choice | Options | Default |
 | --- | --- | --- |
@@ -282,7 +282,7 @@ Each line starts `card N: ID [...]`. Note the ID of the mic in `arecord -l` and 
 nano ~/.asoundrc
 ```
 
-Paste the following, replacing `MIC` and `SPEAKER` with those IDs. The same file ships in this repo as [config/asoundrc.usbmic](https://github.com/mindattic/Hardware.Claudia/blob/main/config/asoundrc.usbmic).
+Paste the following, replacing `MIC` and `SPEAKER` with those IDs. The same file ships in this repo as [config/asoundrc.usbmic](config/asoundrc.usbmic).
 
 ```text
 pcm.!default {
@@ -375,7 +375,7 @@ ALSA_INPUT_DEVICE=default
 ALSA_OUTPUT_DEVICE=default
 ```
 
-The full example, with the speech settings below, ships in this repo as [config/env.template](https://github.com/mindattic/Hardware.Claudia/blob/main/config/env.template).
+The full example, with the speech settings below, ships in this repo as [config/env.template](config/env.template).
 
 The model key is `ANTHROPIC_LLM_MODEL`. With it unset, upstream falls back to its own default, a much larger and slower model. Leave `ENABLE_THINKING` unset: upstream sends a fixed thinking budget with it, which current Claude models reject.
 
@@ -445,7 +445,7 @@ OPENAI_VOICE_TYPE=nova
 
 ### ElevenLabs plugin
 
-ElevenLabs has very natural voices, but upstream ships no ElevenLabs handler. Upstream does load drop-in plugins from `~/whisplay-ai-chatbot/plugins/` at startup, so Claudia ships one at [plugins/elevenlabs-tts](https://github.com/mindattic/Hardware.Claudia/blob/main/plugins/elevenlabs-tts/index.js). No upstream file is edited and nothing is rebuilt. From your computer:
+ElevenLabs has very natural voices, but upstream ships no ElevenLabs handler. Upstream does load drop-in plugins from `~/whisplay-ai-chatbot/plugins/` at startup, so Claudia ships one at [plugins/elevenlabs-tts](plugins/elevenlabs-tts/index.js). No upstream file is edited and nothing is rebuilt. From your computer:
 
 ```bash
 ssh <your-username>@claudia.local 'mkdir -p ~/whisplay-ai-chatbot/plugins'
@@ -497,7 +497,7 @@ Checkpoint: saying "Claudia" prints a result line, and the blue LED on the modul
 
 Before launching the full chatbot, run the healthcheck. The installer runs it too. It checks five things: the WonderEcho answers on I²C, the USB mic and speaker are visible to ALSA, the wake bridge is configured, the network reaches Anthropic, and your API key and model return a response. The full audio round trip is exercised by the manual launch in the next section.
 
-The script is [scripts/pi/healthcheck.sh](https://github.com/mindattic/Hardware.Claudia/blob/main/scripts/pi/healthcheck.sh); the Quick start already copied it to the Pi. Run it:
+The script is [scripts/pi/healthcheck.sh](scripts/pi/healthcheck.sh); the Quick start already copied it to the Pi. Run it:
 
 ```bash
 bash ~/healthcheck.sh
@@ -550,7 +550,7 @@ Hiwonder publishes no detection-threshold register for the WonderEcho, so tuning
 
 ## Smart home
 
-If you bought a smart plug, Claude can switch it through Claudia's [smart-plugs plugin](https://github.com/mindattic/Hardware.Claudia/blob/main/plugins/smart-plugs/index.js), which adds one tool, `setPlug`, to the chatbot. Copy it to the Pi:
+If you bought a smart plug, Claude can switch it through Claudia's [smart-plugs plugin](plugins/smart-plugs/index.js), which adds one tool, `setPlug`, to the chatbot. Copy it to the Pi:
 
 ```bash
 ssh <your-username>@claudia.local 'mkdir -p ~/whisplay-ai-chatbot/plugins'
@@ -704,11 +704,11 @@ rm -f ~/whisplay-ai-chatbot/data/recordings/*.wav 2>/dev/null
 
 | File | What it holds |
 | --- | --- |
-| [config/parts.json](https://github.com/mindattic/Hardware.Claudia/blob/main/config/parts.json) | The shopping catalog and the six build-option axes. Every part has an id, category, price, specs, buy-link tiers and an optional gate on a build option. Prices are dated estimates. Ids are mirrored in [docs/data/parts.index.json](https://github.com/mindattic/Hardware.Claudia/blob/main/docs/data/parts.index.json) and validated by the schema in [docs/data](https://github.com/mindattic/Hardware.Claudia/tree/main/docs/data). |
-| [config/versions.json](https://github.com/mindattic/Hardware.Claudia/blob/main/config/versions.json) | Pinned upstream version labels: Node major, system Python, Raspberry Pi OS label, default Claude model, Vosk model, Piper voice. Kept in sync with this README by hand. |
-| [config/env.template](https://github.com/mindattic/Hardware.Claudia/blob/main/config/env.template) | Example `.env` for `~/whisplay-ai-chatbot/.env`: provider keys, wake bridge, audio devices and the system prompt. The installer writes the same keys. |
-| [config/asoundrc.usbmic](https://github.com/mindattic/Hardware.Claudia/blob/main/config/asoundrc.usbmic) | ALSA profile that makes the USB mic the default capture device and the USB speaker the default playback device, by card ID. The installer writes it with your card IDs if `~/.asoundrc` does not exist. |
-| [config/images](https://github.com/mindattic/Hardware.Claudia/tree/main/config/images) | Part photos referenced by the catalog. |
+| [config/parts.json](config/parts.json) | The shopping catalog and the six build-option axes. Every part has an id, category, price, specs, buy-link tiers and an optional gate on a build option. Prices are dated estimates. Ids are mirrored in [docs/data/parts.index.json](https://github.com/mindattic/Hardware.Claudia/blob/main/docs/data/parts.index.json) and validated by the schema in [docs/data](https://github.com/mindattic/Hardware.Claudia/tree/main/docs/data). |
+| [config/versions.json](config/versions.json) | Pinned upstream version labels: Node major, system Python, Raspberry Pi OS label, default Claude model, Vosk model, Piper voice. Kept in sync with this README by hand. |
+| [config/env.template](config/env.template) | Example `.env` for `~/whisplay-ai-chatbot/.env`: provider keys, wake bridge, audio devices and the system prompt. The installer writes the same keys. |
+| [config/asoundrc.usbmic](config/asoundrc.usbmic) | ALSA profile that makes the USB mic the default capture device and the USB speaker the default playback device, by card ID. The installer writes it with your card IDs if `~/.asoundrc` does not exist. |
+| [config/images](config/images) | Part photos referenced by the catalog. |
 
 Build-option contract: an option `key=value` is valid only if the `configAxes` block, each part's gate and this README's build-options table agree. `codex.ps1 doctor` checks that every part gate names a known axis; the README side is checked by review.
 
@@ -770,7 +770,7 @@ Reviewed by hand, not automated:
 - [docs/BIBLE.md](docs/BIBLE.md): what Claudia is and is not, architecture, laws, verified state, glossary
 - [docs/AMENDMENTS.md](https://github.com/mindattic/Hardware.Claudia/blob/main/docs/AMENDMENTS.md): decisions not yet folded into the bible (normally empty)
 - [User stories](https://github.com/mindattic/Hardware.Claudia/blob/main/docs/USER_STORIES.md): Epics A to D (configure and shop, assemble and flash, install and converse, verify and operate)
-- [AGENTS.md](https://github.com/mindattic/Hardware.Claudia/blob/main/AGENTS.md): instructions for AI agents working in this repo
+- [AGENTS.md](AGENTS.md): instructions for AI agents working in this repo
 
 This README on GitHub is the project page; it is a static page with no build or deploy step. Releases bump the major version only (1.0.0, 2.0.0, 3.0.0).
 

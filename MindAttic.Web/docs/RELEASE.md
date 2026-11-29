@@ -4,7 +4,7 @@
 > below, and every epic is part of the milestone. Work that does not fit is out of scope until this milestone is
 > reached (owner, 2026-11-27, MAT-T319).
 >
-> This repo's bible is [`mindattic.com/docs/BIBLE.md`](https://github.com/mindattic/MindAttic.Web/blob/main/mindattic.com/docs/BIBLE.md); each other site keeps its
+> This repo's bible is [`mindattic.com/docs/BIBLE.md`](../mindattic.com/docs/BIBLE.md); each other site keeps its
 > own `<site>/docs/BIBLE.md`.
 
 ## 1. What this is

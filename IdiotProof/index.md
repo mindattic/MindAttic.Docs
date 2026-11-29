@@ -809,7 +809,7 @@ These are verified in code or canon; the living version is `docs/BIBLE.md` secti
 - [docs/ALPACA_COVERAGE.md](docs/ALPACA_COVERAGE.md): every Alpaca endpoint and the command that reaches it.
 - [docs/agent/IDIOTPROOF_PROTOCOL.md](docs/agent/IDIOTPROOF_PROTOCOL.md): how an assistant drives IdiotProof (bootstrap, exit codes, Live confirmation etiquette, intent to command map); [docs/agent/operation-catalog.json](https://github.com/mindattic/IdiotProof/blob/main/docs/agent/operation-catalog.json) is the machine-readable catalog and [docs/agent/cli-hub-backlog.json](https://github.com/mindattic/IdiotProof/blob/main/docs/agent/cli-hub-backlog.json) the Epic W backlog as filed.
 - The docs site, [mindattic.github.io/IdiotProof](https://mindattic.github.io/IdiotProof/), publishes this README and `docs/` on every push to `main` (the shared MindAttic.Agency DocFX workflow).
-- [AGENTS.md](https://github.com/mindattic/IdiotProof/blob/main/AGENTS.md): instructions for AI agents working in this repo; agents driving the app start with `idiotproof agent bootstrap`.
+- [AGENTS.md](AGENTS.md): instructions for AI agents working in this repo; agents driving the app start with `idiotproof agent bootstrap`.
 
 Rules of engagement: a fact lives in exactly one layer and is referenced by ID, not by line number; after editing canon, run `powershell -File tools/codex.ps1 doctor` (it must exit 0); mark a story done only when a test or build proves it.
 

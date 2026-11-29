@@ -9,7 +9,7 @@ ChiMesh is a buildable hardware guide for three solar-powered RAK4631 Meshtastic
 ## 2. The product promise <a id="CM-§2"></a>
 - A reader with ~$186 and basic soldering skill can order the parts, assemble three IP65 nodes in ~30 min each, flash stock Meshtastic, provision them identically, and watch a message route `A → via B → C`.
 - Every part in the bill of materials is compatibility-checked end-to-end (panel → TP5000 → LFP → JST → RAK19003 → RAK4631 → IPEX → SMA → antenna); see [§4](#CM-§4).
-- The guide covers the reader's choices (region / role / deployment / antenna) in plain prose: the README's Build options table lists them and notes per choice where a step changes. The axes are defined in `configAxes` in [`config/parts.json`](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/parts.json).
+- The guide covers the reader's choices (region / role / deployment / antenna) in plain prose: the README's Build options table lists them and notes per choice where a step changes. The axes are defined in `configAxes` in [`config/parts.json`](../config/parts.json).
 - Two safety rules are non-negotiable and surfaced everywhere: LiFePO4-only chemistry and never-USB-while-cell-wired; see [Law CM-LAW-1](#CM-LAW-1) and [Law CM-LAW-2](#CM-LAW-2).
 
 ## 3. What it is NOT <a id="CM-§3"></a>
@@ -57,7 +57,7 @@ ChiMesh is content + data (the README and `config/`) plus node tooling (`scripts
 
 ### 4.2 Domain model (NOUNS)
 - **Node** — one assembled unit (RAK4631 + RAK19003 + power chain + enclosure + antenna). Owner name like `chimesh-001`.
-- **Part** — a catalog row (`part.<id>`); `category` ∈ {core, consumable, tools}. Canon in [`config/parts.json`](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/parts.json).
+- **Part** — a catalog row (`part.<id>`); `category` ∈ {core, consumable, tools}. Canon in [`config/parts.json`](../config/parts.json).
 - **Config axis** — a reader choice (region, role, deployment, antenna), defined in `configAxes` and covered by the README's per-choice notes.
 - **Mesh** — the set of nodes; proven when a message routes through at least one intermediate hop.
 - **Channel** — Meshtastic channel 0 (default name `ChiMeshTest`), shared name + PSK across nodes.
@@ -94,7 +94,7 @@ v0 runs unmodified Meshtastic 2.5.x. ChiMesh's value is repeatable deployment + 
 The three proof nodes must be placed so at least one pair cannot reach each other directly, forcing traffic through an intermediate node. A network where every node shows `1 hop` does not satisfy the product promise. (See [README §6.2](../index.md), §7.3.)
 
 ### CM-LAW-7 — Single home per fact; parts data is canon-as-data <a id="CM-LAW-7"></a>
-Part facts (price, specs, sources) live only in [`config/parts.json`](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/parts.json) (registered L5 via [`docs/data/parts.json`](https://github.com/mindattic/Hardware.ChiMesh/blob/main/docs/data/parts.json)). Pinned upstream version facts live only in [`config/versions.json`](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/versions.json). Prose cites by `part.<id>` and never restates the fields. The README's parts table is the one deliberate hand copy of the catalog; keep it in step with `config/parts.json`.
+Part facts (price, specs, sources) live only in [`config/parts.json`](../config/parts.json) (registered L5 via [`docs/data/parts.json`](https://github.com/mindattic/Hardware.ChiMesh/blob/main/docs/data/parts.json)). Pinned upstream version facts live only in [`config/versions.json`](../config/versions.json). Prose cites by `part.<id>` and never restates the fields. The README's parts table is the one deliberate hand copy of the catalog; keep it in step with `config/parts.json`.
 
 ## 6. Verified state <a id="CM-§6"></a>
 Status legend: ✅ done (verified) · 🟡 partial · ⬜ planned · living.

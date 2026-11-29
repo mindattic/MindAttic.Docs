@@ -175,7 +175,7 @@ review of the drafts. Details: [PRIVACY.md](PRIVACY.md), [Privacy in plain words
   OpenAPI document is at `/openapi/v1.json`. [API reference](API.md).
 - **Webhooks**: signed (HMAC-SHA256 with a timestamp) and retried; the event offered today is `session.completed`.
 - **As software packages**: the Socratic engine (`Gadfly.Core`) and the source-material layer (`Gadfly.Sources`) can be
-  used in-process. [Samples](https://github.com/mindattic/Gadfly/blob/main/samples/README.md).
+  used in-process. [Samples](../samples/README.md).
 
 There is no institutional single sign-on (SAML or OpenID Connect) apart from the LMS launch.
 

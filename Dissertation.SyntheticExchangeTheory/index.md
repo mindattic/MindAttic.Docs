@@ -12,7 +12,7 @@ The line between a good and a bad future with **synthetic intelligence** (the di
 ## Read it
 
 - **Online:** https://mindattic.github.io/Dissertation.SyntheticExchangeTheory/ (the full text as one page, under Docs)
-- **Single file, in this repo:** [`exports/Synthetic Exchange Theory.pdf`](exports/Synthetic%20Exchange%20Theory.pdf) and [`exports/Synthetic Exchange Theory.docx`](https://github.com/mindattic/Dissertation.SyntheticExchangeTheory/blob/main/exports/Synthetic%20Exchange%20Theory.docx); the same text as Markdown is [`docs/synthetic-exchange-theory.md`](docs/synthetic-exchange-theory.md)
+- **Single file, in this repo:** [`exports/Synthetic Exchange Theory.pdf`](exports/Synthetic%20Exchange%20Theory.pdf) and [`exports/Synthetic Exchange Theory.docx`](exports/Synthetic%20Exchange%20Theory.docx); the same text as Markdown is [`docs/synthetic-exchange-theory.md`](docs/synthetic-exchange-theory.md)
 - **Versioned bundle:** `D:\Projects\MindAttic\ePub\MindAttic\SET\SET V<N>.pdf` (also `.docx`, `.epub`, `.txt`, `.md`), rendered by the shared MindAttic.Export library
 - **By chapter:** `chapters/`
 

@@ -223,7 +223,7 @@ Unity -batchmode -nographics -projectPath . -runTests -testPlatform PlayMode -as
 - [docs/USER_STORIES.md](https://github.com/mindattic/Unity.Cursory/blob/main/docs/USER_STORIES.md): the ticket chain.
 - [docs/rfc/0001-port-plan.md](docs/rfc/0001-port-plan.md): the port plan; the full design is Unity.Multiplayer's [RFC 0001](https://github.com/mindattic/Unity.Multiplayer/blob/main/docs/rfc/0001-architecture.md).
 - Unity.Multiplayer's docs: [the kit](https://github.com/mindattic/Unity.Multiplayer/blob/main/docs/articles/kit.md), [Case study: Unity.Cursory](https://github.com/mindattic/Unity.Multiplayer/blob/main/docs/articles/case-study-cursory.md), [Getting started](https://github.com/mindattic/Unity.Multiplayer/blob/main/docs/articles/getting-started.md) and [Porting a game](https://github.com/mindattic/Unity.Multiplayer/blob/main/docs/articles/porting.md).
-- Agents: [AGENTS.md](https://github.com/mindattic/Unity.Cursory/blob/main/AGENTS.md).
+- Agents: [AGENTS.md](AGENTS.md).
 
 ## License
 

@@ -111,7 +111,7 @@ After installing, the install folder (`%LOCALAPPDATA%\Programs\Unstuck\` from th
   you press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Break</kbd>, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd>, or double-click the icon. Its menu also has *Check only*, *Restart Explorer* and the other
   options, plus the last report, plus setting your own extra hotkey straight from the menu. See [Tray app](docs/tray-app.md).
 - **Claude Code.** `/unstuck`, `/unstuck check`, `/unstuck hooks`, `/unstuck overlays` and `/unstuck explorer`
-  run the same script and summarize the result. The command is defined in [`commands/unstuck.md`](https://github.com/mindattic/Unstuck/blob/main/commands/unstuck.md).
+  run the same script and summarize the result. The command is defined in [`commands/unstuck.md`](commands/unstuck.md).
 
 ## Still stuck?
 

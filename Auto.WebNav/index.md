@@ -207,12 +207,12 @@ AutoWebNav covers how to drive a live page reliably. Anything specific to one we
 
 ## Documentation
 
-- Agent and contributor instructions: [AGENTS.md](https://github.com/mindattic/Auto.WebNav/blob/main/AGENTS.md)
+- Agent and contributor instructions: [AGENTS.md](AGENTS.md)
 - The main consumer and the best worked example of this library: [Automata](https://github.com/mindattic/Automata)
 
 ## License
 
-MIT. See [LICENSE](https://github.com/mindattic/Auto.WebNav/blob/main/LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 ---
 

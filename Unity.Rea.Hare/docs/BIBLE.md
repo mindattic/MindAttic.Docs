@@ -45,7 +45,7 @@ title *H.O.P., High Orbit Patrol*) as a modern Unity 6 game.
 
 ## 4. Design rules <a id="UH-§4"></a>
 
-The owner's rebuild standard is in [`AGENTS.md`](https://github.com/mindattic/Unity.Rea.Hare/blob/main/AGENTS.md); these are its rules as they apply here.
+The owner's rebuild standard is in [`AGENTS.md`](../AGENTS.md); these are its rules as they apply here.
 
 ### <a id="UH-LAW-1"></a> Gameplay matches the original; broken things are fixed
 
@@ -501,7 +501,7 @@ no row is a bug: file a ticket.
 | [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md) | per-object and per-script notes read from the GML source |
 | [`USER_STORIES.md`](https://github.com/mindattic/Unity.Rea.Hare/blob/main/docs/USER_STORIES.md) | generated from the ticket database; never edit by hand |
 | [`legacy-poc/`](legacy-poc/README.md) | the old Unity 5 proof of concept's scripts, as non-compiling reference |
-| [`AGENTS.md`](https://github.com/mindattic/Unity.Rea.Hare/blob/main/AGENTS.md) | the rebuild standard and where the original lives |
+| [`AGENTS.md`](../AGENTS.md) | the rebuild standard and where the original lives |
 
 ## 10. Glossary <a id="UH-§10"></a>
 

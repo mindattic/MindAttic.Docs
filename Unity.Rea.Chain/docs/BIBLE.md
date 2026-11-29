@@ -38,7 +38,7 @@ port of Philip Winston's 2000 *Elastic Trail* script) as a modern Unity 6 game.
 
 ## 4. Design rules <a id="UNI-§4"></a>
 
-The owner's rebuild standard is in [`AGENTS.md`](https://github.com/mindattic/Unity.Rea.Chain/blob/main/AGENTS.md); these are its rules as they apply here.
+The owner's rebuild standard is in [`AGENTS.md`](../AGENTS.md); these are its rules as they apply here.
 
 ### <a id="UNI-LAW-1"></a> Gameplay matches the original; broken things are fixed
 
@@ -399,7 +399,7 @@ row for a new difference, change a row's status when it is settled, and delete n
 | [`RECONSTRUCTION.md`](RECONSTRUCTION.md) | the original, module by module, its assets and inputs, the standards audit, the build order |
 | [`chain-physics.md`](chain-physics.md) | the spring algorithm, the game layers on top of it, the tuning table |
 | [`USER_STORIES.md`](https://github.com/mindattic/Unity.Rea.Chain/blob/main/docs/USER_STORIES.md) | generated from the ticket database; never edit by hand |
-| [`AGENTS.md`](https://github.com/mindattic/Unity.Rea.Chain/blob/main/AGENTS.md) | the rebuild standard and where the original lives |
+| [`AGENTS.md`](../AGENTS.md) | the rebuild standard and where the original lives |
 
 Artifacts follow HOUSE-LAW-12 in `MindAttic.HouseRules.md`.
 

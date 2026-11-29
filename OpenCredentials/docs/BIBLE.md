@@ -24,7 +24,7 @@ OpenCredentials is a public-service credential-leak pipeline: it watches public 
 - **NOT an offensive-security tool.** No exploitation, no pentest, no use of any found secret.
 - **NOT a private-repo scanner.** Scope is public repositories indexed by GitHub Code Search only — no auth-walled endpoints, no cloning, no execution of repo code, no GitHub Enterprise.
 - **NOT a rate-limit evader.** It does not rotate multiple PATs to multiply the budget (a GitHub AUP violation). For higher legitimate throughput, apply for GitHub Research Access.
-- **NOT the `v1/` Python scraper.** `v1/` is reference only (see [`v1/DEPRECATED.md`](https://github.com/mindattic/OpenCredentials/blob/main/v1/DEPRECATED.md)); do not run or extend it.
+- **NOT the `v1/` Python scraper.** `v1/` is reference only (see [`v1/DEPRECATED.md`](../v1/DEPRECATED.md)); do not run or extend it.
 
 ## 4. Architecture canon <a id="OC-§4"></a>
 
@@ -49,27 +49,27 @@ OpenCredentials is a public-service credential-leak pipeline: it watches public 
 ```
 
 ### 4.1 Projects
-- **`OpenCredentials.Shared`** ([`v2/Shared/`](https://github.com/mindattic/OpenCredentials/tree/main/v2/Shared)) — library: EF Core entities, DbContext, the `Db` persistence facade, detection patterns, notice service, GitHub client, settings. Consumed by both front doors.
-- **`OpenCredentials.Cli`** ([`v2/Cli/`](https://github.com/mindattic/OpenCredentials/tree/main/v2/Cli)) — the `opencreds` executable: arg parsing, interactive + headless modes, the 3-phase pipeline, interactive TUI menu, heartbeat, HTML report.
-- **`OpenCredentials.Blazor`** ([`v2/Blazor/`](https://github.com/mindattic/OpenCredentials/tree/main/v2/Blazor)) — Blazor Server review UI: Findings table, Visualizations (KPIs + charts), Settings (pause/resume + per-type auto-inform).
+- **`OpenCredentials.Shared`** ([`v2/Shared/`](../v2/Shared/)) — library: EF Core entities, DbContext, the `Db` persistence facade, detection patterns, notice service, GitHub client, settings. Consumed by both front doors.
+- **`OpenCredentials.Cli`** ([`v2/Cli/`](../v2/Cli/)) — the `opencreds` executable: arg parsing, interactive + headless modes, the 3-phase pipeline, interactive TUI menu, heartbeat, HTML report.
+- **`OpenCredentials.Blazor`** ([`v2/Blazor/`](../v2/Blazor/)) — Blazor Server review UI: Findings table, Visualizations (KPIs + charts), Settings (pause/resume + per-type auto-inform).
 
 ### 4.2 Domain model (NOUNS)
-EF entities are defined in [`v2/Shared/Entities.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Shared/Entities.cs); mapping in [`v2/Shared/OpenCredentialsContext.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Shared/OpenCredentialsContext.cs).
+EF entities are defined in [`v2/Shared/Entities.cs`](../v2/Shared/Entities.cs); mapping in [`v2/Shared/OpenCredentialsContext.cs`](../v2/Shared/OpenCredentialsContext.cs).
 - **Finding** — one detected leak, keyed by `(KeySha256, RepoFullName, FilePath)`. Carries provider, exposure type, model hint, repo/file pointers, key prefix + length, first/last-seen. Never the secret.
 - **ScannedFile** — a `(repo, path)` claim row; the atomic unit of concurrency-safe work distribution between scanners.
 - **Notice** — a disclosure record keyed by `(KeySha256, RepoFullName, FilePath, Channel)` with status `sent`/`failed`. `Channel` is `github_issue` (public courtesy issue) or `github_advisory` (private security advisory).
 - **RemediationCheck** — a time-stamped recheck result per finding (`present`/`removed`/`repo_gone`/`file_gone`/`fetch_failed`/`blocked` — `blocked` is a non-rate-limit 403 and is not rechecked again).
 - **ExposureType** — the broad category lookup (`ApiKey`, `ConnectionString`, `PrivateKey`, `PlainTextPassword`), each with an `AutoInform` gate. Canon-as-data: see [`docs/data/exposure_types.json`](https://github.com/mindattic/OpenCredentials/blob/main/docs/data/exposure_types.json).
 - **ScannerControl** — single-row cross-process control surface: `RequestedState`, heartbeat, current label.
-- **ProviderPattern** — one detection rule (provider, exposure type, regex, search needle, model hints) in [`v2/Shared/Patterns.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Shared/Patterns.cs). Code-owned (regexes), keyed by `Provider`.
+- **ProviderPattern** — one detection rule (provider, exposure type, regex, search needle, model hints) in [`v2/Shared/Patterns.cs`](../v2/Shared/Patterns.cs). Code-owned (regexes), keyed by `Provider`.
 
 ### 4.3 Key services (VERBS)
-- **`Scraper.RunAsync`** ([`v2/Cli/Scraper.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Cli/Scraper.cs)) — the 3-phase pipeline: scan (search → claim → fetch → `ScanContent` → upsert), `SendPendingNoticesAsync` (gated by auto-inform), `RecheckRemediationsAsync`. Writes the HTML report each pass.
-- **`Db`** ([`v2/Shared/Db.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Shared/Db.cs)) — persistence facade over `IDbContextFactory<OpenCredentialsContext>`; atomic `ClaimScan`/`ReleaseScan`, `UpsertFinding`, notice/recheck reads & writes, exposure-type auto-inform get/set, scanner control + heartbeat.
-- **`NoticeService.SendVulnerabilityReportAsync`** ([`v2/Shared/NoticeService.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Shared/NoticeService.cs)) — the disclosure path both front doors use (the CLI notify pass and the Findings page Send/Retry button). Advisory-first: skips if either channel already has a `sent` notice; otherwise calls `GitHubClient.TryOpenSecurityAdvisoryAsync` (`POST /repos/{owner}/{repo}/security-advisories/reports`, private vulnerability reporting) and records channel `github_advisory`. Only a 404/403/422 (feature unavailable; a 403 carrying rate-limit headers does not count) falls back to `SendAsync`. Any other advisory failure is recorded as a `failed` advisory and is retried privately — it never falls back to a public issue.
+- **`Scraper.RunAsync`** ([`v2/Cli/Scraper.cs`](../v2/Cli/Scraper.cs)) — the 3-phase pipeline: scan (search → claim → fetch → `ScanContent` → upsert), `SendPendingNoticesAsync` (gated by auto-inform), `RecheckRemediationsAsync`. Writes the HTML report each pass.
+- **`Db`** ([`v2/Shared/Db.cs`](../v2/Shared/Db.cs)) — persistence facade over `IDbContextFactory<OpenCredentialsContext>`; atomic `ClaimScan`/`ReleaseScan`, `UpsertFinding`, notice/recheck reads & writes, exposure-type auto-inform get/set, scanner control + heartbeat.
+- **`NoticeService.SendVulnerabilityReportAsync`** ([`v2/Shared/NoticeService.cs`](../v2/Shared/NoticeService.cs)) — the disclosure path both front doors use (the CLI notify pass and the Findings page Send/Retry button). Advisory-first: skips if either channel already has a `sent` notice; otherwise calls `GitHubClient.TryOpenSecurityAdvisoryAsync` (`POST /repos/{owner}/{repo}/security-advisories/reports`, private vulnerability reporting) and records channel `github_advisory`. Only a 404/403/422 (feature unavailable; a 403 carrying rate-limit headers does not count) falls back to `SendAsync`. Any other advisory failure is recorded as a `failed` advisory and is retried privately — it never falls back to a public issue.
 - **`NoticeService.SendAsync`** — the public-issue fallback: idempotent issue-open + notice persistence (channel `github_issue`); renders the courtesy template and calls `GitHubClient.OpenIssueAsync`.
-- **`GitHubClient`** ([`v2/Shared/GitHubClient.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Shared/GitHubClient.cs)) — `SearchCodeAsync`, `FetchFileAsync`, `RefetchAsync`, `OpenIssueAsync`, `TryOpenSecurityAdvisoryAsync`; all rate-limit handling funnels through `HandleRateLimitAsync`. An internal constructor taking an `HttpMessageHandler` is the test seam for a fake GitHub API.
-- **`GitHubTokenProvider`** ([`v2/Shared/GitHubTokenProvider.cs`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Shared/GitHubTokenProvider.cs)) — resolves the PAT via `MindAttic.Vault` → User Secrets → `GITHUB_TOKEN` → legacy settings.json.
+- **`GitHubClient`** ([`v2/Shared/GitHubClient.cs`](../v2/Shared/GitHubClient.cs)) — `SearchCodeAsync`, `FetchFileAsync`, `RefetchAsync`, `OpenIssueAsync`, `TryOpenSecurityAdvisoryAsync`; all rate-limit handling funnels through `HandleRateLimitAsync`. An internal constructor taking an `HttpMessageHandler` is the test seam for a fake GitHub API.
+- **`GitHubTokenProvider`** ([`v2/Shared/GitHubTokenProvider.cs`](../v2/Shared/GitHubTokenProvider.cs)) — resolves the PAT via `MindAttic.Vault` → User Secrets → `GITHUB_TOKEN` → legacy settings.json.
 
 ## 5. The Laws <a id="OC-§5"></a>
 
@@ -98,7 +98,7 @@ The GitHub PAT is resolved by `GitHubTokenProvider` via the `MindAttic.Vault` co
 Build/test evidence recorded 2026-10-03 (dotnet SDK 10.0.400, TFM net9.0, Windows PowerShell 5.1):
 
 - **Build: GREEN.** `dotnet build OpenCredentials.sln -c Release` → **Build succeeded, 0 Warning(s), 0 Error(s)** (all four projects: `Shared` → `net9.0/OpenCredentials.Shared.dll`, `Cli` → `net9.0/opencreds.dll`, `Blazor` → `net9.0/OpenCredentials.Blazor.dll`, `Tests` → `net9.0/OpenCredentials.Tests.dll`).
-- **Tests: 14 passed, 0 failed.** `dotnet test OpenCredentials.sln` runs [`v2/Tests/OpenCredentials.Tests.csproj`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Tests/OpenCredentials.Tests.csproj) (NUnit + bUnit) against a fake GitHub API (in-process `HttpMessageHandler`) and an in-memory EF Core database — no network, no database server. Coverage is disclosure only: advisory-first routing (`NoticeServiceDisclosureTests`, `NotifyPassTests`, `FindingsPageTests`), the auto-inform gate, and notice idempotency. Detection, non-retention, remediation and concurrency stories remain `🟡`.
+- **Tests: 14 passed, 0 failed.** `dotnet test OpenCredentials.sln` runs [`v2/Tests/OpenCredentials.Tests.csproj`](../v2/Tests/OpenCredentials.Tests.csproj) (NUnit + bUnit) against a fake GitHub API (in-process `HttpMessageHandler`) and an in-memory EF Core database — no network, no database server. Coverage is disclosure only: advisory-first routing (`NoticeServiceDisclosureTests`, `NotifyPassTests`, `FindingsPageTests`), the auto-inform gate, and notice idempotency. Detection, non-retention, remediation and concurrency stories remain `🟡`.
 - **Runtime evidence:** the `--headless` one-shot CLI mode is runnable and CI-shaped (exits non-zero on a failed pass). Persistence is SQL Server (the `OpenCredentials` database in Azure SQL by default); the root files `findings.db*` (legacy SQLite, untracked and gitignored since OC-T33) and `findings.htm` are not read by v2.
 
 > `tools/codex.ps1 doctor` checks that every file path cited in this bible exists on disk.

@@ -46,7 +46,7 @@ Programmatic video capture and screenshots for MindAttic games and apps: trailer
 | Package | Path | What it does |
 |---|---|---|
 | `MindAttic.Media.Capture.Unity` | `unity\com.mindattic.media.capture` | Unity 6 package, in-process: GPU readback, game audio, Play Mode menu. |
-| `MindAttic.Media.Capture.Unreal` | `unreal\MindAttic.Media.Capture.Unreal` | Unreal plugin (Win64), out-of-process through the installed agent's `capture host`; C++ and Blueprint API, preview sets, editor menu. See its [README](https://github.com/mindattic/MindAttic.Media.Capture/blob/main/unreal/MindAttic.Media.Capture.Unreal/README.md). |
+| `MindAttic.Media.Capture.Unreal` | `unreal\MindAttic.Media.Capture.Unreal` | Unreal plugin (Win64), out-of-process through the installed agent's `capture host`; C++ and Blueprint API, preview sets, editor menu. See its [README](unreal/MindAttic.Media.Capture.Unreal/README.md). |
 
 The agent and the tray recorder are installed together (see Install and deploy below). With the agent installed, apps hand their session export to it and exit immediately.
 
@@ -444,7 +444,7 @@ This README is also the home page of the published docs at https://mindattic.git
 (built by `.github\workflows\docs.yml` through the shared DocFX pipeline).
 
 - [User stories](https://github.com/mindattic/MindAttic.Media.Capture/blob/main/docs/USER_STORIES.md)
-- [Agent instructions](https://github.com/mindattic/MindAttic.Media.Capture/blob/main/AGENTS.md)
+- [Agent instructions](AGENTS.md)
 
 ## License
 

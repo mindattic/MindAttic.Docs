@@ -214,7 +214,7 @@ and Start-menu shortcuts, with `powershell -File run.ps1 -Redeploy` (add `-RunRe
 - [docs/USER_STORIES.md](https://github.com/mindattic/MindAttic.Tickets/blob/main/docs/USER_STORIES.md): this repo's own ticket log and generated story view, with the backlog.
 - [docs/AMENDMENTS.md](https://github.com/mindattic/MindAttic.Tickets/blob/main/docs/AMENDMENTS.md): pending decisions.
 - [docs/VIEWER.md](docs/VIEWER.md): how `tickets view` works and why it's a static snapshot.
-- [AGENTS.md](https://github.com/mindattic/MindAttic.Tickets/blob/main/AGENTS.md): agent instructions.
+- [AGENTS.md](AGENTS.md): agent instructions.
 
 ## License
 

@@ -493,13 +493,13 @@ lighter. From the southern districts the Sows read as a line of running lights d
 never talk about it, and keep the windows sealed; everyone knows what the smell on a returning
 airframe means. It is a job someone in any book could have had.
 
-*<entity repo="vocabulary" guid="019d6143-aab4-7aba-a9bc-389490351dd5">Gut</entity>-run details* (author 2026-11-26, PRS-T1188, from `docs/planning/biomass-weave.md`). **"The meat"**
-is street slang for the Biomass; the echo of <entity repo="synthetic" guid="019d6143-a9f0-71b2-8cc2-3d8b31b58eeb">Carrion</entity>'s "meat run" is deliberate, since what <entity repo="synthetic" guid="019d6143-a9f0-71b2-8cc2-3d8b31b58eeb">Carrion</entity>
+*Gut-run details* (author 2026-11-26, PRS-T1188, from `docs/planning/biomass-weave.md`). **"The meat"**
+is street slang for the Biomass; the echo of Carrion's "meat run" is deliberate, since what Carrion
 can't render goes to the meat. **Can crews** are the day labor that seal and sling the waste cans
 under the Sows at the pads: thirty quanta a day against courier work's eleven, and you cough for a
-year. <entity repo="corponation" guid="019d6143-a7a4-71f6-b46a-94ef8cb2348f">Arcturus</entity> gunships fly escort on the gut run. <entity repo="character" guid="019ee6ce-729d-7630-8f47-5247ff773db9">Renko Moss</entity> grew up in **E-town** (Elizabethtown,
+year. Arcturus gunships fly escort on the gut run. Renko Moss grew up in **E-town** (Elizabethtown,
 KY), under an hour north of the Biomass's leading edge, where kids sneak out to the line on run
-nights to watch the Sows open up. <entity repo="character" guid="019f00a4-8148-7f4d-a52f-f9f3aa33e1c2">Boiler</entity> flew two years of gut runs before <entity repo="corponation" guid="019d6143-a7a4-71f6-b46a-94ef8cb2348f">Arcturus</entity> took him on.
+nights to watch the Sows open up. Boiler flew two years of gut runs before Arcturus took him on.
 
 *The street never stops, and mostly drives itself.* Ground traffic is everywhere and mostly
 automated: <entity repo="corponation" guid="019d6143-a7b4-745d-979d-cc36c3dcf32f">Tessera</entity> AutoCabs and Personal Pods in Tiers 2-4, corporate-issued <entity repo="corponation" guid="019d6143-a7b4-745d-979d-cc36c3dcf32f">Tessera</entity> Nexus town
@@ -688,14 +688,14 @@ experiment is never the default explanation: labs buy, hold and breed incursions
 **Many names (law 01a1e887-f116).** People call the openings Schisms, ruptures, rifts, tears, doors and thin spots, and
 say things seep in, come through, fall out or land. "Incursion" is the <entity repo="faction" guid="01a01888-168f-7673-a2b7-3bd0b16ea08f">AAMA</entity>'s paperwork word. Vary it by speaker.
 
-**The expert: Renoir "Ren" Babineaux (laws 01a1e88f-1369, 01a1e88f-1372).** The <entity repo="faction" guid="01a01888-168f-7673-a2b7-3bd0b16ea08f">AAMA</entity>'s contract exterminator since 2211
+**The expert: Renoir "<entity repo="character" guid="019ebf4b-d21b-70a8-9193-4ee705e3f80e">Ren</entity>" Babineaux (laws 01a1e88f-1369, 01a1e88f-1372).** The <entity repo="faction" guid="01a01888-168f-7673-a2b7-3bd0b16ea08f">AAMA</entity>'s contract exterminator since 2211
 (first kill 2209, a brickleg in the <entity repo="place" guid="01a1e8aa-95f9-70ef-8dd5-0dd7de811a61">Bridgeport</entity> interceptor), and perhaps the only person in the world who can truly be
 called an expert on things that come through. He is the exterminator of *Arachnophobia* and the specialist of
 *Ghostbusters*, with a Cajun/Creole sense of humor from <entity repo="character" guid="1eaf0dde-adbe-ef00-cafe-babeface1234">Leone</entity>'s Louisiana line, and his question is always what it ate at
 home. He lives in <entity repo="place" guid="01a1e891-7de4-7f6a-9bef-d8c8e595d8b4">Orland Park</entity> with Ramona, Ariel and <entity repo="character" guid="019d6143-a5a8-780c-99a5-e6dbf3babfba">Miranda</entity> and a basement menagerie, and comes from the Babineaux of
 <entity repo="place" guid="ca1aface-abba-0bad-f00d-1234567890ab">Canaryville</entity> (law 01a1e89e-cb3c; the family records are canon): about four thousand people, most working two jobs or
 small-time, some taking contract violence, running dogs, moving product or collecting debts, held together by the
-matriarch Valentina's weekly Sunday supper. Ren is the most legitimate of them. Why the family left Louisiana stays a mystery. His book, *Babineaux's Guide to Killing Otherworldly Things* (2231), is
+matriarch Valentina's weekly Sunday supper. <entity repo="character" guid="019ebf4b-d21b-70a8-9193-4ee705e3f80e">Ren</entity> is the most legitimate of them. Why the family left Louisiana stays a mystery. His book, *Babineaux's Guide to Killing Otherworldly Things* (2231), is
 the series' last. In the Cyberocracy trilogy his twenty-two years of ledgers map the arrivals into a ring tightening on the
 lake rim: his expertise is part of how the cadre finds that the Cabal within <entity repo="place" guid="01a10f60-4159-770f-af38-bda00ff349c7">Egregore</entity> opened the doors.
 
@@ -804,7 +804,7 @@ Season 1 world: no rift travel to far places, no rumor of it, and incursions nev
 ### Mindshine, the Veiled Ones, and the orders (author /goal 2026-11-18, PRS-T1016; Veiled Ones PRS-T1019; laws 01a1ee38-c149, 01a1efbe-664e, 01a1ee38-c1f6, 01a1ef9e-0334)
 
 The author asked for an entirely new kind of cosmic-horror integration, woven through every <entity repo="place" guid="019d6143-a927-73ac-abfa-37c77f9cff8d">GLMZ</entity> book over several
-passes until it is part of the world's organic nature. Three pieces, all classified in Ren's book (code **REN**):
+passes until it is part of the world's organic nature. Three pieces, all classified in <entity repo="character" guid="019ebf4b-d21b-70a8-9193-4ee705e3f80e">Ren</entity>'s book (code **REN**):
 
 - **Mindshine** (vocabulary `<entity repo="vocabulary" guid="01a1ee37-4aab-78df-a6c5-5e8293c29502">mindshine</entity>`). What a thinking mind looks like from above or below. Consciousness gathers
   around complexity like gravity (the foundation law), and to anything on the far side that gathering *shows*: every mind a
@@ -814,7 +814,7 @@ passes until it is part of the world's organic nature. Three pieces, all classif
   attraction"; the street says "keep your shine low". **Belief and hypothesis only on the page**: never proved, never a
   meter, and it opens no doors (the Cabal's taps do, as subtext). The horror is not what you see; it is that you are seen.
 - **The Veiled Ones** (law 01a1efbe-664e; "the Dressed" retired 2026-11-18, PRS-T1019; bestiary, codex class VEILED; <entity repo="faction" guid="01a01888-168f-7673-a2b7-3bd0b16ea08f">AAMA</entity> "R-forms";
-  street "the Veiled Ones"; Ren's word "company"). Entities, and sometimes places, that break the rules of reality and
+  street "the Veiled Ones"; <entity repo="character" guid="019ebf4b-d21b-70a8-9193-4ee705e3f80e">Ren</entity>'s word "company"). Entities, and sometimes places, that break the rules of reality and
   exist anyway. No form of their own: each is seen as an **archetype** imagined from that viewer's own expectation of it.
   <entity repo="bestiary" guid="01a1ee37-7aff-722c-8537-c1a7e4f5b2b0">The Night Nurse</entity> is always recognizably a nurse, but her scrubs are blue or green, white or black, and she is heavy or
   thin, according to that one person's idea of a nurse. Witnesses differ on details and agree on the archetype, the act

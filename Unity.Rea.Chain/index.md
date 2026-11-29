@@ -5,8 +5,8 @@ enemies. A Unity 6 rebuild of the 2005 VB.NET / DirectX 9 *Chain Game*, which wa
 2000 *Elastic Trail* script, a mouse-follow chain of spring-linked dots. The original project folder's own
 `Backup`, `Backup1`, `Backup2` and `.vs` folders are all last modified 1/10/2024, the most recent build on file.
 
-[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-222222)](https://github.com/mindattic/Unity.Rea.Chain/blob/main/ProjectSettings/ProjectVersion.txt)
-[![C#](https://img.shields.io/badge/language-C%23-512BD4)](https://github.com/mindattic/Unity.Rea.Chain/tree/main/Assets/Unity.Rea.Chain)
+[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-222222)](ProjectSettings/ProjectVersion.txt)
+[![C#](https://img.shields.io/badge/language-C%23-512BD4)](Assets/Unity.Rea.Chain)
 [![Status](https://img.shields.io/badge/status-feature%20complete-green)](docs/BIBLE.md)
 
 There is no public build. Build it from source with the steps below; `docs/demo` holds screenshots and a clip of a scripted run of the built player.
@@ -215,4 +215,4 @@ The target architecture (an engine-free Core assembly under Runtime, with its ow
 - [docs/RECONSTRUCTION.md](docs/RECONSTRUCTION.md): the reverse engineering of the original, module by module,
   and the build order to parity.
 - [docs/chain-physics.md](docs/chain-physics.md): the chain algorithm from *Elastic Trail* to Unity.
-- [AGENTS.md](https://github.com/mindattic/Unity.Rea.Chain/blob/main/AGENTS.md): the rebuild standard and where the original source lives.
+- [AGENTS.md](AGENTS.md): the rebuild standard and where the original source lives.

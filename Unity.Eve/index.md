@@ -229,11 +229,11 @@ docs/          BIBLE.md (design canon), USER_STORIES.md (status + evidence)
 
 - [docs/BIBLE.md](docs/BIBLE.md): what this is and isn't, its laws, architecture, glossary
 - [docs/USER_STORIES.md](https://github.com/mindattic/Unity.Eve/blob/main/docs/USER_STORIES.md): every feature with status and the test or autoplay step that proves it
-- [CREDITS.md](https://github.com/mindattic/Unity.Eve/blob/main/CREDITS.md): asset sources and licenses
-- [AGENTS.md](https://github.com/mindattic/Unity.Eve/blob/main/AGENTS.md): instructions for AI agents working in this repo
+- [CREDITS.md](CREDITS.md): asset sources and licenses
+- [AGENTS.md](AGENTS.md): instructions for AI agents working in this repo
 
 ## License
 
-This repo has no LICENSE file, so all rights are reserved for the code. Third-party assets keep their own licenses (CC0 and OFL); see [CREDITS.md](https://github.com/mindattic/Unity.Eve/blob/main/CREDITS.md).
+This repo has no LICENSE file, so all rights are reserved for the code. Third-party assets keep their own licenses (CC0 and OFL); see [CREDITS.md](CREDITS.md).
 
 Part of [MindAttic](https://mindattic.com). See more projects at [github.com/mindattic](https://github.com/mindattic). Related: [ExperimentEve](https://github.com/mindattic/ExperimentEve).

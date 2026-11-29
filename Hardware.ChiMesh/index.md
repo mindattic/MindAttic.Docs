@@ -19,7 +19,7 @@ Version 1.0.0. Try it: order the parts below, then follow the build guide from A
 
 ## Features
 
-- A complete, compatibility-checked bill of materials in [config/parts.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/parts.json): 10 core parts per node, 3 shared consumables and 7 optional tools, each with price, specs and purchase links.
+- A complete, compatibility-checked bill of materials in [config/parts.json](config/parts.json): 10 core parts per node, 3 shared consumables and 7 optional tools, each with price, specs and purchase links.
 - A step-by-step build guide: assemble, flash firmware, configure, deploy, verify, troubleshoot, with a checkpoint at the end of each stage.
 - Safety rules called out where they matter: LiFePO4 only, the TP5000 charge jumper set to LFP, and never USB-C while the cell is connected.
 - A Windows console (`ChiMesh.Console.bat`) that provisions a USB-connected node, runs a six-check healthcheck, lists the parts catalog and records the deals you pick.
@@ -28,7 +28,7 @@ Version 1.0.0. Try it: order the parts below, then follow the build guide from A
 
 ## Parts list
 
-Prices are per-node estimates in USD as of 2026-05-22. These tables are static and maintained by hand from [config/parts.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/parts.json), the canonical parts and price data; there is no interactive configurator. Check current prices before you order. Buy links go to the official store where the catalog has one, otherwise to a search.
+Prices are per-node estimates in USD as of 2026-05-22. These tables are static and maintained by hand from [config/parts.json](config/parts.json), the canonical parts and price data; there is no interactive configurator. Check current prices before you order. Buy links go to the official store where the catalog has one, otherwise to a search.
 
 ### Core parts per node
 
@@ -82,7 +82,7 @@ Excluded from the build estimate.
 | --- | --- | --- |
 | ![5 V 2 W monocrystalline solar panel with red and black leads](config/images/solar-panel-5v-2w.png) | ![TP5000 solar charge controller module](config/images/tp5000-lfp.jpg) | ![Grey IP65 ABS junction box with four lid screws](config/images/enclosure-ip65.png) |
 
-All ten part photos are in [config/images](https://github.com/mindattic/Hardware.ChiMesh/tree/main/config/images).
+All ten part photos are in [config/images](config/images).
 
 ## Quick start
 
@@ -140,7 +140,7 @@ phone --BLE--> Node A ~~LoRa~~> Node B ~~LoRa~~> Node C     (A and C out of dire
 
 ## Build options
 
-The catalog defines four choices in `configAxes` inside [config/parts.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/parts.json). The guide below notes where each one changes a step.
+The catalog defines four choices in `configAxes` inside [config/parts.json](config/parts.json). The guide below notes where each one changes a step.
 
 | Choice | Options | Default |
 | --- | --- | --- |
@@ -365,9 +365,9 @@ Parts, prices and version facts are data. Edit these files rather than restating
 
 | File | Purpose |
 | --- | --- |
-| [config/parts.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/parts.json) | The parts catalog: categories (core, consumable, tools), the four build-option axes, per-part price, specs and purchase tiers (official, Amazon, reputable), and `chosen` URLs saved by `find-deals`. Registered as canon data through [docs/data/parts.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/docs/data/parts.json) and validated by `tools/codex.ps1 doctor` against the schema in [docs/data](https://github.com/mindattic/Hardware.ChiMesh/tree/main/docs/data). |
-| [config/versions.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/config/versions.json) | Pinned upstream versions: Meshtastic firmware 2.5.x, CLI label, board labels, default region and channel, flasher and app URLs. Keep it in sync with this README when upstream ships a new major. |
-| [config/images](https://github.com/mindattic/Hardware.ChiMesh/tree/main/config/images) | Ten per-part photos. |
+| [config/parts.json](config/parts.json) | The parts catalog: categories (core, consumable, tools), the four build-option axes, per-part price, specs and purchase tiers (official, Amazon, reputable), and `chosen` URLs saved by `find-deals`. Registered as canon data through [docs/data/parts.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/docs/data/parts.json) and validated by `tools/codex.ps1 doctor` against the schema in [docs/data](https://github.com/mindattic/Hardware.ChiMesh/tree/main/docs/data). |
+| [config/versions.json](config/versions.json) | Pinned upstream versions: Meshtastic firmware 2.5.x, CLI label, board labels, default region and channel, flasher and app URLs. Keep it in sync with this README when upstream ships a new major. |
+| [config/images](config/images) | Ten per-part photos. |
 
 ## Project layout
 
@@ -437,7 +437,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-readme.ps1
 - [User stories](https://github.com/mindattic/Hardware.ChiMesh/blob/main/docs/USER_STORIES.md): acceptance stories and their test citations
 - [docs/AMENDMENTS.md](https://github.com/mindattic/Hardware.ChiMesh/blob/main/docs/AMENDMENTS.md): pending decisions not yet folded into the bible (normally empty)
 - [docs/rfc/0001-secured-channel-psk.md](docs/rfc/0001-secured-channel-psk.md): secured channel design note
-- [AGENTS.md](https://github.com/mindattic/Hardware.ChiMesh/blob/main/AGENTS.md): instructions for AI agents working in this repo
+- [AGENTS.md](AGENTS.md): instructions for AI agents working in this repo
 
 This README on GitHub is the project page; there is no separate website.
 

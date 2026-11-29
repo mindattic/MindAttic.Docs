@@ -126,7 +126,7 @@ Every request carries the API key in the `X-Emby-Token` header.
 
 ## Documentation
 
-- [AGENTS.md](https://github.com/mindattic/JellyFinPoster/blob/main/AGENTS.md): entry point for AI agents working in this repo; it points at the shared MindAttic agent standard.
+- [AGENTS.md](AGENTS.md): entry point for AI agents working in this repo; it points at the shared MindAttic agent standard.
 
 ## License
 

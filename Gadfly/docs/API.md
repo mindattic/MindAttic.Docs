@@ -555,7 +555,7 @@ can be checked, never an uploaded file.
 ```
 
 Store `secret`: it is shown only here. A runnable receiver that verifies the signature is
-[samples/HostedApi](https://github.com/mindattic/Gadfly/tree/main/samples/HostedApi). For local development only, a server running in the Development
+[samples/HostedApi](../samples/HostedApi). For local development only, a server running in the Development
 environment accepts `https://localhost` and other private targets when `Gadfly:Webhooks:AllowPrivateTargets` is
 `true`; production never does. `400` `{ "error": "Webhook URLs must be absolute https URLs." }`,
 `{ "error": "Webhook URLs must be at most 1000 characters." }`,

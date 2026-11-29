@@ -187,7 +187,7 @@ Browser automation comes from the shared [AutoWebNav](https://github.com/mindatt
 
 - [docs/PLAN.md](docs/PLAN.md): decisions, what is stored, the fit score and the milestone status.
 - [The résumé guide](docs/RESUME_GUIDE.md): the rules for generated résumés and cover letters, researched from 37 sources.
-- [AGENTS.md](https://github.com/mindattic/JobHunt/blob/main/AGENTS.md): entry point for AI agents working in this repo.
+- [AGENTS.md](AGENTS.md): entry point for AI agents working in this repo.
 
 ## License
 

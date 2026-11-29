@@ -319,7 +319,7 @@ This repo follows the MindAttic Codex documentation standard; a fact lives in ex
 | [docs/VERSIONING.md](docs/VERSIONING.md) | detail | The major-only versioning policy |
 | [docs/README.md](docs/README.md) | index | Index of the detail docs |
 
-Instructions for coding agents working in this repo are in [AGENTS.md](https://github.com/mindattic/MindAttic.Authentication/blob/main/AGENTS.md).
+Instructions for coding agents working in this repo are in [AGENTS.md](AGENTS.md).
 
 ## License
 

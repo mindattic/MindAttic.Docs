@@ -7,7 +7,7 @@
 Can a Roslyn `IIncrementalGenerator` turn a C# 9 extended partial method into an NGO `[Rpc(SendTo.Server)]` stub, and a marked field into a `NetworkVariable`, in a way that NGO's IL post-processor (ILPP) accepts and that still runs in an IL2CPP Linux Dedicated Server build? If not, UM-T11 falls back to hand-written stubs.
 
 ## Setup
-The throwaway project is [`spikes/GeneratorSpike/`](https://github.com/mindattic/Unity.Multiplayer/tree/main/spikes/GeneratorSpike). It uses Unity 6000.4.3f1, NGO 2.11.0 and Transport 2.7.2, the same versions as `package.json`.
+The throwaway project is [`spikes/GeneratorSpike/`](../../spikes/GeneratorSpike). It uses Unity 6000.4.3f1, NGO 2.11.0 and Transport 2.7.2, the same versions as `package.json`.
 
 | Piece | What it is |
 |---|---|

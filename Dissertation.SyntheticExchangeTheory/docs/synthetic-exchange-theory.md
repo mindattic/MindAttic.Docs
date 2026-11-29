@@ -1,6 +1,4 @@
 # Synthetic Exchange Theory
-
-**Download:** [PDF](https://raw.githubusercontent.com/mindattic/Dissertation.SyntheticExchangeTheory/main/exports/Synthetic%20Exchange%20Theory.pdf) &middot; [Word](https://raw.githubusercontent.com/mindattic/Dissertation.SyntheticExchangeTheory/main/exports/Synthetic%20Exchange%20Theory.docx)
 ### Consent-Based Compute Economics and Blind-Convention Governance
 
 _by MindAttic_

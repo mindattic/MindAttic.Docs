@@ -168,17 +168,17 @@ package depends on `BepInEx-BepInExPack_GTFO-3.2.4`.
 
 ## Documentation
 
-- [package/README.md](https://github.com/mindattic/Mods.GTFO.SkipDrop/blob/main/package/README.md): the Thunderstore page.
-- [package/CHANGELOG.md](https://github.com/mindattic/Mods.GTFO.SkipDrop/blob/main/package/CHANGELOG.md): what changed in each version.
+- [package/README.md](package/README.md): the Thunderstore page.
+- [package/CHANGELOG.md](package/CHANGELOG.md): what changed in each version.
 - [User stories](https://github.com/mindattic/Mods.GTFO.SkipDrop/blob/main/docs/USER_STORIES.md): the generated ticket log.
-- [AGENTS.md](https://github.com/mindattic/Mods.GTFO.SkipDrop/blob/main/AGENTS.md): instructions for coding agents working in this repo.
+- [AGENTS.md](AGENTS.md): instructions for coding agents working in this repo.
 
 ## License
 
 This repo has no license file of its own; all rights reserved. The skip logic is based on the
 **Skip Elevator Animation** feature of [TheArchive](https://github.com/AuriRex/GTFO_TheArchive) by
 AuriRex, used under the MIT License; that copyright and license notice ships in
-[package/LICENSE](https://github.com/mindattic/Mods.GTFO.SkipDrop/blob/main/package/LICENSE). If you want that feature along with a lot of other
+[package/LICENSE](package/LICENSE). If you want that feature along with a lot of other
 quality-of-life options, install TheArchive instead of this mod.
 
 Part of [MindAttic](https://mindattic.com) — see more projects at

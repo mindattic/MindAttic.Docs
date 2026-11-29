@@ -350,7 +350,7 @@ Alpaca's assets endpoint has no history. A past day's status can only be proven 
 - **What they prove:** one order lands on a permitted gapper day. **CLRO on 2026-11-02** filled on the live account,
   so CLRO was tradable that day. No other past day can be proven either way.
 - **From now on:** the scheduled task `IdiotProof\AlpacaAssetsSnapshot` runs
-  [`tools/gapper-tradability/snapshot_assets.py`](https://github.com/mindattic/IdiotProof/blob/main/tools/gapper-tradability/snapshot_assets.py) every day at
+  [`tools/gapper-tradability/snapshot_assets.py`](../../../tools/gapper-tradability/snapshot_assets.py) every day at
   03:30 ET, before premarket. It saves the full active and inactive asset lists to `D:/IdiotProofData/alpaca-assets/`.
   So every gapper from 2026-11-10 on has its Alpaca status recorded on its own morning.
 - **Snapshots so far:** 2026-11-10 00:47 ET and 02:00 ET. The 02:00 ET snapshot counts 37 listed names Alpaca will

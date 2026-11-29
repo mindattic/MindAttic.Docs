@@ -2,7 +2,7 @@
 # RFC 0001 — Test strategy for the LLM fallback parser
 
 ## Problem
-`LegionFallbackParser.ClassifyAsync` ([MediaButler/Llm/LegionFallbackParser.cs](https://github.com/mindattic/MediaButler/blob/main/MediaButler/Llm/LegionFallbackParser.cs))
+`LegionFallbackParser.ClassifyAsync` ([MediaButler/Llm/LegionFallbackParser.cs](../../MediaButler/Llm/LegionFallbackParser.cs))
 classifies the long tail of folder names the regex `NameParser` can't handle. It is currently
 unproven by automated tests: story [MB-US-F1](https://github.com/mindattic/MediaButler/blob/main/docs/USER_STORIES.md) is 🟡 because no test drives a
 live or mocked `MindAttic.Legion` call. We cannot mark the LLM path ✅ under

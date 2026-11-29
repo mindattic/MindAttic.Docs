@@ -2,7 +2,7 @@
 
 A BepInEx mod for GTFO that keeps up to 100 sleeping Strikers alive around you, always spawned and recycled out of sight, so you always have targets to sneak up on or shoot while testing other mods.
 
-[![C#](https://img.shields.io/badge/language-C%23-239120)](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/tree/main/src/GTFO.CrashTestDummies) [![.NET 6](https://img.shields.io/badge/.NET-6.0-512BD4)](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/src/GTFO.CrashTestDummies/GTFO.CrashTestDummies.csproj) [![BepInEx IL2CPP](https://img.shields.io/badge/BepInEx-IL2CPP-orange)](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/package/manifest.json) [![Version 20](https://img.shields.io/badge/version-20.0.0-blue)](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/package/CHANGELOG.md) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](#license)
+[![C#](https://img.shields.io/badge/language-C%23-239120)](src/GTFO.CrashTestDummies) [![.NET 6](https://img.shields.io/badge/.NET-6.0-512BD4)](src/GTFO.CrashTestDummies/GTFO.CrashTestDummies.csproj) [![BepInEx IL2CPP](https://img.shields.io/badge/BepInEx-IL2CPP-orange)](package/manifest.json) [![Version 20](https://img.shields.io/badge/version-20.0.0-blue)](package/CHANGELOG.md) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](#license)
 
 ```text
             drop point                 alarm door opens               every 60 s
@@ -64,7 +64,7 @@ Launch any rundown from that profile. `BepInEx/LogOutput.log` should show
 ## Configuration
 
 Settings live in `BepInEx/config/MindAttic.GTFO.CrashTestDummies.cfg`. Every setting, its default
-and what it does is in [package/README.md](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/package/README.md#config). The first entry is the master switch:
+and what it does is in [package/README.md](package/README.md#config). The first entry is the master switch:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -223,7 +223,7 @@ dummy should ever appear to pop in or out while you're looking at the spot it oc
 Major-only bumps (v1, v2, ...), written as `N.0.0` in `manifest.json`. As of v17 this mod is on the
 same `vN` scheme as the GTFO.EZ family and GTFO.EZ.Shared, rather than numbering its own releases
 independently - a matching version number across every GTFO.* mod is easy to spot. What changed in
-each version is in [package/CHANGELOG.md](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/package/CHANGELOG.md).
+each version is in [package/CHANGELOG.md](package/CHANGELOG.md).
 
 ## Publishing to Thunderstore
 
@@ -238,10 +238,10 @@ each version is in [package/CHANGELOG.md](https://github.com/mindattic/Mods.GTFO
 
 ## Documentation
 
-- [package/README.md](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/package/README.md) - the player-facing page shipped to Thunderstore, with the full config table.
-- [package/CHANGELOG.md](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/package/CHANGELOG.md) - what changed in each version.
+- [package/README.md](package/README.md) - the player-facing page shipped to Thunderstore, with the full config table.
+- [package/CHANGELOG.md](package/CHANGELOG.md) - what changed in each version.
 - [docs/USER_STORIES.md](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/docs/USER_STORIES.md) - the ticket log, generated from the workflow database.
-- [AGENTS.md](https://github.com/mindattic/Mods.GTFO.CrashTestDummies/blob/main/AGENTS.md) - instructions for coding agents working in this repo.
+- [AGENTS.md](AGENTS.md) - instructions for coding agents working in this repo.
 
 ## License
 

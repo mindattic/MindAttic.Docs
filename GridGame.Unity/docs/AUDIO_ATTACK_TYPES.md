@@ -2,7 +2,7 @@
 
 A landed physical hit sounds like whatever dealt it: a sword slashes, a hammer thuds, a wolf bites, a scorpion
 stings. Ten attack types cover every weapon and every foe in the game. This page is the sound brief and the file
-list. The data lives in one place, [`Assets/GridGame/Resources/Content/attacktypes.json`](https://github.com/mindattic/GridGame.Unity/blob/main/Assets/GridGame/Resources/Content/attacktypes.json),
+list. The data lives in one place, [`Assets/GridGame/Resources/Content/attacktypes.json`](../Assets/GridGame/Resources/Content/attacktypes.json),
 which also lists every file name each type wants (its `Sfx` arrays). Grep for `battle-hit-` there to find every slot.
 
 ## How a hit picks its sound

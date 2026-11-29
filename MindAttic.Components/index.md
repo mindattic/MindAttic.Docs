@@ -524,8 +524,8 @@ docs/unity/                              The Unity package's guide and screensho
 - [docs/web/AMENDMENTS.md](https://github.com/mindattic/MindAttic.Components/blob/main/docs/web/AMENDMENTS.md) and [docs/web/CHANGELOG.md](docs/web/CHANGELOG.md)
 - [docs/unity/COMPONENTS.md](docs/unity/COMPONENTS.md): the Unity package
 - [docs/USER_STORIES.md](https://github.com/mindattic/MindAttic.Components/blob/main/docs/USER_STORIES.md): stories and tickets (generated from MindAttic.Tickets; change them with the tickets CLI)
-- [web/themes/README.md](https://github.com/mindattic/MindAttic.Components/blob/main/web/themes/README.md) and [web/tests/package/README.md](https://github.com/mindattic/MindAttic.Components/blob/main/web/tests/package/README.md)
-- [AGENTS.md](https://github.com/mindattic/MindAttic.Components/blob/main/AGENTS.md): entry point for coding agents
+- [web/themes/README.md](web/themes/README.md) and [web/tests/package/README.md](web/tests/package/README.md)
+- [AGENTS.md](AGENTS.md): entry point for coding agents
 
 ## License
 

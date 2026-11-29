@@ -2,7 +2,7 @@
 
 .NET 10 library and CLI that turns a panel of LLMs (Claude, ChatGPT, Gemini, DeepSeek and nine more) into one answer with quorum, reasoning and dissent, for the calls you cannot afford to get wrong.
 
-[![C#](https://img.shields.io/badge/language-C%23-512BD4)](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/MindAttic.Legion.csproj) [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/MindAttic.Legion.csproj) [![Providers](https://img.shields.io/badge/providers-13-0a7ea4)](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/Services/LlmProviderCatalog.cs) [![NuGet](https://img.shields.io/nuget/v/MindAttic.Legion)](https://www.nuget.org/packages/MindAttic.Legion) [![License MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/mindattic/MindAttic.Legion/blob/main/LICENSE)
+[![C#](https://img.shields.io/badge/language-C%23-512BD4)](MindAttic.Legion/MindAttic.Legion.csproj) [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](MindAttic.Legion/MindAttic.Legion.csproj) [![Providers](https://img.shields.io/badge/providers-13-0a7ea4)](MindAttic.Legion/Services/LlmProviderCatalog.cs) [![NuGet](https://img.shields.io/nuget/v/MindAttic.Legion)](https://www.nuget.org/packages/MindAttic.Legion) [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ```text
 $ legion.exe ask "Which DI lifetime for the new HttpClient wrapper?" --options "Singleton,Scoped,Transient"
@@ -113,7 +113,7 @@ Console.WriteLine(result.NarrativeSummary);
 
 You should see the consensus answer, its strength as a percentage, and a narrative summary of how the panel voted.
 
-`AddLLMVoting` (see [ServiceCollectionExtensions](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/Services/ServiceCollectionExtensions.cs)) registers `LlmVotingService`, `LlmVotingProvider` and a `LegionClient` that shares the same key resolution as the voting layer, so a service that injects `LegionClient` directly sees the same keys. Call `services.AddLegionClient()` instead if you only want the transport (health checks, direct provider calls) without the voting machinery.
+`AddLLMVoting` (see [ServiceCollectionExtensions](MindAttic.Legion/Services/ServiceCollectionExtensions.cs)) registers `LlmVotingService`, `LlmVotingProvider` and a `LegionClient` that shares the same key resolution as the voting layer, so a service that injects `LegionClient` directly sees the same keys. Call `services.AddLegionClient()` instead if you only want the transport (health checks, direct provider calls) without the voting machinery.
 
 Zero-config also works: `new VotingConfiguration()` with empty `ApiKeys` resolves every key from the shared MindAttic credential store (`UseSharedCredentials` defaults to `true`).
 
@@ -315,7 +315,7 @@ Legion calls 13 provider connections, all through the single `LegionClient`. Con
 
 Groq, OpenRouter, and Kimi are in the catalog but excluded from the default trusted set — the keys on file for them are currently rejected by the vendor (401); rotate them in the Vault to bring those three back into the panel. Perplexity has no key configured at all.
 
-Source of truth: [LlmProviderCatalog](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/Services/LlmProviderCatalog.cs) (metadata, dashboard and keys URLs, per-provider known-model lists) and [LegionClient](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/Services/LegionClient.cs) `DefaultModels` and `Endpoints` (wire endpoints and fallback models). Run `legion.exe providers` for the live list, or `legion.exe models <provider>` for a provider's full known-model catalog.
+Source of truth: [LlmProviderCatalog](MindAttic.Legion/Services/LlmProviderCatalog.cs) (metadata, dashboard and keys URLs, per-provider known-model lists) and [LegionClient](MindAttic.Legion/Services/LegionClient.cs) `DefaultModels` and `Endpoints` (wire endpoints and fallback models). Run `legion.exe providers` for the live list, or `legion.exe models <provider>` for a provider's full known-model catalog.
 
 The default model is what each provider falls back to when no model override is supplied and no `model` field is recorded in `providers.json`. For tier-aware selection use `LlmProviderCatalog.GetTieredModel(providerId, ModelTier)`; see [Tier system](#tier-system).
 
@@ -348,7 +348,7 @@ var reply = await client.CallAsync(
 
 ### Tier system
 
-`ModelTier` is the Legion abstraction for "the cheap one" and "the strong one" without naming model versions that drift. Only the nine providers below have an explicit tier mapping in [LlmProviderCatalog](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/Services/LlmProviderCatalog.cs). Every other provider (`groq`, `openrouter`, `kimi`, `perplexity`) has no tier table, and `GetTieredModel` returns its `DefaultModel` at any tier.
+`ModelTier` is the Legion abstraction for "the cheap one" and "the strong one" without naming model versions that drift. Only the nine providers below have an explicit tier mapping in [LlmProviderCatalog](MindAttic.Legion/Services/LlmProviderCatalog.cs). Every other provider (`groq`, `openrouter`, `kimi`, `perplexity`) has no tier table, and `GetTieredModel` returns its `DefaultModel` at any tier.
 
 | Tier | `claude` | `openai` | `gemini` | `deepseek` |
 |---|---|---|---|---|
@@ -850,7 +850,7 @@ static IReadOnlyDictionary<string,string> DefaultModels
 
 ## Persona library
 
-`PersonaLibrary` ([PersonaLibrary.cs](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion/Services/PersonaLibrary.cs)) is not a hand-authored list; it is a deterministic sample from a diversity skeleton:
+`PersonaLibrary` ([PersonaLibrary.cs](MindAttic.Legion/Services/PersonaLibrary.cs)) is not a hand-authored list; it is a deterministic sample from a diversity skeleton:
 
 - 40 vocational archetypes (retired schoolteacher, ER nurse, trial lawyer, software engineer, parish priest, long-haul truck driver, ...)
 - 16 worldviews (cautious traditionalist, dry-witted skeptic, data-driven empiricist, blunt populist, ...)
@@ -886,10 +886,10 @@ dotnet test MindAttic.Legion.Tests/MindAttic.Legion.Tests.csproj
 
 The live suite has four categories:
 
-- `LiveApi` ([LiveApiIntegrationTests.cs](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion.Tests/LiveApiIntegrationTests.cs)): per-provider-and-tier connectivity cells for the trusted × Low/Medium/High matrix, a whole-matrix sanity check via `TiersCommand.ProbeMatrixAsync`, an override-versus-catalog parity guard, and low-tier smoke tests of `ask`, `poll` and `generate`.
-- `LiveKeys` ([LiveKeyValidationTests.cs](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion.Tests/LiveKeyValidationTests.cs)): checks that the shared Vault keys authenticate against each provider they exist for, data-driven over the keys currently in the store.
+- `LiveApi` ([LiveApiIntegrationTests.cs](MindAttic.Legion.Tests/LiveApiIntegrationTests.cs)): per-provider-and-tier connectivity cells for the trusted × Low/Medium/High matrix, a whole-matrix sanity check via `TiersCommand.ProbeMatrixAsync`, an override-versus-catalog parity guard, and low-tier smoke tests of `ask`, `poll` and `generate`.
+- `LiveKeys` ([LiveKeyValidationTests.cs](MindAttic.Legion.Tests/LiveKeyValidationTests.cs)): checks that the shared Vault keys authenticate against each provider they exist for, data-driven over the keys currently in the store.
 - `LiveKeysTrusted`: the same, scoped to the trusted set.
-- `LivePsychometrics` ([PsychometricLiveTests.cs](https://github.com/mindattic/MindAttic.Legion/blob/main/MindAttic.Legion.Tests/PsychometricLiveTests.cs)): end-to-end persona scoring through a real provider (about 5 Opus-class calls).
+- `LivePsychometrics` ([PsychometricLiveTests.cs](MindAttic.Legion.Tests/PsychometricLiveTests.cs)): end-to-end persona scoring through a real provider (about 5 Opus-class calls).
 
 ```bash
 # All live tests in a category
@@ -1069,10 +1069,10 @@ structural decision: re-run with --json, summarize the disagreement, ask me. If 
 - [docs/BIBLE.digest.md](https://github.com/mindattic/MindAttic.Legion/blob/main/docs/BIBLE.digest.md): generated digest of the BIBLE.
 - [docs/AMENDMENTS.md](https://github.com/mindattic/MindAttic.Legion/blob/main/docs/AMENDMENTS.md): pending decisions not yet folded into the bible (normally empty).
 - [docs/USER_STORIES.md](https://github.com/mindattic/MindAttic.Legion/blob/main/docs/USER_STORIES.md): test-cited user stories.
-- [AGENTS.md](https://github.com/mindattic/MindAttic.Legion/blob/main/AGENTS.md): instructions for coding agents working in this repo.
+- [AGENTS.md](AGENTS.md): instructions for coding agents working in this repo.
 
 ## License
 
-MIT; see [LICENSE](https://github.com/mindattic/MindAttic.Legion/blob/main/LICENSE). Copyright (c) 2026 MindAttic.
+MIT; see [LICENSE](LICENSE). Copyright (c) 2026 MindAttic.
 
 Part of [MindAttic](https://mindattic.com) — see more projects at [github.com/mindattic](https://github.com/mindattic). Related: [MindAttic.Vault](https://github.com/mindattic/MindAttic.Vault) (the shared credential store Legion reads keys from).

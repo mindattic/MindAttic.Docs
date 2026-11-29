@@ -24,7 +24,7 @@ Pursue **Option 3**. Add a `OpenCredentials.Tests` project that fakes the GitHub
 ## Phased plan (with risk)
 
 1. **Seam — done:** `GitHubClient` has an internal constructor taking an `HttpMessageHandler`; tests inject a fake GitHub API.
-2. **Harness — done:** [`v2/Tests/OpenCredentials.Tests.csproj`](https://github.com/mindattic/OpenCredentials/blob/main/v2/Tests/OpenCredentials.Tests.csproj) (xUnit + bUnit, in-memory EF).
+2. **Harness — done:** [`v2/Tests/OpenCredentials.Tests.csproj`](../../v2/Tests/OpenCredentials.Tests.csproj) (xUnit + bUnit, in-memory EF).
 3. **Invariant tests (medium):** auto-inform gate done; non-retention next.
 4. **Coverage (medium):** idempotency done; patterns, remediation, concurrency remain.
 

@@ -84,7 +84,7 @@ load a file.
 |---|---|---|---|
 | **HTML report** | drag-drop a `.json`, or the in-page Open button | — (browsers can't scan) | open `network-map.htm` in any browser |
 | **Python desktop app** | native OS file dialog | **Scan** button (in-process) | `pip install pywebview` then `python -m rusnet.desktop [file.json]` (or `--scan`) |
-| **.NET WebView2 app** | native OS file dialog | **Scan** button (runs `python -m rusnet scan`) | `dotnet run --project dotnet/RusNet.Viewer` (see [`dotnet/README.md`](https://github.com/mindattic/RusNet/blob/main/dotnet/README.md)) |
+| **.NET WebView2 app** | native OS file dialog | **Scan** button (runs `python -m rusnet scan`) | `dotnet run --project dotnet/RusNet.Viewer` (see [`dotnet/README.md`](dotnet/README.md)) |
 
 Both desktop apps are **the same web viewer with no native chrome**, so they look identical; Open,
 Scan and the sun/moon toggle live in the page's own toolbar. All three surfaces share one JS contract:

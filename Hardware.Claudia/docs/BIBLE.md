@@ -19,7 +19,7 @@ non-expert can assemble in an afternoon.
   Dupont link to the WonderEcho. Total assembly time ~5 minutes; the slow parts are downloads/builds.
 - **Configurable to the builder's taste, not ours.** The reader picks battery vs. wall power,
   basic vs. far-field-array microphone, local vs. cloud ASR/TTS, case, and smart-home plug from
-  the build options (the config axes in [`config/parts.json`](https://github.com/mindattic/Hardware.Claudia/blob/main/config/parts.json)); the README's
+  the build options (the config axes in [`config/parts.json`](../config/parts.json)); the README's
   static parts table and guide prose say where each choice changes a part or a step.
 - **Honest about cost and stock.** Prices are flagged non-authoritative; the Pi Zero 2 WH's
   supply constraints and 2.4 GHz-only Wi-Fi are called out up front.
@@ -112,7 +112,7 @@ non-expert can assemble in an afternoon.
 ### 4.2 Domain model (NOUNS)
 
 - **Part** — one catalog entry (`id`, `category` ∈ core|mic|portable|smarthome, `price`, `tiers`,
-  `specs`, optional `when` gate). Canonical store [`config/parts.json`](https://github.com/mindattic/Hardware.Claudia/blob/main/config/parts.json);
+  `specs`, optional `when` gate). Canonical store [`config/parts.json`](../config/parts.json);
   schema [`part.schema.json`](https://github.com/mindattic/Hardware.Claudia/blob/main/docs/data/_schema/part.schema.json); ids registered in
   [`parts.index.json`](https://github.com/mindattic/Hardware.Claudia/blob/main/docs/data/parts.index.json) as `part.<slug>`.
 - **Config axis** — a builder choice, described as a build option in the README:
@@ -159,8 +159,8 @@ names, file paths, register opcodes) MUST cite the upstream/vendor source of tru
 it can drift.
 
 ### <a id="CLA-LAW-3"></a> Prices and versions are non-authoritative and dated.
-Every price in [`config/parts.json`](https://github.com/mindattic/Hardware.Claudia/blob/main/config/parts.json) carries a top-level `pricesAsOf` date;
-every pinned label in [`config/versions.json`](https://github.com/mindattic/Hardware.Claudia/blob/main/config/versions.json) carries `versionsAsOf`.
+Every price in [`config/parts.json`](../config/parts.json) carries a top-level `pricesAsOf` date;
+every pinned label in [`config/versions.json`](../config/versions.json) carries `versionsAsOf`.
 Stale-by-design data must always say when it was last verified — never present an estimate as a
 live fact.
 

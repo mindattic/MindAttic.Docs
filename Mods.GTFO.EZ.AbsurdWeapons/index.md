@@ -27,7 +27,7 @@ it yourself (see Quick start) and share the zip from `dist/`.
 
 Every added weapon shows "(!)" after its name, so it stands out from vanilla gear in the loadout
 screen. The player-facing breakdown of each one, with numbers, is in
-[package/README.md](https://github.com/mindattic/Mods.GTFO.EZ.AbsurdWeapons/blob/main/package/README.md).
+[package/README.md](package/README.md).
 
 **Melee (4)**
 
@@ -594,7 +594,7 @@ This mod no longer touches consumables or loot.
 master switch), then one section per weapon (a pistol/rifle pair shares one, since they share stats),
 plus `[Ammo]`, `[Knockback]`, `[Tentacles]`, `[Sounds]` and `[Internal]` (the migration version - don't
 edit). **The full reference - every setting, its default and what it does - is in
-[package/README.md](https://github.com/mindattic/Mods.GTFO.EZ.AbsurdWeapons/blob/main/package/README.md#config).**
+[package/README.md](package/README.md#config).**
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -721,14 +721,14 @@ Current: v20 (`20.0.0` in `package/manifest.json` and `Plugin.VERSION`).
 
 ## Documentation
 
-- [package/README.md](https://github.com/mindattic/Mods.GTFO.EZ.AbsurdWeapons/blob/main/package/README.md) - the Thunderstore page: every weapon for players, the full
+- [package/README.md](package/README.md) - the Thunderstore page: every weapon for players, the full
   config reference, and multiplayer and compatibility notes.
-- [package/CHANGELOG.md](https://github.com/mindattic/Mods.GTFO.EZ.AbsurdWeapons/blob/main/package/CHANGELOG.md) - the version-by-version changelog.
+- [package/CHANGELOG.md](package/CHANGELOG.md) - the version-by-version changelog.
 - [docs/USER_STORIES.md](https://github.com/mindattic/Mods.GTFO.EZ.AbsurdWeapons/blob/main/docs/USER_STORIES.md) - the living feature and ticket log, generated from the
   shared workflow database (change it with the workflow CLI, not by hand).
 - [docs/design/weapon-references.md](docs/design/weapon-references.md) - the game each weapon is
   modelled on and the numbers taken from it.
-- [AGENTS.md](https://github.com/mindattic/Mods.GTFO.EZ.AbsurdWeapons/blob/main/AGENTS.md) - entrypoint for LLM agents working in this repo.
+- [AGENTS.md](AGENTS.md) - entrypoint for LLM agents working in this repo.
 
 GTFO.EZ.AbsurdWeapons is a GTFO.EZ companion mod, built on
 [GTFO.EZ](https://github.com/mindattic/GTFO.EZ)'s core: it carries GTFO.EZ's shared code (the

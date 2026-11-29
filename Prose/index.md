@@ -114,7 +114,7 @@ Register the MCP server with Claude Code (one time):
 claude mcp add prose dotnet run --project <path-to-your-clone>/src/Prose.Mcp/Prose.Mcp.csproj --no-build --configuration Release
 ```
 
-Build `src/Prose.Mcp` in Release first. The tools appear as `mcp__prose__*`. For Claude Desktop, see [src/Prose.Mcp/README.md](https://github.com/mindattic/Prose/blob/main/src/Prose.Mcp/README.md).
+Build `src/Prose.Mcp` in Release first. The tools appear as `mcp__prose__*`. For Claude Desktop, see [src/Prose.Mcp/README.md](src/Prose.Mcp/README.md).
 
 ## How it works
 
@@ -381,7 +381,7 @@ dotnet run --project src/Prose.Mcp -- --export-tools docs/MCP_TOOLS.md
 
 The server is a Hub client: each tool forwards to `/api/mcp-invoke` with the caller's universe and the Hub key. Many tools write (beat text, entity fields, rulings, work orders). Factory tools include `factory_next`, `factory_context`, `read_beats`, `splice_beats`, `record_ruling`, `work_order_add` and `verify_entity_begin`. Cross-universe lookups (`get_universe_entity`, `search_universe`) do not switch the session's universe; `switch_universe` does.
 
-Agent hosts other than Claude use the same protocol. `prose agent bootstrap --json` is the CLI fallback; [AGENTS.md](https://github.com/mindattic/Prose/blob/main/AGENTS.md) and [docs/agent/PROSE\_PROTOCOL.md](docs/agent/PROSE_PROTOCOL.md) are the entry points.
+Agent hosts other than Claude use the same protocol. `prose agent bootstrap --json` is the CLI fallback; [AGENTS.md](AGENTS.md) and [docs/agent/PROSE\_PROTOCOL.md](docs/agent/PROSE_PROTOCOL.md) are the entry points.
 
 ## Database
 
@@ -463,7 +463,7 @@ books, barks, glossary) is authored in Prose as `prose-text/1` texts against the
 (`--texts-draft/-list/-get/-pull`, MCP `draft_text`/`list_texts`/`get_text`, `GET /api/universes/{slug}/texts`),
 approved by the author only (`--texts-approve/-publish/-retire`, or in bulk by kind with
 `--texts-approve-all/--texts-publish-all`, `--dry-run` first), and pulled into the game by the shared
-[consumer kit](https://github.com/mindattic/Prose/blob/main/consumer-kit/kit.py) (`validate`, `push`, `pull`, `apply`, `status`, `outbox`), which every game runs
+[consumer kit](consumer-kit/kit.py) (`validate`, `push`, `pull`, `apply`, `status`, `outbox`), which every game runs
 by path from this repo. Each text is checked by the game-mode verifiers on draft and approval (`--texts-verify`,
 `--texts-findings`, MCP `verify_texts`/`text_findings`), and the author works the approval queue in the Writer at
 `/texts` (RFC 0018).
@@ -598,7 +598,7 @@ Recorded so they are not relearned.
 
 ## Patent disclosures
 
-Ten invention disclosures describe systems in the engine as designed. They are pre-filing documents; formal claims would be drafted by patent counsel. Full text: [html/patent-disclosures.htm](https://github.com/mindattic/Prose/blob/main/html/patent-disclosures.htm). Some of the systems described (the structural blueprint, the quorum review panels and the emotional rubric) have since been retired or switched off.
+Ten invention disclosures describe systems in the engine as designed. They are pre-filing documents; formal claims would be drafted by patent counsel. Full text: [html/patent-disclosures.htm](html/patent-disclosures.htm). Some of the systems described (the structural blueprint, the quorum review panels and the emotional rubric) have since been retired or switched off.
 
 | Reference | Title | Core idea |
 | --- | --- | --- |
@@ -640,7 +640,7 @@ Ten invention disclosures describe systems in the engine as designed. They are p
 
 ## Documentation
 
-- [AGENTS.md](https://github.com/mindattic/Prose/blob/main/AGENTS.md): the provider-neutral agent entry point.
+- [AGENTS.md](AGENTS.md): the provider-neutral agent entry point.
 - [docs/agent/PROSE\_PROTOCOL.md](docs/agent/PROSE_PROTOCOL.md): how agents work in Prose (the factory, laws, the line, handoff).
 - [docs/agent/PROMPT\_COMMANDS.md](docs/agent/PROMPT_COMMANDS.md): portable prompt aliases such as `/do`, `/quicksave` and `/show`.
 - `docs/BIBLE.md` (generated, see Limitations): engine invariants and the Architectural Decision Register.
@@ -652,7 +652,7 @@ Ten invention disclosures describe systems in the engine as designed. They are p
 - [docs/CLI\_COMMANDS.md](docs/CLI_COMMANDS.md) and [docs/MCP\_TOOLS.md](docs/MCP_TOOLS.md): generated command and tool references.
 - [docs/CONDUIT.md](docs/CONDUIT.md) and [RFC 0018](docs/rfc/0018-game-writing-first-class.md): how games keep their story in Prose, and game writing as a first-class mode.
 - [docs/rfc](https://github.com/mindattic/Prose/tree/main/docs/rfc): open design notes (decided ones are folded into the bible and deleted).
-- [src/README.md](https://github.com/mindattic/Prose/blob/main/src/README.md): the solution map.
+- [src/README.md](src/README.md): the solution map.
 
 ## License
 

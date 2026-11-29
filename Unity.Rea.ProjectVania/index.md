@@ -6,7 +6,7 @@ kneels, slides and wall-slides across a 16-pixel tile grid in front of a painted
 backdrop, with a loose-follow camera, a slide-down typed console, a tile-painting map editor and a
 main menu, all wrapped in a hand-built component "Engine".
 
-[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](https://github.com/mindattic/Unity.Rea.ProjectVania/blob/main/ProjectSettings/ProjectVersion.txt) [![Status](https://img.shields.io/badge/status-complete-brightgreen)](docs/BIBLE.md)
+[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](ProjectSettings/ProjectVersion.txt) [![Status](https://img.shields.io/badge/status-complete-brightgreen)](docs/BIBLE.md)
 
 The rebuild is complete: every system the original had plays in Unity 6, matched to the original's
 per-frame arithmetic and verified by an end-to-end scripted run, and the repo is ready to continue

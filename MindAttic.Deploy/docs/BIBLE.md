@@ -49,7 +49,7 @@ One pipeline that FTPS-deploys the MindAttic root sites (the MindAttic.Web sites
 ```
 
 ### 4.1 Projects / components
-- **`MindAttic.Deploy.Cli/`** — C# console app (`net10.0`, Spectre.Console.Cli, assembly name `MindAttic.Deploy`). A thin front door that shells into the node pipeline (see [`Services/DeployRunner.cs`](https://github.com/mindattic/MindAttic.Deploy/blob/main/MindAttic.Deploy.Cli/Services/DeployRunner.cs) and [`Services/ProjectRoster.cs`](https://github.com/mindattic/MindAttic.Deploy/blob/main/MindAttic.Deploy.Cli/Services/ProjectRoster.cs)). Solution: [`MindAttic.Deploy.slnx`](https://github.com/mindattic/MindAttic.Deploy/blob/main/MindAttic.Deploy.slnx).
+- **`MindAttic.Deploy.Cli/`** — C# console app (`net10.0`, Spectre.Console.Cli, assembly name `MindAttic.Deploy`). A thin front door that shells into the node pipeline (see [`Services/DeployRunner.cs`](../MindAttic.Deploy.Cli/Services/DeployRunner.cs) and [`Services/ProjectRoster.cs`](../MindAttic.Deploy.Cli/Services/ProjectRoster.cs)). Solution: [`MindAttic.Deploy.slnx`](../MindAttic.Deploy.slnx).
 - **`src/deploy.js`** — the pipeline (site / app modes; the linked group runs through `src/linked.js`); FTPS via `basic-ftp`; preDeploy hook runner. A run with no mode flag prints usage and exits 2.
 - **`src/linked.js`** — the linked deploy ([§4.3](#M.DPLY-§4)).
 - **`projects.json`** — the registry (`sites[]`/`apps[]` + `linkedGroups`).

@@ -5,7 +5,7 @@ Shadowrun-flavored cyberpunk street, a camera held deliberately close instead of
 game establishing shot, and a mouse cursor that doubles as the player character's own tracking
 eyeball.
 
-[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](https://github.com/mindattic/Unity.Rea.Incognito/blob/main/ProjectSettings/ProjectVersion.txt) [![URP](https://img.shields.io/badge/URP-17.4-2b6cb0)](https://github.com/mindattic/Unity.Rea.Incognito/blob/main/Packages/manifest.json) [![C#](https://img.shields.io/badge/language-C%23-239120)](https://github.com/mindattic/Unity.Rea.Incognito/tree/main/Assets/Rea.Incognito) [![Core tests](https://img.shields.io/badge/core%20tests-247%20passing-brightgreen)](https://github.com/mindattic/Unity.Rea.Incognito/tree/main/Tests/Core.Tests) [![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](https://github.com/mindattic/Unity.Rea.Incognito/blob/main/tools/build.ps1) [![Status](https://img.shields.io/badge/status-feature%20complete-yellow)](https://github.com/mindattic/Unity.Rea.Incognito/blob/main/docs/USER_STORIES.md)
+[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](ProjectSettings/ProjectVersion.txt) [![URP](https://img.shields.io/badge/URP-17.4-2b6cb0)](Packages/manifest.json) [![C#](https://img.shields.io/badge/language-C%23-239120)](Assets/Rea.Incognito) [![Core tests](https://img.shields.io/badge/core%20tests-247%20passing-brightgreen)](Tests/Core.Tests) [![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](tools/build.ps1) [![Status](https://img.shields.io/badge/status-feature%20complete-yellow)](https://github.com/mindattic/Unity.Rea.Incognito/blob/main/docs/USER_STORIES.md)
 
 Every room and mechanic of the original is rebuilt: the title, Bleecher Street (street00), 2nd
 Avenue (street01) and the shop, with the original's art, sounds, music and fonts. There is no
@@ -164,7 +164,7 @@ brain-select overlay, the GUI arrow cursor and the dashboard hover backdrop (U.I
   differs from the original, including the original content deliberately not ported.
 - [`docs/USER_STORIES.md`](https://github.com/mindattic/Unity.Rea.Incognito/blob/main/docs/USER_STORIES.md): stories and the ticket log, generated from the
   ticket database.
-- [`AGENTS.md`](https://github.com/mindattic/Unity.Rea.Incognito/blob/main/AGENTS.md): the rules every contributor and agent follows here.
+- [`AGENTS.md`](AGENTS.md): the rules every contributor and agent follows here.
 
 ## Original source
 
