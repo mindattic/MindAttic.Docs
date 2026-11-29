@@ -4,7 +4,7 @@ Fill in your job-application details once: JobHunt searches LinkedIn for you and
 
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4) ![WPF + WebView2](https://img.shields.io/badge/WPF-WebView2-0078D6) ![SQLite EF Core](https://img.shields.io/badge/SQLite-EF%20Core-003B57) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-2f7a4f) ![Status in development](https://img.shields.io/badge/Status-in%20development-d9762b)
 
-![JobHunt app icon: a magnifying glass picking one candidate out of a line-up](assets/jobhunt.png)
+![JobHunt app icon: a magnifying glass picking one candidate out of a line-up](../assets/jobhunt.png)
 
 JobHunt is a Windows desktop app (WPF + WebView2). The left panel holds your profile, job requirements, recommendations, applications and settings. The right pane is the job board itself, signed in as you. At the bottom is the big blue **Apply (N)** button.
 
@@ -187,7 +187,7 @@ Browser automation comes from the shared [AutoWebNav](https://github.com/mindatt
 
 - [docs/PLAN.md](docs/PLAN.md): decisions, what is stored, the fit score and the milestone status.
 - [The résumé guide](docs/RESUME_GUIDE.md): the rules for generated résumés and cover letters, researched from 37 sources.
-- [AGENTS.md](AGENTS.md): entry point for AI agents working in this repo.
+- [AGENTS.md](../AGENTS.md): entry point for AI agents working in this repo.
 
 ## License
 

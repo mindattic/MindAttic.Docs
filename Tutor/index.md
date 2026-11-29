@@ -17,7 +17,7 @@ Blazor Server app and CLI that turn books and documents into structured courses:
                                     "Moby Dick.tutor" bundle  (share / install / delete)
 ```
 
-Tutor runs locally; there is no hosted demo. Ten ready-made courses ship in [Courses/](Courses).
+Tutor runs locally; there is no hosted demo. Ten ready-made courses ship in [Courses/](../Courses).
 
 ## Why
 
@@ -103,7 +103,7 @@ The engine lives in `Tutor.Core`. Two front doors, `Tutor.Blazor` and `Tutor.Cli
 
 ### Domain model
 
-The nouns in [Tutor.Core/Models](Tutor.Core/Models):
+The nouns in [Tutor.Core/Models](../Tutor.Core/Models):
 
 | Model | Meaning |
 | --- | --- |
@@ -135,7 +135,7 @@ A `Course` never embeds content. Content lives in resources, structure, concept 
 
 ## CLI reference
 
-`Tutor.Cli` builds the `tutor` command. Verbs are dispatched in [Tutor.Cli/Program.cs](Tutor.Cli/Program.cs) and implemented under [Tutor.Cli/Commands](Tutor.Cli/Commands). From the repo you can run any of them as `dotnet run --project Tutor.Cli -- <verb>`.
+`Tutor.Cli` builds the `tutor` command. Verbs are dispatched in [Tutor.Cli/Program.cs](../Tutor.Cli/Program.cs) and implemented under [Tutor.Cli/Commands](../Tutor.Cli/Commands). From the repo you can run any of them as `dotnet run --project Tutor.Cli -- <verb>`.
 
 | Command | What it does |
 | --- | --- |
@@ -178,7 +178,7 @@ The `build-course` manifest:
 
 ## Courses
 
-[Courses/](Courses) ships ten pre-built bundles, all from Project Gutenberg: Alice's Adventures in Wonderland, Dracula, Frankenstein, Gulliver's Travels, Moby Dick; Or, The Whale, Pride and Prejudice, The Adventures of Sherlock Holmes, The Adventures of Tom Sawyer, The Picture of Dorian Gray and Treasure Island. Each is a zip with course metadata, the learning structure, concept maps, baked quiz questions and embeddings, between about 1 MB and 10.5 MB. [Courses/README.md](Courses/README.md) is the authoritative list.
+[Courses/](../Courses) ships ten pre-built bundles, all from Project Gutenberg: Alice's Adventures in Wonderland, Dracula, Frankenstein, Gulliver's Travels, Moby Dick; Or, The Whale, Pride and Prejudice, The Adventures of Sherlock Holmes, The Adventures of Tom Sawyer, The Picture of Dorian Gray and Treasure Island. Each is a zip with course metadata, the learning structure, concept maps, baked quiz questions and embeddings, between about 1 MB and 10.5 MB. [Courses/README.md](../Courses/README.md) is the authoritative list.
 
 ```powershell
 tutor install "Courses/Moby Dick; Or, The Whale.tutor"
@@ -239,7 +239,7 @@ A feature is done when `dotnet build Tutor.slnx` is clean, `Tutor.Tests` is gree
 
 | Project or folder | Purpose |
 | --- | --- |
-| `Tutor.Ingestion` | NuGet package (`Tutor.Ingestion` 1.0.0, packed to `C:\LocalNuGet`): book parsers (PDF + OCR, EPUB, DOCX, HTML, TXT, MOBI, LibreOffice), `ChunkingService`, and the embedding and vector-store abstractions. No dependency on the app; paths, embedding provider and logging are injected. Gadfly consumes it too. See its [README](Tutor.Ingestion/README.md). |
+| `Tutor.Ingestion` | NuGet package (`Tutor.Ingestion` 1.0.0, packed to `C:\LocalNuGet`): book parsers (PDF + OCR, EPUB, DOCX, HTML, TXT, MOBI, LibreOffice), `ChunkingService`, and the embedding and vector-store abstractions. No dependency on the app; paths, embedding provider and logging are injected. Gadfly consumes it too. See its [README](../Tutor.Ingestion/README.md). |
 | `Tutor.Core` | The pipeline, domain models and storage services. |
 | `Tutor.Shared` | Razor components: layout, pages, quiz, exam and certificate tabs, chat. |
 | `Tutor.Blazor` | Blazor Server host: `Program.cs` composition root, middleware, `appsettings.json`. |
@@ -268,7 +268,7 @@ powershell -File Export.ps1
 
 ## Limitations
 
-- Quiz attribution: `QuizService` reads the user ID from `IHttpContextAccessor`, which is null after the first Blazor Server render, so quizzes started mid-circuit are attributed to "anonymous". Tracked as a TODO in [QuizService.cs](Tutor.Core/Services/Quiz/QuizService.cs) and as story B5.
+- Quiz attribution: `QuizService` reads the user ID from `IHttpContextAccessor`, which is null after the first Blazor Server render, so quizzes started mid-circuit are attributed to "anonymous". Tracked as a TODO in [QuizService.cs](../Tutor.Core/Services/Quiz/QuizService.cs) and as story B5.
 - Single host: Blazor Server with SQL-backed auth, not built for scale-out or per-tenant isolation.
 - `KimiService` exists but is not wired into `LlmServiceRouter` or the key pools.
 - Debug builds reference a sibling `MindAttic.Authentication` checkout, so a Debug build expects the MindAttic workspace layout.
@@ -281,7 +281,7 @@ Tutor follows the MindAttic Codex standard: each fact lives in one layer, linked
 - [docs/AMENDMENTS.md](https://github.com/mindattic/Tutor/blob/main/docs/AMENDMENTS.md) - pending decisions not yet folded into the Bible; normally empty.
 - [User stories](https://github.com/mindattic/Tutor/blob/main/docs/USER_STORIES.md) - acceptance stories `TUT-US-<Epic><n>`, each done story citing its test.
 - [docs/BIBLE.digest.md](https://github.com/mindattic/Tutor/blob/main/docs/BIBLE.digest.md) - generated by `tools/codex.ps1 digest`; never hand-edit.
-- [AGENTS.md](AGENTS.md) - instructions for coding agents working in this repo.
+- [AGENTS.md](../AGENTS.md) - instructions for coding agents working in this repo.
 
 ```powershell
 powershell -File tools/codex.ps1 doctor    # must pass before editing docs/

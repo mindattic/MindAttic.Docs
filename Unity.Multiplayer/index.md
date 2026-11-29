@@ -42,7 +42,7 @@ Try it: the full docs site, with a 10-minute getting-started guide, every attrib
 hosting story, is at [mindattic.github.io/Unity.Multiplayer](https://mindattic.github.io/Unity.Multiplayer/).
 
 > **Status: v2.0.0**, the one-stop shop release (the New Game wizard and template, the kit docs). See Roadmap below
-> for what's built, and [CHANGELOG.md](CHANGELOG.md) for what shipped in each release. The design and build order are in
+> for what's built, and [CHANGELOG.md](../CHANGELOG.md) for what shipped in each release. The design and build order are in
 > [docs/rfc/0001-architecture.md](docs/rfc/0001-architecture.md); the rules are in
 > [docs/BIBLE.md](docs/BIBLE.md).
 
@@ -131,7 +131,7 @@ walks through every step and every file.
 **Minimal**. Open its `Minimal.unity` scene, press Play and click **Host**; a second copy (Multiplayer Play
 Mode, or a build) clicks **Join by IP** or **Join by code**. Each player's square is moved by the server
 through one `[ToServer]` call, one `[ToClients]` call and one `[Synced]` field — the sample's own
-[README](unity/com.mindattic.unity.multiplayer/Samples~/Minimal/README.md) walks through every line, and the
+[README](../unity/com.mindattic.unity.multiplayer/Samples~/Minimal/README.md) walks through every line, and the
 docs site's [Getting started in 10 minutes](https://mindattic.github.io/Unity.Multiplayer/articles/getting-started.html)
 covers the same ground with more detail.
 
@@ -239,7 +239,7 @@ pipeline (`mp-host` plus every provider's profile), and this docs site.
 
 **v1.0.0** is tagged and released (UM-T20). **v2.0.0** (UM-T59) adds the drop-in front end, the roster, votes, keyed
 objects, bots, the test kit, `mp-host game` and the New Game wizard: everything the kit needs to be a one-stop shop.
-See [CHANGELOG.md](CHANGELOG.md) for everything that shipped and the
+See [CHANGELOG.md](../CHANGELOG.md) for everything that shipped and the
 [GitHub releases page](https://github.com/mindattic/Unity.Multiplayer/releases) for the releases themselves.
 
 ## Documentation
@@ -247,15 +247,15 @@ See [CHANGELOG.md](CHANGELOG.md) for everything that shipped and the
 - [Docs site](https://mindattic.github.io/Unity.Multiplayer/) — guides (getting started, the kit, the Unity.Cursory
   case study, front end, players, votes, objects, topologies, attributes, join codes, reconnect and seats, testing,
   bots, hosting, porting, troubleshooting) and the API reference generated from this repo's XML doc comments.
-- [CHANGELOG.md](CHANGELOG.md) — what shipped in each release.
+- [CHANGELOG.md](../CHANGELOG.md) — what shipped in each release.
 - [docs/BIBLE.md](docs/BIBLE.md) — the project's rules and verified state.
 - [docs/rfc/0001-architecture.md](docs/rfc/0001-architecture.md) — the design and build order.
 - [docs/USER_STORIES.md](https://github.com/mindattic/Unity.Multiplayer/blob/main/docs/USER_STORIES.md) — every ticket and its status.
-- [AGENTS.md](AGENTS.md) — agent and contributor instructions for working in this repo.
+- [AGENTS.md](../AGENTS.md) — agent and contributor instructions for working in this repo.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](../LICENSE).
 
 Part of [MindAttic](https://mindattic.com) — see more projects at
 [github.com/mindattic](https://github.com/mindattic). Related: [Unity.Cursory](https://github.com/mindattic/Unity.Cursory)

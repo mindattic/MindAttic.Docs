@@ -205,11 +205,11 @@ It builds `Runtime/Core` as Unity does (netstandard2.1, C# 9) first, then runs t
 ## Documentation
 
 - [docs/USER_STORIES.md](https://github.com/mindattic/Unity.Shared/blob/main/docs/USER_STORIES.md): the ticket log.
-- [AGENTS.md](AGENTS.md): agent instructions.
-- [assets/README.md](assets/README.md): the standard Unity app icon every MindAttic port should use.
+- [AGENTS.md](../AGENTS.md): agent instructions.
+- [assets/README.md](../assets/README.md): the standard Unity app icon every MindAttic port should use.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](../LICENSE).
 
 Part of [MindAttic](https://mindattic.com) — see more projects at [github.com/mindattic](https://github.com/mindattic). Sibling: [Unity.Multiplayer](https://github.com/mindattic/Unity.Multiplayer).

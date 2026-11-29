@@ -6,7 +6,7 @@ A BepInEx IL2CPP plugin for GTFO that skips the opening elevator animation and s
 ![Platform](https://img.shields.io/badge/platform-BepInEx%20IL2CPP-informational)
 ![Status](https://img.shields.io/badge/status-active%20(v20)-success)
 
-![GTFO SkipDrop logo: four prisoners rappelling down a shaft under the words SKIP DROP](logo.png)
+![GTFO SkipDrop logo: four prisoners rappelling down a shaft under the words SKIP DROP](../logo.png)
 
 Try it: build the package with `build.ps1` (see Quick start). The Thunderstore package name is
 `GtfoSkipDrop`, since Thunderstore names can't contain a period.
@@ -168,17 +168,17 @@ package depends on `BepInEx-BepInExPack_GTFO-3.2.4`.
 
 ## Documentation
 
-- [package/README.md](package/README.md): the Thunderstore page.
-- [package/CHANGELOG.md](package/CHANGELOG.md): what changed in each version.
+- [package/README.md](../package/README.md): the Thunderstore page.
+- [package/CHANGELOG.md](../package/CHANGELOG.md): what changed in each version.
 - [User stories](https://github.com/mindattic/Mods.GTFO.SkipDrop/blob/main/docs/USER_STORIES.md): the generated ticket log.
-- [AGENTS.md](AGENTS.md): instructions for coding agents working in this repo.
+- [AGENTS.md](../AGENTS.md): instructions for coding agents working in this repo.
 
 ## License
 
 This repo has no license file of its own; all rights reserved. The skip logic is based on the
 **Skip Elevator Animation** feature of [TheArchive](https://github.com/AuriRex/GTFO_TheArchive) by
 AuriRex, used under the MIT License; that copyright and license notice ships in
-[package/LICENSE](package/LICENSE). If you want that feature along with a lot of other
+[package/LICENSE](../package/LICENSE). If you want that feature along with a lot of other
 quality-of-life options, install TheArchive instead of this mod.
 
 Part of [MindAttic](https://mindattic.com) — see more projects at

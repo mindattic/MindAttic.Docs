@@ -443,7 +443,7 @@ NuGet.config, global.json            package source + SDK roll-forward
 - [docs/AMENDMENTS.md](https://github.com/mindattic/MindAttic.Launcher/blob/main/docs/AMENDMENTS.md) (L1): pending decisions not yet folded into the bible (normally empty).
 - [docs/USER_STORIES.md](https://github.com/mindattic/MindAttic.Launcher/blob/main/docs/USER_STORIES.md) (L2): per-capability status, each done story citing the test that verifies it.
 - [docs/BIBLE.digest.md](https://github.com/mindattic/MindAttic.Launcher/blob/main/docs/BIBLE.digest.md): generated digest of the bible.
-- [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md): agent instructions and the documentation-layering rules.
+- [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md): agent instructions and the documentation-layering rules.
 
 ## License
 

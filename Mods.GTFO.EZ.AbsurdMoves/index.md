@@ -1,6 +1,6 @@
 # GTFO.EZ.AbsurdMoves
 
-![GTFO.EZ.AbsurdMoves](logo.png)
+![GTFO.EZ.AbsurdMoves](../logo.png)
 
 *(Listed on Thunderstore as `GtfoEZAbsurdMoves`. Package names there can only use letters, numbers
 and underscores, so they can't contain a period.)*

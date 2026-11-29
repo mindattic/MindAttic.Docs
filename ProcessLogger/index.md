@@ -131,7 +131,7 @@ The NUnit tests cover the reconciling watcher (with a fake capture source), the 
 ## Documentation
 
 - [docs/USER_STORIES.md](https://github.com/mindattic/ProcessLogger/blob/main/docs/USER_STORIES.md): this repo's ticket log and story index.
-- [AGENTS.md](AGENTS.md): entry point for AI agents working in this repo; it points at the shared MindAttic agent standard.
+- [AGENTS.md](../AGENTS.md): entry point for AI agents working in this repo; it points at the shared MindAttic agent standard.
 
 ## License
 

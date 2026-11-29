@@ -4,7 +4,7 @@ A Unity 6 rebuild of *Overworld*, a 2006 VB.NET / DirectX 9 top-down overworld p
 grid of painted tiles, a clock that turns a real second into a game minute, a one-line script language behind every item and event,
 and a stamina-gauge battle mode run from a ring menu around the active hero.
 
-[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](ProjectSettings/ProjectVersion.txt) [![Status](https://img.shields.io/badge/status-reconstruction-orange)](docs/BIBLE.md)
+[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](../ProjectSettings/ProjectVersion.txt) [![Status](https://img.shields.io/badge/status-reconstruction-orange)](docs/BIBLE.md)
 
 The rebuild is in progress: the world draws as the original drew it (the 11 x 11 grid of area tiles under the 45-degree camera,
 the backdrop box, and the heroes and props back to front), and Chrono moves as the original moved him: hold the right mouse
@@ -88,7 +88,7 @@ The original prototype tried a few things worth rebuilding properly:
 
 See [`docs/RECONSTRUCTION.md`](docs/RECONSTRUCTION.md) for the mechanic-by-mechanic record (and how the source and the built copy
 of the original relate), [`docs/BIBLE.md`](docs/BIBLE.md) for the rebuild's brief and its decisions beyond the original, and
-[`docs/USER_STORIES.md`](https://github.com/mindattic/Unity.Rea.Overworld/blob/main/docs/USER_STORIES.md) for the 33 stories of epic `U.OVW-A`, in build order.
+[`docs/USER_STORIES.md`](docs/USER_STORIES.md) for the 33 stories of epic `U.OVW-A`, in build order.
 
 ## Status
 

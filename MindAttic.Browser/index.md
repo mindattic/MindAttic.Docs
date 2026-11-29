@@ -2,7 +2,7 @@
 
 A Windows browser for everyday browsing that turns anything on screen into a screenshot or a video on your clipboard in one click, and serves a local site folder as if it were deployed.
 
-[![.NET](https://img.shields.io/badge/.NET-10-512bd4)](src/MindAttic.Browser/MindAttic.Browser.csproj) [![WebView2](https://img.shields.io/badge/engine-WebView2-0078d4)](https://developer.microsoft.com/microsoft-edge/webview2/) [![Tests](https://img.shields.io/badge/tests-NUnit-2ea043)](tests/MindAttic.Browser.Tests) [![Status](https://img.shields.io/badge/status-work--in--progress-orange)](#)
+[![.NET](https://img.shields.io/badge/.NET-10-512bd4)](../src/MindAttic.Browser/MindAttic.Browser.csproj) [![WebView2](https://img.shields.io/badge/engine-WebView2-0078d4)](https://developer.microsoft.com/microsoft-edge/webview2/) [![Tests](https://img.shields.io/badge/tests-NUnit-2ea043)](../tests/MindAttic.Browser.Tests) [![Status](https://img.shields.io/badge/status-work--in--progress-orange)](#)
 
 ![MindAttic Browser showing mindattic.com: back, forward, reload and home on the left, the address bar, and star, screenshot, record, capture folder and settings buttons on the right](docs/images/browser.png)
 

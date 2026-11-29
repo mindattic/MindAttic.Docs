@@ -105,7 +105,7 @@ The full domain model and the project Laws are canon in [docs/BIBLE.md](docs/BIB
 
 ## Exposure types
 
-Findings fall into four types via the `ExposureTypes` lookup table, joined to `Findings.ExposureType`. The catalog itself is canon-as-data at [`docs/data/exposure_types.json`](https://github.com/mindattic/OpenCredentials/blob/main/docs/data/exposure_types.json), validated against `docs/data/_schema/exposure_type.schema.json`. Summary:
+Findings fall into four types via the `ExposureTypes` lookup table, joined to `Findings.ExposureType`. The catalog itself is canon-as-data at [`docs/data/exposure_types.json`](docs/data/exposure_types.json), validated against `docs/data/_schema/exposure_type.schema.json`. Summary:
 
 | Type | What it covers | Auto-inform default |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ Every type defaults to auto-inform off, so the CLI's auto-notify pass does nothi
 ## Research ethics and non-retention
 
 - Scope. Public repositories indexed by GitHub Code Search only. No private data, no auth-walled endpoints, no cloning, no execution of repo code.
-- Non-retention is enforced in code. The raw regex match is bound to a local variable, used to compute SHA-256 and a short scheme prefix, then dropped. It is never written to disk, logged, serialized or returned from a function. See `ScanContent` in [v2/Cli/Scraper.cs](v2/Cli/Scraper.cs).
+- Non-retention is enforced in code. The raw regex match is bound to a local variable, used to compute SHA-256 and a short scheme prefix, then dropped. It is never written to disk, logged, serialized or returned from a function. See `ScanContent` in [v2/Cli/Scraper.cs](../v2/Cli/Scraper.cs).
 - No validation. The tool never calls provider APIs with detected credentials. Liveness is inferred from the recheck pass (does the hash still appear in the file?), not from authenticated probes.
 - Disclosure. The Notify pass and the web UI's Send button file a private vulnerability report on the leaker's repo when it has private vulnerability reporting enabled, and otherwise open a public courtesy issue. The body is Markdown, links to the offending file, and includes only the SHA-256 fingerprint and scheme prefix. The issue fallback mentions the repo owner so GitHub emails them.
 - IRB note. Opening an issue or advisory on someone's repo is a third-party disclosure act; for a thesis committee, document it in your IRB submission. The `Notices` and `RemediationChecks` tables keep the audit trail of what was sent, when, to whom, and what happened next.
@@ -157,7 +157,7 @@ dotnet run --project v2/Cli -- --connection "Server=...;Database=..."
 dotnet run --project v2/Cli -- --include-passwords --loop 1h
 ```
 
-The project's `/scan` agent skill ([.claude/skills/scan/SKILL.md](.claude/skills/scan/SKILL.md)) launches `--headless --loop 60` in the background and tails `scan-run.log`.
+The project's `/scan` agent skill ([.claude/skills/scan/SKILL.md](../.claude/skills/scan/SKILL.md)) launches `--headless --loop 60` in the background and tails `scan-run.log`.
 
 | Flag | Meaning |
 | --- | --- |
@@ -186,7 +186,7 @@ Default URLs are `https://localhost:50676` and `http://localhost:50677` (see `v2
 - Visualizations. KPI strip (exposed LLM credentials, filed issues, remediated, percent remediated, average time to remediate, average check-backs until remediated) plus charts: cumulative findings vs notices vs remediations, time-to-remediate distribution, check-backs histogram, by-provider breakdown and remediation-status donut. Same live polling.
 - Settings. Scanner pause and resume (the same `ScannerControl` row the CLI menu uses) plus auto-inform toggles per exposure type. The scanner heartbeat age shows whether the sidecar is alive.
 
-The web app reads `ConnectionStrings:OpenCredentials` from `appsettings.json` (defaults to the `OpenCredentials` database in Azure SQL). Override the notice template with `OpenCredentials:NoticeChannel`, `NoticeTitle` and `NoticeBody`; otherwise the in-code default in [v2/Shared/NoticeService.cs](v2/Shared/NoticeService.cs) is used.
+The web app reads `ConnectionStrings:OpenCredentials` from `appsettings.json` (defaults to the `OpenCredentials` database in Azure SQL). Override the notice template with `OpenCredentials:NoticeChannel`, `NoticeTitle` and `NoticeBody`; otherwise the in-code default in [v2/Shared/NoticeService.cs](../v2/Shared/NoticeService.cs) is used.
 
 ### run.bat
 
@@ -232,14 +232,14 @@ The rate-limit handler respects `Retry-After`, `X-RateLimit-Remaining` and `X-Ra
 | Reporting | `report.py` (static HTML) | Live Blazor Server UI plus `Report.cs` HTML export |
 | Front doors | One scraper process | CLI (`opencreds`) and Blazor UI sharing one engine (`OpenCredentials.Shared`) |
 
-`v1/` dates from when the project ran two parallel scrapers (Python and an early C# version) against one SQLite database. It never gained the exposure-type coverage, and notify, recheck and the Blazor UI were C# only from the start. Do not run `v1/` code; it predates the current schema. [v1/DEPRECATED.md](v1/DEPRECATED.md) maps every old file to its replacement.
+`v1/` dates from when the project ran two parallel scrapers (Python and an early C# version) against one SQLite database. It never gained the exposure-type coverage, and notify, recheck and the Blazor UI were C# only from the start. Do not run `v1/` code; it predates the current schema. [v1/DEPRECATED.md](../v1/DEPRECATED.md) maps every old file to its replacement.
 
 ### findings.db and findings.htm
 
 Two artifacts at the repo root are not part of the current v2 persistence path:
 
-- `findings.db`, `findings.db-shm`, `findings.db-wal`: a legacy, essentially empty SQLite database from the SQLite era. Current persistence is SQL Server only (Azure SQL by default), configured in [v2/Shared/Settings.cs](v2/Shared/Settings.cs). They are no longer tracked in git (`.gitignore` excludes `*.db`, `*.db-wal`, `*.db-shm`); a local copy may still exist. Do not treat them as live data.
-- `findings.htm`: a committed historical snapshot of the report that [v2/Cli/Report.cs](v2/Cli/Report.cs) regenerates on every pass (path set by `--report`). Regenerate it locally by running the CLI; `.gitignore` keeps future regenerations out of git.
+- `findings.db`, `findings.db-shm`, `findings.db-wal`: a legacy, essentially empty SQLite database from the SQLite era. Current persistence is SQL Server only (Azure SQL by default), configured in [v2/Shared/Settings.cs](../v2/Shared/Settings.cs). They are no longer tracked in git (`.gitignore` excludes `*.db`, `*.db-wal`, `*.db-shm`); a local copy may still exist. Do not treat them as live data.
+- `findings.htm`: a committed historical snapshot of the report that [v2/Cli/Report.cs](../v2/Cli/Report.cs) regenerates on every pass (path set by `--report`). Regenerate it locally by running the CLI; `.gitignore` keeps future regenerations out of git.
 
 ## Project layout
 
@@ -315,12 +315,12 @@ This repo follows the MindAttic Codex documentation standard: each fact lives in
 | --- | --- | --- |
 | L0 | [docs/BIBLE.md](docs/BIBLE.md) | What OpenCredentials is and is not, architecture canon, project Laws (`OC-LAW-*`), verified build and test state, glossary |
 | L1 | [docs/AMENDMENTS.md](https://github.com/mindattic/OpenCredentials/blob/main/docs/AMENDMENTS.md) | Pending decisions not yet folded into the bible (normally empty) |
-| L2 | [`docs/USER_STORIES.md`](https://github.com/mindattic/OpenCredentials/blob/main/docs/USER_STORIES.md) | Test-cited stories (`OC-US-*`) |
+| L2 | [`docs/USER_STORIES.md`](docs/USER_STORIES.md) | Test-cited stories (`OC-US-*`) |
 | rfc | [docs/rfc](https://github.com/mindattic/OpenCredentials/tree/main/docs/rfc) | Design notes, for example [0001-verification-harness.md](docs/rfc/0001-verification-harness.md) |
-| L5 | [`docs/data/exposure_types.json`](https://github.com/mindattic/OpenCredentials/blob/main/docs/data/exposure_types.json) | Canon-as-data for the `ExposureTypes` catalog |
+| L5 | [`docs/data/exposure_types.json`](docs/data/exposure_types.json) | Canon-as-data for the `ExposureTypes` catalog |
 | generated | [docs/BIBLE.digest.md](https://github.com/mindattic/OpenCredentials/blob/main/docs/BIBLE.digest.md) | Produced by `tools/codex.ps1 digest`; never hand-edit |
 
-Org-wide laws live in `MindAttic.HouseRules.md` in the workspace root and are inherited by reference from BIBLE section 5. Agents and contributors: start with [AGENTS.md](AGENTS.md). Run `powershell -NoProfile -File tools/codex.ps1 doctor` after editing anything under `docs/`.
+Org-wide laws live in `MindAttic.HouseRules.md` in the workspace root and are inherited by reference from BIBLE section 5. Agents and contributors: start with [AGENTS.md](../AGENTS.md). Run `powershell -NoProfile -File tools/codex.ps1 doctor` after editing anything under `docs/`.
 
 ## License
 

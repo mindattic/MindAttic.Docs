@@ -4,8 +4,8 @@ A robotic rabbit flies, perches and fights in low orbit over a drifting asteroid
 *HARE*, a GameMaker 8.1 arcade shoot-'em-up (in-game title *H.O.P., High Orbit Patrol*) that was functionally
 complete but had hit the limits of GML.
 
-[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-222222)](ProjectSettings/ProjectVersion.txt)
-[![C#](https://img.shields.io/badge/language-C%23-512BD4)](Assets/Unity.Rea.Hare)
+[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-222222)](../ProjectSettings/ProjectVersion.txt)
+[![C#](https://img.shields.io/badge/language-C%23-512BD4)](../Assets/Unity.Rea.Hare)
 [![Status](https://img.shields.io/badge/status-in%20development-orange)](docs/BIBLE.md)
 
 There is no public build yet. Build it from source with the steps below.
@@ -312,4 +312,4 @@ References only point one way: Runtime → Core, Editor → Runtime and Core, te
 - [docs/RECONSTRUCTION.md](docs/RECONSTRUCTION.md): the original's inventory, what the rebuild still lacks and the
   build order to parity.
 - [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md): what each object and script of the original does.
-- [AGENTS.md](AGENTS.md): the rebuild standard and where the original source lives.
+- [AGENTS.md](../AGENTS.md): the rebuild standard and where the original source lives.

@@ -194,10 +194,10 @@ Each run also checks the switch rule (`--headless`, `-HEADLESS`, `-headlessly` i
 ## Documentation
 
 - [docs/USER_STORIES.md](https://github.com/mindattic/Unreal.Shared/blob/main/docs/USER_STORIES.md): the ticket log.
-- [AGENTS.md](AGENTS.md): agent instructions.
+- [AGENTS.md](../AGENTS.md): agent instructions.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](../LICENSE).
 
 Part of [MindAttic](https://mindattic.com) — see more projects at [github.com/mindattic](https://github.com/mindattic). Sibling: [Unity.Shared](https://github.com/mindattic/Unity.Shared).

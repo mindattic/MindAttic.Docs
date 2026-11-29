@@ -30,7 +30,7 @@ There is nothing to install or run yet.
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md) — agent entry point for this repository.
+- [AGENTS.md](../AGENTS.md) — agent entry point for this repository.
 
 ## License
 

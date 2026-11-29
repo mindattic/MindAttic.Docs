@@ -431,11 +431,11 @@ This repo follows the MindAttic Codex documentation standard: a fact lives in ex
 | --- | --- | --- |
 | L0 | [docs/BIBLE.md](docs/BIBLE.md) | What MediaButler is and is not, the architecture canon, and the Laws (`MB-LAW-n`). |
 | L1 | [docs/AMENDMENTS.md](https://github.com/mindattic/MediaButler/blob/main/docs/AMENDMENTS.md) | Pending decisions not yet folded into the bible (normally empty). |
-| L2 | [`docs/USER_STORIES.md`](https://github.com/mindattic/MediaButler/blob/main/docs/USER_STORIES.md) | Test-cited stories (`MB-US-<Epic><n>`); every done story names its verifying test. |
+| L2 | [`docs/USER_STORIES.md`](docs/USER_STORIES.md) | Test-cited stories (`MB-US-<Epic><n>`); every done story names its verifying test. |
 | rfc | [docs/rfc](https://github.com/mindattic/MediaButler/tree/main/docs/rfc) | Design notes that graduate into the bible and stories. |
 | generated | [docs/BIBLE.digest.md](https://github.com/mindattic/MediaButler/blob/main/docs/BIBLE.digest.md) | Produced by `tools/codex.ps1 digest`; never hand-edit. |
 
-Org-wide laws live in `MindAttic.HouseRules.md` in the workspace root and are inherited by reference from BIBLE section 5. Agents and contributors: start with [AGENTS.md](AGENTS.md) for the working rules (when to regenerate the digest, when to run `tools/codex.ps1 doctor`).
+Org-wide laws live in `MindAttic.HouseRules.md` in the workspace root and are inherited by reference from BIBLE section 5. Agents and contributors: start with [AGENTS.md](../AGENTS.md) for the working rules (when to regenerate the digest, when to run `tools/codex.ps1 doctor`).
 
 ## License
 

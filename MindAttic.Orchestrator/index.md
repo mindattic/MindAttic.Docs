@@ -610,7 +610,7 @@ Don't run `dotnet test` by hand or from a subagent. Under the workspace's agent 
 - [docs/design/hub-and-spoke/](https://github.com/mindattic/MindAttic.Orchestrator/tree/main/docs/design/hub-and-spoke): the first hub-and-spoke pass (research spike, plan, implementation plan), closed as wont-do; superseded by the research note below.
 - [docs/research/hub-and-spoke.md](docs/research/hub-and-spoke.md): members' own machines on one central Orchestrator, the second pass (M.ORCH-T1127).
 - [docs/spikes/](https://github.com/mindattic/MindAttic.Orchestrator/tree/main/docs/spikes): [cli-host-viewer.md](docs/spikes/cli-host-viewer.md) (CLIs living outside the dashboard, M.ORCH-T922) and [activity-feed.md](docs/spikes/activity-feed.md) (a structured activity feed, M.ORCH-T937).
-- [AGENTS.md](AGENTS.md): instructions for agents working in this repo.
+- [AGENTS.md](../AGENTS.md): instructions for agents working in this repo.
 
 ## License
 

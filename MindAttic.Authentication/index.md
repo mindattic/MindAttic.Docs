@@ -38,11 +38,11 @@ This is a library, so there is no app to screenshot. Install it as the NuGet pac
 - Upgrade old users silently: legacy bcrypt and SHA-256 hashes verify once, then re-hash to Argon2id on the next login.
 - Fail closed, not open: a missing secret or missing production key-ring wiring stops startup instead of running insecurely.
 
-The design came from an adversarial review: seven independent attack lenses (crypto, session, lockout and enumeration, MFA, secrets and Vault, policy and recovery, Blazor and packaging), a synthesized spec, then a red-team pass. The full rationale, control-by-control OWASP and NIST mapping and residual-risk register are in [`docs/SECURITY_SPEC.md`](docs/SECURITY_SPEC.md).
+The design came from an adversarial review: seven independent attack lenses (crypto, session, lockout and enumeration, MFA, secrets and Vault, policy and recovery, Blazor and packaging), a synthesized spec, then a red-team pass. The full rationale, control-by-control OWASP and NIST mapping and residual-risk register are in [`docs/SECURITY_SPEC.md`](docs/SECURITY%5FSPEC.md).
 
 ## Features
 
-The design target, as stated in [docs/BIBLE.md](docs/BIBLE.md): OWASP ASVS L2 (L3 where feasible) and NIST SP 800-63B AAL2, under a threat model that assumes a skilled attacker and a future full database breach. Verified-by-test claims are cited story by story in [`docs/USER_STORIES.md`](https://github.com/mindattic/MindAttic.Authentication/blob/main/docs/USER_STORIES.md).
+The design target, as stated in [docs/BIBLE.md](docs/BIBLE.md): OWASP ASVS L2 (L3 where feasible) and NIST SP 800-63B AAL2, under a threat model that assumes a skilled attacker and a future full database breach. Verified-by-test claims are cited story by story in [`docs/USER_STORIES.md`](docs/USER%5FSTORIES.md).
 
 ### Password storage
 
@@ -282,7 +282,7 @@ Checked against this working tree on 2026-10-03:
 - Four sibling apps use the package, all at 6.0.0: MindAttic.Ideas, IdiotProof, Prose and Tutor (see [docs/BIBLE.md](docs/BIBLE.md) section 4.1a).
 - Each consumer gets SMTP auth email once its `Notifications` SMTP settings are configured. MindAttic.Ideas and Tutor host `/forgot-password` and the `/account/reset` page and set `PublicBaseUrl`; IdiotProof deliberately keeps production self-service reset off, and Prose has no web sign-in.
 - There is no `MindAttic.Vault` package reference: secrets and SMTP settings resolve through plain `IConfiguration` by naming convention, and a host wires its own Vault-backed (or any) configuration provider that fills those sections.
-- Compiles and is exercised indirectly, but has no dedicated unit test of its own: the `AuthenticationService` login and MFA-confirm pipeline, `MfaEnrollmentService`, `PasswordChangeService`, `AuthBootstrapper`, the Web DI, middleware and endpoint wiring, the revalidating auth-state provider, and the seven Razor components. See [`docs/USER_STORIES.md`](https://github.com/mindattic/MindAttic.Authentication/blob/main/docs/USER_STORIES.md).
+- Compiles and is exercised indirectly, but has no dedicated unit test of its own: the `AuthenticationService` login and MFA-confirm pipeline, `MfaEnrollmentService`, `PasswordChangeService`, `AuthBootstrapper`, the Web DI, middleware and endpoint wiring, the revalidating auth-state provider, and the seven Razor components. See [`docs/USER_STORIES.md`](docs/USER%5FSTORIES.md).
 
 ## Roadmap
 
@@ -298,7 +298,7 @@ Planned, not built:
 - Legacy hashes upgrade to Argon2id plus pepper on the next successful login; dormant accounts get a forced reset rather than an indefinite weak-hash residual.
 - HIBP is fail-open online with a bundled offline fallback and an audited skip, so an HIBP outage never blocks password changes.
 - The apps stay separate trust boundaries; there is no cross-app SSO.
-- Other accepted residuals (pepper and KEK in process memory, a Vault or configuration outage becoming a fail-closed auth outage, the 60-second stale-principal window, the operator-gated MFA-reset channel, distributed low-and-slow credential stuffing under per-scope thresholds) are listed with mitigations in [`docs/SECURITY_SPEC.md`](docs/SECURITY_SPEC.md), section 8.
+- Other accepted residuals (pepper and KEK in process memory, a Vault or configuration outage becoming a fail-closed auth outage, the 60-second stale-principal window, the operator-gated MFA-reset channel, distributed low-and-slow credential stuffing under per-scope thresholds) are listed with mitigations in [`docs/SECURITY_SPEC.md`](docs/SECURITY%5FSPEC.md), section 8.
 
 ## Documentation
 
@@ -308,10 +308,10 @@ This repo follows the MindAttic Codex documentation standard; a fact lives in ex
 | --- | --- | --- |
 | [docs/BIBLE.md](docs/BIBLE.md) | L0 | What the system is and is not, architecture, the Laws, verified state |
 | [docs/AMENDMENTS.md](https://github.com/mindattic/MindAttic.Authentication/blob/main/docs/AMENDMENTS.md) | L1 | Pending decisions not yet folded into the bible (normally empty) |
-| [`docs/USER_STORIES.md`](https://github.com/mindattic/MindAttic.Authentication/blob/main/docs/USER_STORIES.md) | L2 | Every story cites its verifying NUnit test |
+| [`docs/USER_STORIES.md`](docs/USER%5FSTORIES.md) | L2 | Every story cites its verifying NUnit test |
 | [docs/rfc/](https://github.com/mindattic/MindAttic.Authentication/tree/main/docs/rfc) | rfc | Design notes not yet graduated (currently the provisioning-CLI proposal) |
 | [docs/BIBLE.digest.md](https://github.com/mindattic/MindAttic.Authentication/blob/main/docs/BIBLE.digest.md) | generated | Produced by `tools/codex.ps1 digest`; never hand-edited |
-| [`docs/SECURITY_SPEC.md`](docs/SECURITY_SPEC.md) | detail | Red-teamed design rationale; full control, OWASP and NIST mapping |
+| [`docs/SECURITY_SPEC.md`](docs/SECURITY%5FSPEC.md) | detail | Red-teamed design rationale; full control, OWASP and NIST mapping |
 | [docs/API.md](docs/API.md) | detail | Exhaustive public API reference |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | detail | Step-by-step host adoption |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | detail | Every config key, secret and option, with an example appsettings.json |
@@ -319,7 +319,7 @@ This repo follows the MindAttic Codex documentation standard; a fact lives in ex
 | [docs/VERSIONING.md](docs/VERSIONING.md) | detail | The major-only versioning policy |
 | [docs/README.md](docs/README.md) | index | Index of the detail docs |
 
-Instructions for coding agents working in this repo are in [AGENTS.md](AGENTS.md).
+Instructions for coding agents working in this repo are in [AGENTS.md](../AGENTS.md).
 
 ## License
 

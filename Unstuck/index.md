@@ -1,6 +1,6 @@
 # Unstuck
 
-<img src="assets/logo.png" alt="Unstuck logo" width="96" align="right" />
+<img src="../assets/logo.png" alt="Unstuck logo" width="96" align="right" />
 
 **Get a Windows desktop working again when clicks stop doing anything.**
 
@@ -157,7 +157,7 @@ the MindAttic packages restore from `C:\LocalNuGet`.
 
 ## Documentation
 
-The site at **<https://mindattic.github.io/Unstuck/>** is built from this README and [`docs/`](https://github.com/mindattic/Unstuck/tree/main/docs) on every push
+The site at **<https://mindattic.github.io/Unstuck/>** is built from this README and [`docs/`](docs/) on every push
 to `main`:
 
 - [How it works](docs/how-it-works.md): each step in detail, and what is never touched.

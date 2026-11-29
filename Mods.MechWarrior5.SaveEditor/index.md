@@ -318,6 +318,6 @@ First release: one save editor for MechWarrior 5: Mercenaries and Clans.
   No code from it is used; this editor was written from scratch.
 - 'Mech pictures are read at runtime from your own MechWarrior 5 install and are never bundled.
 - The Rajdhani font is under the SIL OFL.
-- Full notices, including data catalog licensing: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Full notices, including data catalog licensing: [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 
 This is an unofficial fan tool, not affiliated with Piranha Games.

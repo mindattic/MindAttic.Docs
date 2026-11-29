@@ -341,13 +341,13 @@ Beyond the NUnit tests in `Automata.Tests`, four acceptance harnesses drive the 
 
 ## Documentation
 
-- Status, history and remaining work: [NEXT_STEPS.md](NEXT_STEPS.md)
-- Agent and contributor instructions: [AGENTS.md](AGENTS.md)
+- Status, history and remaining work: [NEXT_STEPS.md](../NEXT_STEPS.md)
+- Agent and contributor instructions: [AGENTS.md](../AGENTS.md)
 - Shared browser layer: [AutoWebNav](https://github.com/mindattic/AutoWebNav)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](../LICENSE).
 
 ---
 

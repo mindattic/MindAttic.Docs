@@ -314,13 +314,13 @@ hosted again (GAD-T784). [docs/DEPLOY.md](docs/DEPLOY.md) has the production con
 ## Using Gadfly from your own app
 
 Two ways, each with a runnable sample that works offline in mock mode (no keys, no cost); see
-[samples/README.md](samples/README.md):
+[samples/README.md](../samples/README.md):
 
 - **As packages:** `Gadfly.Core` (the engine, `ISubjectMatter`, `ISocraticVotingClient` and the mock panel) and
   `Gadfly.Sources` (documents to concepts, rubrics and the step-driven exam), both 1.0.0.
-  [samples/InProcess](samples/InProcess) runs a scripted session over a markdown file with `dotnet run`.
+  [samples/InProcess](../samples/InProcess) runs a scripted session over a markdown file with `dotnet run`.
 - **As a hosted service:** the [platform API](docs/API.md) with an organization API key, signed launch links and
-  signed webhooks. [samples/HostedApi](samples/HostedApi) is a stand-in LMS that does the whole flow.
+  signed webhooks. [samples/HostedApi](../samples/HostedApi) is a stand-in LMS that does the whole flow.
 
 ## The personal introspection CLI
 
@@ -602,8 +602,8 @@ Gadfly follows the *Elenchus at Scale* dissertation, with owner decisions that d
 | The pilot with Erin: steps, what to watch for, feedback form | [Pilot](docs/PILOT.md) |
 | Security review findings | [Security review](docs/SECURITY_REVIEW.md) |
 | User stories (generated) | [User stories](https://github.com/mindattic/Gadfly/blob/main/docs/USER_STORIES.md) |
-| Using the engine or the API from your own app | [Samples](samples/README.md), [Gadfly.Core](Gadfly/README.md), [Gadfly.Sources](Gadfly.Sources/README.md) |
-| Agent and contributor instructions | [AGENTS.md](AGENTS.md) |
+| Using the engine or the API from your own app | [Samples](../samples/README.md), [Gadfly.Core](../Gadfly/README.md), [Gadfly.Sources](../Gadfly.Sources/README.md) |
+| Agent and contributor instructions | [AGENTS.md](../AGENTS.md) |
 
 ## License
 

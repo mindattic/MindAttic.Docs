@@ -180,10 +180,10 @@ Formicarium.slnx
 
 ## Documentation
 
-- [formicarium-project.md](formicarium-project.md): the design record
+- [formicarium-project.md](../formicarium-project.md): the design record
 - [docs/bom.md](docs/bom.md): bill of materials, load path, dimensions, cut list, sourcing status
 - [docs/gpio-map.md](docs/gpio-map.md): pin assignments, wiring notes, cable routing, power
-- [AGENTS.md](AGENTS.md): instructions for AI agents working in this repo
+- [AGENTS.md](../AGENTS.md): instructions for AI agents working in this repo
 
 ## License
 

@@ -15,7 +15,7 @@ All the gameplay tickets (C2SD-T4 to C2SD-T16) are implemented. The mod has not 
 in-game checklist yet: work through [`docs/TESTING.md`](docs/TESTING.md) and note each result in its
 table. The Nexus Mods page text is ready in [`docs/NEXUS_PAGE.md`](docs/NEXUS_PAGE.md) but the mod is
 not published. Design notes and the Max Payne 2 research live in [`docs/DESIGN.md`](docs/DESIGN.md);
-[`docs/USER_STORIES.md`](https://github.com/mindattic/Mods.Cyberpunk2077.ShootDodge/blob/main/docs/USER_STORIES.md) is the generated ticket log.
+[`docs/USER_STORIES.md`](docs/USER_STORIES.md) is the generated ticket log.
 
 ## Requirements
 

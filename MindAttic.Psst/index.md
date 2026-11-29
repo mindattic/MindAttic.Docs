@@ -488,7 +488,7 @@ dotnet build MindAttic.Psst.slnx --configuration Release --no-restore
 dotnet test MindAttic.Psst.Tests/MindAttic.Psst.Tests.csproj --configuration Release --no-build
 ```
 
-GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs exactly this restore, build, test sequence on `windows-latest` with .NET 10.0.x for every push and pull request against `main`, and uploads the `.trx` test results as a build artifact.
+GitHub Actions ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) runs exactly this restore, build, test sequence on `windows-latest` with .NET 10.0.x for every push and pull request against `main`, and uploads the `.trx` test results as a build artifact.
 
 All projects target `net10.0-windows`:
 
@@ -543,8 +543,8 @@ MindAttic.Psst/
 
 Because Psst sends SMS, the repo ships the plain static pages carriers and SMS-registration processes expect, at the repo root. They are not generated from Markdown; do not overwrite them when regenerating `README.htm`.
 
-- [privacy.htm](privacy.htm): Privacy Policy. Psst is a single-user tool: the account owner is the sole configurator and sole recipient of any SMS it sends; the one phone number it stores lives only in the local `%APPDATA%\MindAttic\Psst\settings.json` file (`MindAttic:Vault:Notifications:to`), is used solely to deliver the owner's own CLI-completion notifications, and is never sold or shared with third parties.
-- [terms.htm](terms.htm): SMS Terms and Conditions. Covers opt-in (editing the same local settings file), the self-issued confirmation message, typical message frequency (0 to 20 a day, driven by the owner's own CLI activity), standard `STOP`/`HELP` keyword handling, and that message and data rates may apply per the owner's own carrier plan.
+- [privacy.htm](../privacy.htm): Privacy Policy. Psst is a single-user tool: the account owner is the sole configurator and sole recipient of any SMS it sends; the one phone number it stores lives only in the local `%APPDATA%\MindAttic\Psst\settings.json` file (`MindAttic:Vault:Notifications:to`), is used solely to deliver the owner's own CLI-completion notifications, and is never sold or shared with third parties.
+- [terms.htm](../terms.htm): SMS Terms and Conditions. Covers opt-in (editing the same local settings file), the self-issued confirmation message, typical message frequency (0 to 20 a day, driven by the owner's own CLI activity), standard `STOP`/`HELP` keyword handling, and that message and data rates may apply per the owner's own carrier plan.
 
 ## Glossary
 
@@ -564,7 +564,7 @@ Because Psst sends SMS, the repo ships the plain static pages carriers and SMS-r
 - [docs/AMENDMENTS.md](https://github.com/mindattic/MindAttic.Psst/blob/main/docs/AMENDMENTS.md): pending decisions not yet folded into the bible (normally empty).
 - [docs/USER_STORIES.md](https://github.com/mindattic/MindAttic.Psst/blob/main/docs/USER_STORIES.md): story-by-story backlog, and which behaviours are test-verified versus manual-only.
 - [docs/BIBLE.digest.md](https://github.com/mindattic/MindAttic.Psst/blob/main/docs/BIBLE.digest.md): generated digest of the bible.
-- [AGENTS.md](AGENTS.md): instructions for coding agents working in this repo. Agents: read the [Opt-in only](#opt-in-only) rule above before touching any command line.
+- [AGENTS.md](../AGENTS.md): instructions for coding agents working in this repo. Agents: read the [Opt-in only](#opt-in-only) rule above before touching any command line.
 
 ## License
 

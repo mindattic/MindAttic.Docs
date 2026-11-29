@@ -111,7 +111,7 @@ template/                    files a new manuscript starts from
 
 ## Documentation
 
-- [DESIGN.md](DESIGN.md): the project contract and every convention in full (exports, verification levels, the ledger appendix, `references/`, word counts, Pages).
+- [DESIGN.md](../DESIGN.md): the project contract and every convention in full (exports, verification levels, the ledger appendix, `references/`, word counts, Pages).
 
 ## License
 

@@ -103,7 +103,7 @@ trademark. If you build on this work, cite the book.
 
 One library, one behaviour, every stack. C# is the reference implementation; every other language is
 a port of it that reproduces the reference **bit for bit** under the same seed, checked against the
-shared [conformance vectors](conformance/README.md).
+shared [conformance vectors](../conformance/README.md).
 
 | Profile | Folder | Build | Tests |
 |---|---|---|---|

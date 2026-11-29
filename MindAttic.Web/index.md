@@ -2,9 +2,9 @@
 
 The MindAttic web family's four static sites: hand-made single pages that load their shared fonts, logos, effects and widgets from [MindAttic.Components](https://github.com/mindattic/MindAttic.Components) on jsDelivr, deployed together by one tag.
 
-[![HTML5](https://img.shields.io/badge/HTML5-hand--authored-e34f26)](mindattic.com/index.htm) [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)](https://github.com/mindattic/MindAttic.Components/tree/main/web/components) [![jsDelivr](https://img.shields.io/badge/CDN-jsDelivr-e84d3d)](#how-the-cdn-serves-the-shared-package) [![Tests](https://img.shields.io/badge/tests-Playwright-2ead33)](https://github.com/mindattic/MindAttic.Components/tree/main/web/tests/package) [![Status](https://img.shields.io/badge/status-live-2ea043)](https://mindattic.com)
+[![HTML5](https://img.shields.io/badge/HTML5-hand--authored-e34f26)](../mindattic.com/index.htm) [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)](https://github.com/mindattic/MindAttic.Components/tree/main/web/components) [![jsDelivr](https://img.shields.io/badge/CDN-jsDelivr-e84d3d)](#how-the-cdn-serves-the-shared-package) [![Tests](https://img.shields.io/badge/tests-Playwright-2ead33)](https://github.com/mindattic/MindAttic.Components/tree/main/web/tests/package) [![Status](https://img.shields.io/badge/status-live-2ea043)](https://mindattic.com)
 
-![The mindattic.com home page: the MindAttic wordmark above three red-outlined buttons on the dark Cyberspace backdrop, all of it loaded from MindAttic.Components](mindattic.com/docs/images/home-cyberspace.png)
+![The mindattic.com home page: the MindAttic wordmark above three red-outlined buttons on the dark Cyberspace backdrop, all of it loaded from MindAttic.Components](../mindattic.com/docs/images/home-cyberspace.png)
 
 Try it: [mindattic.com](https://mindattic.com), [ryandebraal.com](https://ryandebraal.com), [mindatticcares.com](https://mindatticcares.com/), [mindattic.com/hyperspace](https://mindattic.com/hyperspace/)
 
@@ -20,10 +20,10 @@ Try it: [mindattic.com](https://mindattic.com), [ryandebraal.com](https://ryande
 
 | Member | What it is | Live |
 |---|---|---|
-| [mindattic.com](mindattic.com/README.md) | Ryan DeBraal's front door: the MindAttic wordmark, three links and a tap-to-play Cyberspace backdrop | [mindattic.com](https://mindattic.com) |
-| [ryandebraal.com](ryandebraal.com/README.md) | A resume that is its own work sample: 16 animated themes, 3 profiles, Markdown, HTML and PDF export | [ryandebraal.com](https://ryandebraal.com) |
-| [mindatticcares.com](mindatticcares.com/README.md) | MindAttic Cares, the charity arm: open fundraising-event playbooks | [mindatticcares.com](https://mindatticcares.com/) |
-| [Hyperspace](Hyperspace/README.md) | A field guide to five-dimensional objects: hypercube explorers and a 3D gallery of 159 exhibits | [mindattic.com/hyperspace](https://mindattic.com/hyperspace/) |
+| [mindattic.com](../mindattic.com/README.md) | Ryan DeBraal's front door: the MindAttic wordmark, three links and a tap-to-play Cyberspace backdrop | [mindattic.com](https://mindattic.com) |
+| [ryandebraal.com](../ryandebraal.com/README.md) | A resume that is its own work sample: 16 animated themes, 3 profiles, Markdown, HTML and PDF export | [ryandebraal.com](https://ryandebraal.com) |
+| [mindatticcares.com](../mindatticcares.com/README.md) | MindAttic Cares, the charity arm: open fundraising-event playbooks | [mindatticcares.com](https://mindatticcares.com/) |
+| [Hyperspace](../Hyperspace/README.md) | A field guide to five-dimensional objects: hypercube explorers and a 3D gallery of 159 exhibits | [mindattic.com/hyperspace](https://mindattic.com/hyperspace/) |
 
 The shared package (the Cyberspace engine, SacredGeometry, the Hyperspace shape library and Reader, the
 Outfit and Attic fonts, UI widgets, the ryandebraal.com themes and each site's logos and art) is the `web/`
@@ -129,11 +129,11 @@ checks the real sites and the real CDN. Each member with Codex docs also runs `t
 ## Documentation
 
 - [MindAttic.Components web docs](https://github.com/mindattic/MindAttic.Components/tree/main/docs/web): BIBLE, user stories, assets, pipelines
-- [mindattic.com](mindattic.com/README.md): [BIBLE](mindattic.com/docs/BIBLE.md), [user stories](mindattic.com/docs/USER_STORIES.md)
-- [ryandebraal.com](ryandebraal.com/README.md): [BIBLE](ryandebraal.com/docs/BIBLE.md), [user stories](ryandebraal.com/docs/USER_STORIES.md)
-- [mindatticcares.com](mindatticcares.com/README.md): [BIBLE](mindatticcares.com/docs/BIBLE.md), [user stories](mindatticcares.com/docs/USER_STORIES.md)
-- [Hyperspace](Hyperspace/README.md)
-- Agent instructions: [AGENTS.md](AGENTS.md)
+- [mindattic.com](../mindattic.com/README.md): [BIBLE](../mindattic.com/docs/BIBLE.md), [user stories](../mindattic.com/docs/USER_STORIES.md)
+- [ryandebraal.com](../ryandebraal.com/README.md): [BIBLE](../ryandebraal.com/docs/BIBLE.md), [user stories](../ryandebraal.com/docs/USER_STORIES.md)
+- [mindatticcares.com](../mindatticcares.com/README.md): [BIBLE](../mindatticcares.com/docs/BIBLE.md), [user stories](../mindatticcares.com/docs/USER_STORIES.md)
+- [Hyperspace](../Hyperspace/README.md)
+- Agent instructions: [AGENTS.md](../AGENTS.md)
 
 ## License
 

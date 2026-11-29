@@ -22,7 +22,7 @@ The theme is **Manapunk** (§11.5): smoked-glass panes, pewter rails, one mana-b
 | R6 | **Every arrow is a filled, outlined shape**: a Bezier curve or an orthogonal path (right angles, rounded corners), with the head part of the same outline. No stroked lines, no double strokes, no font arrows. | §11.6 (GG-T735 to GG-T737), §9.0 (GG-T2118) | `Shapes.Arrow`, `Shapes.BezierArrow`, `Shapes.OrthoArrow`, `Shapes.OrthoPathArrow`, `Shapes.DashedArrow` |
 | R7 | **Touch targets are at least 132 × 132 design px** (44 pt on the reference phone), and at least 48 dp on Android and 44 pt on iOS on every screen (GG-T2144: `TapTarget` grows them on narrow logical widths), with at least 24 px between neighbours. | POLISH POL-C2, POL-C3; §26.7 | `Size.Target`, `TapTarget`, `--size-target`, `Kit.Row`, `Space.TargetHalfGap` |
 | R8 | **30-px text floor.** No text is drawn below 30 design px, and the live floor rises further on small or low-dpi screens (12 screen px or 9 dp). All GUI text is one size, `TypeScale.Base` (40 to 56 px). Emphasis is weight and colour, never size. | §26.6 (GG-T770, GG-T1878), POL-A2 | `TypeFloor.ShrinkMin` = 30, `TypeFloor.ShrinkFloor`, `GuiType` |
-| R9 | **Hero thumbnails; full art only on tap.** Every small actor image is the baked 320-px thumbnail. The full 1024 portrait appears only in story scenes, reveals, and when the player taps a thumbnail. | §12.1 (GG-T713, GG-T1804) | `Ui.Thumb`, `Ui.PortraitThumb`, `Art.Thumb`, `ArtPreview.Open` |
+| R9 | **Hero thumbnails; full art only on tap.** Every small actor image is the baked 320-px thumbnail. The full 1024 portrait appears only in reveals and cut-ins, and when the player taps a thumbnail. Conversations show the speaker's thumbnail as a portrait tile (§3.2, owner GG-T2198). One named exception: the vendor menu's keeper stands in full portrait behind the menu (§3.1). | §12.1 (GG-T713, GG-T1804) | `Ui.Thumb`, `Ui.PortraitThumb`, `Art.Thumb`, `ArtPreview.Open` |
 
 ## 2. Tokens
 
@@ -159,6 +159,89 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
 | Thumbnail | `Ui.Thumb(id, parent, size, thumbOnly)`, `Ui.PortraitThumb` | `.thumb` | a tap opens `ArtPreview` | the baked 320-px thumb up to 200 px; full art only on tap (R9) |
 | Role badge | `Ui.RoleBadge` | `.role-badge` | n/a | role-colour rim plus a letter, never colour alone |
 | Marquee | `Ui.Marquee` (automatic through `TextFit`) | `.marquee` | n/a | the one-line overflow fallback (R5) |
+| Vendor menu (proposed, §3.1) | GG-T2222 builds it | GG-T2222 names them | **yes**, every row | a keeper's full portrait behind a speech window and at most five menu rows: Buy, Sell, services, Talk, Exit |
+| Dialogue tile (proposed, §3.2) | `Ui.Thumb(id, box, Ui.ThumbMaxSize)` in `DialogueScreen` (GG-T2230) | `.thumb`, `dlg-tile` | no (a tap opens `ArtPreview`) | the talker's 200-px thumbnail inside the dialogue box on their side; the Commander never has one |
+
+### 3.1 Vendor menu (GG-T2221, proposed)
+
+Every caravan vendor opens the same screen: the vendor in full portrait in the background and a short command menu, Final Fantasy style, so you always see who you are buying from. The vendors are the story's fixed cast (epic GG-T2198); talking to them is optional. The visual reference, with every vendor on each §9 bucket, is [docs/design/vendor-menu/index.html](https://github.com/mindattic/GridGame.Unity/blob/main/docs/design/vendor-menu/index.html). This section is the design; the builder and the move of each station onto it are GG-T2222 to GG-T2226.
+
+**Layers, back to front**
+1. The station's backdrop (level 0). Under §9 it bleeds into the frame pad on buckets B and C; nothing else does.
+2. The keeper's full portrait, inside the stage box: top edge 20 px under the header's bottom, as tall as the rest of the box, centred, cropped from the top (`object-position: 50% 0`) so the face sits in the band between the header and the speech window. A fade from clear to `--color-stage` runs from 360 px above the menu to the box bottom, so the figure sinks behind the menu instead of being cut. Placeholder art until GG-T2232; a keeper with no portrait yet shows its station emblem large, never an empty frame.
+3. The header (level 2): Back top-left (R2), the vendor's role name as the title (the subtitle keeps today's station level or progress, as `HubPage.Subtitle` does now), gold top-right (R1). There is no bottom nav.
+4. The speech window (level 1): a standard window, `Kit.Gap` (16) above the menu, holding a gold nameplate (the vendor's name) and one line. With nothing selected the line is the keeper's greeting bark (Prose `bark:shop/<npc>/greet`, one line said at a time, as `ContentDb.ShopBarks` already does for the Manasmith); with a row selected it is that row's caption. Two lines at most (R5 shrinks, then wraps).
+5. The menu window (level 1): full column width, bottom-anchored one gutter (24) above the safe bottom. Rows are `Ui.MenuRow`, one live tap target tall (`Kit.Row`), 24 apart, kind icon first (row 64).
+
+**Rows, top to bottom.** The order is fixed; a vendor shows only the rows it has.
+
+| Row | When it shows | Icon (ICONS.md) | Opens |
+|---|---|---|---|
+| Buy | the vendor sells something | `shop` (`delapouite/shop`, gold) | the vendor's buy list with its footer (today's Buy tab) |
+| Sell | the vendor buys back (the Merchant only) | new `sell`, candidate `lorc/two-coins`, gold | the sell list with its footer |
+| Services, one or two | the vendor's own trades | the station's icon (anvil, flask, swirl, crystal bars) | the station screen, keeping its tabs |
+| Talk | always, once the keeper has joined | `talk` (`lorc/conversation`) | the keeper's next topic (`DialogueRunner.TalkTopic`) |
+| Exit | always, last | new `exit`, `delapouite/exit-door` in manapunk (not wine: leaving a shop is not destructive) | `Router.Back()`, the same as the header's Back |
+
+| Vendor | Rows | From today's screen |
+|---|---|---|
+| Merchant | Buy / Sell / Talk / Exit | `ShopScreen` tabs Buy, Sell, Bargain; Bargain becomes the first section of Buy |
+| Blacksmith | Buy / Forge / Repair / Talk / Exit | `BlacksmithScreen` tabs Forge, Upgrade, Salvage, Repair: Forge holds Forge and Upgrade, Repair holds Repair and Salvage; Buy is new stock (GG-T2224) and stays absent until it exists |
+| Alchemist | Brew / Talk / Exit | `AlchemistScreen` recipe list |
+| Enchantress | Enchant / Talk / Exit | `EnchantressScreen`, Armor and Weapons stay tabs inside Enchant |
+| Manasmith | Buy / Refine / Talk / Exit | `AetheristScreen` panels Buy Dust and Refine |
+| Innkeeper | Respec / Talk / Exit | `RespecScreen`; only if the owner counts the Innkeeper in the caravan cast |
+
+**At most five rows.** Menu height is 2 × 24 + n × row + (n − 1) × 24, and the whole menu sits in the thumb zone (§5). Five rows fit on every in-target shape even where rows grow (`TapTarget`): 824 px of 993 on the reference iPhone (row 136), 964 of 1035 on the Galaxy S base (row 164), 1044 of 1115 on the Fold6 cover framed under bucket B (row 180), 1104 of 1115 on the Fold5 cover (row 192). Six rows do not fit on the Galaxy S base (1152 of 1035) or the Fold covers. So a vendor gets at most two service rows, and a station with more jobs folds them into tabs inside a row.
+
+**States**
+- Rows follow R3: nothing selected on arrival; the first tap selects (pressed in, `ui.select`) and swaps the speech line to the row's caption; a tap on the selected row confirms (`ui.confirm`). Exit is a row like the others; the header's Back is a single tap, as on every page.
+- Talk with an unseen topic carries a `Ui.Badge("New")` at the row's right, replacing today's "Talk!" label (`HubPage`'s header button, which this row replaces). Talk with no topic is a disabled row (0.6 opacity): it does not select, and a tap toasts "Nothing new to say." The menu keeps its shape every visit.
+- A screen opened from a row is today's station screen, without the tabs that became rows; its Back returns to the vendor menu. The portrait stays behind it under the `.veil` tint, so the list still reads against a 0.94 pane.
+- Motion: the portrait fades in over `Timing.Standard` on arrival; the menu and speech window use the ordinary screen fade. Reduce Motion changes nothing here.
+
+**Buckets (§9).** The menu is laid out in the 1170 × 2532 box on every bucket. A: the box is the screen. B (Flip main, Fold cover): framed top and bottom; the backdrop fills the pad, the portrait and menu stay in the box. C (tablet): framed left and right, the same way. While §9 is still a proposal, B's stage grows to 2860 or 2872 tall and the menu stays bottom-anchored; the portrait simply shows more of the figure.
+
+**Tokens.** No new token: the screen reads `--color-stage`, `--color-gold`, `.veil`, the Manapunk pane and rail, `Kit.Row`, `Kit.Gap`, `Fit.Edge`, window padding 16 / 24, header 150, `Space.TargetHalfGap` × 2 and `Timing.Standard`, so `tools/design_tokens.py --check` is unaffected. The portrait's crop is content, not a token: GG-T2222 may add a per-keeper focus value if the art needs one.
+
+**Open for the owner** (also on the reference page): services as rows between Sell and Talk rather than under Buy; the five-row cap and the Blacksmith's two folded rows; Talk dimmed rather than hidden; Exit as a new fixed word in [COPY_STYLE.md](COPY_STYLE.md) §4 beside Back; Sell at the Merchant only; Blacksmith stock and whether the Alchemist sells ready-made brews; whether the Innkeeper is part of the cast.
+
+### 3.2 Dialogue tiles (GG-T2229, proposed)
+
+Conversations show each speaker as a **portrait tile** beside the line, not a whole figure on the stage (owner, epic GG-T2198). This supersedes GG-T225's "whole, uncropped portraits" in BIBLE §27.1 and moves "the dialogue stage" from the full-portrait list to the thumbnail list in §12.1.1; both BIBLE amendments land with GG-T2230. The story is told by the caravan's fixed cast, so the tile is mostly an advisor's face; the Commander is never shown (GG-T2189) and has a plate but never a tile. The visual reference, playing three scenes on each §9 bucket, is [docs/design/dialogue-tiles/index.html](https://github.com/mindattic/GridGame.Unity/blob/main/docs/design/dialogue-tiles/index.html). This section is the design; GG-T2230 builds it in `App/Screens/DialogueScreen.cs`.
+
+**What stays.** The one shared box at the bottom (`dlg-box`, bottom 48), each line replacing the last and typing out at 70 characters a second; the two name plates on the box's top edge (`Size.Plate` 92, lifted 64, inset 32), lit for the talker and dim for the listener (GG-T225); choices and Next inside the box; Skip, the title, the wits meter and the bond chips where they are. The stage above the box (`dlg-stage`) and its two whole figures go; the backdrop shows there.
+
+**The tile**
+- `Ui.Thumb(portraitId, box, Ui.ThumbMaxSize)`: 200 × 200 px, the largest draw that uses the baked 320-px thumbnail (§12.1.1), so R9 holds with no exception and a conversation never loads a 1024 portrait. 200 px is 67 pt on the reference phone. The tile does not grow with `TapTarget`; it is not a row.
+- The `.thumb` frame (radius 8) with a 3-px border: `Palette.OrbLit` (the accent) while that speaker talks, `Palette.Pewter` (the rail) while they listen. `ThumbWobble` drifts the art as it does everywhere (off under Reduce Motion).
+- Inside the box's padding (16 / 24), top-aligned, on the speaker's side: a left speaker's tile at the box's left edge with the line to its right; a right speaker's at the right edge with the line to its left. The gap is `Space.S24`. The line's column keeps its 230-px minimum height, which already holds the tile, so the box is no taller than today. On bucket A the text column is 844 px beside the tile and 1068 without one.
+- **One tile at a time.** On a speaker's line the tile is theirs, lit. On the Commander's line, and while the choices show, the tile is the last speaker who had one, dimmed to the listener state (tint 0.42, scale 0.93: today's listener values), because the Commander is answering them. Two tiles would leave a 620-px column.
+- **No art.** A caravan keeper with no portrait yet shows its station emblem in the tile, the same rule as §3.1, never an empty frame. Any other speaker with no art (a nameless NPC; the Commander always) has no tile, and the line takes the box's full width.
+- A tap on the tile opens `ArtPreview` (R9: full art on tap). A tap anywhere else in the box finishes or advances the line, as today.
+
+**Sides.** The first two speakers take left, then right; a third takes the side of whoever is not talking (today's `SideFor`). In a conversation with the Commander, the Commander takes the **right** and everyone else the left, so the face reads first and your words sit where a phone puts a reply. This flips GG-T1576's Commander-left rule. The Commander's plate reads `Commander.Name`.
+
+**Speaker-change motion**
+
+| Change | Tile | Time |
+|---|---|---|
+| Same speaker, next line | nothing moves; only the text is replaced | n/a |
+| Same speaker, new expression (another `Portrait` id) | cross-fade in place | `Timing.Quick` |
+| A new talker | the old tile fades out sliding 40 px toward its own edge; the new one fades in from 40 px outside its own edge, `Ease.Out`; `battle.slide` at 0.45 as today | out `Timing.Quick`, in `Timing.Standard` |
+| To a Commander line or the choices | the tile stays and dims to the listener state, frame to rail | `Timing.Standard` |
+| Back from the Commander | the tile lights in place | `Timing.Standard` |
+| The plates | trade lit and dim as today | `Timing.Standard`, replacing the literal `SwapSeconds` 0.2 (POL-E1) |
+
+Reduce Motion keeps the fades and drops the slide, the scale and the wobble.
+
+**Beside the vendor menu (§3.1).** The two screens are one family: a standard window with the speaker's name in a plate. The vendor menu keeps its full portrait (R9's one exception) because it shows who you are buying from and says one bark at a time; once Talk is confirmed, the conversation is tiles. Talk opens `DialogueScreen` over the station's backdrop: the menu's portrait leaves with the screen fade, and the keeper's tile is in the box on the first line.
+
+**Buckets (§9).** The box is laid out in the 1170 × 2532 box on every bucket, so the tile and the text column are the same size on A, B and C. On B the choice buttons grow with `TapTarget` (180 on the Fold cover) and the box grows upward; the tile stays 200 and top-aligned.
+
+**Tokens.** No new token: `Ui.ThumbMaxSize`, `Size.Plate`, `Space.S24`, window padding 16 / 24, `Palette.OrbLit`, `Palette.Pewter`, `Timing.Quick`, `Timing.Standard` and `Ease.Out`, so `tools/design_tokens.py --check` is unaffected.
+
+**Open for the owner** (also on the reference page): the Commander on the right; one tile rather than both speakers'; 200 px on the baked thumb rather than a 300-px tile from the full portrait; a tap on the tile opening the full art.
 
 ## 4. Sheets and modals
 

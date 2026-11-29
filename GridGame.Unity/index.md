@@ -2,7 +2,7 @@
 
 A portrait-mobile tactics RPG in Unity 6: Terra Battle pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic engine-free battle core.
 
-[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](ProjectSettings/ProjectVersion.txt) [![C#](https://img.shields.io/badge/language-C%23-239120)](Assets/GridGame) [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20WebGL-blue)](tools/build.ps1) [![Tests](https://img.shields.io/badge/tests-880%20passing-brightgreen)](Tests/Core.Tests) [![Status](https://img.shields.io/badge/status-in%20development-orange)](docs/BIBLE.md)
+[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](../ProjectSettings/ProjectVersion.txt) [![C#](https://img.shields.io/badge/language-C%23-239120)](../Assets/GridGame) [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20WebGL-blue)](../tools/build.ps1) [![Tests](https://img.shields.io/badge/tests-880%20passing-brightgreen)](../Tests/Core.Tests) [![Status](https://img.shields.io/badge/status-in%20development-orange)](docs/BIBLE.md)
 
 ![A pincer landing in Green Valley III: two heroes flank a slime, the Mana banner reads plus 48 clean pincer, and the timeline sits above the 6 by 8 board](docs/images/battle-pincer.png)
 
@@ -242,10 +242,10 @@ is a session-only override independent of it, reaching only `AudioListener.volum
 - [docs/PLAYTEST.md](docs/PLAYTEST.md) — a fifteen-minute play-test checklist
 - [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) — release-candidate gates, owner-only steps and night-only runs
 - [docs/PIXEL_ICONS.md](docs/PIXEL_ICONS.md) — the pixel-art icon pipeline
-- [AGENTS.md](AGENTS.md) — instructions and laws for coding agents working in this repo
+- [AGENTS.md](../AGENTS.md) — instructions and laws for coding agents working in this repo
 
 ## License
 
-No LICENSE file: all rights reserved. Third-party music, fonts and icon sources and their licenses are listed in [Credits.txt](Assets/GridGame/Resources/Credits.txt): music by Kevin MacLeod (CC BY 4.0), fonts under the SIL Open Font License 1.1, and icons derived from game-icons.net (CC BY 3.0).
+No LICENSE file: all rights reserved. Third-party music, fonts and icon sources and their licenses are listed in [Credits.txt](../Assets/GridGame/Resources/Credits.txt): music by Kevin MacLeod (CC BY 4.0), fonts under the SIL Open Font License 1.1, and icons derived from game-icons.net (CC BY 3.0).
 
 Part of [MindAttic](https://mindattic.com) — see more projects at [github.com/mindattic](https://github.com/mindattic). Related: [GridGame2026](https://github.com/mindattic/GridGame2026), the design reference this is rebuilt from, and [MindAttic.Media.Capture](https://github.com/mindattic/MindAttic.Media.Capture).
