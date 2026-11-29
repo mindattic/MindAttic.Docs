@@ -12,12 +12,15 @@ pointer to that page.
 
 ## How it is built
 
-- [`tools/build-hub.ps1`](tools/build-hub.ps1) runs daily, on every push and on demand
-  ([`.github/workflows/docs.yml`](.github/workflows/docs.yml)). For every public repo tagged `wip` it
+- [`tools/build-hub.ps1`](tools/build-hub.ps1) runs whenever a repo's docs change, in full once a day,
+  and on demand ([`.github/workflows/docs.yml`](.github/workflows/docs.yml)). For every public repo tagged `wip` it
   copies the repo's front page (its `docs/overview.md` when README.md is the standard pointer, else
   README.md) to `<repo>/index.md` and its `docs/**/*.md` to `<repo>/docs/`, with links rewritten and
   images copied. Every file passes a mandatory secret scan before it is written here.
-- A scheduled job pushes this repo's `main` into the wiki every 15 minutes, changed pages only.
+- A scheduled job on the owner's machine runs every 5 minutes: it compares every repo's README.md and
+  `docs/` (one GitHub query, [`tools/docs-signatures.ps1`](tools/docs-signatures.ps1)) with
+  `tools/sources.json`, starts an incremental rebuild of only the changed repos when they differ, and
+  pushes this repo's `main` into the wiki, changed pages only. A docs edit is live in about 10 minutes.
 - Private repos are excluded: a private repo never gets public documentation.
 
 ## Stats from the last build
