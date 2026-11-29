@@ -17,7 +17,7 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 </ul>
 </div>
 
-Rebuilt automatically (daily, on every push, and on demand) by [	ools/build-hub.ps1](tools/build-hub.ps1)
+Rebuilt automatically (daily, on every push, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)
 straight from each repo's own docs, with a mandatory secret scan on every file before anything is
 written here. Private repos are intentionally excluded &mdash; workspace policy is that a private repo
 never gets a public docs site. This page is generated: edit `tools/build-hub.ps1` or
