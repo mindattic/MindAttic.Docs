@@ -51,7 +51,12 @@ param(
     [string]$Owner = 'mindattic',
     [string]$PortfolioPath,
     [string]$AgencyDocsSite,
-    [switch]$NoClone  # for quick local iteration: skip the git-clone fallback entirely, just skip missing repos
+    [switch]$NoClone, # for quick local iteration: skip the git-clone fallback entirely, just skip missing repos
+    # MAT-T352: restage every repo. Without it, a repo is restaged only when its README.md/docs signature
+    # (tools/docs-signatures.ps1) differs from the one recorded in tools/sources.json, or its folder is missing;
+    # every other repo's committed folder is kept as it is. The daily scheduled run is -Full, so a change to the
+    # shared staging script or template still reaches every repo within a day.
+    [switch]$Full
 )
 
 $ErrorActionPreference = 'Stop'
@@ -72,9 +77,17 @@ Write-Host "[build-hub] workspace=$Workspace hub=$HubRoot agency-script=$AgencyD
 # ---------------------------------------------------------------------------
 # 1. Roster: public, wip-tagged repos only.
 # ---------------------------------------------------------------------------
-$rosterJson = & gh repo list $Owner --topic wip --json name,url,description,visibility --limit 200
-if ($LASTEXITCODE) { throw "gh repo list failed" }
-$roster = $rosterJson | ConvertFrom-Json
+# tools/docs-signatures.ps1 is the one roster query (MAT-T352): name/url/description/visibility plus each repo's
+# README.md + docs/ signature, which incremental mode compares with tools/sources.json.
+$roster = @(& (Join-Path $PSScriptRoot 'docs-signatures.ps1') -Owner $Owner)
+$sourcesPath = Join-Path $HubRoot 'tools\sources.json'
+$recorded = @{}
+if (-not $Full -and (Test-Path -LiteralPath $sourcesPath)) {
+    $obj = Get-Content -Raw -LiteralPath $sourcesPath | ConvertFrom-Json
+    foreach ($p in $obj.PSObject.Properties) { $recorded[$p.Name] = [string]$p.Value }
+}
+$incremental = -not $Full -and $recorded.Count -gt 0
+Write-Host "[build-hub] mode: $(if ($incremental) { 'incremental (only repos whose docs signature changed)' } else { 'full' })"
 $HubRepoName = Split-Path $HubRoot -Leaf
 # The hub never aggregates itself: it's the destination, not a content source.
 $publicRoster = @($roster | Where-Object { $_.visibility -eq 'PUBLIC' -and $_.name -ne $HubRepoName } | Sort-Object name)
@@ -238,9 +251,19 @@ $before = @(Get-ChildItem -LiteralPath $HubRoot -Directory | Where-Object { $Res
 $included = New-Object System.Collections.Generic.List[string]
 $pageCount = 0
 $scratchStage = Join-Path ([IO.Path]::GetTempPath()) "mindattic-docs-hub-stage"
+$signatures = [ordered]@{}
+$restaged = New-Object System.Collections.Generic.List[string]
 
 foreach ($r in $publicRoster) {
     $name = $r.name
+    $destDir = Join-Path $HubRoot $name
+    # Incremental: an unchanged repo keeps its committed folder; it still counts toward the homepage and nav.
+    if ($incremental -and $recorded[$name] -eq $r.signature -and (Test-Path -LiteralPath (Join-Path $destDir 'index.md'))) {
+        $included.Add($name) | Out-Null
+        $pageCount += @(Get-ChildItem -LiteralPath $destDir -Recurse -File -Filter *.md).Count
+        $signatures[$name] = $r.signature
+        continue
+    }
     $root = Resolve-RepoRoot $name
     if (-not $root) { Write-Host "[build-hub] skip $name (no local checkout, no clone)"; continue }
     if (-not (Test-Path -LiteralPath (Join-Path $root 'README.md'))) { Write-Host "[build-hub] skip $name (no README.md)"; continue }
@@ -265,7 +288,6 @@ foreach ($r in $publicRoster) {
         continue
     }
 
-    $destDir = Join-Path $HubRoot $name
     if (Test-Path -LiteralPath $destDir) { Remove-Item -LiteralPath $destDir -Recurse -Force }
     New-Item -ItemType Directory -Path $destDir | Out-Null
 
@@ -288,8 +310,11 @@ foreach ($r in $publicRoster) {
         }
     $included.Add($name) | Out-Null
     $pageCount += $repoPages
+    $signatures[$name] = $r.signature
+    $restaged.Add($name) | Out-Null
     Write-Host "[build-hub] staged $name ($repoPages page(s))"
 }
+Write-Host "[build-hub] restaged $($restaged.Count) of $($publicRoster.Count) repo(s): $($restaged -join ', ')"
 
 # Remove any previously-generated repo folder that's no longer included (gone private, untagged,
 # removed, or renamed) so the hub never carries stale/orphaned content forward.
@@ -297,6 +322,12 @@ foreach ($stale in ($before | Where-Object { $included -notcontains $_ })) {
     Write-Host "[build-hub] removing stale section: $stale"
     Remove-Item -LiteralPath (Join-Path $HubRoot $stale) -Recurse -Force
 }
+
+# tools/sources.json: the README.md/docs signature each included repo was staged from (MAT-T352). The next
+# incremental build and the wiki sync job's change check both compare against it. A repo that failed to stage is
+# left out, so it is retried next time.
+$sourcesJson = ($signatures | ConvertTo-Json) -replace "`r`n", "`n"
+[IO.File]::WriteAllText($sourcesPath, $sourcesJson + "`n", (New-Object Text.UTF8Encoding $false))
 
 if ($script:secretFindings.Count) {
     Write-Warning "[build-hub] redacted $($script:secretFindings.Count) secret-shaped match(es):"
@@ -341,7 +372,7 @@ $md.Add("<li><span class=""n"">$($privateSkipped.Count)</span><span class=""l"">
 $md.Add('</ul>')
 $md.Add('</div>')
 $md.Add('')
-$md.Add('Rebuilt automatically (daily, on every push, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)')
+$md.Add('Rebuilt automatically (minutes after any repo''s docs change, daily in full, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)')
 $md.Add('straight from each repo''s own docs, with a mandatory secret scan on every file before anything is')
 $md.Add('written here. Private repos are intentionally excluded &mdash; workspace policy is that a private repo')
 $md.Add('never gets a public docs site. This page is generated: edit `tools/build-hub.ps1` or')
@@ -421,12 +452,15 @@ $hubReadme = @(
     ''
     '## How it is built'
     ''
-    '- [`tools/build-hub.ps1`](tools/build-hub.ps1) runs daily, on every push and on demand'
-    '  ([`.github/workflows/docs.yml`](.github/workflows/docs.yml)). For every public repo tagged `wip` it'
+    '- [`tools/build-hub.ps1`](tools/build-hub.ps1) runs whenever a repo''s docs change, in full once a day,'
+    '  and on demand ([`.github/workflows/docs.yml`](.github/workflows/docs.yml)). For every public repo tagged `wip` it'
     '  copies the repo''s front page (its `docs/overview.md` when README.md is the standard pointer, else'
     '  README.md) to `<repo>/index.md` and its `docs/**/*.md` to `<repo>/docs/`, with links rewritten and'
     '  images copied. Every file passes a mandatory secret scan before it is written here.'
-    '- A scheduled job pushes this repo''s `main` into the wiki every 15 minutes, changed pages only.'
+    '- A scheduled job on the owner''s machine runs every 5 minutes: it compares every repo''s README.md and'
+    '  `docs/` (one GitHub query, [`tools/docs-signatures.ps1`](tools/docs-signatures.ps1)) with'
+    '  `tools/sources.json`, starts an incremental rebuild of only the changed repos when they differ, and'
+    '  pushes this repo''s `main` into the wiki, changed pages only. A docs edit is live in about 10 minutes.'
     '- Private repos are excluded: a private repo never gets public documentation.'
     ''
     "## Stats from the last build"

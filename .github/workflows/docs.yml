@@ -10,16 +10,29 @@ on:
   push:
     branches: [main]
   schedule:
-    # Daily rebuild (v1's "auto-updating": scheduled + on-demand; a tighter instant-on-edit sync
-    # across every source repo's own workflow is MAT-T352, a separate follow-up, not this one).
+    # Daily FULL rebuild: restages every repo, so a change to the shared staging script or template
+    # reaches every repo within a day.
     - cron: '17 6 * * *'
+  # MAT-T352: the instant path. The wiki sync job on the owner's machine (Prose
+  # tools/wiki/sync-docs-wiki.ps1, every 5 minutes) compares every repo's README.md + docs/ signature
+  # (tools/docs-signatures.ps1, one GraphQL query) with tools/sources.json and, when one moved, runs
+  # gh workflow run docs.yml here. That run is incremental: only the changed repos are restaged.
+  # Source repos need no workflow change and no secret for this.
   workflow_dispatch:
+    inputs:
+      full:
+        description: Restage every repo instead of only the ones whose docs changed.
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pages: write
   id-token: write
 
+# One run at a time, never cancelled mid-push. A burst of triggers collapses: GitHub keeps one running
+# and at most one pending run (a newer request replaces the pending one), and every run works out what
+# changed from the signatures itself, so no request is lost.
 concurrency:
   group: mindattic-docs-${{ github.workflow }}
   cancel-in-progress: false
@@ -46,10 +59,16 @@ jobs:
           # per-repo GITHUB_TOKEN can't list repos outside this one, so this uses a dedicated repo
           # secret instead (read access to the org's repo list, nothing else needed).
           GH_TOKEN: ${{ secrets.MINDATTIC_GH_TOKEN }}
+          # Full on the daily schedule, on a push to this repo (the build script itself changed) and when
+          # asked; incremental on a dispatch from the change check.
+          FULL: ${{ github.event_name != 'workflow_dispatch' || inputs.full }}
         run: |
-          ./tools/build-hub.ps1 `
-            -HubRoot $env:GITHUB_WORKSPACE `
-            -AgencyDocsSite (Join-Path $env:GITHUB_WORKSPACE '.mindattic-toolkit/shared/docs-site/build-docs-site.ps1')
+          $hubArgs = @{
+            HubRoot        = $env:GITHUB_WORKSPACE
+            AgencyDocsSite = (Join-Path $env:GITHUB_WORKSPACE '.mindattic-toolkit/shared/docs-site/build-docs-site.ps1')
+          }
+          if ($env:FULL -eq 'true') { $hubArgs.Full = $true }
+          ./tools/build-hub.ps1 @hubArgs
 
       - name: Commit and push if changed
         shell: pwsh
@@ -59,7 +78,7 @@ jobs:
           git add -A -- . ':!.mindattic-toolkit'
           $status = git status --porcelain -- . ':!.mindattic-toolkit'
           if ($status) {
-            git commit -m "Rebuild hub aggregation (MAT-T351)"
+            git commit -m "Rebuild hub aggregation (MAT-T352)"
             git push origin HEAD:main
           } else {
             Write-Host "[docs.yml] no changes from this rebuild"
