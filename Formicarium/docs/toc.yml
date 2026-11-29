@@ -1,0 +1,8 @@
+- name: 'Formicarium — Project Bible'
+  href: 'BIBLE.md'
+- name: 'Bill of Materials'
+  href: 'bom.md'
+- name: 'GPIO and Wiring Map'
+  href: 'gpio-map.md'
+- name: 'Formicarium — Release charter'
+  href: 'RELEASE.md'

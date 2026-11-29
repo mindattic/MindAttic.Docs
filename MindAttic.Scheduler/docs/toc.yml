@@ -1,0 +1,6 @@
+- name: 'MindAttic.Scheduler — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Scheduler — Release charter'
+  href: 'RELEASE.md'
+- name: 'Scheduled-task audit (M.WD-T3)'
+  href: 'SCHEDULED_TASK_AUDIT.md'

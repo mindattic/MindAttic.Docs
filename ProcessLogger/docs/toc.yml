@@ -1,0 +1,4 @@
+- name: 'ProcessLogger — Project Bible'
+  href: 'BIBLE.md'
+- name: 'ProcessLogger — Release charter'
+  href: 'RELEASE.md'

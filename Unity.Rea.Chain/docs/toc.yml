@@ -1,0 +1,8 @@
+- name: 'Unity.Rea.Chain: Project Bible'
+  href: 'BIBLE.md'
+- name: 'Chain physics: reverse-engineering notes'
+  href: 'chain-physics.md'
+- name: 'Unity.Rea.Chain: reconstruction of the original (REA) and parity audit'
+  href: 'RECONSTRUCTION.md'
+- name: 'Unity.Rea.Chain — Release charter'
+  href: 'RELEASE.md'

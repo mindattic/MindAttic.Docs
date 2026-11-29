@@ -1,0 +1,12 @@
+- name: 'Tutor — Project Bible'
+  href: 'BIBLE.md'
+- name: 'Tutor — Release charter'
+  href: 'RELEASE.md'
+- name: 'ops'
+  items:
+    - name: 'Break-glass: recovering a locked-out Tutor admin'
+      href: 'ops/break-glass.md'
+- name: 'plans'
+  items:
+    - name: 'Plan: make Tutor an impressive hosted web app on Azure'
+      href: 'plans/tutor-improvement-plan.md'

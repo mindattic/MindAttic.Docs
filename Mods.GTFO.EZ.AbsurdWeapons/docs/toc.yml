@@ -1,0 +1,8 @@
+- name: 'GTFO.EZ.AbsurdWeapons — Project Bible'
+  href: 'BIBLE.md'
+- name: 'GTFO.EZ.AbsurdWeapons — Release charter'
+  href: 'RELEASE.md'
+- name: 'design'
+  items:
+    - name: 'Weapon design references'
+      href: 'design/weapon-references.md'

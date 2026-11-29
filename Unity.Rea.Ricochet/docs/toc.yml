@@ -1,0 +1,10 @@
+- name: 'Unity.Rea.Ricochet — Project Bible'
+  href: 'BIBLE.md'
+- name: 'Unity.Rea.Ricochet: Reconstruction record (the REA of the original)'
+  href: 'RECONSTRUCTION.md'
+- name: 'Unity.Rea.Ricochet — Release charter'
+  href: 'RELEASE.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Architecture and build order'
+      href: 'rfc/0001-architecture.md'

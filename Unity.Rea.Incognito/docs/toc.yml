@@ -1,0 +1,6 @@
+- name: 'Incognito — rebuild bible'
+  href: 'BIBLE.md'
+- name: 'Incognito — reverse-engineering notes'
+  href: 'RECONSTRUCTION.md'
+- name: 'Unity.Rea.Incognito — Release charter'
+  href: 'RELEASE.md'

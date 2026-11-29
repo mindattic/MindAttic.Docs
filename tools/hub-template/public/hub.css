@@ -1,0 +1,150 @@
+/* MindAttic.Docs: the ecosystem hub's own look, layered on top of (never replacing) the shared
+   MindAttic.Agency docs-site template every other repo's site uses (Outfit type, #0d1117 dark base,
+   #FF0033 red). Every per-repo site stays exactly as it was; only this one combined site, which
+   exists specifically to make the scale of the whole ecosystem legible at a glance, gets the extra
+   layer below: a gradient hero, a stat strip, and a card-grid homepage instead of plain tables. */
+
+:root, [data-bs-theme=dark] {
+  --hub-accent2: #00E5A8;
+  --hub-accent2-rgb: 0, 229, 168;
+  --hub-gradient: linear-gradient(120deg, #FF0033 0%, #c21756 45%, #3a1366 78%, #0d1117 100%);
+}
+
+/* ---- Hero ---------------------------------------------------------------- */
+.ma-hub-hero {
+  margin: -1.5rem -1.5rem 2rem;
+  padding: 3rem 2rem 2.25rem;
+  background: var(--hub-gradient);
+  background-size: 200% 200%;
+  animation: ma-hub-gradient-shift 18s ease infinite;
+  border-radius: 0 0 1rem 1rem;
+  color: #fff;
+}
+@keyframes ma-hub-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.ma-hub-hero h1 {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin: 0 0 .5rem;
+  border: none !important;
+  padding: 0 !important;
+  color: #fff !important;
+}
+.ma-hub-hero p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .88);
+}
+.ma-hub-hero .ma-hub-eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .72rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .72);
+  margin-bottom: .6rem;
+}
+
+/* ---- Stat strip ------------------------------------------------------------ */
+.ma-hub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ma-hub-stats li {
+  flex: 1 1 140px;
+  background: rgba(13, 17, 23, .35);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: .6rem;
+  padding: .85rem 1rem;
+  backdrop-filter: blur(2px);
+}
+.ma-hub-stats .n {
+  display: block;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+}
+.ma-hub-stats .l {
+  display: block;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: rgba(255, 255, 255, .75);
+}
+
+/* ---- Category card grid ----------------------------------------------------- */
+.ma-hub-category { margin: 2.5rem 0 1.5rem; }
+.ma-hub-category > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+}
+.ma-hub-category > h2 .ma-hub-count {
+  font-size: .72rem;
+  font-weight: normal;
+  color: var(--ma-muted, #9aa0b0);
+  border: 1px solid var(--ma-border, #2a2f3a);
+  border-radius: 1rem;
+  padding: .1rem .65rem;
+}
+.ma-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: .85rem;
+  margin: 1rem 0;
+}
+.ma-hub-card {
+  display: block;
+  padding: .9rem 1rem;
+  background: var(--ma-bg2, #13161b);
+  border: 1px solid var(--ma-border, #2a2f3a);
+  border-radius: .6rem;
+  text-decoration: none !important;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.ma-hub-card:hover {
+  border-color: var(--hub-accent2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.ma-hub-card .ma-hub-card-name {
+  display: block;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: .98rem;
+  color: var(--ma-text, #e8eaf0) !important;
+  margin-bottom: .3rem;
+}
+.ma-hub-card:hover .ma-hub-card-name { color: var(--hub-accent2) !important; }
+.ma-hub-card .ma-hub-card-milestone {
+  display: block;
+  font-size: .76rem;
+  line-height: 1.5;
+  color: var(--ma-muted, #9aa0b0) !important;
+}
+.ma-hub-card .ma-hub-card-meta {
+  display: block;
+  margin-top: .5rem;
+  font-size: .68rem;
+  color: var(--ma-muted, #9aa0b0) !important;
+  opacity: .85;
+}
+[data-bs-theme=light] .ma-hub-card { background: #f6f7f9; border-color: #e1e4ea; }
+[data-bs-theme=light] .ma-hub-card .ma-hub-card-name { color: #1a1e25 !important; }
+[data-bs-theme=light] .ma-hub-stats li { background: rgba(255, 255, 255, .14); }
+
+/* "Other repos" plain list still gets the card treatment, just without milestone/meta rows. */
+.ma-hub-other .ma-hub-card { padding: .6rem .9rem; }

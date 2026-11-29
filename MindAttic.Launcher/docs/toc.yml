@@ -1,0 +1,8 @@
+- name: 'MindAttic.Launcher — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Launcher — Release charter'
+  href: 'RELEASE.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Make the interactive menu flows testable'
+      href: 'rfc/0001-testable-menus.md'

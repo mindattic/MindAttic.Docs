@@ -1,0 +1,73 @@
+# MindAttic.Docs is not a normal one-repo docs site: it aggregates README.md + docs/**/*.md from
+# every public, wip-tagged MindAttic repo (tools/build-hub.ps1) and builds that as one combined DocFX
+# site. "rebuild" regenerates and commits that aggregation (daily, on demand, or right after a push);
+# "docs" then builds+deploys it through MindAttic.Agency's shared reusable workflow (HOUSE-LAW-14),
+# same as every other repo, with `prebuilt: true` since the content here is already staged and
+# committed rather than derived from this repo's own README+docs at build time.
+name: docs
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Daily rebuild (v1's "auto-updating": scheduled + on-demand; a tighter instant-on-edit sync
+    # across every source repo's own workflow is MAT-T352, a separate follow-up, not this one).
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: mindattic-docs-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: mindattic/MindAttic.Agency
+          ref: main
+          path: .mindattic-toolkit
+          sparse-checkout: shared/docs-site
+
+      - name: Rebuild the aggregation
+        shell: pwsh
+        env:
+          # gh repo list needs to see every org repo (incl. private, to exclude them) — the default
+          # per-repo GITHUB_TOKEN can't list repos outside this one, so this uses a dedicated repo
+          # secret instead (read access to the org's repo list, nothing else needed).
+          GH_TOKEN: ${{ secrets.MINDATTIC_GH_TOKEN }}
+        run: |
+          ./tools/build-hub.ps1 `
+            -HubRoot $env:GITHUB_WORKSPACE `
+            -AgencyDocsSite (Join-Path $env:GITHUB_WORKSPACE '.mindattic-toolkit/shared/docs-site/build-docs-site.ps1')
+
+      - name: Commit and push if changed
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- . ':!.mindattic-toolkit'
+          $status = git status --porcelain -- . ':!.mindattic-toolkit'
+          if ($status) {
+            git commit -m "Rebuild hub aggregation (MAT-T351)"
+            git push origin HEAD:main
+          } else {
+            Write-Host "[docs.yml] no changes from this rebuild"
+          }
+
+  docs:
+    needs: rebuild
+    uses: mindattic/MindAttic.Agency/.github/workflows/docs-pages.yml@main
+    with:
+      prebuilt: true
+      ref: main

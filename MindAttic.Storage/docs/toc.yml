@@ -1,0 +1,6 @@
+- name: 'MindAttic.Storage — Project Bible'
+  href: 'BIBLE.md'
+- name: 'Migrating from MindAttic.Media'
+  href: 'MIGRATION.md'
+- name: 'MindAttic.Storage — Release charter'
+  href: 'RELEASE.md'

@@ -1,0 +1,14 @@
+- name: 'Unity.Cursory — Project Bible'
+  href: 'BIBLE.md'
+- name: 'Hosting Cursory''s dedicated server'
+  href: 'hosting.md'
+- name: 'Unity.Cursory — Release charter'
+  href: 'RELEASE.md'
+- name: 'design'
+  items:
+    - name: 'Cursory puzzle ideas'
+      href: 'design/puzzles.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Port Cursory to Unity 6'
+      href: 'rfc/0001-port-plan.md'

@@ -1,0 +1,8 @@
+- name: 'MindAttic.Relay — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Relay — Release charter'
+  href: 'RELEASE.md'
+- name: 'design'
+  items:
+    - name: 'MindAttic.Relay: design'
+      href: 'design/relay.md'

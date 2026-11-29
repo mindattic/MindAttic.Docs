@@ -1,0 +1,6 @@
+- name: 'MindAttic.Tickets — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Tickets — Release charter'
+  href: 'RELEASE.md'
+- name: 'Tickets viewer (planned as M.TIX-T11, built as M.TIX-T10)'
+  href: 'VIEWER.md'

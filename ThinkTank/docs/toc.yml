@@ -1,0 +1,12 @@
+- name: 'Think Tank — Project Bible'
+  href: 'BIBLE.md'
+- name: 'ThinkTank — Release charter'
+  href: 'RELEASE.md'
+- name: 'plans'
+  items:
+    - name: 'Plan: make ThinkTank a signed-in, cloud-hosted, impressive web app'
+      href: 'plans/thinktank-improvement-plan.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Auto-vote after N rounds of no convergence'
+      href: 'rfc/0001-auto-vote-after-n-rounds.md'

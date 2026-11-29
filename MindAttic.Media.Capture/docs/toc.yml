@@ -1,0 +1,12 @@
+- name: 'MindAttic.Media.Capture — Project Bible'
+  href: 'BIBLE.md'
+- name: 'Migrating from MindAttic.Capture'
+  href: 'MIGRATION.md'
+- name: 'MindAttic.Media.Capture — Release charter'
+  href: 'RELEASE.md'
+- name: 'design'
+  items:
+    - name: 'Engine host: `capture host`'
+      href: 'design/engine-host.md'
+    - name: 'Design: show the owner anything an agent captures, immediately (Capture -> Preview set -> MindAttic.Media.Viewer)'
+      href: 'design/preview-sets.md'

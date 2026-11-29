@@ -1,0 +1,6 @@
+- name: 'MindAttic.Log — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Log — Migration tracker'
+  href: 'MIGRATION.md'
+- name: 'MindAttic.Log — Release charter'
+  href: 'RELEASE.md'

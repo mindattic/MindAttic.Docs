@@ -1,0 +1,57 @@
+{
+    "build":  {
+                  "content":  [
+                                  {
+                                      "files":  [
+                                                    "**/*.md",
+                                                    "**/toc.yml"
+                                                ],
+                                      "exclude":  [
+                                                      "_site/**",
+                                                      ".mindattic-toolkit/**",
+                                                      "tools/**"
+                                                  ]
+                                  }
+                              ],
+                  "resource":  [
+                                   {
+                                       "files":  [
+                                                     "**/*.png",
+                                                     "**/*.jpg",
+                                                     "**/*.jpeg",
+                                                     "**/*.gif",
+                                                     "**/*.svg",
+                                                     "**/*.webp",
+                                                     "**/*.ico",
+                                                     "**/*.bmp",
+                                                     "**/*.mp4",
+                                                     "**/*.webm",
+                                                     "**/*.pdf"
+                                                 ],
+                                       "exclude":  [
+                                                       "_site/**",
+                                                       ".mindattic-toolkit/**"
+                                                   ]
+                                   }
+                               ],
+                  "output":  "_site",
+                  "template":  [
+                                   "default",
+                                   "modern",
+                                   ".mindattic-toolkit/shared/docs-site/template",
+                                   "tools/hub-template"
+                               ],
+                  "globalMetadata":  {
+                                         "_appName":  "MindAttic.Docs",
+                                         "_appTitle":  "MindAttic",
+                                         "_appFooter":  "Built by MindAttic.Docs\u0027s own hub pipeline (tools/build-hub.ps1) from every public repo\u0027s README.md and docs/.",
+                                         "_appLogoPath":  "logo.svg",
+                                         "_appFaviconPath":  "favicon.svg",
+                                         "_enableSearch":  true,
+                                         "_disableContribution":  true
+                                     },
+                  "sitemap":  {
+                                  "baseUrl":  "https://mindattic.github.io/MindAttic.Docs/"
+                              }
+              }
+}

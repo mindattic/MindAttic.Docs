@@ -1,0 +1,8 @@
+- name: 'MediaButler — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MediaButler — Release charter'
+  href: 'RELEASE.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Test strategy for the LLM fallback parser'
+      href: 'rfc/0001-llm-fallback-test-strategy.md'

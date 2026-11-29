@@ -1,0 +1,16 @@
+- name: 'MindAttic.Components — Release charter'
+  href: 'RELEASE.md'
+- name: 'unity'
+  items:
+    - name: 'MindAttic Components for Unity'
+      href: 'unity/COMPONENTS.md'
+- name: 'web'
+  items:
+    - name: 'Runtime assets — the shared jsDelivr package'
+      href: 'web/ASSETS.md'
+    - name: 'MindAttic.Components (web) — Project Bible'
+      href: 'web/BIBLE.md'
+    - name: 'Changelog'
+      href: 'web/CHANGELOG.md'
+    - name: 'Delivery pipelines'
+      href: 'web/PIPELINES.md'

@@ -1,0 +1,6 @@
+- name: 'TownWalker — Project Bible'
+  href: 'BIBLE.md'
+- name: 'TownWalker — a traversal lab for the walking town (separate repo)'
+  href: 'PLAN.md'
+- name: 'TownWalker — Release charter'
+  href: 'RELEASE.md'

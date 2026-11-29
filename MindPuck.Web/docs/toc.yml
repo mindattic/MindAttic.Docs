@@ -1,0 +1,6 @@
+- name: 'MindPuck — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindPuck design'
+  href: 'DESIGN.md'
+- name: 'MindPuck.Web — Release charter'
+  href: 'RELEASE.md'

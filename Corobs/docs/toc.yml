@@ -1,0 +1,6 @@
+- name: 'Corobs — Project Bible'
+  href: 'BIBLE.md'
+- name: 'Bug ledger'
+  href: 'BUGS.md'
+- name: 'Corobs — Release charter'
+  href: 'RELEASE.md'

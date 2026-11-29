@@ -1,0 +1,6 @@
+- name: 'ProjectVania — rebuild bible'
+  href: 'BIBLE.md'
+- name: 'ProjectVania — reverse-engineering record'
+  href: 'RECONSTRUCTION.md'
+- name: 'Unity.Rea.ProjectVania — Release charter'
+  href: 'RELEASE.md'

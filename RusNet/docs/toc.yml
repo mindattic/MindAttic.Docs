@@ -1,0 +1,6 @@
+- name: 'RusNet — Project Bible'
+  href: 'BIBLE.md'
+- name: 'RusNet — Release charter'
+  href: 'RELEASE.md'
+- name: 'RusNet report format (schema v1)'
+  href: 'SCHEMA.md'

@@ -1,0 +1,4 @@
+- name: 'MindAttic.Cryptography — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Cryptography — Release charter'
+  href: 'RELEASE.md'

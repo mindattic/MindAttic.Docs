@@ -1,0 +1,8 @@
+- name: 'MindAttic.Deploy — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Deploy — Release charter'
+  href: 'RELEASE.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — A test harness for the deploy pipeline'
+      href: 'rfc/0001-test-harness.md'

@@ -1,0 +1,8 @@
+- name: 'MindAttic.Psst — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.Psst — Release charter'
+  href: 'RELEASE.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Direct-test coverage for the pure helpers'
+      href: 'rfc/0001-direct-test-coverage.md'
