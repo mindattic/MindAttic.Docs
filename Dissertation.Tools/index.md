@@ -116,3 +116,7 @@ template/                    files a new manuscript starts from
 ## License
 
 This repo has no LICENSE file. All rights reserved.
+
+## Scope
+
+The complete product is specified in [docs/SPEC.md](docs/SPEC.md), including what the toolkit will never do. The current and final finish line, Dissertation.Tools 1.0 (MS-54), is in [docs/RELEASE.md](docs/RELEASE.md).

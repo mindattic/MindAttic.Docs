@@ -54,3 +54,4 @@ automatically.
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/DESIGN/git log/working tree/tickets; Legion vote: **Approve**, 5 of 9 voters answering (plurality quorum reached, consensus 1.0 among them; 4 voters failed); dissent: none.
 - Triage: 2 open → done 0, duplicate 0, wont-do 1 (DT-T3 bughunt), kept 1 (DT-T2, reworded to finish the uncommitted code); new 7 (2 epics DT-T4..T5, 3 features DT-T6..T8, tasks DT-T9..T10), all approved; MS-54 active with exists, harness and signoff checks.
+- 2026-11-30 — MAT-T360 consolidation (MAT-T377): 8 open → done 0, superseded 0, wont-do 0, kept 8 (DT-T9 retargeted to docs/overview.md); spec: built 8, active 3, next milestones 0 stories. The full product and its Never list are in `docs/SPEC.md`; MS-54 is also the last milestone.

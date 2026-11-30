@@ -68,3 +68,7 @@ Exports go through the shared **MindAttic.Export** library (`..\MindAttic.Export
 ## License
 
 Not yet chosen. Decide before publishing; CC BY or CC BY-SA are the usual choices for written work.
+
+## Scope
+
+The complete product (the dissertation and its three companion papers, every chapter and step, built or not) is specified in [docs/SPEC.md](docs/SPEC.md). The current finish line, the submitted dissertation (MS-46), is in [docs/RELEASE.md](docs/RELEASE.md); the companion-paper submissions (MS-119) follow it.

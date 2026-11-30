@@ -55,3 +55,4 @@ automatically.
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/AGENTS.md/ledger/git log/tickets; Legion vote: **Approve**, 9 of 9 voters (plurality quorum reached, consensus 1.0); dissent: none.
 - Triage: 4 open → done 1 (SET-T10, 0a39f4e), duplicate 0, wont-do 3 (SET-T8, SET-T9, SET-T64), kept 0; new 15 (3 epics SET-T67..T69, 5 features SET-T70..T74, 7 tasks SET-T75..T81; SET-T79 requires M.EXPT-T32), all approved; MS-46 active with two exists checks and a signoff.
+- 2026-11-30 — MAT-T360 consolidation (MAT-T377): 15 open → done 0, superseded 0, wont-do 0, kept 15; new SET-T107 (owner reviews the 2026-10-08 text decisions, under SET-T70); spec: built 27, active 8, next milestones 6 stories (MS-119 companion papers submitted, epic SET-T96 at 600, after SET-T81). The full product and its Never list are in `docs/SPEC.md`; the companion-paper item in §5 is now MS-119, the rest of §5 is permanent.
