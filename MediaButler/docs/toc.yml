@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'MediaButler — Release charter'
   href: 'RELEASE.md'
+- name: 'MediaButler — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Test strategy for the LLM fallback parser'

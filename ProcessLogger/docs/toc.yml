@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'ProcessLogger — Release charter'
   href: 'RELEASE.md'
+- name: 'ProcessLogger — Product specification'
+  href: 'SPEC.md'

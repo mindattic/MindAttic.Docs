@@ -4,6 +4,8 @@
   href: 'hosting.md'
 - name: 'Unity.Cursory — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Cursory — Product specification'
+  href: 'SPEC.md'
 - name: 'design'
   items:
     - name: 'Cursory puzzle ideas'

@@ -4,6 +4,8 @@
   href: 'how-it-works.md'
 - name: 'Unstuck — Release charter'
   href: 'RELEASE.md'
+- name: 'Unstuck — Product specification'
+  href: 'SPEC.md'
 - name: 'Tray app'
   href: 'tray-app.md'
 - name: 'Troubleshooting'

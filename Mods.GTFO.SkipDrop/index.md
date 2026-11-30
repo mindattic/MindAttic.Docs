@@ -11,6 +11,11 @@ A BepInEx IL2CPP plugin for GTFO that skips the opening elevator animation and s
 Try it: build the package with `build.ps1` (see Quick start). The Thunderstore package name is
 `GtfoSkipDrop`, since Thunderstore names can't contain a period.
 
+## Scope
+
+The complete product, every feature built or still to come, is written down in [SPEC.md](docs/SPEC.md), with each
+story tied to its ticket. The current finish line, and what it takes to reach it, is [RELEASE.md](docs/RELEASE.md).
+This mod's current milestone is its last: once it is reached, the product is finished.
 ## Why
 
 - Get into the level without sitting through the drop or holding the skip button every expedition.

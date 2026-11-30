@@ -4,3 +4,5 @@
   href: 'RELEASE.md'
 - name: 'RusNet report format (schema v1)'
   href: 'SCHEMA.md'
+- name: 'RusNet — Product specification'
+  href: 'SPEC.md'

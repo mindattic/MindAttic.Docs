@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'GTFO.EZ.AbsurdWeapons — Release charter'
   href: 'RELEASE.md'
+- name: 'Mods.GTFO.EZ.AbsurdWeapons — Product specification'
+  href: 'SPEC.md'
 - name: 'design'
   items:
     - name: 'Weapon design references'

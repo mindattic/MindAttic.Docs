@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'MindAttic.Psst — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Psst — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Direct-test coverage for the pure helpers'

@@ -4,3 +4,5 @@
   href: 'LOCAL_ONLY_AUDIT.md'
 - name: 'GTFO.EZ — Release charter'
   href: 'RELEASE.md'
+- name: 'Mods.GTFO.EZ — Product specification'
+  href: 'SPEC.md'

@@ -34,6 +34,8 @@
   href: 'SECURITY_REVIEW.md'
 - name: 'Socratic Exam Platform: plan'
   href: 'SOCRATIC_PLATFORM.md'
+- name: 'Gadfly — Product specification'
+  href: 'SPEC.md'
 - name: 'The demo tour (Gadfly.Tour)'
   href: 'TOUR.md'
 - name: 'Voice exam room and audio signals (GAD-T53, GAD-T58)'

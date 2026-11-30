@@ -4,6 +4,8 @@
   href: 'index.md'
 - name: 'Unity.Multiplayer — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Multiplayer — Product specification'
+  href: 'SPEC.md'
 - name: 'articles'
   items:
     - name: 'Attributes reference'

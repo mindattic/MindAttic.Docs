@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'Unity.Shared — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Shared — Product specification'
+  href: 'SPEC.md'
