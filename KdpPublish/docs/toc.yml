@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'KdpPublish — Release charter'
   href: 'RELEASE.md'
+- name: 'KdpPublish — Product specification'
+  href: 'SPEC.md'

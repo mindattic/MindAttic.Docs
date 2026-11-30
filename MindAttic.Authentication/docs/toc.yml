@@ -16,6 +16,8 @@
   href: 'RELEASE.md'
 - name: 'MindAttic.Authentication — Security Spec (Legion-hardened, red-teamed)'
   href: 'SECURITY_SPEC.md'
+- name: 'MindAttic.Authentication — Product specification'
+  href: 'SPEC.md'
 - name: 'Versioning policy'
   href: 'VERSIONING.md'
 - name: 'rfc'

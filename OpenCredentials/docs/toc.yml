@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'OpenCredentials — Release charter'
   href: 'RELEASE.md'
+- name: 'OpenCredentials — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — A verification harness for the non-retention and disclosure invariants'
