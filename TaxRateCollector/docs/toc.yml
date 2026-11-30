@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'TaxRateCollector — Release charter'
   href: 'RELEASE.md'
+- name: 'TaxRateCollector — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — One shared SST bulk scraper for the 24 SSUTA member states'

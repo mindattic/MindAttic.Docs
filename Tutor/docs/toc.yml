@@ -1,7 +1,9 @@
 - name: 'Tutor — Project Bible'
   href: 'BIBLE.md'
-- name: 'Tutor — Release charter'
+- name: 'Tutor â€” Release charter'
   href: 'RELEASE.md'
+- name: 'Tutor â€” Product specification'
+  href: 'SPEC.md'
 - name: 'ops'
   items:
     - name: 'Break-glass: recovering a locked-out Tutor admin'
