@@ -8,6 +8,10 @@
   href: 'RELEASE.md'
 - name: 'MindAttic.Vault — Product specification'
   href: 'SPEC.md'
+- name: 'research'
+  items:
+    - name: 'LLM provider catalog: key checks, balances, errors, fix URLs (M.VALT-T200)'
+      href: 'research/llm-provider-catalog.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — LLM Health Dashboard'
