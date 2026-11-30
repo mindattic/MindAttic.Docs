@@ -6,3 +6,5 @@
   href: 'gpio-map.md'
 - name: 'Formicarium — Release charter'
   href: 'RELEASE.md'
+- name: 'Formicarium — Product specification'
+  href: 'SPEC.md'

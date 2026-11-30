@@ -31,12 +31,10 @@ USB mic, USB speaker and a Hiwonder WonderEcho wake-word module, wired to the Cl
 | 800 | HC-T11 Talking device | Installer and healthcheck green on a real Pi, answers from boot, docs verified | HC-T12 Install and healthcheck (890), HC-T15 As-built docs (880) |
 
 ## 5. Out of scope (not before this milestone)
-- Smart-home plug control (Kasa / Shelly / Sonoff plugin) — optional axis, after the core device works.
-- Battery (PiSugar 3) build, printed cases, the far-field reSpeaker array, ElevenLabs/OpenAI speech — options
-  layered on a proven default build.
-- Forking or vendoring `whisplay-ai-chatbot` — CLA-LAW-2.
-- An interactive configurator or generated shopping list — the README is static by design.
-- Repo-wide bughunt sweeps — defects found on the real Pi are filed as fix tasks.
+The complete product and its release sequence are in `docs/SPEC.md`. Permanent rejections (forking upstream, an
+interactive configurator, bughunt sweeps) are on its Never list. Deferred to the next milestone, not dropped:
+- Every build option verified on hardware — MS-126: the far-field reSpeaker array, OpenAI and ElevenLabs speech,
+  the PiSugar 3 battery build, printed cases and smart-home plug control.
 
 ## 6. Current verified state
 - Default build defined end to end: USB speaker + OTG hub, WonderEcho wake bridge at 0x34, local Vosk/Piper
@@ -49,3 +47,6 @@ USB mic, USB speaker and a Hiwonder WonderEcho wake-word module, wired to the Cl
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README, BIBLE and tickets (FOR-T41); Legion vote: Approve, plurality quorum reached, 5/5 answering voters approve (4 providers failed or lacked keys), no dissent.
 - Triage: 1 open → done 0, duplicate 0, wont-do 1 (HC-T3 generic bughunt), kept 0, new tasks 8.
+- 2026-11-30 — MAT-T360 consolidation: 14 open → done 0, superseded 0, wont-do 0, kept 14 (six summaries reworded
+  from README to docs/overview.md); spec: built 7, active 8 tasks, next milestone 7 stories (MS-126).
+  See `docs/SPEC.md`.

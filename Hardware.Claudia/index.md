@@ -765,6 +765,13 @@ Reviewed by hand, not automated:
 - The guide depends on upstream internals (the `.env` keys, the wake-listener hook, the plugin folder). Upstream can change them; its `.env.template` and source are the source of truth.
 - Claude Haiku 5.5 thinks before answering by default, and upstream offers no setting to turn that down, which adds some latency to each reply.
 
+## Scope
+
+The complete product, every epic, feature and story built or still to come, is in [SPEC.md](docs/SPEC.md), and the current finish line is in [RELEASE.md](docs/RELEASE.md). The release sequence:
+
+- MS-72, first device talking: the default build (wall power, basic USB mic, local Vosk and Piper) answers out loud from boot.
+- MS-126, every build option verified on real hardware: the array mic, OpenAI and ElevenLabs speech, battery, printed case and smart plugs. This is the finished product.
+
 ## Documentation
 
 - [docs/BIBLE.md](docs/BIBLE.md): what Claudia is and is not, architecture, laws, verified state, glossary

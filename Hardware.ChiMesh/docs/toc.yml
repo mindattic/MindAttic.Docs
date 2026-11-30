@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'ChiMesh — Release charter'
   href: 'RELEASE.md'
+- name: 'ChiMesh — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Secured channel-0 PSK across the mesh'
