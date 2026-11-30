@@ -8,6 +8,8 @@
   href: 'RELEASE.md'
 - name: 'Screenshots for the README and the NexusMods page'
   href: 'SCREENSHOTS.md'
+- name: 'Mods.MechWarrior5.SaveEditor — Product specification'
+  href: 'SPEC.md'
 - name: 'MW5 Save Editor: user guide'
   href: 'USER_GUIDE.md'
 - name: 'research'
