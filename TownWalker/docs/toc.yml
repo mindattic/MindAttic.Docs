@@ -4,3 +4,5 @@
   href: 'PLAN.md'
 - name: 'TownWalker — Release charter'
   href: 'RELEASE.md'
+- name: 'TownWalker — Product specification'
+  href: 'SPEC.md'
