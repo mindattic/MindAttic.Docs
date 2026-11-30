@@ -6,6 +6,8 @@
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** a hardware product (`docs/ECOSYSTEM.md` §2.2); its keys come from Vault (HC-T45 requires M.VALT-T217).
+
 Claudia is a buildable, vendor-neutral guide, with scripts, config and two drop-in plugins, for an always-on private
 voice assistant: a Raspberry Pi Zero 2 WH with a USB conversation mic, a USB speaker and a Hiwonder WonderEcho I²C
 wake-word module, wired to the Claude API through the upstream `whisplay-ai-chatbot` runtime. The finished product is
@@ -59,16 +61,16 @@ story is approved and prioritised in build order; the planner splits a story int
   Evidence: `plugins/elevenlabs-tts/index.js`, `plugins/smart-plugs/index.js` (unverified on hardware: E5, E6).
 
 ### E2. Hardware in hand — HC-T4 — MS-72
-#### F2.1 Parts ordered — HC-T5 — MS-72
+#### F2.1 Default build parts on hand — HC-T5 — MS-72
 - **HC-T6 Refresh prices and stock**; **HC-T7 Order default-build parts** (owner hands-on).
 #### F2.2 WonderEcho taught — HC-T8 — MS-72
 - **HC-T9 Teach and probe WonderEcho** (owner hands-on); **HC-T10 Record WonderEcho findings**.
 
 ### E3. Talking device — HC-T11 — MS-72
-#### F3.1 Install and healthcheck — HC-T12 — MS-72
+#### F3.1 Installs and passes healthcheck — HC-T12 — MS-72
 - **HC-T13 Run installer on real Pi**; **HC-T14 Converse from boot**
   Acceptance: after a reboot, "Claudia" plus a question gets a spoken Claude answer.
-#### F3.2 As-built docs — HC-T15 — MS-72
+#### F3.2 As-built record — HC-T15 — MS-72
 - **HC-T16 Mark hardware row verified**; **HC-T17 Add claudia_vault.py to BIBLE**.
 
 ### E4. Speech and microphone options — HC-T30 — MS-126
@@ -103,7 +105,7 @@ story is approved and prioritised in build order; the planner splits a story int
 ## 6. Interfaces and dependencies
 - Upstream `PiSugar/whisplay-ai-chatbot` (cloned on the Pi, hooks `WAKE_WORD_PYTHON_PATH` and `plugins/`).
 - Anthropic Claude API; optional OpenAI and ElevenLabs; Vosk and Piper locally.
-- MindAttic.Vault for settings and keys; MindAttic docs wiki and brochure publish `docs/`.
+- **Platform by concern** (`docs/ECOSYSTEM.md` §2.1): credentials, MindAttic.Vault (device keys provisioned from Vault, HC-T45 under F3.1, requires M.VALT-T217); LLM calls are made on the device to the provider APIs, because MindAttic.Legion is a .NET library the Pi cannot host; this stays until Legion offers an endpoint non-.NET clients can call (missing owner story, reported under MAT-T475); the plan, MindAttic.Tickets. MindAttic docs wiki and brochure publish `docs/`.
 
 ## 7. Release sequence
 1. **MS-72 Claudia 1.0, first device talking** (active, `docs/RELEASE.md`): E2, E3.
@@ -114,3 +116,4 @@ story is approved and prioritised in build order; the planner splits a story int
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, overview, code and ticket history; release sequence MS-72, MS-126 | MAT-T375 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed, 0 buckets dissolved, 16 requires added (milestone chain MS-72 -> MS-126; HC-T45 requires M.VALT-T217), 1 platform re-point (HC-T45 moved under F3.1); device-side LLM calls recorded as a gap pending a Legion endpoint for non-.NET clients | MAT-T475 |

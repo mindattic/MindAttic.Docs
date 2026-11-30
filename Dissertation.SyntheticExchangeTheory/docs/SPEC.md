@@ -6,6 +6,8 @@
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** a writing product (`docs/ECOSYSTEM.md` §2.2), built on the scholarly-writing platform (Dissertation.Tools).
+
 *Synthetic Exchange Theory: Consent-Based Compute Economics and Blind-Convention Governance* is a dissertation
 manuscript, with three companion papers, arguing that outcomes between people and synthetic intelligence are set by
 the terms of exchange (consent, reciprocal value, real exit), implemented through a compute basic income and a blind
@@ -73,7 +75,7 @@ Status is **built** (closed ticket, with evidence), **MS-46** (active: the submi
 - **S4.1.1 Shared toolkit design** — SET-T53 — built. **S4.1.2 Toolkit lifted to its own repo** — SET-T54 — built.
 - **S4.1.3 Brochure page** — SET-T83 — built. **S4.1.4 README pointer and docs/overview.md** — SET-T84 — built.
 
-### E5. Submission decisions — SET-T67 — MS-46 (priority 900)
+### E5. Submission decided — SET-T67 — MS-46 (priority 900)
 #### F5.1 Venue and requirements — SET-T70 — MS-46 (990)
 - **S5.1.1 Choose program and rules** — SET-T75 (owner decision). Program or venue, committee and formatting and
   submission requirements recorded in AGENTS.md and RELEASE.md.
@@ -85,8 +87,8 @@ Status is **built** (closed ticket, with evidence), **MS-46** (active: the submi
 - **S5.2.2 Earlier ethics paper** — SET-T77 (owner decision). Cited, acknowledged or left out, applied in the front
   matter.
 
-### E6. Final verification — SET-T68 — MS-46 (polish, priority 800)
-#### F6.1 Open verification items — SET-T72 — MS-46 (890)
+### E6. Every claim verified — SET-T68 — MS-46 (polish, priority 800)
+#### F6.1 Every source verified — SET-T72 — MS-46 (890)
 - **S6.1.1 Close Appendix D items** — SET-T78. Page ranges, research-note entries and the arXiv DOIs on proceedings
   verified or stated as limitations, recorded in a new Appendix D section.
 #### F6.2 Figures in exports — SET-T73 — MS-46 (880)
@@ -94,13 +96,13 @@ Status is **built** (closed ticket, with evidence), **MS-46** (active: the submi
   `scripts\export.ps1 -Publish` runs, then every figure and caption appears in the PDF and Word copies (today
   `exports/*.docx` hold no images).
 
-### E7. Submission — SET-T69 — MS-46 (release, priority 700)
+### E7. Manuscript submitted — SET-T69 — MS-46 (release, priority 700)
 #### F7.1 Formatted submission — SET-T74 — MS-46 (790)
 - **S7.1.1 Format and export** — SET-T80. The chosen rules applied; PDF and Word checked.
 - **S7.1.2 Submit manuscript** — SET-T81 (owner sign-off). Submitted; where and when recorded in the README and
   Appendix D.
 
-### E8. Companion paper submissions — SET-T96 — MS-119 (priority 600)
+### E8. Companion papers placed — SET-T96 — MS-119 (priority 600)
 #### F8.1 Agreement with the dissertation — SET-T97 — MS-119 (690)
 - **S8.1.1 Re-align companion papers** — SET-T98 (requires SET-T81). As the author, I want each paper re-checked
   against the submitted dissertation (claims, terms, numbering, citations) and re-exported, so that no paper
@@ -126,7 +128,7 @@ Status is **built** (closed ticket, with evidence), **MS-46** (active: the submi
 - No credential anywhere; license chosen by the owner before submission.
 
 ## 6. Interfaces and dependencies
-- **Dissertation.Tools**: export, publish, word count, ledger conventions.
+- **Platform by concern** (`docs/ECOSYSTEM.md` §2.1): scholarly writing, Dissertation.Tools (Format and export SET-T80 requires its publish pipeline DT-T2); documents, MindAttic.Export; the plan, MindAttic.Tickets., word count, ledger conventions.
 - **MindAttic.Export**: renders PDF, Word, EPUB and Markdown, including SVG figures (M.EXPT-T32).
 - **Dissertation.ElenchusAtScale**: sibling manuscript on the same toolkit.
 
@@ -140,3 +142,4 @@ Status is **built** (closed ticket, with evidence), **MS-46** (active: the submi
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README/overview, AGENTS.md, RELEASE, chapters, exports and the ticket history; built history filed (SET-T85..T95, closed tickets reused as stories); companion-paper submissions added as MS-119 (the charter had deferred them, not excluded them); owner review of the 2026-10-08 decisions filed as SET-T107 | MAT-T377 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 5 renamed, 0 buckets dissolved, 1 requires added (SET-T80 requires DT-T2), 1 platform re-point (exports through Dissertation.Tools); single-feature epic SET-T69 kept (one outcome, one capability) | MAT-T475 |

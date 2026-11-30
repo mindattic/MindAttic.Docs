@@ -28,8 +28,8 @@ Each line is also a `tickets milestone check` (build | exists | harness | signof
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 900 | SET-T67 Submission decisions | Program or venue, formatting rules, license and the ethics-paper question settled | SET-T70 Venue and requirements (990), SET-T71 License and acknowledgements (980) |
-| 800 | SET-T68 Final verification | Open Appendix D items closed or stated; figures reach the exports | SET-T72 Open verification items (890), SET-T73 Figures in exports (880) |
+| 900 | SET-T67 Submission decided | Program or venue, formatting rules, license and the ethics-paper question settled | SET-T70 Venue and requirements (990), SET-T71 License and acknowledgements (980) |
+| 800 | SET-T68 Every claim verified | Open Appendix D items closed or stated; figures reach the exports | SET-T72 Open verification items (890), SET-T73 Figures in exports (880) |
 | 700 | SET-T69 Submission | Manuscript formatted, exported, published and submitted | SET-T74 Formatted submission (790) |
 
 ## 5. Out of scope (not before this milestone)
