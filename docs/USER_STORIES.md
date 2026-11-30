@@ -43,3 +43,4 @@ _Nothing recorded yet._
 | MAD-T20 | 2026-11-30 | chore | open | Owner hands-on: open the wiki front page, follow the ecosystem and waterfall links, search for a repo and accept the hub | — |
 | MAD-T21 | 2026-11-30 | feature | open | MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists | — |
 | MAD-T22 | 2026-11-30 | feature | open | MS-165 check #2 (exists) fails: The hub front page links ECOSYSTEM and the waterfall | — |
+| MAD-T23 | 2026-11-30 | fix | open | tools/build-hub.ps1 (Rebuild hub aggregation, MAT-T352, commit f1b64a3) deletes MindAttic.Docs' own docs/SPEC.md, RELEASE.md, overview.md and USER_STORIES.md that MAT-T476 wrote in 908c40a; the rebuild must leave the hub's own docs/ alone (or the hub's docs must live where the rebuild never writes), then restore them from 908c40a and land the two local MAT-T478 commits | — |
