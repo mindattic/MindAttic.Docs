@@ -243,7 +243,8 @@ if (Test-Path -LiteralPath $PortfolioPath) {
 # ---------------------------------------------------------------------------
 # 5. Stage every included repo into $HubRoot\<repo>\, via build-docs-site.ps1 as a library.
 # ---------------------------------------------------------------------------
-$Reserved = @('.git', '.github', 'tools', '.mindattic-toolkit', '_site')
+# docs and .agent are the hub's own documentation and agent state, not generated repo sections (MAD-T23).
+$Reserved = @('.git', '.github', 'tools', '.mindattic-toolkit', '_site', 'docs', '.agent')
 $PointerMarker = '<!-- mindattic:readme-pointer'
 $PointerFrontPage = 'docs/overview.md'
 $before = @(Get-ChildItem -LiteralPath $HubRoot -Directory | Where-Object { $Reserved -notcontains $_.Name } | ForEach-Object { $_.Name })
