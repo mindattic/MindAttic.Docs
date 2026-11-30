@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'MindPuck.Unreal — Release charter'
   href: 'RELEASE.md'
+- name: 'MindPuck.Unreal — Product specification'
+  href: 'SPEC.md'

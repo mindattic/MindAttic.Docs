@@ -4,3 +4,5 @@
   href: 'DESIGN.md'
 - name: 'MindPuck.Web — Release charter'
   href: 'RELEASE.md'
+- name: 'MindPuck.Web — Product specification'
+  href: 'SPEC.md'

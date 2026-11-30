@@ -10,3 +10,5 @@
   href: 'PROTOCOL.md'
 - name: 'MindAttic.Webcam — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Webcam — Product specification'
+  href: 'SPEC.md'
