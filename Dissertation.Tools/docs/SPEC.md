@@ -67,6 +67,13 @@ Status is **built** (closed ticket, with evidence) or **MS-54** (the active mile
 - **S3.2.1 CHANGELOG and v1.0.0** — DT-T10. `CHANGELOG.md` (Provenance lift, rename, env var rename, Download line)
   and a pushed `v1.0.0` tag on main.
 
+### Filed after this spec was written (MAT-T478)
+Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
+- Under **DT-T5** Polish and release 1.0
+  - DT-T23 (feature) One Dissertations repo
+- Under **DT-T23** One Dissertations repo
+  - DT-T24 (task) Subtree-merge the dissertations
+
 ## 5. Non-functional requirements
 - Windows PowerShell 5.1, no other tooling.
 - `DISSERTATION_TOOLS_HOME` locates the toolkit (else the sibling folder); `DISSERTATION_TOOLS_DRYRUN` prints what
@@ -88,3 +95,4 @@ Status is **built** (closed ticket, with evidence) or **MS-54** (the active mile
 |---|---|---|
 | 2026-11-30 | Specification written from DESIGN, overview, RELEASE, scripts and the ticket history; built history filed as DT-T14..T22, DT-T12/T13 reused as stories; DT-T9 retargeted from README to docs/overview.md | MAT-T377 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (Docs and 1.0 is now Polish and release 1.0; Docs match the repos is its documentation feature), 0 buckets, 2 requires added; place in the ecosystem and platform owners named | MAT-T467 |
+| 2026-11-30 | MAT-T478 spec drift repaired: 2 open tickets filed after the spec listed in section 4 | MAT-T478 |
