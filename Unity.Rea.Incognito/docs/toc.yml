@@ -4,3 +4,5 @@
   href: 'RECONSTRUCTION.md'
 - name: 'Unity.Rea.Incognito — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Rea.Incognito — Product specification'
+  href: 'SPEC.md'

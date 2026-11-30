@@ -4,3 +4,5 @@
   href: 'RECONSTRUCTION.md'
 - name: 'Unity.Rea.Overworld — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Rea.Overworld — Product specification'
+  href: 'SPEC.md'

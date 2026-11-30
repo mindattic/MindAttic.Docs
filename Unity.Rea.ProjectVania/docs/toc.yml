@@ -4,3 +4,5 @@
   href: 'RECONSTRUCTION.md'
 - name: 'Unity.Rea.ProjectVania — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Rea.ProjectVania — Product specification'
+  href: 'SPEC.md'

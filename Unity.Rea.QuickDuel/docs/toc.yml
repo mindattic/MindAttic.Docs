@@ -6,3 +6,5 @@
   href: 'RECONSTRUCTION.md'
 - name: 'Unity.Rea.QuickDuel — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Rea.QuickDuel — Product specification'
+  href: 'SPEC.md'
