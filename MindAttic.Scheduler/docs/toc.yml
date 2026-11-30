@@ -4,3 +4,5 @@
   href: 'RELEASE.md'
 - name: 'Scheduled-task audit (M.WD-T3)'
   href: 'SCHEDULED_TASK_AUDIT.md'
+- name: 'MindAttic.Scheduler — Product specification'
+  href: 'SPEC.md'

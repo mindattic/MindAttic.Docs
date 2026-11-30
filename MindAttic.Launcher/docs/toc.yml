@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'MindAttic.Launcher — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Launcher — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Make the interactive menu flows testable'

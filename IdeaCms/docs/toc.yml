@@ -8,3 +8,5 @@
   href: 'DEV_LOGIN.md'
 - name: 'IdeaCms — Release charter'
   href: 'RELEASE.md'
+- name: 'IdeaCms — Product specification'
+  href: 'SPEC.md'
