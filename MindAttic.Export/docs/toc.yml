@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'MindAttic.Export — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Export — Product specification'
+  href: 'SPEC.md'

@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'MindAttic.Browser — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Browser — Product specification'
+  href: 'SPEC.md'

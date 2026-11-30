@@ -4,3 +4,5 @@
   href: 'BUGS.md'
 - name: 'Corobs — Release charter'
   href: 'RELEASE.md'
+- name: 'Corobs — Product specification'
+  href: 'SPEC.md'

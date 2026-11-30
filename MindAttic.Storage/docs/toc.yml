@@ -4,3 +4,5 @@
   href: 'MIGRATION.md'
 - name: 'MindAttic.Storage — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Storage — Product specification'
+  href: 'SPEC.md'

@@ -4,3 +4,5 @@
   href: 'MIGRATION.md'
 - name: 'MindAttic.Log — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Log — Product specification'
+  href: 'SPEC.md'

@@ -1,2 +1,4 @@
 - name: 'MindAttic.Web — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Web — Product specification'
+  href: 'SPEC.md'

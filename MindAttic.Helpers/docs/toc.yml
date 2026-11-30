@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'MindAttic.Helpers — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Helpers — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Lock zero-dependency + full XML-doc coverage in CI'
