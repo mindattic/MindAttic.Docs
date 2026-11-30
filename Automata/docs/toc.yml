@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'Automata — Release charter'
   href: 'RELEASE.md'
+- name: 'Automata — Product specification'
+  href: 'SPEC.md'

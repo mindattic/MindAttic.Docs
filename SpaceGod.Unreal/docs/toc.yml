@@ -48,6 +48,8 @@
   href: 'ROLES.md'
 - name: 'Gameplay-scale proportion sheet (US-T179)'
   href: 'ScaleProportions.md'
+- name: 'SpaceGod.Unreal — Product specification'
+  href: 'SPEC.md'
 - name: 'Third-party art'
   href: 'ThirdPartyArt.md'
 - name: 'True scale: audit and plan (US-T713)'

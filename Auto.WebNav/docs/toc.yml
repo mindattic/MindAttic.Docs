@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'AutoWebNav — Release charter'
   href: 'RELEASE.md'
+- name: 'AutoWebNav — Product specification'
+  href: 'SPEC.md'
