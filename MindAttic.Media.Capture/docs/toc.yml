@@ -4,6 +4,8 @@
   href: 'MIGRATION.md'
 - name: 'MindAttic.Media.Capture — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Media.Capture — Product specification'
+  href: 'SPEC.md'
 - name: 'design'
   items:
     - name: 'Engine host: `capture host`'
