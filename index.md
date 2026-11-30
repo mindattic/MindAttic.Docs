@@ -25,18 +25,13 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category">
 
-## Games <span class="ma-hub-count">13</span>
+## Games <span class="ma-hub-count">12</span>
 
 <div class="ma-hub-grid">
 <a class="ma-hub-card" href="SpaceGod.Unreal/index.md">
 <span class="ma-hub-card-name">SpaceGod.Unreal</span>
 <span class="ma-hub-card-milestone">MS-14 SpaceGod.Unreal 1.0: playable Fly-this combat loop</span>
 <span class="ma-hub-card-meta">4 epics &middot; 14 open tasks &middot; 0/3 checks</span>
-</a>
-<a class="ma-hub-card" href="GridGame.Unity/index.md">
-<span class="ma-hub-card-name">GridGame.Unity</span>
-<span class="ma-hub-card-milestone">MS-27 GridGame.Unity 1.0 on Google Play</span>
-<span class="ma-hub-card-meta">5 epics &middot; 123 open tasks &middot; 1/4 checks</span>
 </a>
 <a class="ma-hub-card" href="Unreal.Playground/index.md">
 <span class="ma-hub-card-name">Unreal.Playground</span>
@@ -443,12 +438,13 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">5</span>
+## Other repos <span class="ma-hub-count">6</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
 <div class="ma-hub-grid">
 <a class="ma-hub-card" href="AssetForge/index.md"><span class="ma-hub-card-name">AssetForge</span></a>
+<a class="ma-hub-card" href="Convergence.Unity/index.md"><span class="ma-hub-card-name">Convergence.Unity</span></a>
 <a class="ma-hub-card" href="MindAttic.Cryptography/index.md"><span class="ma-hub-card-name">MindAttic.Cryptography</span></a>
 <a class="ma-hub-card" href="MindPuck.Unity/index.md"><span class="ma-hub-card-name">MindPuck.Unity</span></a>
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>

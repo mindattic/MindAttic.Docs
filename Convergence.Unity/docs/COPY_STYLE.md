@@ -3,7 +3,7 @@
 How Convergence's interface words are written: who speaks, how they are cased, which verb a button uses, which one
 name each concept has, how numbers print, how long a label may be on the narrowest screen, and what empty and error
 states say. The page version, with a label-fit checker, is
-[docs/design/copy-style/index.html](https://github.com/mindattic/GridGame.Unity/blob/main/docs/design/copy-style/index.html) (opens from disk).
+[docs/design/copy-style/index.html](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/copy-style/index.html) (opens from disk).
 
 Scope: UI text, the words that live in code (titles, tabs, buttons, rows, toasts, confirms, empty states, lesson
 captions). Story text (dialogue, crawls, descriptions, barks, glossary definitions) lives in Prose and follows its
@@ -13,9 +13,9 @@ number rules below still apply to it.
 Sibling guides under GG-T1999 (Design system written down):
 
 - **GG-T2044, design system:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and
-  [design/design-system/](https://github.com/mindattic/GridGame.Unity/blob/main/docs/design/design-system/index.html). Tokens, components and their states. This guide takes
+  [design/design-system/](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/design-system/index.html). Tokens, components and their states. This guide takes
   its type size and widths from the same tokens.
-- **GG-T2046, icons:** [ICONS.md](ICONS.md) and [design/icon-set/](https://github.com/mindattic/GridGame.Unity/blob/main/docs/design/icon-set/index.html). Every label in this
+- **GG-T2046, icons:** [ICONS.md](ICONS.md) and [design/icon-set/](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/icon-set/index.html). Every label in this
   guide that sits beside an icon (nav tabs, footer buttons, battle actions) is paired with an icon there.
 
 Both are being written alongside this one; the links resolve once they land.

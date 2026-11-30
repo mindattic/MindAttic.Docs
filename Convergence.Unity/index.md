@@ -237,8 +237,8 @@ is a session-only override independent of it, reaching only `AudioListener.volum
 ## Documentation
 
 - [docs/BIBLE.md](docs/BIBLE.md) — the design bible and verified state
-- [docs/AMENDMENTS.md](https://github.com/mindattic/GridGame.Unity/blob/main/docs/AMENDMENTS.md) — recorded deviations from the bible
-- [docs/USER_STORIES.md](https://github.com/mindattic/GridGame.Unity/blob/main/docs/USER_STORIES.md) — the story backlog and status, generated from the workflow database
+- [docs/AMENDMENTS.md](https://github.com/mindattic/Convergence.Unity/blob/main/docs/AMENDMENTS.md) — recorded deviations from the bible
+- [docs/USER_STORIES.md](https://github.com/mindattic/Convergence.Unity/blob/main/docs/USER_STORIES.md) — the story backlog and status, generated from the workflow database
 - [docs/PLAYTEST.md](docs/PLAYTEST.md) — a fifteen-minute play-test checklist
 - [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) — release-candidate gates, owner-only steps and night-only runs
 - [docs/PIXEL_ICONS.md](docs/PIXEL_ICONS.md) — the pixel-art icon pipeline

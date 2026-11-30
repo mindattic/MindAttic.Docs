@@ -26,7 +26,7 @@ This charter promotes and links the existing release docs rather than repeating 
   balance record (the postgame XP wall, decided 5b).
 - [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md): the release-candidate gates, the owner-only steps and the run order.
 - [release/StoreReadiness.md](release/StoreReadiness.md): the store readiness list (GG-T1509).
-- [RELEASE_BUILD.md](RELEASE_BUILD.md), [STORE_LISTING.md](STORE_LISTING.md), [legal/](https://github.com/mindattic/GridGame.Unity/tree/main/docs/legal).
+- [RELEASE_BUILD.md](RELEASE_BUILD.md), [STORE_LISTING.md](STORE_LISTING.md), [legal/](https://github.com/mindattic/Convergence.Unity/tree/main/docs/legal).
 
 ## 3. Done when (acceptance checks)
 Each line is also a `tickets milestone check`.
