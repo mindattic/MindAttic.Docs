@@ -1,5 +1,7 @@
 - name: 'MindAttic.Components — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Components — Product specification'
+  href: 'SPEC.md'
 - name: 'unity'
   items:
     - name: 'MindAttic Components for Unity'

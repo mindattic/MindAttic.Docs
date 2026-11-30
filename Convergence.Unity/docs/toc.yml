@@ -40,6 +40,8 @@
   href: 'SFX.md'
 - name: 'Somnolith visual spec (shared: Convergence.Unity and SpaceGod)'
   href: 'SOMNOLITH_VISUAL_SPEC.md'
+- name: 'Convergence (GridGame.Unity) — Product specification'
+  href: 'SPEC.md'
 - name: 'Store listing copy (GG-T489, launch update GG-T1523, 2026-11-27)'
   href: 'STORE_LISTING.md'
 - name: 'Convergence: story outline (GG-T2203, was GG-T1319 and GG-T386)'
