@@ -26,12 +26,12 @@ their own assemblies.
 |---|---|---|---|
 | 900 | RTS-T16 Shared 1.0.0 baseline | Verified consumers, current docs, a tag | RTS-T17 Consumer build check (990), RTS-T18 README current (980) |
 
-One epic: the library is functionally done.
+One epic: the library is functionally done. The complete product is in [SPEC.md](SPEC.md); this milestone
+finishes it.
 
 ## 5. Out of scope (not before this milestone)
-- New helpers no second mod needs yet (README rule).
-- Turning Shared into a DLL or NuGet package — mods share one game process, so it stays source.
-- Open-ended "exhaustive bughunt" passes.
+Permanent rejections (a DLL or NuGet package, single-mod helpers, bughunt passes) are on SPEC.md's **Never in the
+product** list. Nothing is deferred: MS-81 is the finished product.
 
 ## 6. Current verified state
 - Game paths, references, release packaging and the three Owlcat-mod build checks are in place
@@ -41,3 +41,6 @@ One epic: the library is functionally done.
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/AGENTS/tickets; Legion vote: Approve, 6/9, Plurality quorum; dissent (3 xai-backed voters) misread the NEW gap tasks as wont-do items, no change needed.
 - Triage: 1 open → wont-do 1 (RTS-T15 bughunt); 2 new tasks (RTS-T19 verify consumers and tag v1.0.0, RTS-T20 README repo names).
+- 2026-11-30 — MAT-T360 consolidation: 5 open → done 0, superseded 0, wont-do 0, kept 5 (RTS-T20 now targets
+  docs/overview.md and AGENTS.md, the README being a generated pointer); spec: built 6, active 2, next milestones 0
+  stories (MS-81 is the finished product).

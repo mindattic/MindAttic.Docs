@@ -6,5 +6,7 @@
   href: 'NEXUS_PAGE.md'
 - name: 'Mods.RogueTrader.Overwatch — Release charter'
   href: 'RELEASE.md'
+- name: 'Mods.RogueTrader.Overwatch — Product specification'
+  href: 'SPEC.md'
 - name: 'Testing in game'
   href: 'TESTING.md'

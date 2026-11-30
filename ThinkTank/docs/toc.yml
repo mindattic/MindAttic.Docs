@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'ThinkTank — Release charter'
   href: 'RELEASE.md'
+- name: 'ThinkTank — Product specification'
+  href: 'SPEC.md'
 - name: 'plans'
   items:
     - name: 'Plan: make ThinkTank a signed-in, cloud-hosted, impressive web app'
