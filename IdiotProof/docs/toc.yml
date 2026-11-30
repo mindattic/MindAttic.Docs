@@ -12,6 +12,8 @@
   href: 'RELEASE.md'
 - name: 'Research playbook: how IdiotProof researches a feature before it trades'
   href: 'RESEARCH_PLAYBOOK.md'
+- name: 'IdiotProof — Product specification'
+  href: 'SPEC.md'
 - name: 'agent'
   items:
     - name: 'IdiotProof agent protocol'
