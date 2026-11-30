@@ -1,0 +1,45 @@
+---
+codex: 1
+project: MindAttic.Docs
+code: MAD
+layer: stories
+status: living
+updated: 2026-11-30
+---
+<!-- GENERATED from MindAttic.Tickets/data/Tickets.db by `tickets db render`. Do not edit: this file is rewritten from the database; change stories and tickets with the tickets CLI. -->
+
+# MindAttic.Docs — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+
+## Tickets
+> Permanent log of every change and fix — this repo's ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don't count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|
+| MAD-T1 | 2026-11-30 | docs | closed | Start the permanent ticket log in the ticket database | — |
+| MAD-T2 | 2026-11-30 | feature | closed | Every public MindAttic repo's README and docs gathered into one hub | built: 4440b00 (MAT-T351) |
+| MAD-T3 | 2026-11-30 | feature | closed | Front page and docs of every public wip repo copied with links and images intact | built: 4440b00, cbf9081 |
+| MAD-T4 | 2026-11-30 | feature | closed | As a reader, I want each repo's front page (docs/overview.md for pointer repos), so that the wiki opens on the real overview | built: cbf9081 (MAT-T355) |
+| MAD-T5 | 2026-11-30 | feature | closed | As a reader, I want every docs page with working links and images, so that nothing is broken in the hub | built: tools/build-hub.ps1, 4440b00 |
+| MAD-T6 | 2026-11-30 | feature | closed | Secret scan before any write; private repos never published | built: tools/build-hub.ps1 |
+| MAD-T7 | 2026-11-30 | feature | closed | As the owner, I want every file scanned for credentials before it is written to the hub, so that no secret is published | built: tools/build-hub.ps1 |
+| MAD-T8 | 2026-11-30 | feature | closed | As the owner, I want private repos left out of the hub, so that private work stays private | built: build stats show 14 private repos excluded |
+| MAD-T9 | 2026-11-30 | feature | closed | The hub reflects a docs change within minutes, with a daily full rebuild | built: b4b9518 (MAT-T352) |
+| MAD-T10 | 2026-11-30 | feature | closed | Only changed repos restaged; push, daily and on-demand triggers | built: b4b9518 |
+| MAD-T11 | 2026-11-30 | feature | closed | As a writer, I want my docs change in the hub within minutes, so that the wiki is current | built: tools/docs-signatures.ps1, .github/workflows/docs.yml, b4b9518 |
+| MAD-T12 | 2026-11-30 | feature | open | The hub documents itself, carries the source vision and covers every active public repo | — |
+| MAD-T13 | 2026-11-30 | feature | open | The hub's own build, settings and operations are documented and on the wiki | — |
+| MAD-T14 | 2026-11-30 | docs | open | Write docs/overview.md, docs/architecture.md and docs/operations.md for build-hub.ps1, docs-signatures.ps1 and the workflow; make the hub include itself so https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs exists (404 on 2026-11-30) | — |
+| MAD-T15 | 2026-11-30 | feature | open | The ecosystem vision and the waterfall are readable from the hub's front page | — |
+| MAD-T16 | 2026-11-30 | feature | open | build-hub.ps1 copies the workspace docs/ECOSYSTEM.md and docs/waterfall/WATERFALL.md into the hub and links them from the hub front page, alongside the portfolio snapshot | — |
+| MAD-T17 | 2026-11-30 | feature | open | The build reports coverage so a missing public repo is seen | — |
+| MAD-T18 | 2026-11-30 | feature | open | build-hub.ps1 lists public wip repos without a front page or docs in the build stats, and newly tagged repos (AssetForge, Dissertation.NestedHierarchyAbstraction) appear in the hub | — |
+| MAD-T19 | 2026-11-30 | feature | open | Owner accepts the hub | — |
+| MAD-T20 | 2026-11-30 | chore | open | Owner hands-on: open the wiki front page, follow the ecosystem and waterfall links, search for a repo and accept the hub | — |
+| MAD-T21 | 2026-11-30 | feature | open | MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists | — |
+| MAD-T22 | 2026-11-30 | feature | open | MS-165 check #2 (exists) fails: The hub front page links ECOSYSTEM and the waterfall | — |
