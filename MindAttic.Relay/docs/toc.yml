@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'MindAttic.Relay — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Relay — Product specification'
+  href: 'SPEC.md'
 - name: 'design'
   items:
     - name: 'MindAttic.Relay: design'
