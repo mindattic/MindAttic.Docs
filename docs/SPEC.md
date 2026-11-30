@@ -68,6 +68,8 @@ Open tickets filed after the last spec pass, listed under their parent until the
 - Under **(none)** 
   - MAD-T21 () MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists
   - MAD-T22 () MS-165 check #2 (exists) fails: The hub front page links ECOSYSTEM and the water
+- Under **MAD-T12** The hub explains the whole ecosystem
+  - MAD-T23 (task) Hub rebuild keeps the hub's own docs
 
 ## 5. Non-functional requirements
 Runs in GitHub Actions and locally with PowerShell and `gh`; every file secret-scanned; idempotent builds.
