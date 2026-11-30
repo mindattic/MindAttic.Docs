@@ -6,6 +6,8 @@
   href: 'hook-contract-matrix.md'
 - name: 'MindAttic.Agency — Release charter'
   href: 'RELEASE.md'
+- name: 'MindAttic.Agency — Product specification'
+  href: 'SPEC.md'
 - name: 'Unity vs Unreal: building the same Manalith twice'
   href: 'unity-vs-unreal-manalith.md'
 - name: 'ops'
