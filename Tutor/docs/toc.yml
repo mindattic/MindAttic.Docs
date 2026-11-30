@@ -2,7 +2,7 @@
   href: 'BIBLE.md'
 - name: 'Tutor â€” Release charter'
   href: 'RELEASE.md'
-- name: 'Tutor â€” Product specification'
+- name: 'Tutor — Product specification'
   href: 'SPEC.md'
 - name: 'ops'
   items:

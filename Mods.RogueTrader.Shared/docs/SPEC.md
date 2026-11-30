@@ -6,6 +6,8 @@
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` (the workspace's source), this repo is the engine kit that owns the Rogue Trader mods' common build code (the `Mods.*.Shared` row of the platform table).
+
 Shared is the MSBuild setup and source helpers every MindAttic Rogue Trader mod compiles into itself: game paths and
 references, release packaging, the Owlcat-mod build checks, and small runtime and tool helpers. Its users are the
 mods themselves (Overwatch and Brevity). The finished product is v1.0.0, tagged on GitHub, with both consumers
@@ -52,7 +54,7 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
 - **T2.1.1 Verify consumers and tag v1.0.0** — RTS-T19 — MS-81
   Acceptance: Given Shared's main, when Overwatch `src/RogueTrader.Overwatch` and Brevity `src/BrevityMod` and
   `tools/DialogueExport` build with `-c Release`, then all are clean and `v1.0.0` is tagged and pushed.
-#### F2.2 Docs current — RTS-T18 — MS-81
+#### F2.2 Docs name the current repos — RTS-T18 — MS-81
 - **T2.2.1 Renamed repo names** — RTS-T20 — MS-81
   Acceptance: Then `docs/overview.md` and `AGENTS.md` name the renamed `Mods.RogueTrader.*` repos and folders.
 
@@ -61,6 +63,7 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
 - Everything compiles into the consumer as `internal` types in the `RogueTrader.Shared` namespace (RTS-LAW-1).
 
 ## 6. Interfaces and dependencies
+- **Platform (per `docs/ECOSYSTEM.md`):** it is the platform owner for Rogue Trader common code; its v1.0.0 tag (RTS-T19) is required by Overwatch's 7.0.0 release (RTO-T134); the plan: MindAttic.Tickets.
 - **Consumers**: Mods.RogueTrader.Overwatch (Owlcat format), Mods.RogueTrader.Brevity (UMM mod and tools), as sibling
   checkouts.
 - **Game**: Warhammer 40,000: Rogue Trader install and its modding template.
@@ -73,3 +76,4 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, the code and the ticket history; built work filed as epic RTS-T24; RTS-T20 now targets docs/overview.md and AGENTS.md | MAT-T388 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 1 renamed (RTS-T18), 0 buckets dissolved, 0 requires added here (RTO-T134 now requires RTS-T19), 0 platform re-points | MAT-T474 |

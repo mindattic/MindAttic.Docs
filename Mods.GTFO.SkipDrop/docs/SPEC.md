@@ -6,6 +6,8 @@
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` (the workspace's source), this repo is a product in the Mods family, a standalone GTFO mod released on its own, outside the GTFO.EZ family.
+
 GTFO.SkipDrop is a one-job BepInEx mod for GTFO: it skips the elevator drop's opening animation and shortens the
 fall, then puts the game back. It is published on Thunderstore as GtfoSkipDrop at 20.0.0. The finished product: the
 docs send players to the listing, and the owner confirms the skip on the current game build.
@@ -44,6 +46,7 @@ The milestone's owner sign-off (the skip works on the current game build) is a m
 - BepInExPack_GTFO on the current GTFO build; the game-wide fast-elevator flag is always restored.
 
 ## 6. Interfaces and dependencies
+- **Platform (per `docs/ECOSYSTEM.md`):** shipping: its own `/publish` to Thunderstore; the plan: MindAttic.Tickets. It shares no code with the GTFO.EZ family, so it does not use Mods.GTFO.EZ.Shared.
 - None in MindAttic; released on its own, not with the GTFO.EZ family.
 
 ## 7. Release sequence
@@ -53,3 +56,4 @@ The milestone's owner sign-off (the skip works on the current game build) is a m
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, code and ticket history | MAT-T399 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 1 renamed (G.SD-T29), 0 buckets dissolved, 0 requires added, 0 platform re-points | MAT-T474 |

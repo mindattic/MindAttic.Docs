@@ -6,6 +6,8 @@
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** The owner of scholarly writing (`docs/ECOSYSTEM.md` §2.1): every manuscript is scaffolded, verified and exported through it.
+
 Dissertation.Tools is the PowerShell toolkit and template the two MindAttic dissertations share: scaffold a
 manuscript, export it through MindAttic.Export, publish it to `exports/` and its Pages article, count words by one
 rule and keep a source-verification ledger. Its users are the manuscripts (through their `scripts\export.ps1` shim)
@@ -51,14 +53,14 @@ Status is **built** (closed ticket, with evidence) or **MS-54** (the active mile
 - **S1.2.2 Brochure page** — DT-T12 — built. **S1.2.3 README pointer and docs/overview.md** — DT-T13 — built.
 
 ### E2. Publish pipeline — DT-T4 — MS-54 (priority 900)
-#### F2.1 Pages download line — DT-T6 — MS-54 (990)
+#### F2.1 Article links its downloads — DT-T6 — MS-54 (990)
 - **S2.1.1 Pages download line** — DT-T2. As a reader of a manuscript's Pages article, I want a Download line linking
   the PDF and Word copies in `exports/` on GitHub, so that I can get the formatted file. Acceptance: given
   `scripts\export.ps1 -Publish` runs in Dissertation.SyntheticExchangeTheory, then its Pages Markdown carries the
   Download line. (Code written, uncommitted, in `scripts/Academic.Common.ps1` and `scripts/Publish-Exports.ps1`.)
 
-### E3. Docs and 1.0 — DT-T5 — MS-54 (polish and release, priority 800)
-#### F3.1 Docs match the repos — DT-T7 — MS-54 (890)
+### E3. Polish and release 1.0 — DT-T5 — MS-54 (polish and release, priority 800)
+#### F3.1 Documentation names what exists — DT-T7 — MS-54 (890)
 - **S3.1.1 Fix stale names in docs** — DT-T9. `docs/overview.md` and DESIGN.md name the Dissertation.* repos and
   Pages URLs, SET's ledger as Appendix D and its body as chapters 01 to 10, and document the Download line.
 #### F3.2 1.0 tag — DT-T8 — MS-54 (880)
@@ -72,6 +74,7 @@ Status is **built** (closed ticket, with evidence) or **MS-54** (the active mile
 - No credential in any file.
 
 ## 6. Interfaces and dependencies
+- **Platform owners it relies on** (`docs/ECOSYSTEM.md`): documents: MindAttic.Export; brochure and docs pipeline: MindAttic.Agency.
 - **MindAttic.Export** renders every format.
 - **Dissertation.SyntheticExchangeTheory** and **Dissertation.ElenchusAtScale** consume it through their shims.
 - **MindAttic.Agency** builds the Pages brochure.
@@ -84,3 +87,4 @@ Status is **built** (closed ticket, with evidence) or **MS-54** (the active mile
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from DESIGN, overview, RELEASE, scripts and the ticket history; built history filed as DT-T14..T22, DT-T12/T13 reused as stories; DT-T9 retargeted from README to docs/overview.md | MAT-T377 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (Docs and 1.0 is now Polish and release 1.0; Docs match the repos is its documentation feature), 0 buckets, 2 requires added; place in the ecosystem and platform owners named | MAT-T467 |
