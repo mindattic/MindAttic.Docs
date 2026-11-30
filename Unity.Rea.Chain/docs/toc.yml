@@ -6,3 +6,5 @@
   href: 'RECONSTRUCTION.md'
 - name: 'Unity.Rea.Chain — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Rea.Chain — Product specification'
+  href: 'SPEC.md'

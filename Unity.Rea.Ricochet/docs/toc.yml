@@ -4,6 +4,8 @@
   href: 'RECONSTRUCTION.md'
 - name: 'Unity.Rea.Ricochet — Release charter'
   href: 'RELEASE.md'
+- name: 'Unity.Rea.Ricochet — Product specification'
+  href: 'SPEC.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Architecture and build order'

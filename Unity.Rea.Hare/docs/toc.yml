@@ -8,6 +8,8 @@
   href: 'RELEASE.md'
 - name: 'HARE / Rabbit — GML source notes'
   href: 'REVERSE_ENGINEERING.md'
+- name: 'Unity.Rea.Hare — Product specification'
+  href: 'SPEC.md'
 - name: 'legacy-poc'
   items:
     - name: 'Legacy Unity POC scripts (reference only)'
