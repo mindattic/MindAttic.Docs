@@ -6,3 +6,5 @@
   href: 'DESIGN.md'
 - name: 'Unreal.Playground — Release charter'
   href: 'RELEASE.md'
+- name: 'Unreal.Playground — Product specification'
+  href: 'SPEC.md'

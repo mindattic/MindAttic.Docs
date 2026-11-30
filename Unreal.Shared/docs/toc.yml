@@ -2,3 +2,5 @@
   href: 'BIBLE.md'
 - name: 'Unreal.Shared — Release charter'
   href: 'RELEASE.md'
+- name: 'Unreal.Shared — Product specification'
+  href: 'SPEC.md'
