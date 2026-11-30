@@ -36,6 +36,8 @@
   href: 'READER-QA.md'
 - name: 'Prose — Release charter'
   href: 'RELEASE.md'
+- name: 'Prose — Product specification'
+  href: 'SPEC.md'
 - name: 'Canon Survey Protocol {#SS-SURVEY}'
   href: 'SURVEY_PROTOCOL.md'
 - name: 'agent'

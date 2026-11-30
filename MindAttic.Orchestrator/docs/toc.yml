@@ -18,6 +18,8 @@
   href: 'RELEASE.md'
 - name: 'Running the Orchestrator on another machine'
   href: 'REMOTE_HOST.md'
+- name: 'MindAttic.Orchestrator — Product specification'
+  href: 'SPEC.md'
 - name: 'Talk to your Orchestrator from bed'
   href: 'TAILSCALE.md'
 - name: 'Work units: eat minnows, not whales (M.ORCH-T1901)'
