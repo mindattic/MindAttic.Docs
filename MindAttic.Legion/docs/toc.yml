@@ -1,2 +1,8 @@
 - name: 'MindAttic.Legion — Project Bible'
   href: 'BIBLE.md'
+- name: 'MindAttic.Legion'
+  href: 'overview.md'
+- name: 'MindAttic.Legion — Release charter'
+  href: 'RELEASE.md'
+- name: 'MindAttic.Legion — Product specification'
+  href: 'SPEC.md'
