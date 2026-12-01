@@ -1,5 +1,7 @@
 - name: 'MindAttic.Psst — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindAttic.Psst'
+  href: 'CODE_LEDGER.md'
 - name: 'MindAttic.Psst — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Psst — Product specification'
