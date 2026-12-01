@@ -8,8 +8,9 @@ A BepInEx IL2CPP plugin for GTFO that skips the opening elevator animation and s
 
 ![GTFO SkipDrop logo: four prisoners rappelling down a shaft under the words SKIP DROP](../logo.png)
 
-Try it: build the package with `build.ps1` (see Quick start). The Thunderstore package name is
-`GtfoSkipDrop`, since Thunderstore names can't contain a period.
+Try it: install [GtfoSkipDrop from Thunderstore](https://thunderstore.io/c/gtfo/p/MindAttic/GtfoSkipDrop/) with a mod
+manager (Thunderstore Mod Manager or r2modman). Developers build the package with `build.ps1` (see Quick start). The
+Thunderstore package name is `GtfoSkipDrop`, since Thunderstore names can't contain a period.
 
 ## Scope
 

@@ -35,6 +35,7 @@ docs send players to the listing, and the owner confirms the skip on the current
 - **S1.1.5 Master switch** — G.SD-T40 — built
 #### F1.2 Published — G.SD-T41 — built
 - **S1.2.1 v20.0.0 on Thunderstore** — G.SD-T22 — built. Evidence: 88b55bb.
+- **S1.2.2 Developer build and package** — G.SD-T42 — built. Evidence: f32290a (`build.ps1`).
 
 ### E2. Players install from the listing — G.SD-T28 — MS-67
 #### F2.1 Docs send players to the listing — G.SD-T29 — MS-67
@@ -57,3 +58,4 @@ The milestone's owner sign-off (the skip works on the current game build) is a m
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, code and ticket history | MAT-T399 |
 | 2026-11-30 | MAT-T462 single-source pass: 1 renamed (G.SD-T29), 0 buckets dissolved, 0 requires added, 0 platform re-points | MAT-T474 |
+| 2026-11-30 | Build-up comb: S1.2.2 filed as built for `build.ps1`, the one source file no story covered | MAT-T484 |
