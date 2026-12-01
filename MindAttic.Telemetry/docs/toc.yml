@@ -1,5 +1,7 @@
 - name: 'MindAttic.Telemetry — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindAttic.Telemetry'
+  href: 'CODE_LEDGER.md'
 - name: 'MindAttic.Telemetry — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Telemetry — Product specification'
