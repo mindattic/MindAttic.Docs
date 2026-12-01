@@ -94,5 +94,5 @@ Open tickets filed after the last spec pass, listed under their parent until the
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from DESIGN, overview, RELEASE, scripts and the ticket history; built history filed as DT-T14..T22, DT-T12/T13 reused as stories; DT-T9 retargeted from README to docs/overview.md | MAT-T377 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (Docs and 1.0 is now Polish and release 1.0; Docs match the repos is its documentation feature), 0 buckets, 2 requires added; place in the ecosystem and platform owners named | MAT-T467 |
+| 2026-11-30 | MAT-T462 single-source pass: 3 renamed (Docs and 1.0 is now Polish and release 1.0; Docs match the repos is its documentation feature), 0 buckets, 2 requires added; place in the ecosystem and platform owners named | MAT-T467 |
 | 2026-11-30 | MAT-T478 spec drift repaired: 2 open tickets filed after the spec listed in section 4 | MAT-T478 |

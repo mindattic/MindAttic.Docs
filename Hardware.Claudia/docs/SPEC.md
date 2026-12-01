@@ -116,4 +116,4 @@ story is approved and prioritised in build order; the planner splits a story int
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, overview, code and ticket history; release sequence MS-72, MS-126 | MAT-T375 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed, 0 buckets dissolved, 16 requires added (milestone chain MS-72 -> MS-126; HC-T45 requires M.VALT-T217), 1 platform re-point (HC-T45 moved under F3.1); device-side LLM calls recorded as a gap pending a Legion endpoint for non-.NET clients | MAT-T475 |
+| 2026-11-30 | MAT-T462 single-source pass: 3 renamed, 0 buckets dissolved, 16 requires added (milestone chain MS-72 -> MS-126; HC-T45 requires M.VALT-T217), 1 platform re-point (HC-T45 moved under F3.1); device-side LLM calls recorded as a gap pending a Legion endpoint for non-.NET clients | MAT-T475 |

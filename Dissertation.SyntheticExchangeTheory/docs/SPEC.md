@@ -142,4 +142,4 @@ Status is **built** (closed ticket, with evidence), **MS-46** (active: the submi
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README/overview, AGENTS.md, RELEASE, chapters, exports and the ticket history; built history filed (SET-T85..T95, closed tickets reused as stories); companion-paper submissions added as MS-119 (the charter had deferred them, not excluded them); owner review of the 2026-10-08 decisions filed as SET-T107 | MAT-T377 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 5 renamed, 0 buckets dissolved, 1 requires added (SET-T80 requires DT-T2), 1 platform re-point (exports through Dissertation.Tools); single-feature epic SET-T69 kept (one outcome, one capability) | MAT-T475 |
+| 2026-11-30 | MAT-T462 single-source pass: 5 renamed, 0 buckets dissolved, 1 requires added (SET-T80 requires DT-T2), 1 platform re-point (exports through Dissertation.Tools); single-feature epic SET-T69 kept (one outcome, one capability) | MAT-T475 |
