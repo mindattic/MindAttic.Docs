@@ -4,6 +4,8 @@
   href: 'CODE_LEDGER.md'
 - name: 'MindPuck design'
   href: 'DESIGN.md'
+- name: 'Real-eye check (MS-1 sign-off)'
+  href: 'REAL-EYE-CHECK.md'
 - name: 'MindPuck.Web — Release charter'
   href: 'RELEASE.md'
 - name: 'MindPuck.Web — Product specification'
