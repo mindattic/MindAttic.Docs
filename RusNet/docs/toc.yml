@@ -1,5 +1,7 @@
 - name: 'RusNet — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: RusNet'
+  href: 'CODE_LEDGER.md'
 - name: 'RusNet — Release charter'
   href: 'RELEASE.md'
 - name: 'RusNet report format (schema v1)'
