@@ -544,3 +544,25 @@ on M.TIX-T631). R58, a pure move's acceptance is the build plus one path through
 outside source; the partial work is committed and the leaf stays open with a note saying what it needs. R60, a
 `requires` link on a fix that could land on today's names is a planning error: link a fix to a pending rename only when
 the fix cannot be written without it.
+
+*Correction to L31:* once the link to AES-T23 was removed, AES-T21 was built and closed (baee19a), so the launch epic
+no longer waits on GridGame's rename.
+
+**L32. Repo 25, MindAttic.Docs, the build phase: a hub that publishes itself, and a public copy of a private source.**
+Built inside the coordinator's session while repo CLIs could not start (M.LNCH-T230). Three leaves were built lowest
+first, each checked by running `build-hub.ps1` on a scratch copy. MAD-T14 made the hub a section of itself: its own
+`docs/` are staged from its own checkout, with `docs/overview.md` as the front page (4439b4f). MAD-T16 copies the
+workspace's ECOSYSTEM.md and the waterfall into the hub's `docs/source/` (3911097). The hub is public and the waterfall
+names every repo, so each private repo's rows and section are removed and the copies are secret-scanned before they are
+committed; CI cannot read the private workspace, so it publishes the committed copies. MAD-T18 names every public `wip`
+repo the hub does not carry, with the reason (330753e). The scratch run caught one mistake: an empty repo showed up as
+an empty card, and it is now reported instead. The membrane MAD-T27 closed on a recorded joined run (R9): full rebuild
+46659814464, then the wiki sync, then page checks of the hub's own pages, both source pages and the Main Page's links;
+the 81 cards plus one reported repo equal the 82-repo roster, with none in both. One full run failed when a leaf's
+push landed while it was running, because the workflow does not rebase before pushing. Ledger 4 of 4. The debt MAD-T26
+waits on Vault's shared scanner (M.VALT-T241); the owner's sign-off MAD-T20 is all that remains. Refinements: R61, a
+copy of a private source kept inside a public product goes stale unless a job owns its refresh, and it is filtered for
+privacy when it is written, not when it is read (the portfolio snapshot, unchanged since MAT-T351, shows the first
+half). R62, a long publish job that pushes must rebase before its push, or any leaf landing during the run fails it.
+Against the method: the approved ticket asked for private material on a public wiki, and the conflict was resolved by
+a filter chosen by the building agent, not by the owner; it is recorded here for the owner to overrule.
