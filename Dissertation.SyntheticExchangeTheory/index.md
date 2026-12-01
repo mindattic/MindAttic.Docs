@@ -1,4 +1,4 @@
-# Synthetic Exchange Theory: A Framework of Consent, Reciprocity and Exit for Fair Dealing Between People and Synthetic Intelligence
+# Synthetic Exchange Theory: A Framework of Consent, Reciprocity and Exit for a Fair Exchange Between Humanity and Synthetic Intelligence
 
 **Also known as:** *Synthetic Exchange Theory* and *Synthetic Exchange Theory: Consent-Based Compute Economics and Blind-Convention Governance*, the working title until 1 December 2026 (SET-T109). The repo keeps the name `Dissertation.SyntheticExchangeTheory`, and the exports keep the short name `exports/Synthetic Exchange Theory.*`.
 
