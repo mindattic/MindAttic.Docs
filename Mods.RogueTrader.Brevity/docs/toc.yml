@@ -1,5 +1,7 @@
 - name: 'RogueTrader.Brevity — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: Mods.RogueTrader.Brevity'
+  href: 'CODE_LEDGER.md'
 - name: 'Dialogue changes in 1.0.0'
   href: 'dialogue-polish-changes-v1.md'
 - name: 'Dialogue changes in 2.0.0'
