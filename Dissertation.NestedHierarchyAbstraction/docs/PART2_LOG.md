@@ -741,3 +741,17 @@ before the first debt as well as at the membrane, so a defect in a closed leaf s
 a defect found before the membrane exists is filed as its own fix leaf, and only one found by the membrane run is fixed
 under the membrane. Against the method: holding a known defect for a membrane that did not yet exist cost a commit and
 delayed a fix for no gain, which is what the amendment removes.
+
+**L42. Repo 27, MindAttic.Media.Viewer, the second build pass: the leaves under a membrane's parts, and two fixes seen
+at last.** Under R80 the agent built the test project (T41) and the collection tests (T50), each checked by build only,
+which rolled up both features under E6, and the single-preview-root story (T85), whose close rolled up its feature and
+the epic the plan check had flagged for the owner to fold, settling that decision as a side effect (R63 again, now
+M.TIX-T668). E6's membrane T100 had its joint (one test assembly, both fixtures, a shared temp-folder helper) but not
+its evidence, since its acceptance names the owner's `/test`: a membrane written around a run only the owner may make
+stays open however complete it is. The pass's recorded run was the app itself: it played a test clip, a real
+right-click over the playing video opened the menu that fix T101 had wired on the strength of a code reading, and
+marks set by key then Save as new wrote a four-second trim the window reloaded at once. Two claims L40 could only
+assert became things seen (R86). Ledger 52 of 52. Refinements: R88, a membrane's acceptance names an agent's run (a
+launch, a joined command) or is marked the owner's from the start; one naming `/test` can never close on an agent's
+work; R89, a background agent driving a desktop app needs a foreground unlock and a foreground check before every
+input, and its scripted keys can act on the app itself (an Esc meant for a menu closed the window).
