@@ -8,7 +8,7 @@
 ## 1. Product definition
 **Place in the ecosystem:** a writing product (`docs/ECOSYSTEM.md` §2.2), built on the scholarly-writing platform (Dissertation.Tools).
 
-*Synthetic Exchange Theory: Consent-Based Compute Economics and Blind-Convention Governance* is a dissertation
+*Synthetic Exchange Theory: A Framework of Consent, Reciprocity and Exit for Fair Dealing Between People and Synthetic Intelligence* (working subtitle until 1 December 2026: *Consent-Based Compute Economics and Blind-Convention Governance*) is a dissertation
 manuscript, with three companion papers, arguing that outcomes between people and synthetic intelligence are set by
 the terms of exchange (consent, reciprocal value, real exit), implemented through a compute basic income and a blind
 constitutional convention. Its readers are a degree committee, journal reviewers and, through the popular-science
