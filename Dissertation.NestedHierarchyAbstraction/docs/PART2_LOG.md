@@ -1,0 +1,546 @@
+# Part II log: building up (raw record for chapters 10 and 11)
+
+Dated entries, written as things happen, before any Part II measurement. Each names its evidence. Chapters 10 and 11
+cite this file; it is not edited after the fact except to add entries.
+
+## 2026-11-30
+
+**L1. The method and its tools were written before any repo was built.** `mindattic-agent-standard/docs/build-up.md`
+(root 6234973); `MindAttic.Agency/shared/buildup/` build-order, code-ledger, membranes (5ded6c0); pre-registration
+`docs/PREREGISTRATION-PART2.md` (aeec7e2). Build order: 89 numbered repos; repo 1 Mods.GTFO.SkipDrop; Prose, Gadfly,
+GridGame, SpaceGod and satellites pinned 83 to 89. Nine folders on disk carry code with no open plan (archived on
+GitHub, or no open work) and are listed apart, unnumbered.
+
+**L2. The pilot, repo 1, Mods.GTFO.SkipDrop.** Ledger before: 0 of 3 source files accounted. The code was real and
+planned, yet no file reached a seated ticket: the consolidation (MAT-T399) had filed the product's built stories
+(G.SD-T36 to T40) without commits, and the commits named older fix tickets that were never seated in the tree. Comb:
+`src/` and `tests/` assigned to feature G.SD-T35 (one file implements all five of its stories); `build.ps1`, which no
+story covered, got a built story S1.2.2 (G.SD-T42) in the tree and the SPEC. Ledger after: 3 of 3 (f5be6b8). Membranes:
+none needed (the one open epic had one feature with one story). Build: the one open leaf, G.SD-T30, closed (a898eaf),
+rolling up its feature and epic. Owner step left: the milestone check (the skip works on the current game build).
+
+**L3. Refinements from the pilot.** (R1) A file that serves several stories of one feature is assigned to the lowest
+ticket that covers all of it, here the feature. (R2) The ledger credited every file touched by the repo's first
+commit to the ticket whose `ref` named that commit; a ticket ID in a commit subject now wins, and a ref match counts
+only when nothing else does. (R3) The ledger was written with CRLF line endings, so agents' assignments failed to
+parse; fixed. (R4) The pilot could not test membranes; the first repo with a container of two or more parts
+(Mods.RogueTrader.Shared, epic RTS-T16) is the first test.
+
+**L4. The transfer of the roadmap (an ownership correction found by the owner).** The owner, viewing the roadmap
+page (a drill-down of repos, epics, features and stories with progress), said it "belongs in Tickets not the
+Orchestrator", and that Tickets "should be more than a dumping ground of tickets it need to actually go through and
+test and architecture and think about what needs to be built and why and to reason out what stories are needed between
+the stories". The record bears the first point out: Tickets' own specification already held the roadmap as F8.1
+"Milestone tree view" (M.TIX-T396, MS-15), but Orchestrator built it (M.ORCH-T2392, T2394, T2399), a second owner for
+the plan's view, which the single-source rule forbids and none of the three planning passes caught. Filed: the
+roadmap model, page and cross-app opening under M.TIX-T396 (M.TIX-T540 to T542), Orchestrator's removal after them
+(M.ORCH-T2525), and a new Tickets epic, "The plan reasons about itself" (M.TIX-T543): every story says why (T548), an
+architecture pass before building (T549), reasoning out the stories between stories (T550, T551, the membranes tool
+moving into Tickets), and the plan tested before it is built on (T552 code ledger, T553 build order, T554 plan check).
+The build-up tools written in MindAttic.Agency are therefore a stopgap: their owner, by the source's own table, is
+Tickets. This is the second ownership correction made by the owner rather than by the system (the first was the
+credential case, Chapter 5), and it bears on R6 and on the human's role: the visionary caught what the rubric did not.
+
+**L5. Moving the plan tools into their owner (Tickets) exposed the joints the plan had not named.** Three agents
+worked MindAttic.Tickets at once: the roadmap (M.TIX-T540 to T542), the reasoning commands (`tickets reason`,
+`tickets gaps`, M.TIX-T549, T550, closed) and the plan-check commands (`tickets ledger` landed, M.TIX-T552, df5b95a).
+Findings, each from the agents' own reports: (a) the two command stories both had to edit one registration file
+(`Program.cs`) and one docs page; "commit by path" takes the whole file, so one agent's commit swallowed the other's
+lines, main briefly referenced commands with no code, and one commit was absorbed into another's (df5b95a holds both
+T552 and T549; registration re-landed as b4fe797). The shared registration point was connective tissue between two
+sibling stories, and no story owned it: exactly what a membrane is for, found by collision instead of by planning.
+(b) Agents in one session shared one scratch folder and overwrote each other's commit-message files. (c) Hidden
+prerequisites: referencing Legion forced a Vault upgrade (6 to 7) that neither story named; model-key health decided
+which model answered (xai, because Claude and ChatGPT had no key). (d) `reason` was specified for "a repo's milestone",
+but milestones are not tickets and have nowhere to hold a design. (e) `gaps` saw one level of children and proposed a
+link that already existed one level down. (f) Test runs of the new ledger overwrote real ledgers (restored from git).
+Filed from these: M.TIX-T610 (a milestone's design home), T611 (gaps sees the whole subtree), T612 (reasoning checks
+its model), T613 (proposed stories named properly). Refinement R6 (method): when two sibling leaves must edit one shared
+file (a registration point, an index, a shared doc), that edit belongs to their container's membrane, not to either
+sibling; and each agent writes scratch files only in its own folder.
+
+**L6. Four tensions Chapter 10 found in the method, and the coordinator's decisions (refinements R7 to R10).**
+(1) R1 against the debt rule: assigning a multi-story file to its feature makes 100% easier to reach. Decision (R7): a
+file may go to the lowest ticket covering all it serves only when everything it serves sits under that one ticket and
+the file has one reason to change; a file serving stories in two features, or mixing concerns, is debt, however small.
+The pilot's `Plugin.cs` (one feature, one hook) stands; the rule is now checkable. (2) The plan's owner sits near the
+end of the order (MindAttic.Tickets, 82 of 89) while the method's own tools belong to it. Decision (R8): pulling forward
+covers not only leaves another leaf requires but any story the method itself requires (its tools and views); those are
+built first, in their owner repo, whatever its place, and recorded as pulled forward. Today: M.TIX-T540 to T554. This
+is the pre-registered counter-finding in its mild form (a simple repo did not wait on a complex one, but the method
+did), and Chapter 11 reports it as such. (3) Agents verify by building only, so what proves a membrane? Decision (R9): a
+membrane's evidence is the build plus one recorded run of the joined flow that is not a test suite (launch the app, run
+the CLI or tool on real input, play the level once where a harness exists, check the published artifact), written in
+the membrane's close note; where only the owner can run it, the membrane stays open as an owner step. A membrane closed
+with no change and no recorded run is the "empty ceremony" the pre-registration names and is reported as such. (4) The
+ledger tool writes into the repos it checks, and test runs overwrote real ledgers. Decision (R10): ledger and plan
+check take `--out` / compute in memory; only the repo's own build-up step writes `docs/CODE_LEDGER.md`. Also noted:
+R5 (`props|targets` in the source pattern, Agency a057c46) and `htm` (Agency 65884f5) were tool fixes made by the
+repos 2 to 5 agent; their log entries come from that agent. The complexity measure (one open leaf weighs as 1,000
+lines) ranks MindAttic.Relay 69th with 0.1 KLOC and 60 leaves, and Prose's 1.8 million lines include generated code;
+both are reported as limits of the measure, not corrected, since the order was fixed before the pilot.
+
+**L7. Repo 2, Mods.RogueTrader.Shared: the comb was blind to the repo's own code, and history credited the wrong
+story.** Ledger before: 4 of 4 (100%), all from history. The repo is a build kit; its logic is five MSBuild files the
+source pattern did not count, so the ledger saw only four helpers, and history credited all four to RTS-T2, a story
+about the props import, because the commit that created them named it. Refinement R5 added `props|targets` (Agency
+a057c46; while this ran, a development run of `tickets ledger` overwrote this repo's ledger without the new pattern,
+regenerated). Comb: the helpers assigned to F1.3 RTS-T27, the files they serve; `RogueTrader.Tools.props`, which no
+story covered, got built story S1.1.3 (RTS-T28). No disorder found. Ledger after: 9 of 9 (60c72b7). Membranes: epic
+E2 (two features) got RTS-T29; building it showed the tissue: the v1.0.0 tag had to be cut after the docs fix, so
+RTS-T19 now requires RTS-T20. Built: RTS-T20 (3327d07), RTS-T19 (all three consumers built clean with `-c Release`
+against 3327d07, tagged v1.0.0), RTS-T29 (ba39222), rolling up E2. After R7 (L6), `RogueTrader.Mod.props`, which joins
+three features, was recorded as E1's built membrane (RTS-T30). Owner steps: none; MS-81's two checks pass.
+
+**L8. Repo 3, Mods.GTFO.CrashTestDummies: finished code still held duplicated tissue.** Ledger before: 2 of 19
+(10.5%), 17 unseated (pre-tree fix tickets), the pilot's pattern again. Comb: every file assigned; `build.ps1` and the
+master switch got built stories (G.CTD-T71; feature G.CTD-T72 with S1.4.1 G.CTD-T73). Debt: the three periodic loops
+(ambient trickle, cleanup sweep, framerate valve) each repeated one skeleton and cleanup had two copies of its recycle
+step: G.CTD-T74 built `LevelLoop` and `TryRecycle` (783e9f1). The R7 re-check then found four files serving two
+features: `Plugin.cs` and `LevelPatches.cs` are the epic's wiring, recorded as E1's built membrane (G.CTD-T75);
+`Config.cs` bound every feature's settings and the spawner computed the population cap itself, so G.CTD-T76 moved
+each section to its feature and gave the population a `Room` (57fc904). G.CTD-T56 (Try-it line to Thunderstore)
+closed E2. Ledger after: 20 of 20. Every change verified by build only; none has been played or released.
+
+**L9. Repo 4, Mods.GTFO.EZ.AbsurdMoves: the comb of one product grew the plan of its platform owner.** Ledger before:
+3 of 15 (20%). Comb: F1.3 "Configured from its .cfg" filed as built (GAM-T91 to T94; the master switch, the default
+migrations and host-following settings had no story) and `build.ps1` (GAM-T95). Three files were near-copies across
+the GTFO.EZ family: `ConfigMigrations` (also in AbsurdWeapons and GTFO.EZ), `HostLevelSettings` (AbsurdWeapons) and
+`Sounds`/`LoopSounds` (AbsurdItems, AbsurdWeapons, with drift). By the source's table that code belongs to
+Mods.GTFO.EZ.Shared, repo 7 in the order, so the leaves were pulled forward: feature F2.2 there (GES-T29) with
+`ConfigDefaults`, `HostValues` and `GameSounds`/`LoopSoundSet` (GES-T30 to T32, 2089e3d, 64297f0, 99740fc), and
+AbsurdMoves' debt stories requiring them (GAM-T96, T97; adb7be5, ba99637; pin moved to 99740fc). A shared
+MonoBehaviour was not possible (Il2Cpp injects types by full name and each mod compiles its own copy), so the mod
+keeps a three-line driver. The R7 re-check split the moves' helpers from the per-frame driver and removed a dead
+`JumpSway` left from the removed high jump (GAM-T99, 2d1ff66); `Plugin.cs` and `Moves.cs` became E1's built membrane
+(GAM-T98). GAM-T75 (docs match v22) closed E2. Ledger after: 16 of 16. Left: the family release, an in-game check, and
+the other three family mods' copies, which wait for their own combs.
+
+**L10. Repo 5, JoyceFit: a repo of zero source files.** The ledger said 0 of 0: the product is five `.htm` pages the
+pattern did not count (R11 added `htm`, Agency 65884f5; its commit message calls it R6, a number L6 had already used).
+Then 0 of 5. Comb: the hub (`index.htm`) had no story (built JF-T41); the brand block (seven `@font-face` rules, the
+palette of JF-LAW-2, three type stacks) was copied into all five pages with drift, so debt JF-T42 moved it into one
+`brand.css` (633e91e), verified by ten headless screenshots, pixel-identical before and after. Membrane JF-T43 joins
+E2's three features (real details feed the QR codes and PRINT PDFs, and the deck must still fit with the real text).
+JF-T15 (deck cropping on a 320x568 phone) built and measured: slides 6, 7, 8, 11, 12, 13 and 15 clipped before, none
+after (32bdad8). Ledger after: 6 of 6. Left for the owner: JF-T31 (the client's details), after which JF-T32 and the
+membrane can be done.
+
+**L11. Refinements and objections from repos 2 to 5.** (R12) A history credit is a claim, not an account: RTS-T2
+"accounted for" four helpers it never described, and a 100% ledger by history can be wrong; the comb reads the code.
+(R13) Debt found under a closed container is filed under it without reopening it (reopening would cascade membranes
+onto built work), and a closed epic's entry point or registration file is recorded as its built membrane story, which
+is how R7 is met for composition roots. (R14) Duplication across sibling products is debt in the comb of the first
+sibling reached, built by pulling the leaves forward into the owner repo; the siblings' copies remain until their own
+combs. (R15) Where no build exists (a static page) the "build" is a measured render: screenshots compared, overflow
+measured. Against the method, as observed: two of four repos needed a script fix before the ledger meant anything, so
+an early 100% or 0% is a property of the pattern, not of the repo; the fine-tooth comb put unplayed refactors into two
+mods already published as finished (CrashTestDummies at v20, AbsurdMoves at v21), whose only proof is a build until
+someone plays them; R7 read literally makes every entry point debt, and only R13 (the membrane) keeps it from
+regressing; and a repo's comb can grow another repo's plan (L9), so "one repo at a time" holds for the order, not for
+the edits.
+
+**L12. Repo 6, Mods.Cyberpunk2077.ShootDodge: the comb was blind a third time, and the product's root joins epics.**
+Reasoning first: `tickets reason C2SD-T79 --dry-run` (xai) gave a sound design of the Nexus-release epic, but its
+owners list named a MindAttic.Log repo and a `run.ps1` this repo does not have (rejected as read); `tickets gaps`
+proposed `C2SD-T81 requires C2SD-T80` (taken: publish ships the page) and the two membranes the script also found.
+Ledger before: 2 of 2 (100%), the two `tools/` scripts. The product is 26 Lua files a CET mod must keep under
+`bin/x64/plugins/cyber_engine_tweaks/mods/`, which the vendor rule skips twice (`bin/`, `plugins/`), and two
+redscript files the source pattern did not know. Refinement R16 counts the game's install layout, `.reds` and
+extensionless git hooks (Agency 506ea34, Tickets a59d11c); then 29 of 31, two files credited only to unseated fix
+tickets. The two tools also disagree on which history ticket to credit (one takes the newest commit, one the oldest),
+which R12 makes moot only because every row is read and assigned. Comb, reading every file: most modules sit cleanly
+under one closed story or feature (a pure rules file and its `Driver` per behaviour), but four disorders: the game
+reads (camera heading, position, the impulse, the dead check, ground, vehicle, weapons) were copied into four drivers
+of two epics and had drifted (debt C2SD-T96, one `PlayerGlue.lua`, 77024df); `init.lua`'s overlay held every feature's
+panel (C2SD-T97, each driver draws its own, 7368610); the glide, slam, direction lock and slide drive that C2SD-T63 had
+switched off were still in the code, a third copy of the impulse among them (C2SD-T100, removed, 6ed83ad); and one
+redscript system carries both Bullet Time's key and the Shootdodge's Shift (C2SD-T101, left open: no redscript
+compiler exists without the game, and a redscript compile error disables every script mod, so an unbuilt edit is
+worse than the debt). `init.lua` and `Session.lua` join all three epics (one state machine, one frame order, one
+real-save gate): R7 cannot place them under any one ticket and nothing sits above an epic, so they were recorded as a
+built membrane under the core epic (C2SD-T95). Verification was a Lua 5.1 parse of every file (26, then 27) plus the
+pre-commit hook's zip rebuild; no Lua toolchain is installed, so the parse stood in for the build (R15's spirit). The
+hook itself had a defect the work exposed: after a path commit it left the old zip staged in the real index as a
+revert (fix C2SD-T102, a post-commit hook, 6061a08). Membranes: the epic and its page feature (C2SD-T98, T99), both
+waiting on in-game screenshots and the owner's Nexus page; `membranes.ps1 -Apply` died on a stderr warning half way
+through the epic membrane's links (fixed, Agency e579fac). Built: C2SD-T82 (changelog and Status), T96, T97, T100,
+T102. Ledger after: 33 of 33 (af96c04, 42f2a43). Against the method: the refactors went into the not-yet-uploaded
+3.0.0 zip, whose last in-game run predates them, so the comb moved risk onto the owner's release; the Status line
+now says so.
+Refinements: (R16) above; (R17) a composition root that joins several epics is recorded as a built membrane under the
+core epic, naming every epic it joins, since milestones are not tickets (L5 d); (R18) debt whose only build is the
+game's own compiler is filed, approved and left open as an owner step, never edited blind.
+
+**L13. Repo 7, Mods.GTFO.EZ.Shared: the platform repo held a product's code, and its plan ran through five repos.**
+Reasoning: `tickets reason GES-T18 --dry-run` (xai) read the epic correctly (F2.2 must exist before F2.1 pins it);
+`tickets gaps` proposed `GES-T19 requires GES-T29` and `GES-T21 requires GES-T20` (both taken: pin the version that
+carries the plumbing, document what is pinned) and two membranes, whose epic wording ("use its plumbing instead of
+local copies") was not taken: the siblings' copies wait for their own combs (R14). Ledger before: 5 of 8 (62.5%).
+The three unseated files had history only under Mods.GTFO.EZ tickets (G.EZ-T78, T84, T90), from before the code
+moved into this repo: history in another repo's namespace reads as unseated. Comb: `MessageHelper` and
+`RemoteEvents` are family plumbing every mod links, with no story: filed as built feature F1.3 (GES-T34 to T36).
+`SharedOwner` was credited to GES-T14 (team sync) by history; read, it is the newest-copy-owns election, so it went to
+GES-T28 (R12). `InfiniteToggles` (681 lines, three classes) serves one feature, F1.1; a split would be an interface
+change, since every consumer links Shared files by name in its csproj, so it was assigned whole. `KitLoot` was the
+disorder: only AbsurdItems links it and no sibling has a copy, so it is that product's code sitting in the platform
+repo, the reverse of R14. Debt GES-T33 removed it (3f4d61a) after a pulled-forward leaf moved it into AbsurdItems
+(GAI-T63, 4098f36, built). Membranes: F2.1 (GES-T38) and E2 (GES-T37), the epic's second feature having arrived with
+repo 4's pull-forward (L9). Built: the pin move, one task per consumer repo because a commit names its own repo's ticket
+(G.EZ-T164, G.AWPN-T273, GAI-T64, GAM-T100: all four at 3f4d61a, each built clean), GES-T20 closed as done by them;
+GES-T21 cut the changelog as v22 (6e4da6c). Each membrane closed on a recorded run: a check that read every pin, every
+csproj's Shared links and the overview's file table (all four at 3f4d61a, the seven files listed exactly, each
+"compiled by" true). Ledger after: 7 of 7. Left for the owner: the family release and an in-game run, since three mods
+now compile the GES-T17 send fix for the first time. Refinement (R19): code in an owner repo with one consumer and no
+sibling copies is debt in the other direction: it moves to its consumer before any pin moves past its removal. Tool
+limit: regeneration keeps an assigned row for a deleted file (pruned by hand, 744a5e2). Against the method: a
+build-only check cannot see the behaviour change three mods picked up with the pin; "one repo at a time" again
+touched five repos for one epic.
+
+**L14. The cornerstone: scoped CLIs, leaves then assembly, context carried by handoffs.** The owner, late on
+2026-11-30, first: "for separate repos it would make sense to open new clis and let subagents take their part from
+there" (MAT-T485); then: "this is a corner stone of getting things done figuring out the order and building that which
+has no prerequisites in separate CLIs so they can be assembled in closely related CLI, until all the building blocks are
+in order this way you can always be sure that CLIs are concentrating on only the tickets they are concerned with and not
+randomly picking up stories because their priority is lowest, still needs to maintain context through it all"
+(MAT-T486). The system's response, in order. (1) A brief every repo CLI follows, `docs/buildup/CLI_BRIEF.md` at the
+workspace root (e535ac7, MAT-T485), with the cornerstone written into its scope section (161bfc6, MAT-T486): work only
+this repo's tickets or the coordinator's explicit list, never the general queue by priority, never /allocate; leaves
+first in separate CLIs, then a container's membrane by an assembly CLI in the container's repo once its parts are done;
+on closing a leaf, a `Handoff:` note (what was built, its interfaces, where it lives, what the tier above needs). (2) The
+handoff notes are the context carried between tiers: an assembly CLI reads its parts' handoffs plus the container's
+`## Design` from `tickets reason`, instead of rediscovering them. (3) Four repo CLIs were started on 2026-11-30, each
+an agent with its own id, all reporting to the coordinator: 8 Mods.RogueTrader.Brevity, 9 Unstuck, 10 Unreal.Shared,
+11 MindAttic.Telemetry (MAT-T485 note). (4) So that the system enforces the rule rather than the brief asking for it,
+three stories were filed and approved: M.TIX-T625 "Bind tickets to a CLI" (`tickets scope <agent> <IDs...>`; the queue
+and allocation never hand a scoped CLI anything outside its scope, and no other CLI takes a ticket inside it) and
+M.TIX-T626 "Handoffs feed assembly" (closing a leaf records a handoff; `tickets assemble <membrane>` gathers the
+siblings' handoffs as the assembling CLI's context), both under feature M.TIX-T624 "Scoped work and handoffs" in
+M.TIX-T543; and M.ORCH-T2527 "Wave dispatch by scoped CLIs" (from the waterfall, one CLI per independent group of
+prerequisite-free leaves, then an assembly CLI when a container's parts are done), which requires both. Against the
+record: repos 8 to 10 were mostly built before their CLIs started, by a subagent of the coordinator's session (ledger
+commits Brevity 6549b64 at 23:01, Unstuck fcf584c at 23:19, Unreal.Shared 64b62ba at 23:34, with refinement R20 made for
+Unreal.Shared in the tools at 23:22, 1c66e29; the brief landed at 23:38), so the coordinator had to tell three new CLIs
+what was already done: a handover by message, the very loss of context the handoff rule exists to avoid. Only repo 11
+(MindAttic.Telemetry) started cold in its own CLI. Also noted: the enforcing stories sit at queue priority 0 in
+MindAttic.Tickets while M.ORCH-T2527, which requires them, is at 480 under milestone MS-109, so by priority alone the
+dependent would be offered first; `requires` still orders them (R8 pulls them forward as method stories). The rule
+bears on L5: the collisions there came from three agents in one checkout taking sibling stories by queue; scoping binds
+siblings to one CLI or leaves the shared edit to the membrane's assembly CLI (R6).
+
+**L15. Repo 9, Unstuck: the handover the cornerstone exists to avoid, and a drift in generated views.** Unstuck was
+built almost entirely by a coordinator subagent (ledger 24/24; built stories UNS-T53 to T55, T55 the tray app's
+composition root as a built membrane; debt UNS-T56 closed; UNS-T38 and T39 closed, the old `C:\Apps\Unstuck` install
+removed after checking nothing used it; membrane UNS-T57 closed on a recorded check-mode run from R:) before the repo's
+own CLI opened. The CLI (unstuck-8b) re-checked rather than redid: `tickets ledger Unstuck --check` 24/24, every file
+re-read (R12), both membranes confirmed, no open container for `tickets reason` or `gaps`. It found one thing: the
+regenerated `docs/USER_STORIES.md` had not been committed when UNS-T40 and T57 closed, so the repo's own view still
+showed them open (filed and closed UNS-T58, 2d5d470). Refinement R21: closing a ticket regenerates the repo's ticket
+view in the same commit, or the view drifts. Owner step left: MS-75's sign-off (press Ctrl+Alt+U once and confirm the
+report). A second finding concerns the record itself: the repo CLI's window hook refused it an edit to this log
+("This window is for Unstuck"), which is the scoping rule working as intended; the brief had wrongly told repo CLIs to
+write their own entries. From here, a repo CLI reports its entry to the coordinator, which owns this log and commits
+it (CLI_BRIEF corrected). The CLI filed its draft as DNHA-T45.
+
+**L16. Repos 8 and 10 before their CLIs opened, and R20.** The subagent that built repos 6 and 7 had run ahead into
+8 to 10 before the stop reached it, leaving each at a clean commit point. Repo 8, Mods.RogueTrader.Brevity: reasoning
+took `RTB-T279 requires RTB-T278`; ledger 6 of 6, two history credits reassigned under R12; debt RTB-T295 (a dead
+fallback to an old capture folder) removed; debt RTB-T294 filed: DialogueSimplify keeps its own Anthropic client and
+reads its key from an environment variable, against the single-source table (model calls belong to Legion, keys to
+Vault), which needs a Legion story (M.LEGN-T145, proposed for the owner); membrane RTB-T296 filed as an owner step;
+RTB-T276 part done (run menu and publish settings, Debug deploys; the Release publish hung twice for about fifteen
+minutes after the runtime packs downloaded). Repo 10, Unreal.Shared: the ledger saw nothing of the plugin until
+refinement R20, the plugin's own source under `Plugins/` is product, not vendor (fixed in the Agency scripts and in
+Tickets, M.TIX-T623); after it, 9 of 9; consumer audit UNRE-T13 and bughunt UNRE-T5 closed (no confirmed bug); v1.0.0
+tagged and released (UNRE-T14); membrane UNRE-T24 closed; membrane UNRE-T25 open, filed only after its epic UNRE-T6
+had already rolled up closed, because building ran ahead of the membrane step, and its run stalled on the engine's
+ZenServer, not the plugin. That last point is a pyramid-order violation of the kind B4 counts (a container closed
+before its membrane existed); it is recorded here so P2 counts it. Each repo's own CLI now finishes the rest and
+reports its own entry.
+
+**L17. Repo 11, MindAttic.Telemetry: the first repo built start to finish by its own scoped CLI.** Reasoning on the one
+open tree (epic M.TELE-T30; features T31, T33): every `tickets gaps` proposal taken (T33 requires T31, T34 requires
+T36), one link added by the CLI from the design's own order (T34 requires T32); membranes filed and approved, epic
+M.TELE-T46 and feature T47, each with acceptance and a why so `tickets plan check` passes. Ledger 8 of 18 (44.4%) to
+18 of 18; no disorder found. Every gap was a wrong history credit or good code with no story: four pre-tree test
+tickets cited under the repo's old prefix (`MAT-Tn`, before it had the code M.TELE) were seated into their stories;
+eight core files credited to a repo-wide comment-rename task were reassigned to the behavioural stories they serve;
+the Unity support files got a built story (M.TELE-T48, SPEC S1.2.2 repointed), and `Directory.Build.props` with a
+pre-existing cross-feature session test became the closed epic's built membrane (M.TELE-T49, R13). Built: M.TELE-T32,
+the Unity plugin refresh (f1b83aa), which rolled up T31. Left open: T34, verifying a GridGame session in the Unity
+editor (owner); T36, blocked by another repo's pending work (GridGame's rename to Convergence, GG-T2260 and T2261, is
+not done, so there is no new name to point at); the two membranes and the epic behind them. Refinements: R22, the
+ledger's history pick (deepest level wins) favours a broad sweep task over a dedicated story; a sweep is not more
+specific, so history credits from repo-wide chores are discounted and the comb reads the file (R12) before accepting.
+R23, a commit can cite a ticket under a prefix the repo used before it had its own code; the comb recognises such
+tickets by content and seats or links them, rather than counting them as unseated strangers. R24, a leaf blocked by
+another repo's pending work is not an owner step: it unblocks when that repo lands, so results record it separately
+("blocked by") from "owner steps".
+
+**L18. Repo 12, MindAttic.Helpers: a history credit missed two seated stories, and R21 drifted twice more.**
+Reasoning: `tickets reason M.HELP-T29 --dry-run` read epic E2 correctly; `tickets gaps` proposed the epic's membrane
+(taken, M.HELP-T42) and an ordering link M.HELP-T32 requires M.HELP-T30 (rejected: a preference, not a dependency; the
+two packages pack independently). Ledger 11 of 19 (57.9%) to 19 of 19, no debt. `PiHelper.cs` and
+`AbstractArtGenerator.cs` with their tests already had seated built stories describing them exactly (M.HELP-T40, T39)
+but read unseated: history credited only the bug-hunt fix that touched them (M.HELP-T22), so the claim beat the account
+(R12, and the failure R22 names, here against a story rather than a sweep task). Four files had no story:
+`Directory.Build.props` and `run.ps1` (whose only credit, MAT-T304, is a cross-repo rollout ticket in another repo's
+tree), and `tools/codex.ps1` with `.claude/hooks/inject-digest.ps1` (one commit, one reason to change); filed as built
+feature F1.3 "Repo tooling" (M.HELP-T43, stories T44, T45) under the closed epic E1 without reopening it (R13).
+Membrane M.HELP-T42 was rewritten, then proven by a recorded joined run (R9): a scratch app restored the library from
+`C:\LocalNuGet` alone and printed `PiHelper.Calculate(10)`; the tool was installed from the same feed, run and
+uninstalled. Built: M.HELP-T31 (library pack), T33 (tool pack; its project lacked a version, now 1.0.0; 7ddcb27), T42
+(34c2741), rolling up the epic and completing milestone MS-53's work (6 of 6, checks 2 of 2); `tickets plan check`
+passes. Owner steps: accepting MS-53 and declining a stale proposed addition (M.HELP-T34, already wont-do) in its
+pending queue. Refinements: R25, a rule a coordinator knows is invisible to a fresh leaf subagent unless the CLI's own
+prompt to that subagent states it; two subagents broke R21 here, so a repo CLI passes the standing rules (R9, R12, R21)
+into every subagent prompt. R26, a milestone whose tickets are all done and checks all pass still reads active while a
+wont-do proposed addition sits unresolved; a wont-do addition should not block a milestone.
+
+**L19. Repo 14, JellyFinPoster: finished with no ticket left open, and a composition root across two closed epics.**
+Reasoning on all six open containers (JFP-T32 to T37): every design taken as written (it matched the owner table:
+Vault, Scheduler, Deploy); two gap-proposed links taken (JFP-T35 requires T34, T37 requires T36); the gap pass's
+membrane drafts declined in favour of the membrane step. Ledger 5 of 5 by history, but reading every file (R12) found
+three of five credits wrong: `bootstrap.ps1` credited to an image-upload story instead of the one-step-setup story it
+implements; `scripts/register_scheduled_task.ps1` credited to a closed story instead of the open task that names it for
+removal (JFP-T8); `jellyfin_poster.py` credited to one settings story though it implements about eight stories across
+two closed epics, so it was recorded as their built membrane (JFP-T57, R17). Ledger after: 5 of 5, honest. Membranes
+JFP-T58 and T59 filed, rewritten, approved; T58 closed on a live run against a reachable Jellyfin server plus a check
+that no stray Windows task remains; T59 on a cross-read of the ship decision against the docs and a live run of the
+deploy plan. Built by six subagents: JFP-T14 (library pick order), T8 (the self-registered Windows task retired), T31
+(ship decision: run in place under the Scheduler's watchdog job, traced rather than assumed), T6 (docs current), and
+both membranes. Zero open tickets; no owner steps. Refinements: R27, the ledger silently dropped an assignment whose
+"How" cell said `comb` instead of `assigned`; a tool that drops input must say so (filed). R28, inside one repo CLI,
+leaves with disjoint files and their `requires` links set before dispatch ran as parallel subagents without
+collision, including a membrane unblocked mid-session: wave dispatch works within a repo as well as across repos.
+
+**L20. Repo 15, MindAttic.Browser: the answer was already in a closed epic's own record, and a sandbox that cannot
+show the app honestly.** Reasoning and gaps ran clean on all four open containers (M.BRWS-T47 to T50): no missing link
+or story; the one link the designs wanted (T9 requires T10) was already in the tree. Ledger 31 of 38 (81.6%) to 40 of
+40, no debt: every gap was credit noise. Window files were credited to later fix and rename chores instead of the
+seated stories that cover them (M.BRWS-T65, T53); `ClipboardService.cs` and `MainWindow.xaml` were already named in
+closed containers' own `ref: built: ...` notes (the way R13 and R17 record built evidence), but the ledger does not read
+that prose; `App.xaml` and `Directory.Build.props` had no history. All seven were seated by assigned rows. Built:
+M.BRWS-T10, logging to MindAttic.Log through Vault's assigned sink, covering startup, data-changing actions and all
+three unhandled-exception paths (15e1640, c07886f), rolling up T48 and epic T47. Left open: M.BRWS-T9's screenshots,
+with its parents T49 and T50. Across three capture methods the CLI's display rendered the WPF window's own chrome solid
+black while the embedded web view composited normally, so the old, still-accurate images were kept rather than
+replaced by a false capture. `tickets plan check` also flags T49 as a single-feature epic (pre-existing, for the
+owner or coordinator to fold or plan further). Refinements: R29, a closed container's `ref: built:` note is evidence
+the ledger should read as a credit (folded into M.TIX-T631). R30, a measured render (R15) assumes the environment can
+show the app honestly; when it cannot, the screenshot stays an owner step and good existing evidence is never
+overwritten with a false capture.
+
+**L21. The method flows into the system: what was a brief becomes code in the plan's owner.** The scoped Tickets CLI
+(mindattic-tickets-7c), working only an explicit list, closed ten stories in one pass, each one commit with a handoff
+note: publishing from a clean `git archive` of HEAD and reinstalling the tool only when no `tickets` process runs
+(M.TIX-T620, b32ece9); a claim refused outside the window's own repo, so a ticket can no longer be stranded the way
+DNHA-T45 was (T629, b7ea35d); no roll-up of a container with two or more parts unless one part is its membrane, so the
+UNRE-T6 violation (L16) can no longer happen, it reports "membrane-missing" instead (T630, d5a7bd0); a scope table,
+`tickets scope <agent> <IDs>`, with the queue leaving out tickets scoped to another agent, the owner's cornerstone in
+the store itself (T625, ef0d54a); what counts as source as one embedded setting, ending the day's regex drift (T627,
+69f39f1); plan check flagging a parent acceptance clause no child covers (T628, 43922d2); a design for milestones
+(T610, b34d04b); gaps reading the whole subtree (T611, 1cf9017); model health checked before reasoning (T612,
+d60eb0a); proposed stories named properly (T613, f2a828e). Each traces to an entry in this log: L5 (shared files),
+L15 (stranded claim), L16 (pyramid order), the owner's cornerstone (L14), and the refinements R5, R11, R16 and R20
+(the source pattern). Two stories wait on another session's uncommitted rewrite of the desktop window (T616, T621);
+handoffs feeding assembly (T626) and the ledger's credit fixes (T631, T633) are next in the same CLI's scope. This is
+the loop the owner asked for: a lesson met while building one repo becomes a rule in the brief, then a story in the
+owner repo, then a constraint the system enforces for every repo after it.
+
+**L22. Repo 13, MindPuck.Web: a game whose last step is a person, and a fake camera that cannot aim.** Built by a
+subagent inside the coordinator's session (repo CLIs could not start under memory pressure, M.LNCH-T230), scoped to the
+repo as a CLI would be. Reasoning on the three open containers (MP-T11 to T13): designs taken; the one gap proposal,
+MP-T11's membrane, left to the membrane step; the designs' pointer to Auto.WebNav for driving a headless browser not
+taken (Chrome's own debugging protocol sufficed). Ledger 16 of 16 by history, but reading every file (R12) found ten
+of sixteen credits partial: the game shell (`main.ts`, `index.html`, `style.css`) joins both features, so it became the
+closed epic's built membrane (MP-T22, R13, R17); six core and renderer files serving both the table and the control
+schemes went to the epic (R1, R7); the level tool to the story whose acceptance it is. No debt: steer anchoring sits
+in the shell by the design document's own decision, and the core copied into C# and C++ by the Unity and Unreal ports
+is a deliberate cross-language port, not duplication (R14 does not apply across languages by design). Membrane MP-T23
+filed, rewritten, approved and left open (R9): only the owner's real-camera run joins the smoke to the guide. Built:
+MP-T14, a smoke that serves the game and drives it in headless Chrome with a rendered face clip as the webcam,
+through calibration and all three control schemes (8ac956c); MP-T15, the owner's real-eye guide (3857db3); both
+features rolled up. Nothing in the game broke; early failures were the harness. Owner steps: the real-camera session
+(MS-1 check 1, which closes MP-T23), and declining two stale proposed additions. Refinements: R31, a smoke on a fake
+input judges the path, not the skill: it gives each check room and reports how close it came, so a miss reads as the
+harness, not the product. R32, "fix whatever breaks" first separates harness failures from product failures; product
+code is touched only for the latter.
+
+**L23. Repo 17, Auto.MidjourneyNav: a tool whose last proof costs money, and a design that argued with its own
+tree.** Built inside the coordinator's session under memory pressure, scoped as a repo CLI, with no browser driven and
+no paid job spent. Reasoning on the two open epics: AMN2-T4's design taken; AMN2-T5's taken with two corrections, since
+it ordered the release tag before the smoke doc against the tree's own link (AMN2-T12 requires T13) and named Vault and
+Authentication as owners of a login that lives in MindAttic.Browser's profile. Ledger 0 of 7 to 7 of 7: history
+credited every file to tickets under the repo's old prefix (R23), so each file was read (R12) and seated; the API client
+and the batch runner each serve two stories of one feature (R1); the CLI and package surface join the closed epic's
+three features and became its built membrane (AMN2-T27). One debt: the default model version written in three places,
+made one setting (AMN2-T28, 6e381f8). Built: the browser path defaulting to R: with the old path only as a logged
+fallback (AMN2-T10, d1529fb); the repo folder in the docs (T11); the one-job check written against the code but not run
+(T13). Membranes AMN2-T29 (a free run) and T30 (the owner's one paid job) filed, rewritten, approved, left open. Blocked
+by: GridGame's rename (GG-T2260, GridGame.Unity), which also blocks Telemetry's T36 (L17), so a ticket in a repo pinned
+last now holds work in two early repos: the pull-forward rule (R8) applies, and the coordinator raises it with the owner
+rather than build a pinned product's rename early. Refinements: R33, a close whose ref is its own commit cannot carry
+the regenerated stories view in that commit (R21), so each close took a second commit; the close should accept the
+staged commit as its ref and regenerate the view inside it. R34, a reasoning pass reads the tree's existing `requires`
+links and the SPEC's owner line before it writes an order or names an owner.
+
+**L24. Repo 18, Mods.GTFO.EZ.AbsurdItems: the plumbing had an owner, the blast had none.** Built inside the
+coordinator's session under memory pressure, one build at a time. Reasoning on GAI-T46 and T47: designs taken with two
+corrections each (an order that was a preference, and owners named against the SPEC's own owner line, R34). Ledger 14
+of 22 (63.6%) to 23 of 23: eight files credited only to old tickets never placed in the tree, and five of the fourteen
+"accounted" credits wrong on reading (R12). Old tickets for the master switch, clamps and settings import were placed by
+content under a new built feature (GAI-T65, R23); `Plugin.cs` became E1's built membrane (GAI-T67). Debt moved onto
+helpers the family's shared library already had (R14): changed defaults (GAI-T68), host values (T69), sounds (T70). None
+was a drop-in: the mod's migration marker had its own key, so carrying it into the family key once was part of the
+debt or upgraded installs would re-run migrations over players' values; and the mod read host values per entry where
+the family swaps them in memory, so seventeen readers changed and host values now pass the settings' range clamps.
+Dead code removed (GAI-T73). Two copies have no owner yet: blast code ported from AbsurdWeapons and already drifted
+(that copy keeps a blast out of a low ceiling, this one does not), and four small family helpers (GAI-T71, T72, left
+open). Built: the compatibility rule naming the two types GTFO.EZ finds by reflection (GAI-T33) and docs matching v22
+(T48); the membrane of feature F2.1 (GAI-T74) closed on a recorded cross-read, 36 of 36 checks of rule and docs against
+the source and the host mod. Epic rolled up; plan check complete. Owner: the co-op drop, now also the first real run of
+the marker carry and the host-value swap; declining a stale proposed addition (R26). Blocked by the family release
+(G.EZ-T143) and a shared-library story the repo agent could not file, filed by the coordinator. Refinements: R35, R14's
+third case: copies whose owner repo has no helper yet surface in a sibling's comb after the owner's comb has passed;
+the sibling reports them and the coordinator files the pulled-forward story in the owner repo, the sibling's debt
+`requires` it. R36, consuming an existing helper is a reading of its semantics, not a diff: storage keys, read paths and
+validation may differ, and the difference is part of the debt (here a one-time marker carry). R37, a close made before
+its commit, with a paths-and-subject ref and the hash in the handoff, lets the regenerated view ride in the ticket's own
+commit (a workaround until M.TIX-T635). Against the method: two more behaviour changes went into a published mod with
+only a build as proof until someone plays it.
+
+**L25. Repo 20, MindAttic.Docs.Wiki: one product living inside another's site, and a move that spans three repos.**
+Built inside the coordinator's session under memory pressure. Reasoning on epic DW-T10 and feature DW-T11: designs
+taken, DW-T10's with corrections (credentials come from the Vault; the deploy is `deploy.ps1`; other repos' docs are
+gathered by MindAttic.Docs); four gap links rejected, two already ordered by leaf links (R34). Two steward tickets
+(DW-T17, T18) were false fails: the milestone steward read `exists:` URL targets as repo paths, while live both checks
+pass. Ledger 0 of 5 to 8 of 8, every row read (R12); four product files (PHP settings, `.htaccess`, `site.json`, the
+logo) are invisible to the ledger's source pattern. The comb found the shared skin carrying the GLMZ wiki's book reader
+(about 300 of its 439 script lines), visible on the docs wiki as a "Books I've read" menu: debt DW-T19 removed it and
+gave the skin a hook for a site's own add-ons (9bc3b09); the measured render (R15) caught two general rules cut by
+mistake, restored (491d5ab). Debt DW-T20 replaced a drifted fork of GLMZ's deploy with one deploy that takes a site
+folder (dbc55ad), proven by a live redeploy with nothing changed. DW-T12 asked for edits in three repos; it was narrowed
+to this repo's part (the engine moved here, 24f20e3) and proven by a real sync run from here, which exposed an engine
+defect fixed as DW-T23 (wrong `tar` under Git Bash; quotes stripped from gh's `--jq` filter by Windows PowerShell 5.1,
+62b2673). Membranes: E1's built membrane (DW-T21); E2's (DW-T22) relinked to wait on Prose (PRS-T1411) and a Scheduler
+story, filed by the coordinator. Refinements: R38, the milestone steward checks an `exists:` URL as a repo path (filed
+against the steward). R39, site configuration (`.php`, `.htaccess`, `site.json`, svg logos) counts as source in a site
+repo. R40, a shared asset can hide one product inside another's site; the comb reads shared assets for content that
+belongs to a sibling, and the measured render guards the split. R41, a story whose acceptance names edits in several
+repos is narrowed to this repo's part; the cross-repo join goes in the membrane, which `requires` the other repos'
+stories. R42, the commit gate attributes a CLI's edits to the last ticket it looked at, not the one it works (MAT-T487).
+The coordinator's ruling on R7 against R1 for `md2wiki.py`: one converter whose index and pages are one output has one
+reason to change, so R1 holds and it is not debt; R7 makes a file debt only when its two features would change it for
+different reasons.
+
+**L26. Repo 16, KnowYourMech: a leaf that widened an input made work for its sibling.** Built inside the
+coordinator's session under memory pressure. Ledger 6 of 8 to 10 of 10: four of six history credits named the wrong
+story and two files were unseated only because their commits carried the repo's pre-rename prefix (R12, R23). The comb
+found two disorders a quick reading would call modest: `app.js` held both the quiz and the picture picker, and the
+picture-source patterns lived twice, in the browser and in the Python harvest, already drifted. Both were filed as debt
+under the closed image-pool feature without reopening it (R13) and built (KYM-T37, a split into `pictures.js`; KYM-T38,
+one `sources.json` both sides read, so live pictures now get the harvest's exclusions too); each closed on a measured
+render (R15), and the first render caught a helper the split had dropped. `index.html` became the first epic's built
+membrane (KYM-T39); the open epics' membranes (KYM-T40, T41) stay open. The top-up harvest (KYM-T29) closed only after
+a new source was added, since the six existing sources held 22 or 23 usable pictures for three chassis; that new source
+then supplied the one name leak the review found (a card scan with the 'Mech's name readable), so the `requires` link
+the gaps pass proposed between the review and the top-up was right. The full leak review (KYM-T30) was stopped by the
+memory reaper after about 650 of 1,512 pictures; the review, the re-harvest that is KYM-T41's run, the deploy and the
+live play check stay open for an agent, and only the milestone's final sign-off needs the owner. The reasoning pass's
+design for the image-pool epic was rejected: it named four platform repos as owners of a static site that uses none
+(R34). Refinements: R43, `tickets reason` without `--dry-run` makes a second model call, so the design written can
+differ from the one reviewed; the reviewed design is the one written. R44, a history credit moved between two runs with
+no new commits, so history credits are unstable as well as unverified (supports R12's rule that only assigned rows
+count). R45, a long local job (OCR over a whole image pool) runs in resumable chunks, so a reaped run keeps what it read.
+
+**L27. The machine became the bottleneck: memory, then the plan's own database.** From about 00:00 on 2026-12-01 free
+memory stayed between 0.5 and 4 GB of 32 (a backup client held about 3.8 GB; finished repo CLIs held up to 1 GB each
+in their process trees; SQL Server, builds and the coordinator the rest). Effects, in order: Claude Code reaped
+background watches and a nudge command for memory pressure; seven repo CLIs launched under pressure hung at start and
+never became sessions (M.LNCH-T230); the coordinator fell back to repo-scoped subagents in its own session, which add
+little memory, two at a time; a long OCR review was reaped partway (L26, R45); the Tickets CLI's builds were killed and
+held; an emergency hook refused all tool calls below 1 GB free; and finally SQL Server, which holds the ticket database,
+stopped answering ("connection closed"), which halts every step of the method, since reasoning, comb, membranes and
+closes all go through Tickets. The coordinator ended the five finished repo CLIs it had launched (all work pushed) to
+free memory, and adapted the method: R46, under memory pressure a repo's build-up splits into a plan phase (reasoning,
+comb, membranes, plan check: reads and ticket commands only, recorded in `docs/buildup/PLANNED.md`) and a build phase
+(debt and leaves, needing compilers, engines and browsers) run when memory allows; the plan phase keeps the order
+moving and the code accounted for. R47, finished CLIs are ended as soon as their repo is recorded, by the system that
+started them (noted on M.ORCH-T2527), and launches are capped by free memory, not by usage. Measured against the
+pre-registration, this is a limit of the case, not of the method: the paradigm's throughput is bounded by the machine
+that hosts its agents and its plan, and its plan is a single point of failure (when the ticket database stops, so does
+every agent). At the stop, repos 1 to 7, 9, 11 to 15, 17, 18 and 20 were done; 13 and 16 done but for owner steps and one
+agent leaf each (16's leak review, deploy and live check); 8 and 10 partly done; RusNet (19) halfway through its plan
+phase, uncommitted.
+
+**L28. Pulled forward into Mods.GTFO.EZ.Shared: the blast and the helpers found an owner.** Filed by the coordinator
+from AbsurdItems' comb (R35) and built in the owner repo only, without touching its consumers. The two blast copies
+were read for meaning, not diffed (R36): AbsurdWeapons' copy is the reference because it keeps the sight line out of a
+low ceiling; AbsurdItems' falloff takes an inner radius, of which AbsurdWeapons' formula is the zero case; the flash
+stays in each mod, because the game's runtime registers components by full name and a shared one would collide. Built:
+the blast as GES-T40 (004971c) and the four family helpers as GES-T41 (3010be8), each copy found to behave the same, so
+each moved unchanged; ledger 7 of 7 to 13 of 13. Closing the last part auto-closed the feature before it had a
+membrane, because the installed `tickets` predates the guard already built (M.TIX-T630) and still awaits its clean
+reinstall (T620): a fix landed in source protects nobody until it is installed. The feature was reopened and its
+membrane (GES-T42) filed, but `tickets membranes --apply` on a container whose parts are all closed linked nothing, so
+the links were added by hand (filed, M.TIX-T641). GES-T42 closed on a recorded joined run: a temporary copy of
+AbsurdItems compiled both parts beside its own same-named types, nothing committed to the mod. The coordinator filed
+the consumers' debt with the handoffs' exact change lists: AbsurdItems (GAI-T71, T72, already filed), GTFO.EZ
+(G.EZ-T165) and AbsurdWeapons (G.AWPN-T274), each requiring the Shared stories. Refinements: R48, a shared type with
+the same name as a consumer's own compiles silently and the consumer's wins, so a consumer's debt deletes its copy and
+the joined run proves the two coexist only until then. R49, a fix is effective only once installed: when a story
+changes the tools every agent runs, its install is part of its done, not a later chore. Against the method: the
+ceiling fix reaches players only when each consumer's debt lands, and it will be proven only by a build until someone
+plays it.
+
+**L29. Repos 19 and 21 to 26, the plan phase alone (R46).** One agent ran reasoning, comb, membranes and plan check on
+RusNet, MindPuck.Unity, Unity.Shared, MindAttic.Storage, MindPuck.Unreal, MindAttic.Docs and Android.Emulator.Suite,
+and built nothing; each is recorded in `docs/buildup/PLANNED.md` (e4b4826). Five ledgers read 100% by history and all
+needed reading (R12): Storage's 26 files were all credited to its rename sweep (R22), Android.Emulator.Suite's tools
+to a GridGame ticket from before the code moved (R23). Filed: seven debt stories, six built stories, twelve membranes.
+Disorders found: a schema parsed outside its model and a report fetching a web font against its own law (RusNet); a
+session mute inside a profiles facade, parsing the command line a second time (Unity.Shared); a launch session inside a
+window's code-behind and one file holding four features' types (Android.Emulator.Suite); a credential scanner copied
+into three repos with no owner (R35, filed by the coordinator in Vault). The two frozen game ports needed no debt:
+their shells mirror the web game's by design, and the faithful-port rule outweighs a literal R7 there. Storage's Azure
+code was assigned to the removal story already planned, not filed again (R50: planned removal is not new debt). The
+reasoning model named a platform owner the SPEC does not use in every one of the seven repos, and R34 caught each by
+reading; eight of nine gap links repeated a leaf link already present (the fix, M.TIX-T611, is built but not yet
+installed, R49). Refinements: R51, a membrane must not require the owner's sign-off feature; where the last feature is
+the sign-off, the sign-off requires the membrane (rewired MAD-T27, AES-T44). R52, steward check tickets under an epic
+count as its parts; close those a milestone's own tasks cover before filing membranes. R53, a closed container missing
+its level labels leaves its files unseated. R54, plan check reads one parent, so a task that also belongs to an Agency
+rollout makes its own feature read empty. R55, under database pressure a create can land and still time out; list the
+repo's tickets before filing again (RN-T35). Against the method: debt went into a released product (RusNet 1.0) and a
+deployed one (Android.Emulator.Suite) whose only proof will be a build, and that build is deferred.
+
+**L30. Repo 19, RusNet: two debts built, the cutover held by the workspace's own rollout.** Build phase inside the
+coordinator's session (repo CLIs still hang at launch even with memory free, so the fault is the Launcher's,
+M.LNCH-T230). Debt RN-T36 moved schema parsing from the CLI into `Scan.from_dict` beside `to_dict` in the model; a report
+rendered from the same JSON by old and new code was byte-identical, so "no behaviour change" was measured, not claimed
+(6e1b46a). Debt RN-T37 removed the report's web-font links; a measured render with the network on and off showed one
+request per page where before the report reached two font hosts (8c1cefa). Ledger 39 of 39 before and after. The rest of
+the repo (RN-T20, T21 and membrane RN-T38) waits on MAT-T289, the workspace's spot-check publish and deploy rollout in
+MindAttic.Agency, which also holds MindPuck.Unity and MindPuck.Unreal: a platform story in the coordinator's own repo
+holding three products, so it is pulled forward (R8). Refinements: R56, a measured render proves the page renders the
+same online and offline, not that it renders as before; when a debt changes a look on some machines (here the font
+falls back to the system font where it is not installed), the acceptance names the intended appearance and the owner
+approves the change.
+
+**L31. Repo 26, Android.Emulator.Suite: two moves built, and a plan link that held a fix hostage.** Build phase inside
+the coordinator's session. Debt AES-T41 split one file holding four features' types into one file per feature
+(41af0f3); debt AES-T40 moved the launch session, the cutout overlay and the package read out of the window's
+code-behind into their own classes, leaving the window with no device commands (17cb958). Each closed on its build plus
+one recorded run: the window opening with its catalog of 126 devices, and the command-line launch reaching the
+session's own check. Ledger 9 of 9 to 16 of 16. AES-T20 (device photos) stalled half done on a source behind a bot
+check and stayed open with six photos in. The agent found the plan holding a fix hostage: AES-T21, which repoints the
+app at where GridGame publishes today, was linked as requiring AES-T23, the update for GridGame's not-yet-decided
+rename, so a fix that could land now waited on another repo's open decision, and the whole launch epic with it. The
+coordinator removed the link and sent the fix back to be built. Refinements: R57, a pure move takes the history credit
+for the files it creates, so the ledger rewrites ownership unless a move carries the moved code's earlier credit (noted
+on M.TIX-T631). R58, a pure move's acceptance is the build plus one path through the new class; exercising every path
+(here, booting four emulators beyond the memory budget) belongs to the membrane. R59, a leaf can stall half done on an
+outside source; the partial work is committed and the leaf stays open with a note saying what it needs. R60, a
+`requires` link on a fix that could land on today's names is a planning error: link a fix to a pending rename only when
+the fix cannot be written without it.

@@ -10,8 +10,8 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">80</span><span class="l">repos</span></li>
-<li><span class="n">860</span><span class="l">pages</span></li>
+<li><span class="n">81</span><span class="l">repos</span></li>
+<li><span class="n">868</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">14</span><span class="l">private, excluded</span></li>
 </ul>
@@ -441,18 +441,30 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">7</span>
+## Other repos <span class="ma-hub-count">8</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
 <div class="ma-hub-grid">
 <a class="ma-hub-card" href="AssetForge/index.md"><span class="ma-hub-card-name">AssetForge</span></a>
 <a class="ma-hub-card" href="Convergence.Unity/index.md"><span class="ma-hub-card-name">Convergence.Unity</span></a>
+<a class="ma-hub-card" href="Dissertation.NestedHierarchyAbstraction/index.md"><span class="ma-hub-card-name">Dissertation.NestedHierarchyAbstraction</span></a>
 <a class="ma-hub-card" href="MindAttic.Cryptography/index.md"><span class="ma-hub-card-name">MindAttic.Cryptography</span></a>
 <a class="ma-hub-card" href="MindAttic.Docs/index.md"><span class="ma-hub-card-name">MindAttic.Docs</span></a>
 <a class="ma-hub-card" href="MindPuck.Unity/index.md"><span class="ma-hub-card-name">MindPuck.Unity</span></a>
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>
 <a class="ma-hub-card" href="Unity.Eve/index.md"><span class="ma-hub-card-name">Unity.Eve</span></a>
 </div>
+</div>
+
+<div class="ma-hub-category ma-hub-other">
+
+## Not in the hub yet <span class="ma-hub-count">1</span>
+
+<p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
+
+<ul>
+<li>SendToYouTube: no README.md and no docs/</li>
+</ul>
 </div>
 

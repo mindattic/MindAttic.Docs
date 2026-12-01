@@ -41,8 +41,11 @@ build that publishes. To try a change without touching this checkout, pass `-Hub
 ## When a repo is missing
 
 - Not tagged `wip`, or private: by design, it is not in the hub.
-- The build log says `skip <repo>`: the repo has no `README.md`, or its clone failed. It is retried on the next run,
-  because a repo that failed to stage is left out of `tools/sources.json`.
+- It is in the coverage report: every public `wip` repo that is not a section is named, with the reason, in the build
+  log (`not in the hub: <repo> (<reason>)`), under "Not in the hub yet" on the homepage and in the README's build
+  stats. Reasons: no `README.md` and no `docs/`, the clone failed, or staging failed. It is retried on the next run,
+  because a repo that failed to stage is left out of `tools/sources.json`. A repo with `docs/` but no `README.md` is
+  published, with its `docs/overview.md` (else `docs/SPEC.md`) as its front page.
 - On the hub but not the wiki: the sync has not run yet, or it failed; see MindAttic.Docs.Wiki's `sync.log`.
 
 ## Credentials

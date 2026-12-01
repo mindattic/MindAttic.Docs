@@ -164,6 +164,8 @@
     href: 'AssetForge/index.md'
   - name: 'Convergence.Unity'
     href: 'Convergence.Unity/index.md'
+  - name: 'Dissertation.NestedHierarchyAbstraction'
+    href: 'Dissertation.NestedHierarchyAbstraction/index.md'
   - name: 'MindAttic.Cryptography'
     href: 'MindAttic.Cryptography/index.md'
   - name: 'MindAttic.Docs'

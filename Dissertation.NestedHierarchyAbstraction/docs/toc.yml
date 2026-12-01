@@ -1,0 +1,20 @@
+- name: 'Part II log: building up (raw record for chapters 10 and 11)'
+  href: 'PART2_LOG.md'
+- name: 'Pre-registration, Part II: building up (DNHA, MAT-T484)'
+  href: 'PREREGISTRATION-PART2.md'
+- name: 'Pre-registered viability criteria (DNHA, MAT-T462)'
+  href: 'PREREGISTRATION.md'
+- name: 'Vision Down, Build Up'
+  href: 'vision-down-build-up.md'
+- name: 'Writing brief: Vision Down, Build Up (DNHA)'
+  href: 'WRITING_BRIEF.md'
+- name: 'measures'
+  items:
+    - name: 'm2'
+      items:
+        - name: 'Hierarchy lint (m2)'
+          href: 'measures/m2/LINT-m2.md'
+    - name: 'part2'
+      items:
+        - name: 'Part II, measurement P1: the pilot, repo 1 (Mods.GTFO.SkipDrop)'
+          href: 'measures/part2/P1.md'
