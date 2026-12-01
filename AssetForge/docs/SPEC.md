@@ -73,7 +73,7 @@ Open stories under the built epics, built with no behaviour change.
 Membranes: AF-T34 joins F4.3's docs to the installed CLI; AF-T33 joins E4's features in one run from a scratch folder.
 The owner's sign-off AF-T24 requires both (R51). Steward check AF-T29 closed wont-do as covered by AF-T19 (R52).
 #### F4.1 Installed where every project can call it — AF-T18 — MS-164
-- **T4.1.1 assetforge on R:** — AF-T19 — MS-164
+- **T4.1.1 assetforge on R:** — AF-T19 — built (`run.ps1`, `run.bat`)
   Acceptance: Given Redeploy from `run.bat`, then the CLI is at `R:\MindAttic\Apps\AssetForge\{Debug,Release}`.
 #### F4.4 One clean-up and crop step for every project — AF-T25 — MS-164
 - **S4.4.1 Clean up and crop images** — AF-T26 — built
@@ -88,15 +88,17 @@ The owner's sign-off AF-T24 requires both (R51). Steward check AF-T29 closed won
   Evidence: `assetforge cut` (`ToleranceCleaner.cs`, `PortraitFramer.cs`); on two portraits it is pixel-identical to
   `remove_bg.py` plus `fit_canvas`. Pointing the Studio at it is GGS-T72.
 #### F4.2 Safe to distribute — AF-T20 — MS-164
-- **T4.2.1 Licence-clean dependencies** — AF-T21 — MS-164
+- **T4.2.1 Licence-clean dependencies** — AF-T21 — built
   Acceptance: Given the package references, then each licence is recorded in docs and allows Release builds.
+  Evidence: `docs/overview.md` "Licences", read from each package's nuspec (ImageSharp 2.1.13 Apache-2.0, AssimpNet MIT
+  with native Assimp BSD-3-Clause, SharpGLTF MIT).
 #### F4.3 Polish and release 1.0 — AF-T22 — MS-164
-- **T4.3.1 Docs current** — AF-T23 — MS-164 (requires AF-T19, AF-T21, AF-T26)
+- **T4.3.1 Docs current** — AF-T23 — built (requires AF-T19, AF-T21, AF-T26, AF-T28): `docs/overview.md` rewritten for 1.0
 - **T4.3.2 Owner sign-off: real art** — AF-T24 — MS-164 (requires AF-T23)
 
 ### Added by MAT-T477 (owner stories and cross-repo links)
 - **F AF-T27 Mesh normalisation for every engine** (epic AF-T17)
-  - S AF-T28 Normalise meshes for any engine: SpaceGod.Unreal's US-T1087 requires it. Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine's scale and facing with a clean root, identically for every project.
+  - S AF-T28 Normalise meshes for any engine (built): SpaceGod.Unreal's US-T1087 requires it. Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine's scale and facing with a clean root, identically for every project. Built: `assetforge mesh normalize --engine gltf|unity|unreal|godot|<profile.json>` (`EngineProfile.cs`; root pivot and engine units per metre, applied once in `NormalizeTransform` for both mesh paths); facing stays glTF's +Z front, which each engine's glTF importer maps, plus the per-pack `--yaw`. Proving it in an engine is US-T1087 (SpaceGod.Unreal).
 
 ### Filed after this spec was written (MAT-T478)
 Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
@@ -125,3 +127,6 @@ at a stable, documented version their consumers use.
 | 2026-11-30 | MAT-T478 spec drift repaired: 1 open tickets filed after the spec listed in section 4 | MAT-T478 |
 | 2026-12-01 | Build-up plan phase: comb 11 of 11 read; built membrane AF-T30; debt AF-T31, T32; membranes AF-T33, T34; AF-T23 requires AF-T28 | MAT-T484 |
 | 2026-12-01 | Build phase: AF-T31, AF-T32 (debt) built; AF-T19 run menu; AF-T26 `assetforge cut` built, pixel-identical to the Studio's Python | MAT-T484 |
+| 2026-12-01 | Build phase: AF-T28 engine profiles (`--engine`, `--pivot`) built in the shared transform | MAT-T484 |
+| 2026-12-01 | Build phase: AF-T21 licences recorded; the stale ImageSharp v4 commercial-licence note removed | MAT-T484 |
+| 2026-12-01 | Build phase: AF-T23 docs current (install, every command and its output, consumers, licences); AGENTS.md purpose line | MAT-T484 |

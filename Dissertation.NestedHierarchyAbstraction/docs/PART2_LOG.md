@@ -700,3 +700,24 @@ own sites is not yet an owner for a consumer of another kind: an R14 debt onto i
 owner repo. Against the method: builds stalled for minutes under other agents' contention and needed repeated kills
 (R79), and the workspace root always carries other sessions' unstaged changes, so "rebase only on a clean tree" can be
 followed there only by luck.
+
+**L40. Repo 27, MindAttic.Media.Viewer, the build phase: seven debts and two fixes built, the membrane left to leaves
+outside the brief.** Built by an in-session subagent working only the fix and debt leaves named in its brief: M.MVIEW-T91
+(the Vault slideshow interval, until then never read), T98 (an old installer cleanup dropped from `run.ps1`), T94
+(parsing apart from collection building), T99 (media kinds and `preview.json` from the Media.Capture.Sets package,
+whose rules were read first and won where they differed: album art and partial downloads are now hidden), T95 (one
+decoder, one shell thumbnail), T93 (trim in its own controls behind a small host interface), T97 and T92 (the window's
+code split into one partial per epic in five committed steps), each checked by a build. T97's acceptance asked for a
+look before deleting the video overlay; the look, made by reading the library rather than clicking, found the
+right-click menu could never open over video, so the layer was wired and filed as fix T101 instead of removed: a
+removal task turned into a fix. Every moved file's row went back to its story (R68); the ledger rose from 39 to 49
+files, still fully accounted, though the tool kept two rows for deleted files that had to be removed by hand (R19
+again). One recorded launch on a scratch folder showed the listing and the slideshow working. It also showed what a
+build cannot: three no-behaviour-change refactors of UI code rest on one run that never touched trim, so the owner's
+hands are asked for a trim and a right-click over video. The membrane stayed open because its parts' leaves lay outside
+the brief (the case R80 now covers); T96 waits on Relay's client (M.RLY-T42). Refinements: R84, on a machine shared by
+many agents a .NET build runs single-node without the shared compiler (`-m:1 -nr:false
+-p:UseSharedCompilation=false`), which finished in seconds where multi-node builds sat idle for ten minutes; R85, a
+removal task's acceptance check can turn it into a fix, and the fix is filed as its own ticket; R86, a no-behaviour-
+change refactor of UI code is proven by a run that exercises the moved behaviour, or the gap is named as an owner
+step, not covered by a build.
