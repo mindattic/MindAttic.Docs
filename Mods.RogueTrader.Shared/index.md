@@ -1,8 +1,8 @@
-# RogueTrader.Shared
+# Mods.RogueTrader.Shared
 
 Build setup and helpers shared by MindAttic's Warhammer 40,000: Rogue Trader mods
-([RogueTrader.Brevity](https://github.com/mindattic/RogueTrader.Brevity),
-[RogueTrader.Overwatch](https://github.com/mindattic/RogueTrader.Overwatch) and any later ones).
+([Mods.RogueTrader.Brevity](https://github.com/mindattic/Mods.RogueTrader.Brevity),
+[Mods.RogueTrader.Overwatch](https://github.com/mindattic/Mods.RogueTrader.Overwatch) and any later ones).
 
 It's shared **source**, not a DLL: each mod compiles these files into its own assembly, as internal
 types in the `RogueTrader.Shared` namespace. Several mods run in one game process, and a shared DLL
@@ -55,8 +55,8 @@ Keep a helper here only once a second mod needs it, or it's clearly game plumbin
 
 ## Owlcat-format mods: three mistakes that stop the game
 
-Rogue Trader loads mods two ways. Unity Mod Manager mods (like RogueTrader.Brevity) live in
-`UnityModManager\<Id>` with an `Info.json`. Owlcat's own format (like RogueTrader.Overwatch) lives
+Rogue Trader loads mods two ways. Unity Mod Manager mods (like Mods.RogueTrader.Brevity) live in
+`UnityModManager\<Id>` with an `Info.json`. Owlcat's own format (like Mods.RogueTrader.Overwatch) lives
 in `Modifications\<Name>` with `OwlcatModificationManifest.json` and `OwlcatModificationSettings.json`.
 An Owlcat-format mod must get all three right, and none of them fails until the game runs:
 

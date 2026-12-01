@@ -1,5 +1,7 @@
 - name: 'RogueTrader.Shared — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: Mods.RogueTrader.Shared'
+  href: 'CODE_LEDGER.md'
 - name: 'Mods.RogueTrader.Shared — Release charter'
   href: 'RELEASE.md'
 - name: 'Mods.RogueTrader.Shared — Product specification'

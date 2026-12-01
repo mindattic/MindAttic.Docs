@@ -37,6 +37,9 @@ product** list. Nothing is deferred: MS-81 is the finished product.
 - Game paths, references, release packaging and the three Owlcat-mod build checks are in place
   (RTS-T4, RTS-T5, RTS-T9); runtime helpers `ModLog`, `Sprites`, `LocalizationOverlay`; tool helper
   `BlueprintArchive` (bughunt fixes RTS-T8).
+- 2026-11-30 — MS-81 reached: Overwatch `src/RogueTrader.Overwatch`, Brevity `src/BrevityMod` and
+  `tools/DialogueExport` build clean with `-c Release` against 3327d07, which carries the renamed-repo docs (RTS-T20)
+  and is tagged `v1.0.0` on GitHub (RTS-T19); both checks in §3 pass (membrane RTS-T29).
 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/AGENTS/tickets; Legion vote: Approve, 6/9, Plurality quorum; dissent (3 xai-backed voters) misread the NEW gap tasks as wont-do items, no change needed.

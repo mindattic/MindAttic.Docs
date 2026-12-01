@@ -39,6 +39,9 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
   build setup of my own.
 - **S1.1.2 Empty folders survive packaging** — RTS-T3 — built
   Acceptance: Given a mod with an empty `Bundles` folder, then the release zip keeps it.
+- **S1.1.3 One import builds a tool** — RTS-T28 — built
+  As a command-line tool (net8+), I want one `RogueTrader.Tools.props` import to give me the game paths and the shared
+  tool sources, so that I read blueprints the same way every tool does.
 #### F1.2 Owlcat-mod build checks — RTS-T26 — built
 - **S1.2.1 Bundles and settings sections** — RTS-T4 — built
 - **S1.2.2 String enums in patches** — RTS-T5 — built
@@ -49,14 +52,18 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
   As a consumer mod, I want `ModLog`, `Sprites`, `LocalizationOverlay` and `BlueprintArchive` compiled in as internal
   types, so that each mod logs, loads icons, overlays text and reads blueprints the same way.
 
-### E2. Shared 1.0.0 baseline (polish and release) — RTS-T16 — MS-81
-#### F2.1 Consumer build check — RTS-T17 — MS-81
-- **T2.1.1 Verify consumers and tag v1.0.0** — RTS-T19 — MS-81
+### E2. Shared 1.0.0 baseline (polish and release) — RTS-T16 — built
+#### F2.1 Consumer build check — RTS-T17 — built
+- **T2.1.1 Verify consumers and tag v1.0.0** — RTS-T19 — built. Evidence: tag v1.0.0 at 3327d07.
   Acceptance: Given Shared's main, when Overwatch `src/RogueTrader.Overwatch` and Brevity `src/BrevityMod` and
   `tools/DialogueExport` build with `-c Release`, then all are clean and `v1.0.0` is tagged and pushed.
-#### F2.2 Docs name the current repos — RTS-T18 — MS-81
-- **T2.2.1 Renamed repo names** — RTS-T20 — MS-81
+#### F2.2 Docs name the current repos — RTS-T18 — built
+- **T2.2.1 Renamed repo names** — RTS-T20 — built. Evidence: 3327d07.
   Acceptance: Then `docs/overview.md` and `AGENTS.md` name the renamed `Mods.RogueTrader.*` repos and folders.
+#### Membrane: Shared 1.0.0 works as one — RTS-T29 — built
+- The `v1.0.0` tag (F2.1) is cut on a main that already carries the renamed-repo docs (F2.2): RTS-T19 requires RTS-T20.
+  Acceptance: Given the tag, then its tree holds the corrected overview and AGENTS.md, it is the commit all three
+  consumers built clean against, and both RELEASE.md checks pass.
 
 ## 5. Non-functional requirements
 - net48 for mod code, net8+ for tools; every path overridable with `-p:Name=value` (RTS-LAW-4).
@@ -77,3 +84,5 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, the code and the ticket history; built work filed as epic RTS-T24; RTS-T20 now targets docs/overview.md and AGENTS.md | MAT-T388 |
 | 2026-11-30 | MAT-T462 single-source pass: 1 renamed (RTS-T18), 0 buckets dissolved, 0 requires added here (RTO-T134 now requires RTS-T19), 0 platform re-points | MAT-T474 |
+| 2026-11-30 | Build-up comb (MAT-T484): S1.1.3 "One import builds a tool" (RTS-T28) filed as built for `RogueTrader.Tools.props`, which no story covered | RTS-T28 |
+| 2026-11-30 | Build-up membrane (MAT-T484): epic E2's membrane RTS-T29 added (tag after docs; tag proven against both checks); E2 built | RTS-T29 |
