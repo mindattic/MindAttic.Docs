@@ -1,5 +1,7 @@
 - name: 'MindAttic.Storage — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindAttic.Storage'
+  href: 'CODE_LEDGER.md'
 - name: 'Migrating from MindAttic.Media'
   href: 'MIGRATION.md'
 - name: 'MindAttic.Storage — Release charter'

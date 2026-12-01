@@ -1,5 +1,7 @@
 - name: 'MindPuck.Unreal — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindPuck.Unreal'
+  href: 'CODE_LEDGER.md'
 - name: 'MindPuck.Unreal — Release charter'
   href: 'RELEASE.md'
 - name: 'MindPuck.Unreal — Product specification'

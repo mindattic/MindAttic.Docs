@@ -1,5 +1,7 @@
 - name: 'Unity.Shared — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: Unity.Shared'
+  href: 'CODE_LEDGER.md'
 - name: 'Unity.Shared — Release charter'
   href: 'RELEASE.md'
 - name: 'Unity.Shared — Product specification'
