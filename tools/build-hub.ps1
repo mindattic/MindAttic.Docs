@@ -169,10 +169,16 @@ $script:scratchClones = Join-Path ([IO.Path]::GetTempPath()) "mindattic-docs-hub
 if (Test-Path -LiteralPath $script:scratchClones) { Remove-Item -LiteralPath $script:scratchClones -Recurse -Force }
 New-Item -ItemType Directory -Path $script:scratchClones | Out-Null
 
+# A repo has something to publish when it has a README.md or any docs/**/*.md (MAD-T18).
+function Test-HasDocs([string]$root) {
+    (Test-Path -LiteralPath (Join-Path $root 'README.md')) -or
+    @(Get-ChildItem -LiteralPath (Join-Path $root 'docs') -Recurse -File -Filter *.md -ErrorAction SilentlyContinue | Select-Object -First 1).Count -gt 0
+}
+
 function Resolve-RepoRoot([string]$name) {
     $local = Join-Path $Workspace $name
-    if (Test-Path -LiteralPath (Join-Path $local 'README.md')) { return $local }
-    if ($NoClone) { return $null }
+    if (Test-HasDocs $local) { return $local }
+    if ($NoClone) { $script:resolveReason = 'no local checkout with docs (-NoClone)'; return $null }
     $dest = Join-Path $script:scratchClones $name
     Write-Host "[build-hub] no local checkout for $name, shallow-cloning README.md + docs/ ..."
     # PowerShell 5.1 wraps a native command's stderr into a terminating NativeCommandError under
@@ -187,8 +193,9 @@ function Resolve-RepoRoot([string]$name) {
             git -C $dest sparse-checkout set '/README.md' '/docs/**' 2>$null | Out-Null
         }
     } finally { $ErrorActionPreference = $prevEap }
-    if (-not (Test-Path -LiteralPath (Join-Path $dest 'README.md'))) {
-        Write-Warning "[build-hub] clone failed (or no README.md) for $name, skipping"
+    if (-not (Test-Path -LiteralPath $dest) -or -not (Test-HasDocs $dest)) {
+        $script:resolveReason = if (Test-Path -LiteralPath $dest) { 'no README.md and no docs/' } else { 'clone failed' }
+        Write-Warning "[build-hub] clone failed (or no README.md and no docs/) for $name, skipping"
         return $null
     }
     return $dest
@@ -317,6 +324,13 @@ $pageCount = 0
 $scratchStage = Join-Path ([IO.Path]::GetTempPath()) "mindattic-docs-hub-stage"
 $signatures = [ordered]@{}
 $restaged = New-Object System.Collections.Generic.List[string]
+# The coverage report (MAD-T18): every public wip repo that is not a section, with the reason. A repo is either a
+# section (a homepage card) or named here, never both and never neither.
+$uncovered = New-Object System.Collections.Generic.List[object]
+function Add-Uncovered([string]$name, [string]$reason) {
+    $uncovered.Add([PSCustomObject]@{ Name = $name; Reason = $reason }) | Out-Null
+    Write-Host "[build-hub] not in the hub: $name ($reason)"
+}
 
 foreach ($r in $publicRoster) {
     $name = $r.name
@@ -329,18 +343,25 @@ foreach ($r in $publicRoster) {
         continue
     }
     $isHub = $name -eq $HubRepoName
+    $script:resolveReason = 'no README.md and no docs/'
     $root = if ($isHub) { $HubRoot } else { Resolve-RepoRoot $name }
-    if (-not $root) { Write-Host "[build-hub] skip $name (no local checkout, no clone)"; continue }
-    if (-not (Test-Path -LiteralPath (Join-Path $root 'README.md'))) { Write-Host "[build-hub] skip $name (no README.md)"; continue }
+    if (-not $root) { Add-Uncovered $name $script:resolveReason; continue }
 
     $stageOut = Join-Path $scratchStage $name
     # MAT-T355: a repo whose README.md is the standard short pointer (MindAttic.Agency/shared/readme-pointer,
     # first line "<!-- mindattic:readme-pointer ...") keeps its full front-page content in docs/overview.md;
     # that file becomes <repo>/index.md here. Any other README is still the front page itself.
     $siteArgs = @{ Root = $root; Repo = $name; Owner = $Owner; Out = $stageOut }
-    $readmeText = [IO.File]::ReadAllText((Join-Path $root 'README.md'))
+    $readmePath = Join-Path $root 'README.md'
+    $readmeText = if (Test-Path -LiteralPath $readmePath) { [IO.File]::ReadAllText($readmePath) } else { $null }
     if ($isHub) {
         $siteArgs.FrontPage = $PointerFrontPage
+    } elseif ($null -eq $readmeText) {
+        # MAD-T18: a repo with docs but no README.md still gets a section; its front page is docs/overview.md, else
+        # its docs/SPEC.md (the whole product on paper), else build-docs-site's "no README.md yet" page.
+        $fallback = @($PointerFrontPage, 'docs/SPEC.md') | Where-Object { Test-Path -LiteralPath (Join-Path $root $_) } | Select-Object -First 1
+        if ($fallback) { $siteArgs.FrontPage = $fallback }
+        Write-Host "[build-hub] $name has no README.md; front page: $(if ($fallback) { $fallback } else { 'placeholder' })"
     } elseif ($readmeText.TrimStart().StartsWith($PointerMarker)) {
         if (Test-Path -LiteralPath (Join-Path $root $PointerFrontPage)) {
             $siteArgs.FrontPage = $PointerFrontPage
@@ -352,6 +373,14 @@ foreach ($r in $publicRoster) {
         & $AgencyDocsSite @siteArgs | Out-Null
     } catch {
         Write-Warning "[build-hub] staging failed for $name ($_), skipping"
+        Add-Uncovered $name 'staging failed'
+        continue
+    }
+    # Only unpublished files in docs/ (USER_STORIES.md and the like) and no README.md: nothing but a placeholder
+    # page would be staged, so the repo is reported, not shown as an empty card.
+    if ($null -eq $readmeText -and -not $siteArgs.FrontPage -and
+        @(Get-ChildItem -LiteralPath $stageOut -Recurse -File -Filter *.md | Where-Object { $_.FullName -ne (Join-Path $stageOut 'index.md') }).Count -eq 0) {
+        Add-Uncovered $name 'no README.md and no published docs/'
         continue
     }
 
@@ -382,6 +411,8 @@ foreach ($r in $publicRoster) {
     Write-Host "[build-hub] staged $name ($repoPages page(s))"
 }
 Write-Host "[build-hub] restaged $($restaged.Count) of $($publicRoster.Count) repo(s): $($restaged -join ', ')"
+$coverageLines = @($uncovered | Sort-Object Name | ForEach-Object { "$($_.Name) ($($_.Reason))" })
+Write-Host "[build-hub] coverage: $($included.Count) of $($publicRoster.Count) public wip repo(s) in the hub; not in the hub: $(if ($coverageLines.Count) { $coverageLines -join ', ' } else { 'none' })"
 
 # Remove any previously-generated repo folder that's no longer included (gone private, untagged,
 # removed, or renamed) so the hub never carries stale/orphaned content forward.
@@ -507,6 +538,20 @@ if ($others.Count) {
     }
 }
 
+if ($uncovered.Count) {
+    $md.Add('<div class="ma-hub-category ma-hub-other">')
+    $md.Add('')
+    $md.Add("## Not in the hub yet <span class=""ma-hub-count"">$($uncovered.Count)</span>")
+    $md.Add('')
+    $md.Add('<p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>')
+    $md.Add('')
+    $md.Add('<ul>')
+    foreach ($u in ($uncovered | Sort-Object Name)) { $md.Add("<li>$(Esc $u.Name): $(Esc $u.Reason)</li>") }
+    $md.Add('</ul>')
+    $md.Add('</div>')
+    $md.Add('')
+}
+
 $homepage = ($md -join "`n") + "`n"
 [IO.File]::WriteAllText((Join-Path $HubRoot 'index.md'), $homepage, (New-Object Text.UTF8Encoding $false))
 # The hub's own README describes the hub and points at the wiki (MAT-T355); it is not a copy of the homepage.
@@ -542,6 +587,9 @@ $hubReadme = @(
     "## Stats from the last build"
     ''
     "$($included.Count) repos, $pageCount pages, $($privateSkipped.Count) private repos excluded."
+    ''
+    # MAD-T18: the coverage report, every public wip repo that is not in the hub, with the reason.
+    $(if ($coverageLines.Count) { "Not in the hub ($($coverageLines.Count) public wip repo(s)): $($coverageLines -join ', ')." } else { 'Every public wip repo is in the hub.' })
     ''
     'This file is generated by `tools/build-hub.ps1`; edit that script, not this file. Write a project''s'
     'documentation in that project''s own `docs/` folder.'
