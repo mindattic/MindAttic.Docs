@@ -37,8 +37,8 @@ _Nothing recorded yet._
 | MAD-T14 | 2026-11-30 | docs | closed | Write docs/overview.md, docs/architecture.md and docs/operations.md for build-hub.ps1, docs-signatures.ps1 and the workflow; make the hub include itself so https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs exists (404 on 2026-11-30) | 4439b4f |
 | MAD-T15 | 2026-11-30 | feature | closed | The ecosystem vision and the waterfall are readable from the hub's front page | children done |
 | MAD-T16 | 2026-11-30 | feature | closed | build-hub.ps1 copies the workspace docs/ECOSYSTEM.md and docs/waterfall/WATERFALL.md into the hub and links them from the hub front page, alongside the portfolio snapshot | 3911097 |
-| MAD-T17 | 2026-11-30 | feature | open | The build reports coverage so a missing public repo is seen | — |
-| MAD-T18 | 2026-11-30 | feature | open | build-hub.ps1 lists public wip repos without a front page or docs in the build stats, and newly tagged repos (AssetForge, Dissertation.NestedHierarchyAbstraction) appear in the hub | — |
+| MAD-T17 | 2026-11-30 | feature | closed | The build reports coverage so a missing public repo is seen | children done |
+| MAD-T18 | 2026-11-30 | feature | closed | build-hub.ps1 lists public wip repos without a front page or docs in the build stats, and newly tagged repos (AssetForge, Dissertation.NestedHierarchyAbstraction) appear in the hub | 330753e |
 | MAD-T19 | 2026-11-30 | feature | open | Owner accepts the hub | — |
 | MAD-T20 | 2026-11-30 | chore | open | Owner hands-on: open the wiki front page, follow the ecosystem and waterfall links, search for a repo and accept the hub | — |
 | MAD-T21 | 2026-11-30 | feature | wont-do | MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists | build-up plan: covered by the milestone's own task MAD-T14 (hub docs reach the wiki page); the check passes when it is done (RN-T25, MAU-T34 precedent) |
