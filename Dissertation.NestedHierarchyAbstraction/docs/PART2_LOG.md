@@ -599,3 +599,33 @@ engine by a scratch project against the engine's own assemblies, a build check e
 R67, a candidate bug that depends on a project setting is judged by reading that setting in every consumer, not
 assumed; R68, once a debt moves code, the ledger rows the plan assigned to the debt return to the feature that owns the
 behaviour, and the debt keeps only the files it created.
+
+**L35. Repos 27 to 32, the plan phase: a comb that could not see the mod it combed, and before-rates the comb itself
+inflated.** One agent ran reasoning, comb, membranes and plan check on MindAttic.Media.Viewer, AssetForge,
+Mods.GTFO.EZ, Mods.Cyberpunk2077.WebSlinger, MindAttic.SpeechRecognition and ProcessLogger, and built nothing (R46);
+each row is in `docs/buildup/PLANNED.md`. To keep six repos' code out of one context, one read-only subagent per repo
+read every file and proposed assignments, and the agent spot-checked them before filing. History credits failed
+throughout (R12, R22): Media.Viewer's credits were mostly a rename sweep, SpeechRecognition's composition root was
+credited to a provider story, ProcessLogger's built stories were parented in other repos' rollouts, and GTFO.EZ's base
+tuning, most of the mod, had no feature at all and was filed as built (G.EZ-T166 to T171). Filed in total: 28 debt
+stories and tasks plus two fixes, 26 built stories and built membranes, and 13 membranes. The comb found by reading
+alone that SpeechRecognition's demo could reach a paid provider without the owner's consent when its provider was
+switched (SR-T36). WebSlinger showed the starkest limit: its ledger read 100% while never listing `init.lua`, the
+2,797-line file that is the whole mod, because the installed tool still treats `bin/` as vendor; R16 had been logged
+but never reached the tool (R49), and ShootDodge's 100% stands only on hand-written rows.
+
+Two measurement effects bear on the pre-registration. GTFO.EZ's rate rose from 13 to 22 of 34, and ProcessLogger's
+from 4 to 46 of 49, before any assignment, only because newly filed built stories carried commit refs: a before-rate is
+a property of when it is taken. And the membrane tool filed an empty membrane once a closed baseline story sat under an
+open single-part feature. The reasoning model fell back from one provider to another mid-pass and returned generic
+designs. Copies with no owner story surfaced three times; the coordinator linked Media.Viewer's app-bus client to
+Relay's existing client story (M.RLY-T42) and filed the family player-name helper in Mods.GTFO.EZ.Shared (GES-T43);
+the camera code WebSlinger shares with ShootDodge has no owner repo at all. A fourth is a contradiction in the source
+itself: ECOSYSTEM.md sends every model-provider call through Legion, yet names SpeechRecognition the voice block, which
+keeps its own speech-to-text clients, and Legion has no speech-to-text story; that is for the owner. Refinements: R69,
+a layout rule for game mods beats the vendor rule, and a manual ledger row counts; R70, the before-rate is captured
+before any filing, strengthening R44; R71, a membrane is filed only for a container with two or more open parts; R72,
+the reasoning step names the model that answered and flags a fallback; R73, a ticket whose only parent sits in another
+repo is unseated in its own tree; R74, arguments with embedded quotes go through a file, not the command line. Against
+the method: debt again went into a published mod whose only proof will be a build and someone playing it, and
+delegating the reading to subagents is itself a handoff whose detail could only be spot-checked.
