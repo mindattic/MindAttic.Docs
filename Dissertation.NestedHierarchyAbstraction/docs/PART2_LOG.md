@@ -883,3 +883,19 @@ them); the bin/ fix filed from L35 closed with no change. One defect, an install
 swap failed, explains B4's second violation, the missing closers behind B5's inference, and the "never reached the
 tool" pattern of R49, R69 and R79. Refinement: R103, a tool fix is not in force until the installed tool is run and
 shows it; an installer verifies its own swap (R49, made mechanical by T677). The re-measure, taken beside P2, follows.
+
+**L50. The P2 re-measure: B3 repaired, B4 worse than the log said, and a closer field that names the wrong hands.**
+The same analyst re-measured repos 1 to 10 from a fresh fetch of the ticket store, beside the first result
+(`docs/measures/part2/P2.md`, 29e62ef). B1 held at 141 of 141, and the installed tool now agrees on all ten ledgers.
+B3 is repaired, 11 of 11, its repair closed on a recorded cross-read that changed two documents. B2 is unchanged at 12 of
+15, none of its three repairs closed (an owner step, an unapproved story in another repo, and the owner's pin
+decision). B4 rose from 2 to 4 on the reading that tests the method: repairing B3 exposed two more containers that had
+rolled up hours before their membranes existed, which the missing membranes had hidden. B5 and B6 held. Verdict:
+*not viable*. This corrects L49 twice. There were four early roll-ups, not two; and the closes made since the verified
+install do not "carry the closing session": the only two record `owner`, although both were agent runs, because the
+field falls back to `owner` once a claim is released. That is filed as a fix (M.TIX-T693), and until it lands the
+autonomy measure stays an inference. Refinement: R104, repairing one criterion can expose misses in another that the
+first had masked, so a re-measure reads every criterion again rather than only the repaired one. Against the method,
+stated plainly: on its first ten repos the method met its bars for accounting, safety and autonomy and missed them for
+closing debt and for building the joint before the whole; the second is a defect of the tooling's guard reaching the
+machine late, and the first waits on decisions that belong to the Visionary.
