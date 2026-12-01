@@ -864,3 +864,22 @@ never changed after registration: whether B4 may count a violation later repaire
 sample), and which reading of B3's "open at done" governs. The re-measure is reported beside this one, never in its
 place. This entry is the result the method's own record failed to see: the log, written by the system measured,
 reported the violations it noticed and missed the ones it did not.
+
+**L49. After P2: the owner's two questions, the repairs, and what the install race explains.** Asked whether B4 may
+count a violation later repaired, and which reading of B3 governs, the owner answered "do what you think", so the
+coordinator decided and records it as its own decision under that delegation. B4 stays strict: a bar is never changed
+after the result is seen, so the two early roll-ups remain misses, and this sample can never meet B4; that is reported,
+not argued away. B3 takes the reading P1 used, containers open at the start, since it was fixed before P2 was taken.
+The repairs went through the method's own channel. GAM-T102 closed on a recorded cross-read (R64) of the release docs
+against the pinned Shared: 133 checks, passing only after fixing, under the membrane, docs that still said the shared
+code was "written in GTFO.EZ" (49a2c3a). GES-T44's joined run needs the game, so it stays open as an owner step with
+the starting config and the log lines that prove each part. The tool's owner then installed with the verified
+installer (M.TIX-T677), and the guard's install (M.TIX-T620) closed. Afterwards the closer is recorded on every close
+(M.TIX-T618): closes made after the install carry the closing session, while a close made earlier the same day carries
+none, because the tool then on the path was stale. GES-T39's roll-up without a membrane falls inside the same stale
+window. Run on the real repos, the installed ledger now reads ShootDodge 33 of 33 and WebSlinger 17 of 17, so R16 and
+R20 were in the code all along and only absent from the stale install (correcting L35's account and P2's reading of
+them); the bin/ fix filed from L35 closed with no change. One defect, an installer that reported success when the
+swap failed, explains B4's second violation, the missing closers behind B5's inference, and the "never reached the
+tool" pattern of R49, R69 and R79. Refinement: R103, a tool fix is not in force until the installed tool is run and
+shows it; an installer verifies its own swap (R49, made mechanical by T677). The re-measure, taken beside P2, follows.
