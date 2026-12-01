@@ -19,9 +19,15 @@ its documentation only in its own `docs/` folder; it reaches the wiki through th
 - `tools/docs-signatures.ps1` asks GitHub (one GraphQL query) for every `wip` repo's README and docs object ids, so a
   build restages only the repos that changed and records them in `tools/sources.json`; a daily run rebuilds
   everything.
-- A scheduled job (`MindAttic.Docs.Wiki.Sync` in MindAttic.Scheduler) pushes this repo's `main` into the wiki every 15
+- A scheduled job (`MindAttic.Docs.Wiki.Sync` in MindAttic.Scheduler) pushes this repo's `main` into the wiki every 5
   minutes, changed pages only.
 - Private repos are excluded: a private repo never gets public documentation.
+- The hub is a section of itself: this `docs/` folder is staged into `MindAttic.Docs/` on every build, with this page
+  as its front page, so the wiki has a [MindAttic.Docs](https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs)
+  page like every other repo.
+
+The pieces and one build step by step are in [architecture](architecture.md); when it runs, how to rebuild it by hand
+and what to check are in [operations](operations.md).
 
 ## Generated files
 
