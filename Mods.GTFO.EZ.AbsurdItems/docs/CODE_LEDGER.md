@@ -5,7 +5,7 @@ Every tracked source file and the ticket in this repo's tree that accounts for i
 `tickets ledger Mods.GTFO.EZ.AbsurdItems`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 22 of 22 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 23 of 23 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
@@ -17,6 +17,7 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ.AbsurdItems/Blast.cs` | GAI-T71 | assigned | debt: blast plumbing copied from AbsurdWeapons and drifted, to one copy in Shared (R14); GrenadeModel moves to the grenade code |
 | `src/GTFO.EZ.AbsurdItems/Breadcrumbs.cs` | GAI-T56 | assigned | breadcrumbs (S1.1.3) |
 | `src/GTFO.EZ.AbsurdItems/ConfigImport.cs` | GAI-T8 | assigned | old settings carried over once from GTFO.EZ and AbsurdWeapons (F1.4); history credited GAI-T37 (R12) |
+| `src/GTFO.EZ.AbsurdItems/ConfigMigrations.cs` | GAI-T66 | assigned | this mod's changed-defaults table (S1.4.4) and the one-time carry of its old marker; the scheme is Shared's ConfigDefaults since GAI-T68 |
 | `src/GTFO.EZ.AbsurdItems/ConsumablesAreKits.cs` | GAI-T57 | assigned | consumables as kits and the loot mix (S1.2.1, S1.2.2: one feature, R1); history credited the host-settings fix GAI-T40 (R12) |
 | `src/GTFO.EZ.AbsurdItems/DataBlocks.cs` | GAI-T72 | assigned | debt: datablock clone copied in AbsurdWeapons, to Shared (R14) |
 | `src/GTFO.EZ.AbsurdItems/GrenadePanic.cs` | GAI-T37 | assigned | an enemy a Plasma Grenade sticks to panics (S1.2.3) |
@@ -44,6 +45,7 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ.AbsurdItems/Blast.cs` | accounted | GAI-T71 | assigned |  |
 | `src/GTFO.EZ.AbsurdItems/Breadcrumbs.cs` | accounted | GAI-T56 | assigned |  |
 | `src/GTFO.EZ.AbsurdItems/ConfigImport.cs` | accounted | GAI-T8 | assigned |  |
+| `src/GTFO.EZ.AbsurdItems/ConfigMigrations.cs` | accounted | GAI-T66 | assigned |  |
 | `src/GTFO.EZ.AbsurdItems/ConsumablesAreKits.cs` | accounted | GAI-T57 | assigned |  |
 | `src/GTFO.EZ.AbsurdItems/DataBlocks.cs` | accounted | GAI-T72 | assigned |  |
 | `src/GTFO.EZ.AbsurdItems/GrenadePanic.cs` | accounted | GAI-T37 | assigned |  |
