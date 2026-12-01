@@ -629,3 +629,23 @@ the reasoning step names the model that answered and flags a fallback; R73, a ti
 repo is unseated in its own tree; R74, arguments with embedded quotes go through a file, not the command line. Against
 the method: debt again went into a published mod whose only proof will be a build and someone playing it, and
 delegating the reading to subagents is itself a handoff whose detail could only be spot-checked.
+
+**L36. Repo 16, KnowYourMech, completed: the membrane run caught the review's own bug, and a deploy marked the owner's
+proved an agent's.** Continues L26. With memory back, the name-leak review was rebuilt to run in chunks, one chassis at
+a time with its results saved after each and a stop below 2 GB free (R45), and it read the whole pool of 63: three
+pictures still showed their own name, one card scan from the source the top-up harvest had just added (the leaf that
+widened the input, as L26 warned) and two painted miniatures whose base labels the blur had missed. They were dropped
+and their source pages excluded. The image pool's membrane was then run for real: the three short chassis were
+re-harvested to 24 each, none of the excluded pages came back, and a re-read found nothing. That run also showed that
+the review's resume key named file slots rather than pictures, so a re-harvest reusing the same file names would have
+counted new pictures as read; the fix went in under the membrane as the joining work. The deploy, which the plan had
+marked as the owner's, proved an agent's: MindAttic.Deploy runs unattended and all 1518 live files matched the build.
+A headless play of that same live build at desktop and phone width passed every behaviour in the acceptance, and with
+the hash check it closed the live-site membrane on one recorded run of one build (R9). Ledger 6 of 8 to 10 of 10; two
+debts and three membranes filed and closed; the repo ends with no open ticket and milestone MS-32 at 12 of 12, waiting
+only on the owner's own play and sign-off. Refinements: R75, a resumable job keys what it has done on the content,
+never on a reusable slot (refines R45); R76, a defect a membrane run finds in a closed leaf's tool is fixed under the
+membrane, as the work that joins the parts, not by reopening the leaf. Two earlier findings recurred: `reason` again
+wrote a different design from its own dry run (R43, approved as M.TIX-T640; the coordinator first logged it as new,
+and the tool owner caught the duplicate), and a history credit moved between two ledger runs with no
+new commit, so a credit is unstable as well as unverified (R12, R44).
