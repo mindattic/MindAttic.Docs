@@ -830,3 +830,15 @@ a scan for copies reads nested folders, not only repo roots; R102, the membrane 
 an epic membrane's parts. Against the method: about a hundred tickets went into a phase that builds nothing; 31 fixes
 found by reading wait unproven, so the comb has become a code review; and published mods again take debt whose only
 proof will be a player.
+
+**L47. Pulled forward into Mods.GTFO.EZ.Shared: the family player name.** GTFO.EZ's comb found the SNet player-name
+lookup written three times there, once in each sibling mod, and privately inside Shared itself. Read side by side
+(R12, R36), the copies agreed in everything but the word each used for "someone", so the owner's helper (GES-T43,
+dc25f9e) makes the fallback a required argument instead of picking a winner. One copy only looked alike: GTFO.EZ's bot
+lookup finds the player by walking the agents in the level, so its consumer keeps the walk and calls the helper only
+for the name. Moving the private copy out of a file every consumer already links turned a refactor into a link change,
+and the changelog says so. The consumer story G.EZ-T184 then stopped at its pin (R95): the pinned release does not hold
+the helper, and the pin move is the owner's to order against the next release, so it now requires that move
+(G.EZ-T165). The coordinator filed the two sibling copies with no debt yet (GAI-T75, GAM-T101), each requiring the
+owner story; the label step again rejected the repo flag the filing step takes, and only the read-back of R99 caught
+it. The owner story closed and its consumers wait on a named decision rather than on missing work.
