@@ -1,5 +1,7 @@
 - name: 'JellyFinPoster — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: JellyFinPoster'
+  href: 'CODE_LEDGER.md'
 - name: 'JellyFinPoster — Release charter'
   href: 'RELEASE.md'
 - name: 'JellyFinPoster — Product specification'
