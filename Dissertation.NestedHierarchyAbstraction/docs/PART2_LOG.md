@@ -899,3 +899,22 @@ first had masked, so a re-measure reads every criterion again rather than only t
 stated plainly: on its first ten repos the method met its bars for accounting, safety and autonomy and missed them for
 closing debt and for building the joint before the whole; the second is a defect of the tooling's guard reaching the
 machine late, and the first waits on decisions that belong to the Visionary.
+
+**L51. Change intake built: placement against the source cannot be left to the model.** The capability that lets the
+Visionary introduce a change mid-build (M.TIX-T695) was planned into four stories and a membrane and built as one
+command. A single model call places the request as fitting under an open container, conflicting with the single
+source, or new scope; a deterministic pass then checks the proposal against the tree, adds the membranes the change
+creates by the same rule the membrane step applies, and computes the affected container's build waves before and after.
+A dry-run plan diff is the default and `--apply` writes exactly what was reviewed. The recorded run on the ticket tool
+itself, mid-build, placed a real follow-up change correctly and showed the waves shift. It also showed that placement
+cannot be left to the model: a fallback model classified a request to bypass the model-call owner and keep a key in
+application configuration as a fit, naming an owner it had not respected; a guard that checks the proposal against the
+owner table in code, independent of the model, turned that answer into one question for the Visionary. Two structural
+errors surfaced and were corrected deterministically: new work hung under finished stories, and links that made closed
+work depend on new work. Stopping at a safe point and resuming from handoffs belong to the orchestrator (M.ORCH-T2532),
+so the membrane stays open. Running a change against the tool's own specification also exposed a contradiction in it,
+which went to the Visionary as a question (M.TIX-T709). Refinements: R105, a change's placement is verified against the
+owner table and the credential rule in code, and a model's "fits" is overruled when either is crossed; R106, a piece
+placed under finished work is moved under the open container, and finished work never comes to require new work
+unless reopened; R107, a verified installer must also be quick, or fixes stop reaching the machine for a different
+reason (R103).
