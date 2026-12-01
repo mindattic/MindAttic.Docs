@@ -52,6 +52,10 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
   As a consumer mod, I want `ModLog`, `Sprites`, `LocalizationOverlay` and `BlueprintArchive` compiled in as internal
   types, so that each mod logs, loads icons, overlays text and reads blueprints the same way.
 
+#### Membrane: Mod build kit works as one — RTS-T30 — built
+- `RogueTrader.Mod.props` joins game references (F1.1), the runtime helpers (F1.3), packaging and the Owlcat-mod
+  checks (F1.2) into a mod's build. Evidence: 311f523; the three consumer builds of 2026-11-30.
+
 ### E2. Shared 1.0.0 baseline (polish and release) — RTS-T16 — built
 #### F2.1 Consumer build check — RTS-T17 — built
 - **T2.1.1 Verify consumers and tag v1.0.0** — RTS-T19 — built. Evidence: tag v1.0.0 at 3327d07.
@@ -86,3 +90,4 @@ Status is **built** (closed ticket, with evidence) or **MS-81**: the milestone i
 | 2026-11-30 | MAT-T462 single-source pass: 1 renamed (RTS-T18), 0 buckets dissolved, 0 requires added here (RTO-T134 now requires RTS-T19), 0 platform re-points | MAT-T474 |
 | 2026-11-30 | Build-up comb (MAT-T484): S1.1.3 "One import builds a tool" (RTS-T28) filed as built for `RogueTrader.Tools.props`, which no story covered | RTS-T28 |
 | 2026-11-30 | Build-up membrane (MAT-T484): epic E2's membrane RTS-T29 added (tag after docs; tag proven against both checks); E2 built | RTS-T29 |
+| 2026-11-30 | Build-up refinement R7 re-check (MAT-T484): E1 membrane RTS-T30 filed as built (RogueTrader.Mod.props joins three features) | RTS-T30 |

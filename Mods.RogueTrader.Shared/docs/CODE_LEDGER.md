@@ -11,8 +11,8 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 
 | Path | Ticket | How | Note |
 |---|---|---|---|
-| `RogueTrader.Game.props` | RTS-T2 | assigned | game and save paths every import starts from (S1.1.1) |
-| `RogueTrader.Mod.props` | RTS-T2 | assigned | the one import that builds a mod (S1.1.1) |
+| `RogueTrader.Game.props` | RTS-T25 | assigned | game and save paths both imports start from (S1.1.1, S1.1.3) |
+| `RogueTrader.Mod.props` | RTS-T30 | assigned | E1's membrane: the one import joining references, helpers, packaging and checks |
 | `RogueTrader.OwlcatMod.targets` | RTS-T26 | assigned | all three Owlcat-mod checks and the Bundles guarantee (S1.2.1-S1.2.3) |
 | `RogueTrader.Package.targets` | RTS-T25 | assigned | dist zip and kept empty folders: serves S1.1.1 and S1.1.2 |
 | `RogueTrader.Tools.props` | RTS-T28 | assigned | the one import that builds a tool (S1.1.3) |
@@ -23,8 +23,8 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 
 | Path | Status | Ticket | From | Other tickets in its history |
 |---|---|---|---|---|
-| `RogueTrader.Game.props` | accounted | RTS-T2 | assigned |  |
-| `RogueTrader.Mod.props` | accounted | RTS-T2 | assigned |  |
+| `RogueTrader.Game.props` | accounted | RTS-T25 | assigned |  |
+| `RogueTrader.Mod.props` | accounted | RTS-T30 | assigned |  |
 | `RogueTrader.OwlcatMod.targets` | accounted | RTS-T26 | assigned |  |
 | `RogueTrader.Package.targets` | accounted | RTS-T25 | assigned |  |
 | `RogueTrader.Tools.props` | accounted | RTS-T28 | assigned |  |
