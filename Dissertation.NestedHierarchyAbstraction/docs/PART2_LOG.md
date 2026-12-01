@@ -721,3 +721,23 @@ many agents a .NET build runs single-node without the shared compiler (`-m:1 -nr
 removal task's acceptance check can turn it into a fix, and the fix is filed as its own ticket; R86, a no-behaviour-
 change refactor of UI code is proven by a run that exercises the moved behaviour, or the gap is named as an owner
 step, not covered by a build.
+
+**L41. Repo 28, AssetForge, the build phase: a baseline run found the defect before the membrane did.** Built by an
+in-session subagent, which worked the leaves itself rather than one subagent each, to keep the before-and-after
+comparisons in one view. Both debts were proved to change no behaviour by comparing outputs with a baseline binary
+built before the edit (R81): AF-T31 gave the alpha bounds one owner, with clean and crop outputs byte-identical
+(4c1e944), and AF-T32 computed the normalise transform once, a static model and a skinned five-clip model giving
+byte-identical output (15f3bc7). That baseline run had already shown, before any membrane was built, that the closed
+AF-T13 threw on a model whose skinned mesh sits at the scene root; R76 held the fix for the membrane AF-T33 (48ae226).
+The brief had named only the debts and membranes, but the membranes required five feature leaves, so the agent built
+them in the plan's order (the case R80 now covers): the shared run menu (AF-T19), a `cut` command pixel-identical to
+GridGame.Studio's Python (AF-T26), engine profiles limited to pivot and units because each engine's importer owns the
+axis conversion (AF-T28), licences read from the packages (AF-T21) and the docs (AF-T23). AF-T34 ran every documented
+command against the installed Release tool; AF-T33 joined clean, crop, cut and normalise under every profile in one
+scratch run. Ledger 11 of 11 to 18 of 18; nine leaves closed; only the owner's sign-off on real art remains. The run
+also showed a sibling broken today, GridGame.Studio's tools still pointing at the pre-move asset folder; its ticket
+already existed (GGS-T47) and was given the evidence. Refinements: R87, the joined flow is run once on sample input
+before the first debt as well as at the membrane, so a defect in a closed leaf surfaces at leaf time; R76 is amended:
+a defect found before the membrane exists is filed as its own fix leaf, and only one found by the membrane run is fixed
+under the membrane. Against the method: holding a known defect for a membrane that did not yet exist cost a commit and
+delayed a fix for no gain, which is what the amendment removes.
