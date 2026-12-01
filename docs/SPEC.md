@@ -37,11 +37,19 @@ Status: **built** (closed ticket with evidence) or **MS-165** (approved).
 - **S1.1.2 Docs copied with links and images** — MAD-T5 — built
   Acceptance: Given a repo's `docs/**/*.md`, when the hub builds, then links resolve and images are copied.
   Evidence: `tools/build-hub.ps1`, 4440b00.
+- **S1.1.3 Hub homepage and nav** — MAD-T24 — built
+  Acceptance: Given a rebuild, when the front page opens, then every included repo is one card in its PORTFOLIO.md group
+  (or "Other"), the stat strip counts repos and pages, and the top nav follows the same groups. Evidence: 4440b00.
 #### F1.2 Nothing secret, nothing private — MAD-T6 — built
 - **S1.2.1 Secret scan before write** — MAD-T7 — built
   Acceptance: Given a file with a credential, when the hub builds, then the value never reaches the hub.
 - **S1.2.2 Private repos excluded** — MAD-T8 — built
   Acceptance: Given a private repo, when the hub builds, then it is listed as excluded and nothing of it is copied.
+- **S1.2.3 Secret scan from one owner** (debt) — MAD-T26 — MS-165
+  Acceptance: Given a staged page with a token of each known shape and a placeholder, when the hub rebuilds, then each
+  token is redacted as before and `build-hub.ps1` holds no pattern list of its own (it calls the owner repo's scanner).
+- **S1.0.1 Hub pipeline joins both epics** (membrane) — MAD-T25 — built
+  `tools/build-hub.ps1` joins E1 and E2 in one pipeline and one DocFX site (R17). Evidence: 4440b00, b4b9518.
 
 ### E2. Current within minutes — MAD-T9 — built
 #### F2.1 Incremental rebuild — MAD-T10 — built
@@ -61,13 +69,14 @@ Status: **built** (closed ticket with evidence) or **MS-165** (approved).
 - **T3.3.1 Coverage report** — MAD-T18 — MS-165
   Acceptance: Given the build stats, then every public `wip` repo without a front page or docs is named.
 #### F3.4 Polish and release 1.0 — MAD-T19 — MS-165
-- **T3.4.1 Owner sign-off: the hub** — MAD-T20 — MS-165 (requires MAD-T14, MAD-T16, MAD-T18)
+- **S3.0.1 One rebuild, one front page** (membrane) — MAD-T27 — MS-165
+  Acceptance: Given a full rebuild and a wiki sync, then the front page links ECOSYSTEM and the waterfall, the
+  MindAttic.Docs page shows the hub's own docs, and every public wip repo is a card or named in the coverage report.
+  Joins F3.1, F3.2 and F3.3.
+- **T3.4.1 Owner sign-off: the hub** — MAD-T20 — MS-165 (requires MAD-T14, MAD-T16, MAD-T18, MAD-T27)
 
 ### Filed after this spec was written (MAT-T478)
 Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
-- Under **(none)** 
-  - MAD-T21 () MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists
-  - MAD-T22 () MS-165 check #2 (exists) fails: The hub front page links ECOSYSTEM and the water
 - Under **MAD-T12** The hub explains the whole ecosystem
   - MAD-T23 (task) Hub rebuild keeps the hub's own docs
 
@@ -86,3 +95,4 @@ One milestone, MS-165 "MindAttic.Docs 1.0: the hub explains the whole ecosystem"
 |---|---|---|
 | 2026-11-30 | Specification written from README, the build tools and git history; built work recorded as E1-E2; MS-165 created; the ecosystem pages (F3.2) follow from ECOSYSTEM.md naming this hub as where every repo's docs flow | MAT-T476 |
 | 2026-11-30 | MAT-T478 spec drift repaired: 2 open tickets filed after the spec listed in section 4 | MAT-T478 |
+| 2026-12-01 | Build-up plan phase: ledger 1/4 to 4/4 plus site config (R39); built S1.1.3 (MAD-T24) and built membrane S1.0.1 (MAD-T25); debt S1.2.3 (MAD-T26, one of three secret scanners, R35); membrane S3.0.1 (MAD-T27), with the sign-off after it; steward checks MAD-T21, T22 closed wont-do as covered by MAD-T14, T16 | MAD-T26 |
