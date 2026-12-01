@@ -1,5 +1,7 @@
 - name: 'JoyceFit — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: JoyceFit'
+  href: 'CODE_LEDGER.md'
 - name: 'JoyceFit — Release charter'
   href: 'RELEASE.md'
 - name: 'JoyceFit — Product specification'

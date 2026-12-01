@@ -2,6 +2,9 @@
 
 ![GTFO.EZ.AbsurdMoves](../logo.png)
 
+Install it from its [Thunderstore listing, GtfoEZAbsurdMoves](https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdMoves/)
+with a mod manager (Thunderstore Mod Manager or r2modman); developers build it with `build.ps1` (see Building).
+
 *(Listed on Thunderstore as `GtfoEZAbsurdMoves`. Package names there can only use letters, numbers
 and underscores, so they can't contain a period.)*
 
@@ -148,7 +151,8 @@ Once its cooldown is over, the event log on the left says
 drops to a hollow, muffled mix, with a deep boom going in and a heartbeat underneath. It's broadcast,
 so the host slows the enemies for the whole team, and everyone's event log says "Bullet time -
 triggered by Bob". Every player's game runs the triggerer's `DurationSeconds` and `TimeScale`, not its
-own, so the whole team slows by the same amount for the same time. Needs the GTFO-API plugin.
+own, so the whole team slows by the same amount for the same time. Needs the GTFO-API plugin. If the broadcast can't be sent (GTFO-API missing or failing), your own bullet time still runs; only your
+teammates miss it.
 
 ### `[Bullet Time]`
 
@@ -192,6 +196,14 @@ companions all have, from one shared copy of the code written in GTFO.EZ; with s
 installed, only one answers, so a press never toggles twice. (GTFO.CrashTestDummies dropped
 Insert/Delete, and this shared code, in its own v17.)
 
+## Playing in someone else's lobby
+
+Every player's game runs the moves from its own settings, so in someone else's lobby this mod uses the
+**host's** move settings: which moves are on and every number outside `[0. Mod]` (the shockwave, bullet time and
+the rest). GTFO.EZ sends them with its level settings and hands them to this mod; they replace yours in memory
+only, your `.cfg` is never written, and leaving the lobby puts your own back. Without GTFO.EZ installed, your own
+settings are always used.
+
 ## Compatibility
 
 - **GTFO.EZ** used to have the dodge (as its dash), and **GTFO.EZ.AbsurdWeapons** used to have bullet
@@ -214,7 +226,7 @@ Thunderstore requires `manifest.json`'s `version_number` to be strict `x.y.z`, s
 The GTFO.EZ family - GTFO.EZ, GTFO.EZ.AbsurdWeapons, GTFO.EZ.AbsurdMoves and GTFO.EZ.AbsurdItems -
 shares one version number, so a matching set is easy to spot: the companions' first release is
 **v13**, in step with GTFO.EZ (not v1), and every release of the family bumps all four together
-(current: v20).
+(released: v21; next: v22, which ships with the family release).
 
 ## Building
 
@@ -234,7 +246,7 @@ src/GTFO.EZ.AbsurdMoves/
   Moves.cs             Per-frame driver for the local player's movement, and shared helpers
   MovesToggle.cs       Home: switches every move on/off, off at the start of every level
   AirMoves.cs          Double jump
-  ConfigMigrations.cs  One-time moves of a changed default onto configs still on the old one
+  ConfigMigrations.cs  This mod's changed defaults, moved once by Shared's ConfigDefaults
   GroundPound.cs       Ground pound and its shockwave (host-side enemy pushes)
   Mantle.cs            Pull-up onto ledges no higher than eye level
   Slide.cs             Crouch-while-sprinting slide
@@ -242,10 +254,13 @@ src/GTFO.EZ.AbsurdMoves/
   BulletTime.cs        Left Alt: slows the whole game clock (Time.timeScale, eased in and out) with a muffled Wwise mix
   FireMidAir.cs        Lets your guns fire in the air
   FireWhileRunning.cs  Lets your guns fire while sprinting
-  Sounds.cs            One-shot and looping Wwise sound helpers
+  HostLevelSettings.cs Public hook GTFO.EZ hands the host's move settings to; the swap is Shared's HostValues
+  Sounds.cs            LoopSounds: ticks Shared's LoopSoundSet each frame (one-shot sounds use Shared's GameSounds)
   Shared/              linked from external/GTFO.EZ.Shared (a git submodule; change it there):
                        SharedOwner, the Insert/Delete toggles, MessageHelper and RemoteEvents
-                       (throw-safe GTFO-API network events, used by bullet time and ground pound)
+                       (throw-safe GTFO-API network events, used by bullet time and ground pound),
+                       ConfigDefaults (changed defaults), HostValues (the host's settings in memory)
+                       and GameSounds (one-shot sounds and LoopSoundSet loops)
 package/               Thunderstore manifest, icon (256x256, from logo.png), README and changelog
 logo.png               Full-size logo
 ```
