@@ -669,3 +669,34 @@ fit a memory and time budget, and an "it starts" check allows for a cold first s
 build: where its caches live and how busy that disk is belongs in the plan as much as free memory does. Against the
 method: the recorded runs here measured the machine more than the code, and the method had no step that checks the
 disk its agents write to.
+
+**L38. Repo 31, MindAttic.SpeechRecognition, the build phase: a spend guard that checks every endpoint, and membranes
+waiting on leaves outside the brief.** Built by one in-session agent working two repos in turn. The fix SR-T36 made the
+demo's spend guard list every endpoint the chosen provider can reach and fail closed on an unset, non-local or unknown
+one (a71e4a6); its recorded run made no paid call: three configurations were refused, including the one the comb had
+found reaching a paid API unapproved, and one wholly local configuration started. The debt SR-T35 moved final-segment
+enrichment out of the session manager into its own builder (ff81354), and "no behaviour change" was measured, not
+claimed: the same local relay check printed identical finals from a scratch build of the previous commit and from the
+new one. A vendored script the demo never loaded was removed (fb037de). Ledger 43 of 43 to 44 of 44, the manager's
+row returned to its feature (R68). Both membranes stayed open with their exact local runs written down, because the
+features they join still hold unbuilt agent leaves (SR-T10, T11, T13, T26) that the coordinator's brief had not listed.
+
+**L39. Repo 32, ProcessLogger, the build phase: a hook given back to its owner, and an owner that could not yet own.**
+Same agent. PL-T72 wired the unused server-side sort through rather than deleting it, so the database orders the whole
+record before the viewer takes its top rows (bf75a80). PL-T70 deleted a drifted copy of the quickload hook: the shared
+copy already ran for every login and had stood aside only because this one existed, so the recorded run was the shared
+hook restoring a scratch quicksave (172cb24); eleven other repos still carry copies. The debt PL-T71 could not be
+built: MindAttic.Components, the owner of controls, ships its web package only as pinned CDN links and a copy into its
+own sites, so an offline desktop viewer cannot consume it. Reading for it also showed that the closed story PL-T31
+claims a settings cog opening Vault that does not exist. The coordinator filed both missing stories: the delivery
+route in the owner repo (M.COMP-T291, proposed, being new scope) and the cog as a fix here (PL-T76, a follow-up of the
+closed claim); the debt requires both. Both membranes stay open on unbuilt leaves. Ledger 49 of 49 to 48 of 48.
+
+Refinements from L38 and L39: R80, a membrane's brief names the open leaves under its parts, or the membrane cannot
+close in the same session; R81, a debt that claims no change in behaviour is proven by one recorded run on a scratch
+build of the previous commit and of the new one, diffed; R82, a closed story's claim is read before a debt builds on
+it, and a claim that does not hold becomes a fix following up the closed story; R83, a library that ships only to its
+own sites is not yet an owner for a consumer of another kind: an R14 debt onto it first needs a delivery story in the
+owner repo. Against the method: builds stalled for minutes under other agents' contention and needed repeated kills
+(R79), and the workspace root always carries other sessions' unstaged changes, so "rebase only on a clean tree" can be
+followed there only by luck.

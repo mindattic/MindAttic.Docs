@@ -10,6 +10,17 @@ In `docs/ECOSYSTEM.md` (the workspace's source) AssetForge owns the **art pipeli
 image cleanup, crop framing and mesh normalisation goes through it instead of being re-solved per repo. The complete
 product is written down in [`SPEC.md`](docs/SPEC.md); the current finish line is [`RELEASE.md`](docs/RELEASE.md).
 
+## Install
+
+The CLI is installed by the shared run menu (`run.bat`, or `run.ps1`; MAT-T279):
+
+- `run.bat`, then `1` (Redeploy), or `.\run.ps1 -Redeploy`, builds and installs both configurations:
+  - `R:\MindAttic\Apps\AssetForge\Release\assetforge.exe`: self-contained, single file. **This is the copy projects
+    call.** It needs no .NET install.
+  - `R:\MindAttic\Apps\AssetForge\Debug\assetforge.exe`: framework-dependent, for trying a change.
+- `.\run.ps1 -Redeploy -DryRun` prints what would be built without building.
+
+Call it by its full path, `R:\MindAttic\Apps\AssetForge\Release\assetforge.exe`, or put that folder on `PATH`.
 ## Packages
 
 - `MindAttic.AssetForge` — the library.
@@ -23,6 +34,7 @@ product is written down in [`SPEC.md`](docs/SPEC.md); the current finish line is
   ```
   assetforge clean <input.png> <output.png> [--fuzz 3] [--hole-area 2] [--mode Auto|BorderOnly|Skip] [--border-width 12] [--dilate 2]
   assetforge crop  <input.png> [--kind Face|Figure]
+  assetforge cut   <input> <output.png> [--method Tolerance|Unmix] [--canvas 1024] [--tolerance N] [--feather N] [--hole-area 0.005]
   assetforge mesh normalize <input> <output.glb> [--yaw 0] [--target-length 1] [--no-recenter] [--no-scale]
   ```
 
