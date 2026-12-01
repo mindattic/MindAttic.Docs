@@ -1,5 +1,7 @@
 - name: 'Unstuck — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: Unstuck'
+  href: 'CODE_LEDGER.md'
 - name: 'How it works'
   href: 'how-it-works.md'
 - name: 'Unstuck — Release charter'
