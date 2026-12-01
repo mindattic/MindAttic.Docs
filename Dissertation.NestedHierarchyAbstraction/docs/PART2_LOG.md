@@ -807,3 +807,26 @@ the parser rejects; R98, a ledger whose tool cannot see the product states the t
 Against the method, in both: eight no-behaviour-change debts went into released mods proven only by a build or a
 parse, so the risk moves to the owner's play (as in L12, L15 and L24), and one owner per file was only partly
 reachable where helper modules serve both epics.
+
+**L46. Repos 33 to 38, the plan phase: one commit shared by seven tickets, four websites carrying their own agents, and
+a comb that read like a code review.** One agent ran reasoning, comb, membranes and plan check on Auto.WebNav,
+Mods.RogueTrader.Overwatch, MindAttic.Psst, MindAttic.Log, MindAttic.Web and Mods.GTFO.EZ.AbsurdWeapons, and built
+nothing (R46). Before-rates were taken before anything was filed (R70): 66.7%, 87.5%, 33.3%, 53.5%, 29.6% and 38.5%.
+Every ledger reached 100% by reading, one read-only reader per repo, with the agent re-reading the evidence behind
+each claim before filing; it rejected one proposed debt under R1 and declined to file one bug it could not confirm.
+History credits failed in every repo: Auto.WebNav's extraction commit is named by seven tickets, so the tool gave every
+file it touched to one of them; Web's eight credits were all sweeps (R22); Psst's closed settings story described a
+move to Vault.Desktop that never happened (R82); Overwatch's blueprints and eight languages were invisible to the tool
+and seated by hand (R69). Filed: 20 built stories, 6 built membranes, 41 debt items, 31 fixes and 15 membranes. By
+reading alone the comb found a log reader that sends a database password to its web page, a notifier whose installed
+copy cannot reach its scheduler, an ability castable without limit, and seven stale translations. MindAttic.Web held
+four sites imported with their own agent hooks, skills and status lines overriding the shared ones, which the earlier
+scan for hook copies (L39) had missed by looking only at repo roots. The membrane tool made the sign-off a part of the
+epic membrane in all three repos where it sat in the epic (R51 rewired by hand each time), every reasoning pass was
+answered by the fallback model (R72), and the tool's commands disagreed on flags, so a scripted filing lost its labels
+on thirteen tickets until a read-back caught it. Refinements: R99, every filed ticket's labels, links and approval are
+read back before the commit that records them; R100, a commit named by several tickets gives no history credit; R101,
+a scan for copies reads nested folders, not only repo roots; R102, the membrane tool leaves the sign-off feature out of
+an epic membrane's parts. Against the method: about a hundred tickets went into a phase that builds nothing; 31 fixes
+found by reading wait unproven, so the comb has become a code review; and published mods again take debt whose only
+proof will be a player.
