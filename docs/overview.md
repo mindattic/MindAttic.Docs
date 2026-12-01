@@ -26,6 +26,11 @@ its documentation only in its own `docs/` folder; it reaches the wiki through th
   as its front page, so the wiki has a [MindAttic.Docs](https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs)
   page like every other repo.
 
+- The source is on the wiki: `docs/source/` holds copies of the workspace's `docs/ECOSYSTEM.md` (the one vision every
+  repo flows from) and `docs/waterfall/WATERFALL.md` (every open story and task, in build order), and the homepage
+  links both. The workspace repo is private, so a local run of `build-hub.ps1` refreshes the copies (secret-scanned,
+  private repos' rows and trees left out of the waterfall) and CI publishes them as committed. Do not edit them here.
+
 The pieces and one build step by step are in [architecture](architecture.md); when it runs, how to rebuild it by hand
 and what to check are in [operations](operations.md).
 

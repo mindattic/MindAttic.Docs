@@ -244,6 +244,66 @@ if (Test-Path -LiteralPath $PortfolioPath) {
 }
 
 # ---------------------------------------------------------------------------
+# 4b. The source on the wiki (MAD-T16): the workspace's docs/ECOSYSTEM.md (the one vision every repo flows from)
+#     and docs/waterfall/WATERFALL.md (every open story and task in build order) are copied into the hub's own
+#     docs/source/, which the hub section (MAD-T14) stages, and the homepage links them. Like PORTFOLIO.md they live
+#     in the private workspace repo, so a local run refreshes the committed copies and a CI run uses them as they are.
+#     This hub is public, so the copies are secret-scanned before they are written, and the waterfall drops every
+#     private repo's rows and tree (a private repo never gets public documentation). Relative links into the
+#     workspace repo would point nowhere here, so they become plain text.
+# ---------------------------------------------------------------------------
+$SourcePages = @(
+    @{ From = 'docs\ECOSYSTEM.md'; To = 'ECOSYSTEM.md'; Waterfall = $false }
+    @{ From = 'docs\waterfall\WATERFALL.md'; To = 'WATERFALL.md'; Waterfall = $true }
+)
+$sourceDir = Join-Path $HubRoot 'docs\source'
+
+function Remove-PrivateRepos([string]$text, [System.Collections.Generic.HashSet[string]]$private) {
+    $out = New-Object System.Collections.Generic.List[string]
+    $skipSection = $false
+    foreach ($line in ($text -split "`n")) {
+        if ($line -match '^#{1,3}\s') {
+            $skipSection = ($line -match '^###\s+(\S+)\s*$') -and $private.Contains($Matches[1])
+        }
+        if ($skipSection) { continue }
+        if ($line -match '^\|\s*([^|\s]+)\s*\|' -and $private.Contains($Matches[1])) { continue }
+        $out.Add($line)
+    }
+    $out -join "`n"
+}
+
+$haveSources = @($SourcePages | Where-Object { Test-Path -LiteralPath (Join-Path $Workspace $_.From) }).Count -eq $SourcePages.Count
+if ($haveSources) {
+    # Every private repo of the owner, not only the wip ones: the waterfall covers every repo with open work.
+    $privateNames = $null
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { $privateNames = @(gh repo list $Owner --visibility private --limit 1000 --json name --jq '.[].name' 2>$null) } finally { $ErrorActionPreference = $prevEap }
+    if ($LASTEXITCODE -or -not $privateNames.Count) {
+        Write-Warning "[build-hub] could not list $Owner's private repos; keeping the committed docs/source copies"
+    } else {
+        $private = New-Object System.Collections.Generic.HashSet[string] ([StringComparer]::OrdinalIgnoreCase)
+        foreach ($n in @($privateNames) + $privateSkipped) { if ($n) { $private.Add($n.Trim()) | Out-Null } }
+        New-Item -ItemType Directory -Path $sourceDir -Force | Out-Null
+        foreach ($p in $SourcePages) {
+            $text = [IO.File]::ReadAllText((Join-Path $Workspace $p.From)) -replace "`r`n", "`n"
+            if ($p.Waterfall) {
+                $text = Remove-PrivateRepos $text $private
+                $text = ([regex]'(?m)^(# .+)$').Replace($text, "`$1`n`n> Copied into the public hub by MindAttic.Docs (MAD-T16); private repos' rows and trees are left out.", 1)
+            }
+            $text = [regex]::Replace($text, '\[([^\]]+)\]\((?![a-z][a-z0-9+.\-]*:|#)[^)]*\)', '$1')
+            $scanned = Protect-Secrets $text "source/$($p.To)"
+            [IO.File]::WriteAllText((Join-Path $sourceDir $p.To), $scanned.Text, (New-Object Text.UTF8Encoding $false))
+        }
+        Write-Host "[build-hub] refreshed docs/source (ECOSYSTEM, WATERFALL) from $Workspace, $($private.Count) private repo(s) left out"
+    }
+} elseif (Test-Path -LiteralPath $sourceDir) {
+    Write-Host "[build-hub] workspace docs not locally available; using the committed docs/source copies"
+} else {
+    Write-Warning "[build-hub] no ECOSYSTEM/WATERFALL source available; the homepage links will be missing"
+}
+
+# ---------------------------------------------------------------------------
 # 5. Stage every included repo into $HubRoot\<repo>\, via build-docs-site.ps1 as a library.
 # ---------------------------------------------------------------------------
 # docs and .agent are the hub's own documentation and agent state, not generated repo sections (MAD-T23).
@@ -379,6 +439,12 @@ $md.Add("<li><span class=""n"">$($privateSkipped.Count)</span><span class=""l"">
 $md.Add('</ul>')
 $md.Add('</div>')
 $md.Add('')
+# The source (MAD-T16): plain Markdown links, so both the DocFX site and the wiki resolve them to pages.
+if (Test-Path -LiteralPath (Join-Path $sourceDir 'ECOSYSTEM.md')) {
+    $md.Add("**Start at the source.** [The ecosystem](MindAttic.Docs/docs/source/ECOSYSTEM.md) is the one vision every repo")
+    $md.Add("flows from; [the waterfall](MindAttic.Docs/docs/source/WATERFALL.md) is every open story and task, in build order.")
+    $md.Add('')
+}
 $md.Add('Rebuilt automatically (minutes after any repo''s docs change, daily in full, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)')
 $md.Add('straight from each repo''s own docs, with a mandatory secret scan on every file before anything is')
 $md.Add('written here. Private repos are intentionally excluded &mdash; workspace policy is that a private repo')
