@@ -35,8 +35,8 @@ _Nothing recorded yet._
 | MAD-T12 | 2026-11-30 | feature | open | The hub documents itself, carries the source vision and covers every active public repo | — |
 | MAD-T13 | 2026-11-30 | feature | closed | The hub's own build, settings and operations are documented and on the wiki | children done |
 | MAD-T14 | 2026-11-30 | docs | closed | Write docs/overview.md, docs/architecture.md and docs/operations.md for build-hub.ps1, docs-signatures.ps1 and the workflow; make the hub include itself so https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs exists (404 on 2026-11-30) | 4439b4f |
-| MAD-T15 | 2026-11-30 | feature | open | The ecosystem vision and the waterfall are readable from the hub's front page | — |
-| MAD-T16 | 2026-11-30 | feature | open | build-hub.ps1 copies the workspace docs/ECOSYSTEM.md and docs/waterfall/WATERFALL.md into the hub and links them from the hub front page, alongside the portfolio snapshot | — |
+| MAD-T15 | 2026-11-30 | feature | closed | The ecosystem vision and the waterfall are readable from the hub's front page | children done |
+| MAD-T16 | 2026-11-30 | feature | closed | build-hub.ps1 copies the workspace docs/ECOSYSTEM.md and docs/waterfall/WATERFALL.md into the hub and links them from the hub front page, alongside the portfolio snapshot | 3911097 |
 | MAD-T17 | 2026-11-30 | feature | open | The build reports coverage so a missing public repo is seen | — |
 | MAD-T18 | 2026-11-30 | feature | open | build-hub.ps1 lists public wip repos without a front page or docs in the build stats, and newly tagged repos (AssetForge, Dissertation.NestedHierarchyAbstraction) appear in the hub | — |
 | MAD-T19 | 2026-11-30 | feature | open | Owner accepts the hub | — |
