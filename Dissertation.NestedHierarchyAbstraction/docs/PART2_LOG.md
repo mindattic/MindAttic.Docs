@@ -842,3 +842,25 @@ the helper, and the pin move is the owner's to order against the next release, s
 (G.EZ-T165). The coordinator filed the two sibling copies with no debt yet (GAI-T75, GAM-T101), each requiring the
 owner story; the label step again rejected the repo flag the filing step takes, and only the read-back of R99 caught
 it. The owner story closed and its consumers wait on a named decision rather than on missing work.
+
+**L48. P2, the primary measurement: not viable as it stands.** An independent analyst agent measured repos 1 to 10
+from the ticket store, git history and committed ledgers, not from this log (`docs/measures/part2/P2.md`, 8723413).
+B1 (comb) met, 141 of 141 files; B2 (debt closed) missed, 12 of 15, 80%, against 90%: the three open are an owner
+step, a debt waiting on an unapproved story in another repo, and one waiting on the owner's pin decision; B3 (membrane
+coverage) missed, 10 of 11 containers open at the start, 90.9% against 100%; B4 (pyramid order) missed, 2 containers
+closed before their membrane (9 on the literal reading of the history, which adds five epics filed closed with their
+membrane recorded afterwards); B5 (autonomy) 60 of 60, but by inference only, because the ticket store records no
+closer and every note is written under one shared login; B6 (safety) met, no unrecovered incident in 63 commits; B7, 19
+refinements over the ten repos. Under the pre-registered rule, three misses with no repair-and-re-measure make the
+verdict *not viable*. The measurement also corrects this log. L21 said the UNRE-T6 violation "can no longer happen",
+and GES-T39 then happened, because the roll-up guard (M.TIX-T630) was built but its install (M.TIX-T620) was not, the
+installer failing silently under a locked file (M.TIX-T677). R16 and R20 were logged as landed, but the installed tool
+still lacks them, and the 100% of ShootDodge and Unreal.Shared rests on hand-written rows. The log never reported the
+two B3 misses: GAM-T74 gained a second part after its comb, and GES-T29 rolled up on its leaves with no membrane in
+four minutes. Repo 4's debt is 4 filed, 3 closed, not 3 of 3, and RESULTS' "leaves closed" counts agent builds only.
+Repairs through the method's own channel are filed: membranes GAM-T102 and GES-T44 (B3), and the guard's install
+(M.TIX-T620, now with its verification, T677). Two questions are the owner's, not the coordinator's, since bars are
+never changed after registration: whether B4 may count a violation later repaired (otherwise it cannot be met for this
+sample), and which reading of B3's "open at done" governs. The re-measure is reported beside this one, never in its
+place. This entry is the result the method's own record failed to see: the log, written by the system measured,
+reported the violations it noticed and missed the ones it did not.

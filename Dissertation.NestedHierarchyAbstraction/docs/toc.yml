@@ -18,3 +18,5 @@
       items:
         - name: 'Part II, measurement P1: the pilot, repo 1 (Mods.GTFO.SkipDrop)'
           href: 'measures/part2/P1.md'
+        - name: 'Part II, measurement P2: the first ten repos (DNHA-T40)'
+          href: 'measures/part2/P2.md'
