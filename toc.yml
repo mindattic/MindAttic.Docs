@@ -166,6 +166,8 @@
     href: 'Convergence.Unity/index.md'
   - name: 'MindAttic.Cryptography'
     href: 'MindAttic.Cryptography/index.md'
+  - name: 'MindAttic.Docs'
+    href: 'MindAttic.Docs/index.md'
   - name: 'MindPuck.Unity'
     href: 'MindPuck.Unity/index.md'
   - name: 'MindPuck.Unreal'

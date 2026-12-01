@@ -10,12 +10,15 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">79</span><span class="l">repos</span></li>
-<li><span class="n">852</span><span class="l">pages</span></li>
+<li><span class="n">80</span><span class="l">repos</span></li>
+<li><span class="n">860</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">14</span><span class="l">private, excluded</span></li>
 </ul>
 </div>
+
+**Start at the source.** [The ecosystem](MindAttic.Docs/docs/source/ECOSYSTEM.md) is the one vision every repo
+flows from; [the waterfall](MindAttic.Docs/docs/source/WATERFALL.md) is every open story and task, in build order.
 
 Rebuilt automatically (minutes after any repo's docs change, daily in full, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)
 straight from each repo's own docs, with a mandatory secret scan on every file before anything is
@@ -438,7 +441,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">6</span>
+## Other repos <span class="ma-hub-count">7</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
@@ -446,6 +449,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="AssetForge/index.md"><span class="ma-hub-card-name">AssetForge</span></a>
 <a class="ma-hub-card" href="Convergence.Unity/index.md"><span class="ma-hub-card-name">Convergence.Unity</span></a>
 <a class="ma-hub-card" href="MindAttic.Cryptography/index.md"><span class="ma-hub-card-name">MindAttic.Cryptography</span></a>
+<a class="ma-hub-card" href="MindAttic.Docs/index.md"><span class="ma-hub-card-name">MindAttic.Docs</span></a>
 <a class="ma-hub-card" href="MindPuck.Unity/index.md"><span class="ma-hub-card-name">MindPuck.Unity</span></a>
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>
 <a class="ma-hub-card" href="Unity.Eve/index.md"><span class="ma-hub-card-name">Unity.Eve</span></a>
