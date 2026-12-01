@@ -1,5 +1,7 @@
 - name: 'GTFO.EZ — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: Mods.GTFO.EZ'
+  href: 'CODE_LEDGER.md'
 - name: 'Local-only effects audit (G.EZ-T137)'
   href: 'LOCAL_ONLY_AUDIT.md'
 - name: 'GTFO.EZ — Release charter'

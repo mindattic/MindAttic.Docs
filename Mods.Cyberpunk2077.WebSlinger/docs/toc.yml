@@ -1,5 +1,7 @@
 - name: 'Cyberpunk2077.WebSlinger — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: Mods.Cyberpunk2077.WebSlinger'
+  href: 'CODE_LEDGER.md'
 - name: 'Design notes'
   href: 'DESIGN.md'
 - name: 'Mods.Cyberpunk2077.WebSlinger — Release charter'
