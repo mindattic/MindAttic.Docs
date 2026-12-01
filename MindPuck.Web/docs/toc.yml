@@ -1,5 +1,7 @@
 - name: 'MindPuck — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindPuck.Web'
+  href: 'CODE_LEDGER.md'
 - name: 'MindPuck design'
   href: 'DESIGN.md'
 - name: 'MindPuck.Web — Release charter'
