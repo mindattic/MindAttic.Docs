@@ -649,3 +649,23 @@ membrane, as the work that joins the parts, not by reopening the leaf. Two earli
 wrote a different design from its own dry run (R43, approved as M.TIX-T640; the coordinator first logged it as new,
 and the tool owner caught the duplicate), and a history credit moved between two ledger runs with no
 new commit, so a credit is unstable as well as unverified (R12, R44).
+
+**L37. Repos 8 and 10, Brevity and Unreal.Shared, finished: two stalls with one cause, a disk the method never
+measured.** Both repos' earlier CLIs had been ended under memory pressure before recording. One left a Release deploy
+"hung" (RTB-T276); the other left a membrane whose recorded run stalled on the engine's cache server (UNRE-T25). Read
+for cause rather than retried, both came down to one drive: every cache on the machine (NuGet's packages, the temp
+folder, and Unreal's derived-data cache, which also holds its cache server's data) sits on one hard disk that measured
+0% idle with a queue of 7 to 29. The Brevity publish was not hung. A stack sample showed it hashing a first-time
+runtime package at 30 to 50 KB/s, and each earlier stop had thrown the half-unpacked packages away, so every retry
+began again. Let finish once, the restore took three minutes and both Release tools deployed and started (f750e9f),
+closing the tool-deploy epic by roll-up. The Unreal membrane got as far as the plugin's "Headless on" line under the
+6 GB memory floor, then spent its budget rebuilding a cold cache, so it stays open as an owner step with the exact
+command and proof line in its note (R9). Brevity's own membrane, the gallery check, waits on the owner's game and
+account. The installed ledger tool again lacked an earlier refinement (R20: an engine plugin's own source counts), and
+the committed ledger was kept rather than overwritten by the dry run (R10, R49). Refinements: R77, a step that is slow
+but alive looks hung, and stopping it loses its partial work, so a step is sampled (stacks or I/O counters) before it
+is declared hung; R78, a membrane whose joined run launches an engine needs a warm cache or its own fast cache path to
+fit a memory and time budget, and an "it starts" check allows for a cold first start; R79, the machine is part of the
+build: where its caches live and how busy that disk is belongs in the plan as much as free memory does. Against the
+method: the recorded runs here measured the machine more than the code, and the method had no step that checks the
+disk its agents write to.
