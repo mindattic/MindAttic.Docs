@@ -1,5 +1,7 @@
 - name: 'AutoWebNav — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: Auto.WebNav'
+  href: 'CODE_LEDGER.md'
 - name: 'AutoWebNav — Release charter'
   href: 'RELEASE.md'
 - name: 'AutoWebNav — Product specification'
