@@ -1,5 +1,7 @@
 - name: 'MindAttic.Helpers — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindAttic.Helpers'
+  href: 'CODE_LEDGER.md'
 - name: 'MindAttic.Helpers — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Helpers — Product specification'
