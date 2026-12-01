@@ -1,5 +1,7 @@
 - name: 'MindAttic.Log — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindAttic.Log'
+  href: 'CODE_LEDGER.md'
 - name: 'MindAttic.Log — Migration tracker'
   href: 'MIGRATION.md'
 - name: 'MindAttic.Log — Release charter'
