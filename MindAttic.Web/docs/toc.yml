@@ -1,3 +1,5 @@
+- name: 'Code ledger: MindAttic.Web'
+  href: 'CODE_LEDGER.md'
 - name: 'MindAttic.Web — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Web — Product specification'
