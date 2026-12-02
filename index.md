@@ -13,7 +13,7 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 <li><span class="n">81</span><span class="l">repos</span></li>
 <li><span class="n">880</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
-<li><span class="n">14</span><span class="l">private, excluded</span></li>
+<li><span class="n">13</span><span class="l">private, excluded</span></li>
 </ul>
 </div>
 
