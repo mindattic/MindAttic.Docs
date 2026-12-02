@@ -12,6 +12,8 @@
   href: 'FEATURES.md'
 - name: 'Health checks: probe contract and reuse choices (M.ORCH-T2019)'
   href: 'HEALTH.md'
+- name: 'Mesh architecture: every machine a peer'
+  href: 'MESH_ARCHITECTURE.md'
 - name: 'How orchestration works'
   href: 'ORCHESTRATION.md'
 - name: 'MindAttic.Orchestrator — Release charter'
