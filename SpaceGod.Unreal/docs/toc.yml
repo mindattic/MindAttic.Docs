@@ -26,7 +26,7 @@
   href: 'HUD.md'
 - name: 'Light Society and the Populace'
   href: 'LightSociety.md'
-- name: 'Manalith visual spec (shared: Unity.GridGame and SpaceGod)'
+- name: 'Somnolith visual spec (shared: Unity.GridGame and SpaceGod)'
   href: 'MANALITH_VISUAL_SPEC.md'
 - name: 'Unity.SpaceGod → Unreal.SpaceGod migration'
   href: 'MIGRATION.md'
