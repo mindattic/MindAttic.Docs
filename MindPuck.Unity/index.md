@@ -18,6 +18,11 @@ MindAttic.Webcam: a browser page owns the webcam, a small bridge
 relays the gaze over WebSocket, and this game receives it through the
 `com.mindattic.eyetracker` Unity package. No camera code runs inside Unity.
 
+**Frozen.** This port is frozen at the MindPuck.Web core as of commit `67e8725` (steer anchoring:
+the standing gaze offset is measured during the start hold and removed). Rule changes land in
+MindPuck.Web first and are ported here only on the owner's request. No new features land in this
+repo.
+
 ## Run
 
 Unity 6000.4.3f1. The project expects `MindAttic.Webcam` to be cloned next to it, because
@@ -34,6 +39,12 @@ Unity 6000.4.3f1. The project expects `MindAttic.Webcam` to be cloned next to it
 
 You can skip steps 1, 2 and 4. With no tracker connected, the mouse pointer stands in for your gaze,
 so the game is playable without a camera or a bridge.
+
+To play a built copy instead of the editor, double-click `run.bat` (or run `.\run.ps1`) at the repo root,
+the MindAttic standard run menu: **1** Redeploy batch-builds a Development player into
+`R:\MindAttic\Apps\MindPuck.Unity\Debug` and a Release player into `R:\MindAttic\Apps\MindPuck.Unity\Release`
+(close the project in the Unity Editor first), **2** runs the Debug copy, **3** runs the Release copy, and
+**13** redeploys then runs Release. `.\run.ps1 -Redeploy -DryRun` prints what it would build.
 
 ## Controls
 
