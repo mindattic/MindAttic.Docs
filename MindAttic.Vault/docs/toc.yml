@@ -2,8 +2,6 @@
   href: 'BIBLE.md'
 - name: 'LAMP app migration playbook'
   href: 'lamp-migration.md'
-- name: 'MindAttic.Vault — Overview'
-  href: 'overview.md'
 - name: 'MindAttic.Vault — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Vault — Product specification'
