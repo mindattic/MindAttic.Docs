@@ -6,3 +6,5 @@
   href: 'RELEASE.md'
 - name: 'AutoWebNav — Product specification'
   href: 'SPEC.md'
+- name: 'Upgrading AutoWebNav'
+  href: 'UPGRADING.md'
