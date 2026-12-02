@@ -1,6 +1,6 @@
 # Convergence design system (GG-T2044)
 
-The one place a screen's look and behaviour is decided. It is written down from what already ships (`App/UI/Tokens.cs`, `Resources/UI/Theme.uss`, `App/UI/Ui.cs`) and from the owner's decisions in [BIBLE §9.0](BIBLE.md#90-battle-hud-rows-gg-t1808-owner-2026-11-27), [§11.5](BIBLE.md#115-the-visual-language), [§11.6](BIBLE.md#116-vector-shapes--the-shapes-standard-gg-t735-gg-t736-gg-t737), [§26.6](BIBLE.md#266-units-and-overflow-gg-t272-gg-t271-owner-2026-11-05) and [§26.7](BIBLE.md#267-the-menu-kit-gg-t454-owner-2026-11-20). The visual reference, with live states and the device table, is [docs/design/design-system/index.html](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/design-system/index.html) (it opens from disk). Input: the UX review, [docs/design/ux-review/REVIEW.md](design/ux-review/REVIEW.md) (GG-T1940).
+The one place a screen's look and behaviour is decided. It is written down from what already ships (`App/UI/Tokens.cs`, `Resources/UI/Theme.uss`, `App/UI/Ui.cs`) and from the owner's decisions in [BIBLE §9.0](BIBLE.md#90-battle-hud-rows-gg-t1808-owner-2026-11-27), [§11.5](BIBLE.md#115-the-visual-language), [§11.6](BIBLE.md#116-vector-shapes--the-shapes-standard-gg-t735-gg-t736-gg-t737), [§26.6](BIBLE.md#266-units-and-overflow-gg-t272-gg-t271-owner-2026-11-05) and [§26.7](BIBLE.md#267-the-menu-kit-gg-t454-owner-2026-11-20). The visual reference, with live states and the device table, is [docs/design/design-system/index.html](https://github.com/mindattic/Convergence.Game/blob/main/docs/design/design-system/index.html) (it opens from disk). Input: the UX review, [docs/design/ux-review/REVIEW.md](design/ux-review/REVIEW.md) (GG-T1940).
 
 Sibling specs, written in parallel:
 - **Words**: [COPY_STYLE.md](COPY_STYLE.md) and `docs/design/copy-style/` (GG-T2045). Voice, casing, button verbs, one name per concept, label length per role.
@@ -164,7 +164,7 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
 
 ### 3.1 Vendor menu (GG-T2221, proposed)
 
-Every caravan vendor opens the same screen: the vendor in full portrait in the background and a short command menu, Final Fantasy style, so you always see who you are buying from. The vendors are the story's fixed cast (epic GG-T2198); talking to them is optional. The visual reference, with every vendor on each §9 bucket, is [docs/design/vendor-menu/index.html](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/vendor-menu/index.html). This section is the design; the builder and the move of each station onto it are GG-T2222 to GG-T2226.
+Every caravan vendor opens the same screen: the vendor in full portrait in the background and a short command menu, Final Fantasy style, so you always see who you are buying from. The vendors are the story's fixed cast (epic GG-T2198); talking to them is optional. The visual reference, with every vendor on each §9 bucket, is [docs/design/vendor-menu/index.html](https://github.com/mindattic/Convergence.Game/blob/main/docs/design/vendor-menu/index.html). This section is the design; the builder and the move of each station onto it are GG-T2222 to GG-T2226.
 
 **Layers, back to front**
 1. The station's backdrop (level 0). Under §9 it bleeds into the frame pad on buckets B and C; nothing else does.
@@ -208,7 +208,7 @@ Every caravan vendor opens the same screen: the vendor in full portrait in the b
 
 ### 3.2 Dialogue tiles (GG-T2229, proposed)
 
-Conversations show each speaker as a **portrait tile** beside the line, not a whole figure on the stage (owner, epic GG-T2198). This supersedes GG-T225's "whole, uncropped portraits" in BIBLE §27.1 and moves "the dialogue stage" from the full-portrait list to the thumbnail list in §12.1.1; both BIBLE amendments land with GG-T2230. The story is told by the caravan's fixed cast, so the tile is mostly an advisor's face; the Commander is never shown (GG-T2189) and has a plate but never a tile. The visual reference, playing three scenes on each §9 bucket, is [docs/design/dialogue-tiles/index.html](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/dialogue-tiles/index.html). This section is the design; GG-T2230 builds it in `App/Screens/DialogueScreen.cs`.
+Conversations show each speaker as a **portrait tile** beside the line, not a whole figure on the stage (owner, epic GG-T2198). This supersedes GG-T225's "whole, uncropped portraits" in BIBLE §27.1 and moves "the dialogue stage" from the full-portrait list to the thumbnail list in §12.1.1; both BIBLE amendments land with GG-T2230. The story is told by the caravan's fixed cast, so the tile is mostly an advisor's face; the Commander is never shown (GG-T2189) and has a plate but never a tile. The visual reference, playing three scenes on each §9 bucket, is [docs/design/dialogue-tiles/index.html](https://github.com/mindattic/Convergence.Game/blob/main/docs/design/dialogue-tiles/index.html). This section is the design; GG-T2230 builds it in `App/Screens/DialogueScreen.cs`.
 
 **What stays.** The one shared box at the bottom (`dlg-box`, bottom 48), each line replacing the last and typing out at 70 characters a second; the two name plates on the box's top edge (`Size.Plate` 92, lifted 64, inset 32), lit for the talker and dim for the listener (GG-T225); choices and Next inside the box; Skip, the title, the wits meter and the bond chips where they are. The stage above the box (`dlg-stage`) and its two whole figures go; the backdrop shows there.
 
@@ -378,7 +378,7 @@ buttons, tabs, nav, toast, gauge, scrollbar, card-selected), `Tokens.cs`'s `Pale
 `PewterLight`, `OrbLit`, `OrbLitHighlight` and the Manapunk entry's `deep` colour, and `themes.json`'s Manapunk
 gradient stops — then `python tools/design_tokens.py` to regenerate the reference page's `tokens.js`. A live
 side-by-side (today vs. proposed, same mocks, same markup) is already on the reference page:
-[docs/design/design-system/index.html#warmth](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/design-system/index.html#warmth).
+[docs/design/design-system/index.html#warmth](https://github.com/mindattic/Convergence.Game/blob/main/docs/design/design-system/index.html#warmth).
 
 ## 9. 2026-11-29: fixed aspect-ratio buckets, widened backgrounds (GG-T2192, proposed)
 
@@ -465,4 +465,4 @@ table (today's "Stage" column shows galaxy-flip-main/fold-cover at 1170 × 2860/
 the grown stage height, would need to be re-derived off the frozen 2532 instead). None of §1's R1-R9, the
 Space/Size/Type/Radii/Motion tokens, or Bucket A's own numbers move. A lightweight diagram of the bucket idea is
 on the reference page:
-[docs/design/design-system/index.html#aspect](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/design-system/index.html#aspect).
+[docs/design/design-system/index.html#aspect](https://github.com/mindattic/Convergence.Game/blob/main/docs/design/design-system/index.html#aspect).

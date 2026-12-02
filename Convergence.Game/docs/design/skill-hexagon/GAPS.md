@@ -6,7 +6,7 @@ the edge of a wedge, as late-game reach for the heroes nearby rather than as a s
 `python tools/skillhex/validate.py` prints the live list; this file adds what is around each slot
 and what should go in it.
 
-Plan and model: [PLAN.md](PLAN.md). Page: [index.html](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/skill-hexagon/index.html).
+Plan and model: [PLAN.md](PLAN.md). Page: [index.html](https://github.com/mindattic/Convergence.Game/blob/main/docs/design/skill-hexagon/index.html).
 
 ## Where the room is
 

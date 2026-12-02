@@ -1,6 +1,6 @@
 # Slice Acceptance Checklist
 
-GG-T2106, under GG-T1992 (Complete-product acceptance) and epic GG-T1941. Each owner ask, the beat in [`docs/STORY_SLICE.md`](../STORY_SLICE.md) that delivers it, and the capture or scenario that proves it. The page is [`docs/design/slice-acceptance/`](https://github.com/mindattic/Convergence.Unity/blob/main/docs/design/slice-acceptance/index.html), which opens from disk. Its `data.js` is this file's twin, so change both together.
+GG-T2106, under GG-T1992 (Complete-product acceptance) and epic GG-T1941. Each owner ask, the beat in [`docs/STORY_SLICE.md`](../STORY_SLICE.md) that delivers it, and the capture or scenario that proves it. The page is [`docs/design/slice-acceptance/`](https://github.com/mindattic/Convergence.Game/blob/main/docs/design/slice-acceptance/index.html), which opens from disk. Its `data.js` is this file's twin, so change both together.
 
 Checked 2026-11-28 against main at `7318fff7`. Reference device: **iPhone 15 Pro** (`iphone15pro`). The in-target matrix is `tools/devices.json`.
 

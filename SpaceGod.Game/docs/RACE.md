@@ -104,7 +104,7 @@ significance call: with five runs a side, a two-sided **Mann-Whitney U test** at
 smallest possible p is 0.008, which means every run of one track beats every run of the other); with three a side (the
 co-op runs, where U cannot go below p = 0.10), **non-overlapping ranges**. Raw data: `Builds/Race/quiet/` (gitignored:
 bench, game, coop, shots, runs.jsonl, stats.csv, compare.csv); every metric's row, both sides, is in
-[`race-quiet-stats.csv`](https://github.com/mindattic/SpaceGod.Unreal/blob/main/docs/race-quiet-stats.csv). Percentiles inside a run are the sampler's nearest-rank ones.
+[`race-quiet-stats.csv`](https://github.com/mindattic/SpaceGod.Game/blob/main/docs/race-quiet-stats.csv). Percentiles inside a run are the sampler's nearest-rank ones.
 
 Every run was the same game: all 75 Bench runs digest-identical (sol-idle `B30509691F52C9E0`, battle
 `ABD80179E1D7F1AC`, galaxy-ftl `F1E614170D1B1960`, economy-year `7F6533416B74D14D`, high-warp `A8A790EC13FD23C8`, the

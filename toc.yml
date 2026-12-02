@@ -2,8 +2,6 @@
   href: index.md
 - name: 'Games'
   items:
-  - name: 'SpaceGod.Unreal'
-    href: 'SpaceGod.Unreal/index.md'
   - name: 'Unreal.Playground'
     href: 'Unreal.Playground/index.md'
   - name: 'Unity.Cursory'
@@ -160,8 +158,8 @@
   items:
   - name: 'AssetForge'
     href: 'AssetForge/index.md'
-  - name: 'Convergence.Unity'
-    href: 'Convergence.Unity/index.md'
+  - name: 'Convergence.Game'
+    href: 'Convergence.Game/index.md'
   - name: 'Dissertation.NestedHierarchyAbstraction'
     href: 'Dissertation.NestedHierarchyAbstraction/index.md'
   - name: 'MindAttic.Cryptography'
@@ -172,5 +170,7 @@
     href: 'MindPuck.Unity/index.md'
   - name: 'MindPuck.Unreal'
     href: 'MindPuck.Unreal/index.md'
+  - name: 'SpaceGod.Game'
+    href: 'SpaceGod.Game/index.md'
   - name: 'Unity.Eve'
     href: 'Unity.Eve/index.md'
