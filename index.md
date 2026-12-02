@@ -10,8 +10,8 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">81</span><span class="l">repos</span></li>
-<li><span class="n">882</span><span class="l">pages</span></li>
+<li><span class="n">80</span><span class="l">repos</span></li>
+<li><span class="n">875</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">13</span><span class="l">private, excluded</span></li>
 </ul>
@@ -340,7 +340,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category">
 
-## Mods <span class="ma-hub-count">13</span>
+## Mods <span class="ma-hub-count">12</span>
 
 <div class="ma-hub-grid">
 <a class="ma-hub-card" href="Mods.MechWarrior5.SaveEditor/index.md">
@@ -397,11 +397,6 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <span class="ma-hub-card-name">Mods.RogueTrader.Shared</span>
 <span class="ma-hub-card-milestone">MS-81 Mods.RogueTrader.Shared Shared 1.0.0 baseline</span>
 <span class="ma-hub-card-meta">1 epics &middot; 2 open tasks &middot; 0/2 checks</span>
-</a>
-<a class="ma-hub-card" href="Mods.Cyberpunk2077.WebSlinger/index.md">
-<span class="ma-hub-card-name">Mods.Cyberpunk2077.WebSlinger</span>
-<span class="ma-hub-card-milestone">MS-83 Mods.Cyberpunk2077.WebSlinger WebSlinger 1.x on Nexus</span>
-<span class="ma-hub-card-meta">2 epics &middot; 4 open tasks &middot; 0/3 checks</span>
 </a>
 <a class="ma-hub-card" href="Mods.Cyberpunk2077.ShootDodge/index.md">
 <span class="ma-hub-card-name">Mods.Cyberpunk2077.ShootDodge</span>
