@@ -149,8 +149,10 @@ A folder with uncommitted, unpushed or stashed work or local-only ignored files 
 named in `--override`. A repo with no GitHub copy, or one a kept repo depends on by path, can never
 be overridden.
 
-### <a id="M.TIX-LAW-5"></a> No LLM.
-No code path links an LLM SDK or calls an LLM API.
+### <a id="M.TIX-LAW-5"></a> Models only through Legion, only to plan.
+No code path links an LLM SDK or calls a model provider directly. The plan-reasoning commands (`reason`, `gaps`,
+`change`) may ask a model through MindAttic.Legion for advice, and only as a reviewed proposal: nothing is filed until a
+dry run has been shown and applied. Every other path stays model-free (Visionary's answer to M.TIX-T709, 2026-12-01).
 
 ## 6. Verified state <a id="M.TIX-§6"></a>
 - `dotnet build MindAttic.Tickets.slnx`: 0 warnings, 0 errors.

@@ -918,3 +918,25 @@ owner table and the credential rule in code, and a model's "fits" is overruled w
 placed under finished work is moved under the open container, and finished work never comes to require new work
 unless reopened; R107, a verified installer must also be quick, or fixes stop reaching the machine for a different
 reason (R103).
+
+**L52. Repos 36 and 35, MindAttic.Log and MindAttic.Psst, the build phase: a credential proven gone by capture, and a
+sibling's run that found a lost row.** One agent built Log itself and Psst through three subagents sharing one build
+lock. Log's security fix came first: its reader had sent database connection strings, password included, to its web
+page in three places; a capture of every message the page received, run with a placeholder password, showed all three
+before the fix and none after, and the installed copy was redeployed so the fix reached the copy in use (M.LOGS-T73).
+One scratch program driving the library's public interface through every path was diffed on each build, so three
+no-behaviour-change debts printed identical output and a behaviour fix changed only its own section. A consumer built
+from the local package feed alone logged to the database and appeared in the reader, closing the package membrane; all
+four of Log's membranes closed on recorded runs, and only the Visionary's sign-off remains. In Psst the fix found by
+reading held: the installed copy could not find its scheduler and now takes the shared workspace root, proven from the
+installed copy with a reminder a year ahead registered and cancelled (M.PSST-T80). Psst's own logging run then lost one
+row; the cause was in Log (a dispose that did not wait for a flush in progress), fixed under Log's own ticket (R92),
+from 5 losses in 300 disposes to none. Ledgers 50 of 50 and 55 of 55. Separately, the Visionary answered the question
+change intake had raised (M.TIX-T709): the ticket tool may ask a model only through the model-call owner, only in its
+planning commands, and only as a reviewed proposal; the law was rewritten to say so, and closing that question showed
+the new roll-up guard at work, withholding a single-part parent with a note instead of closing it (M.TIX-T668).
+Refinements: R108, a fix to what an application sends to a client is proven by capturing every message, before and
+after, with a placeholder secret; R109, a chain of no-behaviour-change debts in a library is proven by one program
+driving its public interface through every path, diffed per build; R110, agents sharing a machine share one build lock
+that names its holder's process and is released in a finally. Against the method: a subagent filed a ticket in another
+repo, against its scope, and a staged deletion swept into the next commit left one commit that does not build alone.
