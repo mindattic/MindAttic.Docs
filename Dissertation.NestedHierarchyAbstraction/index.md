@@ -34,6 +34,11 @@ Status: built, or the milestone that delivers it (MS active: "Submitted manuscri
 - S1.3.1 DNHA-T19 The waterfall: the requires graph, waves as topological layers, asynchronous building (chapter 04).
 #### F1.4 Single source — DNHA-T10
 - S1.4.1 DNHA-T20 One vision and one owner per concern as conditions for coherence across repos (chapter 05).
+#### F1.5 Hardware is a level too — DNHA-T50
+- S1.5.1 DNHA-T50 The capacity that builds the plan (mesh > node > session > agent) as a nested hierarchy mirroring the
+  plan and meeting it at the leaf; the case's mesh mapped level by level; the standards on architecture description,
+  leases and fencing, partitions and consensus, zero trust and distributed scheduling, with conformance and departures;
+  threats and the measures that will test it. Design only, no results (chapter 06; later chapters renumbered 07 to 11).
 
 ### E2. The paradigm placed in the literature — DNHA-T3 — MS
 #### F2.1 Related work, verified — DNHA-T11
@@ -78,3 +83,4 @@ One milestone: the submitted manuscript. The finished product is the manuscript 
 |---|---|---|
 | 2026-11-30 | Specification and pre-registered criteria written before any results | MAT-T462 |
 | 2026-11-30 | Measurement 2 story added (filed after the spec; its absence was the one C1 gap measurement 2 found) | DNHA-T31 |
+| 2026-12-02 | Hardware as a level of the hierarchy added as chapter 06 at the owner's request; chapters 06 to 10 renumbered 07 to 11 | DNHA-T50 |
