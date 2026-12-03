@@ -12,6 +12,8 @@
   href: 'FEATURES.md'
 - name: 'Health checks: probe contract and reuse choices (M.ORCH-T2019)'
   href: 'HEALTH.md'
+- name: 'Mesh acceptance: the two-machine check'
+  href: 'MESH_ACCEPTANCE.md'
 - name: 'Mesh architecture: every machine a peer'
   href: 'MESH_ARCHITECTURE.md'
 - name: 'Mesh operations: operator runbook'
