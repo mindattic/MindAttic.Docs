@@ -11,7 +11,7 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 
 <ul class="ma-hub-stats">
 <li><span class="n">80</span><span class="l">repos</span></li>
-<li><span class="n">879</span><span class="l">pages</span></li>
+<li><span class="n">880</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">13</span><span class="l">private, excluded</span></li>
 </ul>
@@ -455,7 +455,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
 <ul>
-<li>SendToYouTube: no README.md and no docs/</li>
+<li>SendToYouTube: no README.md and no published docs/</li>
 </ul>
 </div>
 
