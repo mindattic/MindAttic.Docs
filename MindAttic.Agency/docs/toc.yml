@@ -20,6 +20,8 @@
       href: 'ops/hetzner-bootstrap-chrome-prompt.md'
     - name: 'Hetzner deploy pipeline — full runbook (MAT-T237)'
       href: 'ops/hetzner-deploy-pipeline.md'
+    - name: 'Hetzner Windows host bootstrap — Claude for Chrome prompt (MAT-T526)'
+      href: 'ops/hetzner-windows-bootstrap-chrome-prompt.md'
     - name: 'azure-migration'
       items:
         - name: 'Azure database keep-or-drop inventory (MAT-T243)'
