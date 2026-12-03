@@ -58,7 +58,7 @@ Inherits `MindAttic.HouseRules.md` by reference.
 ## 6. Verified state <a id="GAD-§6"></a>
 - MS-2 reached: `gadfly exam` runs a grounded, Legion-judged exam in the terminal (GAD-T26..T38).
 - Web platform parts marked built in docs/DESIGN.md §1 and docs/MASTER-PLAN-STATUS.md.
-- `run.ps1 -Redeploy` deploys Server, Worker and CLI to `R:\MindAttic\Apps\Gadfly\{Debug,Release}` (80248d3).
+- `run.ps1 -Redeploy` (or `/release`) deploys the Release Server, Worker and CLI, flat, to `<Release folder>\Gadfly\` (80248d3, MAT-T550).
 
 ## 7. Active frontier <a id="GAD-§7"></a>
 See `docs/RELEASE.md`: the local pilot with Erin (docs/PILOT.md).
