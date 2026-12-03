@@ -363,20 +363,17 @@ pre:hover .ma-copy { opacity: 1; }
   gap: .85rem;
   margin: 1rem 0;
 }
+/* Section container: the mindattic.com button look (red outline, dark back, white text, Outfit)
+   without the hover — a static box, no lift or fill on mouseover. */
 .ma-hub-card {
   display: block;
   padding: .9rem 1rem;
   background: var(--ma-bg2, #13161b);
-  border: 1px solid var(--ma-border, #2a2f3a);
+  border: 2px solid var(--ma-red, #e5484d);
   border-radius: .6rem;
   text-decoration: none !important;
-  transition: border-color .15s, transform .15s, box-shadow .15s;
 }
-.ma-hub-card:hover {
-  border-color: var(--hub-accent2);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
-}
+.ma-hub-card:hover { border-color: var(--ma-red-hi, #ff6b70); }
 .ma-hub-card .ma-hub-card-name {
   display: block;
   font-family: 'Outfit', system-ui, sans-serif;
@@ -399,7 +396,8 @@ pre:hover .ma-copy { opacity: 1; }
   color: var(--ma-muted, #9aa0b0) !important;
   opacity: .85;
 }
-[data-bs-theme=light] .ma-hub-card { background: #f6f7f9; border-color: #e1e4ea; }
+[data-bs-theme=light] .ma-hub-card { background: #f6f7f9; border-color: #e5484d; }
+[data-bs-theme=light] .ma-hub-card:hover { border-color: #ff6b70; }
 [data-bs-theme=light] .ma-hub-card .ma-hub-card-name { color: #1a1e25 !important; }
 [data-bs-theme=light] .ma-hub-stats li { background: rgba(255, 255, 255, .14); }
 
