@@ -50,7 +50,7 @@ Inherits `MindAttic.HouseRules.md` by reference.
 
 ## 6. Verified state <a id="PL-§6"></a>
 Capture, reconcile, focus log and viewer work; NUnit covers the watcher, query services and MindAttic.Log
-integration. Deployed to `R:\MindAttic\Apps\ProcessLogger` (abeaf18). Known: the operational log grows ~1.7 GB a
+integration. Deployed to `<Release folder>\ProcessLogger` (abeaf18). Known: the operational log grows ~1.7 GB a
 day (PL-T28).
 
 ## 7. Active frontier <a id="PL-§7"></a>
