@@ -501,8 +501,13 @@ and migration come first. There is no authority machine and no failover to build
   undone and the ticket isn't handed out. The daemon (`MeshLeases.Keeper`) renews every `ClaimLeaseMinutes / 3`, releases
   rows no local claim stands behind, claims local claims made on paths that don't ask the mesh, and sets `recovered_at`
   after an outage once its own claims are renewed. `MeshClaims.MayClose` is the fenced close check. Not yet done: the close
-  itself in the Tickets CLI running in one cross-database transaction with that check, and the commit gate
-  (mindattic-agent-standard `commit-gate.py`, which reads `ticket_work`) asking `mesh_claims`.
+  itself in the Tickets CLI running in one cross-database transaction with that check.
+- **Commit gate asks the mesh (M.ORCH-T2585).** `commit-gate.py`'s close check (mindattic-agent-standard, wired by
+  `install-hooks.ps1`), when this machine has a mesh config, runs `orchestrator may-close <ID> --session <sid>`
+  (`MeshClaims.CloseRefusal`): exit 2 refuses the close while another machine, or another CLI here (a different
+  session), holds the ticket's `mesh_claims` row. Unreachable, timed out (`MINDATTIC_MESH_CHECK_SECS`, default 15) or an
+  older `orchestrator` without the command: the close is allowed and a warning goes to `mesh-close.log` in the gate's
+  state dir. A mesh of one never calls it.
 - **Off the tick, and the moved-ticket message (M.ORCH-T2581, part).** The daemon's lease pass runs on a background task:
   the tick only starts a pass when one is due and none is running, and logs what finished passes left, so an unreachable
   shared database never stalls the tick. Every mesh connection waits at most `MeshConnectTimeoutSeconds` (a Vault setting,
@@ -511,7 +516,11 @@ and migration come first. There is no authority machine and no failover to build
   moved to LAPTOP; commit or drop your work".
 - **Pull before work (M.ORCH-T2569, part).** Every ticket handed out by `next --claim` or `claim` has its checkout brought
   up to date first (`MeshLeases.SyncCheckout`): fetch, fast-forward, or on a clean tree with local commits a merge
-  (aborted on conflict). Uncommitted work is never touched. The `dump_commit` lease is not built yet.
+  (aborted on conflict). Uncommitted work is never touched. In a mesh the daemon's `data/orchestrator.db` sync takes the
+  repo's `dump_commit` lease first (`MeshLeases.TakeDumpCommit`, a `mesh_claims` row keyed `DUMP_COMMIT:<repo>` that the
+  lease pass leaves alone) and releases it after the push; refused or unreachable, it stages nothing and tries again
+  next interval. Not yet done: the committed file and dump holding the shared tables only, and `tickets db sync` taking
+  the same lease.
 
 ## Owner decisions (2026-12-02)
 
