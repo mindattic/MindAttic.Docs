@@ -7,9 +7,10 @@
 > **Amended 2026-11-29 (GG-T2254):** the codename is retired (epic GG-T2198) and this bible says Convergence. "GridGame"
 > still appears, deliberately, where it is a record or a name that exists: dated Amended markers, owner quotes, ticket
 > titles and commit references; the predecessor project GridGame2026 and the sibling Convergence.Studio; and identifiers
-> not yet moved: the repo name GridGame.Unity (GG-T2258), the GG ticket prefix, `gridgame-text/1` schema ids, the Prose universe
-> id `gridgame`, the old-name migration constants (ProductRenameMigration, the GridGame.exe and `GRIDGAME_*` fallbacks), and the
-> `[Obsolete]` `GridGame.EditorTools.GridGameBuild` forwarder (until GG-T2261). The package id moved from `com.mindattic.gridgame` to
+> not yet moved: the GG ticket prefix, `gridgame-text/1` schema ids, the Prose universe
+> id `gridgame`, the old-name migration constants (ProductRenameMigration, the GridGame.exe and `GRIDGAME_*` fallbacks), the
+> nightly's Scheduler job name GridGame.Nightly and the emulator suite's `C:\Apps\GridGame.Unity` drop (GG-T2261). The repo is
+> Convergence.Game (was GridGame.Unity, GG-T2258) and the `GridGame.EditorTools.GridGameBuild` forwarder is gone (GG-T2399). The package id moved from `com.mindattic.gridgame` to
 > `com.mindattic.convergence` before any store upload (GG-T2250), and the `Assets/GridGame/` folder became `Assets/Convergence/` (GG-T2257).
 >
 > Single source of truth for what Convergence IS, is NOT, and the rules that keep it coherent. `README.md` says how to build/run; this says how to think about the system.
@@ -4058,7 +4059,7 @@ persistentDataPath/Profiles/
 5. **Unknown JSON fields.** `MissingMemberHandling.Error` fails the load — add the field to its def in `Core/Content/Models/` first.
 6. **PowerShell 5.1 encoding.** Never round-trip `.cs`/`.json` through `Get-Content`/`Set-Content` (BOM-less UTF-8 mojibakes); use an editor or .NET `WriteAllText` with `UTF8Encoding(false)`.
 7. **Playback stalls.** Every animation runs through `Safe()`, the final `SyncAll()` snaps views to truth, and a 20 s watchdog resyncs — don't bypass them.
-8. **Worktree package resolution (GG-T159).** `Packages/manifest.json` pulls `com.mindattic.media.capture`/`com.mindattic.telemetry` via `file:../../MindAttic.Media.Capture/unity/...`/`file:../../MindAttic.Telemetry/unity/...`, two levels above the project root. In the main checkout that lands on the real sibling repo; in a per-ticket worktree (`<WorkspaceRoot>.worktrees\GridGame.Unity\<Ticket>\`) the same climb instead lands on `<WorkspaceRoot>.worktrees\GridGame.Unity\<Repo>`, which has no repo of its own. `tools/unity.ps1` now auto-creates a directory junction there (pointing at the real sibling repo, found by walking up to the nearest `*.worktrees` ancestor) the first time it's missing, so `tools/build.ps1`/`tools/test.ps1 -Compile` work in a fresh worktree with no manual setup; junctions, not symlinks, because creating a symlink needs admin/Developer-Mode privilege on Windows and junctions don't.
+8. **Worktree package resolution (GG-T159).** `Packages/manifest.json` pulls `com.mindattic.media.capture`/`com.mindattic.telemetry` via `file:../../MindAttic.Media.Capture/unity/...`/`file:../../MindAttic.Telemetry/unity/...`, two levels above the project root. In the main checkout that lands on the real sibling repo; in a per-ticket worktree (`<WorkspaceRoot>.worktrees\Convergence.Game\<Ticket>\`) the same climb instead lands on `<WorkspaceRoot>.worktrees\Convergence.Game\<Repo>`, which has no repo of its own. `tools/unity.ps1` now auto-creates a directory junction there (pointing at the real sibling repo, found by walking up to the nearest `*.worktrees` ancestor) the first time it's missing, so `tools/build.ps1`/`tools/test.ps1 -Compile` work in a fresh worktree with no manual setup; junctions, not symlinks, because creating a symlink needs admin/Developer-Mode privilege on Windows and junctions don't.
 
 ### 17.2 Cadence
 
