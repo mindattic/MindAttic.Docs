@@ -207,7 +207,13 @@ newest that worked. SQL Server backups restore across Windows and Linux, so the 
    A PC whose files are complete is left alone, so on a new server make its login by hand with the password from its
    `database.json`, or move its two files aside and run setup (that resets the login's password).
 4. If the new server has a different tailnet name, pass it to setup (`-Server <name>`) on every PC.
-5. When the server is back, each PC renews its own claims and records the recovery. See "Outage behaviour".
+5. Bump the restore epoch once, from any PC: `orchestrator mesh restore-epoch --bump` (M.ORCH-T2631). A restore
+   rewinds the claim generations, so a holder granted one in the lost window could otherwise match again. Every
+   generation carries its epoch in its high 32 bits. After the bump a claim made before it renews, releases and closes
+   nothing: each PC's daemon claims again, on its next pass, the work still running there, and that claim gets the new
+   epoch's generation. The bump also sets `recovered_at`, so a claim nobody takes back waits the grace before it
+   requeues. `orchestrator mesh restore-epoch` without `--bump` shows the epoch and when it was last bumped.
+6. When the server is back, each PC renews its own claims and records the recovery. See "Outage behaviour".
 
 Automatic failover of the database is not built. With one server the recovery is a restore.
 
@@ -227,6 +233,25 @@ When a PC cannot reach the shared server (waits `MeshConnectTimeoutSeconds`, 5 s
   `ClaimOrphanGraceMinutes` after `recovered_at`.
 
 Not built yet: the Tickets CLI serving reads from its local `data/Tickets.db` copy while the server is down.
+
+### Claim retries
+
+When a claim's answer is lost after the request went out (a timeout), the claim is sent again up to
+`MeshClaimRetries` times (default 2) under the same client request ID (`mesh_claims.request_id`, M.ORCH-T2637). The
+database takes a retry carrying the ID it already holds as the same holder's claim, so a claim that did land keeps its
+generation.
+
+### Pins: hard, soft and time-limited
+
+`orchestrator pin <repo|ticket> --machine NAME --login EMAIL` makes a hard pin: no other machine or login is granted its
+work (M.ORCH-T2641, Kubernetes' required node affinity). `--soft` makes it preferred: no claim is refused, and /allocate
+on another machine leaves the work alone only while the pinned machine and login are there. `--for 2h` (or `30m`,
+`1d`) makes it expire, by the database's clock; an expired pin is ignored. A hard pin whose machine has not sent a
+heartbeat within `MeshPeerStaleSeconds`, or whose login is signed in on none of its live machines, is **blocked**: its
+work waits. `orchestrator pins` shows each pin's state, and a CLI tab's Pin to... menu says "Pinned, blocked". Clear or
+re-pin it to move the work. `mesh_pins` has no row-ownership trigger, on purpose: a pin says where work goes, so any
+machine may set or clear any pin, and a pin to a machine that is away stays clearable from the others. Pins on a
+version 3 schema are all hard and never expire.
 
 ## SQL Server down on the shared server
 
@@ -325,6 +350,7 @@ settings.
 | Mesh serve wait, seconds (`MeshServeWaitSeconds`) | 60 | How long `orchestrator mesh serve` waits for the daemon to start the gateway. Range 5 to 600. |
 | Mesh join nonce, minutes (`MeshJoinNonceMinutes`) | 10 | How long the join nonce a PC writes on its member row stays good. Range 1 to 1440. |
 | Mesh join timeout, seconds (`MeshJoinTimeoutSeconds`) | 30 | How long a joining PC waits for each peer to admit it. Range 5 to 300. |
+| Mesh claim retries (`MeshClaimRetries`) | 2 | Times a claim whose answer was lost is sent again under its request ID. Range 0 to 10. |
 | Mesh peer stale, seconds (`MeshPeerStaleSeconds`) | 600 | Silence after which a PC counts as lost, and after which its protocol stops counting. Range 60 to 86400. |
 | Mesh pair check, seconds (`MeshPairCheckSeconds`) | 300 | How often the daemon looks for a new member to pair with. Range 30 to 86400. |
 | Mesh pair yield, seconds (`MeshPairYieldSeconds`) | 900 | Of two unpaired PCs the lower name pairs; the other waits this long for it, then pairs itself. Range 60 to 86400. |
