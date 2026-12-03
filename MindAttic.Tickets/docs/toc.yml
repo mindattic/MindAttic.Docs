@@ -1,5 +1,7 @@
 - name: 'MindAttic.Tickets — Project Bible'
   href: 'BIBLE.md'
+- name: 'Code ledger: MindAttic.Tickets'
+  href: 'CODE_LEDGER.md'
 - name: 'MindAttic.Tickets — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Tickets — Product specification'
