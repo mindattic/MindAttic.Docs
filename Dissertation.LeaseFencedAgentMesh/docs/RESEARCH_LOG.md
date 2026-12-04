@@ -57,3 +57,9 @@ Refinement:
 
 Refinement:
 - **R10.** A change to where a shared secret lives is a contract change. Find every reader by searching for the path, not by memory; deploy readers that accept both forms first; remove the old form last.
+
+**M6. 2026-12-04: A slow step is not a hung step, and neither may be unbounded.** The rig's nightly local database backup appeared to hang two nights running: the 19 GB Prose backup file stopped changing and the job used almost no CPU. The database engine showed otherwise: the backup had finished, and the verification that reads the file back was progressing at about 10 MB/s off a slow USB disk, two hours in. The defect was that every SQL call had no timeout, so a slow step held the job, and the job's own four-hour limit killed it mid-verification, leaving a partial file that only the end of a successful run would have cleaned (M.SCHD-T155). The mesh's backups of the shared databases were then built for a Windows host with the same bounds (M.ORCH-T2720).
+
+Refinements:
+- **R11.** Every call that waits on another system carries a bound, and running out of it is a reported failure for that one item, not a stall for the whole job. Measure progress at the system doing the work before calling something hung.
+- **R12.** Clean up an interrupted run at the start of the next one, not only at the end of a successful one: the run that would clean up is the run that was killed.
