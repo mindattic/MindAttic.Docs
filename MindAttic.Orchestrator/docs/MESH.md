@@ -50,6 +50,17 @@ that login is signed in on that PC.
 Only the login's email address and the signed-in flag leave a PC. The grid refreshes every `MeshDashboardReadSeconds`
 (30 by default).
 
+**Push, with the poll as fallback (M.ORCH-T2693).** A PC pokes every paired peer's gateway when something changes on it,
+so the other dashboards refresh at once instead of at their next timed read:
+
+- It pokes when it joins (`orchestrator mesh join`) or removes a PC (`orchestrator mesh remove`), when a CLI starts or ends
+  on it, and when what it shares changes (`orchestrator broadcast`, or the dashboard's share and pause buttons).
+- A poke is `POST /mesh/poke` `{ what }` (`members`, `sessions` or `stats`) with the PC's peer token. The gateway puts it on
+  the daemon's status bus, and each dashboard there reads the shared database and the peer gateways right away.
+- Changes within `MeshPokeDebounceMs` (1000 by default) go as one poke. Each peer gets `MeshPokeTimeoutSeconds` (3 by
+  default). A peer that misses one is only logged.
+- The timed read every `MeshDashboardReadSeconds` stays. A lost poke only costs the wait.
+
 **Start and stop CLIs on another PC (M.ORCH-T2616).** Each PC's gateway takes a start or a stop from another mesh PC
 through its peer key, with no hub policy needed:
 
@@ -76,6 +87,16 @@ M.ORCH-T2686). Under another PC's **Users** heading, while its paired gateway an
 - The PC's answer to the last start or stop stays under the login: "Started Foo.", or its refusal and why (not signed in
   there, pinned elsewhere, the memory guard, "update that machine").
 - The other PCs' panes always sit right after this PC's own pane, wherever it is dragged.
+
+**Peers' CLIs as tabs (M.ORCH-T2694).** With "Mirror peers' CLIs as tabs" on (`MeshMirrorPeerTabs`, on by default), every
+CLI another PC shares opens as a tab here by itself. It uses the same path as **Open as a tab here**: live, typeable when
+the grant allows it, one keyboard holder at a time, labelled "Omni: Repo".
+
+- Each mesh read checks the tabs, whether it is the timed read or one a peer's poke started.
+- A new CLI on a peer gets a tab. It opens without taking focus. A CLI never gets two tabs.
+- A mirrored tab closes when its PC's gateway answers without that CLI, or when the PC is lost or leaves the mesh.
+- A mirrored tab you close stays closed while that CLI runs. A restarted CLI has a new id, so it opens again.
+- Turning the setting off stops new tabs. Tabs already open stay until they end or you close them.
 
 ### What the indicators mean
 
