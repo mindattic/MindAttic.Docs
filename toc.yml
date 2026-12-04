@@ -160,6 +160,8 @@
     href: 'AssetForge/index.md'
   - name: 'Convergence.Game'
     href: 'Convergence.Game/index.md'
+  - name: 'Dissertation.LeaseFencedAgentMesh'
+    href: 'Dissertation.LeaseFencedAgentMesh/index.md'
   - name: 'Dissertation.NestedHierarchyAbstraction'
     href: 'Dissertation.NestedHierarchyAbstraction/index.md'
   - name: 'MindAttic.Cryptography'

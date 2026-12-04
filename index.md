@@ -10,10 +10,10 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">80</span><span class="l">repos</span></li>
-<li><span class="n">884</span><span class="l">pages</span></li>
+<li><span class="n">81</span><span class="l">repos</span></li>
+<li><span class="n">890</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
-<li><span class="n">14</span><span class="l">private, excluded</span></li>
+<li><span class="n">13</span><span class="l">private, excluded</span></li>
 </ul>
 </div>
 
@@ -431,13 +431,14 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">9</span>
+## Other repos <span class="ma-hub-count">10</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
 <div class="ma-hub-grid">
 <a class="ma-hub-card" href="AssetForge/index.md"><span class="ma-hub-card-name">AssetForge</span></a>
 <a class="ma-hub-card" href="Convergence.Game/index.md"><span class="ma-hub-card-name">Convergence.Game</span></a>
+<a class="ma-hub-card" href="Dissertation.LeaseFencedAgentMesh/index.md"><span class="ma-hub-card-name">Dissertation.LeaseFencedAgentMesh</span></a>
 <a class="ma-hub-card" href="Dissertation.NestedHierarchyAbstraction/index.md"><span class="ma-hub-card-name">Dissertation.NestedHierarchyAbstraction</span></a>
 <a class="ma-hub-card" href="MindAttic.Cryptography/index.md"><span class="ma-hub-card-name">MindAttic.Cryptography</span></a>
 <a class="ma-hub-card" href="MindAttic.Docs/index.md"><span class="ma-hub-card-name">MindAttic.Docs</span></a>

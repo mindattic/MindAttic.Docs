@@ -38,7 +38,7 @@ Status: built, or the milestone that delivers it (MS active: "Submitted manuscri
 - S1.5.1 DNHA-T54 The Vision Pyramid (the Visionary's sketch, Figure 1.1) as the central figure; the hierarchy's
   bounded self-similarity (structure, parent-child contract, process), where it stops (task floor, one Visionary,
   joints), why "fractal" is only an analogy, and the rules drawn from it (chapter 06). The former chapter 06 on
-  hardware (DNHA-T50) moved to the Mesh Network Orchestration dissertation (DNHA-T52).
+  hardware (DNHA-T50) moved to the mesh dissertation, *Lease-Fenced Agent Mesh* (DNHA-T52; repo Dissertation.LeaseFencedAgentMesh).
 
 ### E2. The paradigm placed in the literature — DNHA-T3 — MS
 #### F2.1 Related work, verified — DNHA-T11
