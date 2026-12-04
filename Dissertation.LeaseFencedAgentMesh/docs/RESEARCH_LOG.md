@@ -34,3 +34,21 @@ The same login was verified from the host by address and by its overlay name, an
 Refinements:
 - **R4.** Shared state goes to the shared store. Data that one machine owns can stay on that machine, reached as a peer, provided the access is per peer and limited to the overlay network.
 - **R5.** A peer names a host by the host's overlay identity, never by a local network name. The same name must work from anywhere, and the firewall that trusts the overlay must be the one that is reached.
+
+**M3. 2026-12-04: An address range is not an identity; a VPN beside the overlay.** The owner turned on a commercial VPN (ProtonVPN, WireGuard) to run at all times. The overlay kept working: it installs a host route per peer on its own adapter, so peer traffic ignores the VPN's default route. The shared server stayed on a direct path; the laptop went through a relay, which adds latency, not failure, because every mesh protocol is TCP.
+
+The same check found that the rig's internet provider uses carrier-grade NAT with an address in 100.64.0.0/10, the overlay's own range. The SQL Server firewall rule of M2 admitted that range on every adapter, so it also admitted the provider's other customers. The rule now admits only the overlay's adapter (MAT-T563).
+
+A review of the code against Chapter 7 also found that a node's SQL password is still read from a plain-text file, beside the sealed copy written for it (M.ORCH-T2711), and that the check deciding whether a close is fenced compares how two files spell the server rather than which server they name, so a change of spelling switches fencing off with no warning (M.TIX-T804).
+
+Changes: firewall rule scoped to the overlay adapter; fixes filed for the password and the instance comparison; a `mesh doctor` that checks routes, relays, resolver drift, firewall scope, instance agreement and clock skew (M.ORCH-T2709). Chapters 7.2, 7.3 (new) and 9.1 brought up to the built hardening (DNHA-T57).
+
+Refinements:
+- **R6.** An address range is not an identity. A rule that must use the network names the interface, not the range (refines R4).
+- **R7.** Resolve names to overlay addresses when configuration is written, not at each connection: a VPN's DNS protection can override the overlay's resolver (refines R5).
+- **R8.** A safety check that can be turned off by a configuration's spelling must fail loudly when it turns itself off.
+
+**M4. 2026-12-04: A safeguard's cost lands on everyone who shares its store.** Auto-filing a missing membrane during a roll-up (M.TIX-T797) linked each part through the general link path, which rebuilds the whole ticket graph to rule out a cycle. Inside the close's write transaction that took minutes for a container with many parts, and every other writer on the shared database timed out ("busy past its timeout"), on every machine. A brand-new ticket cannot close a cycle, so its links now skip the check (M.TIX-T803); the close that had hung now takes 15 seconds.
+
+Refinement:
+- **R9.** In a shared store, the cost of work done inside a write transaction is paid by every node. Checks inside it must be bounded by what the write can actually affect, not by the size of the store.
