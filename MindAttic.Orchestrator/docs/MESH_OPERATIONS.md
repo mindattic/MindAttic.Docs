@@ -40,7 +40,12 @@ character other than a to z and 0 to 9 turned into an underscore.
 - Schema versions (`dbo.mesh_schema`): 1 is the claims, members, burn, logins and organization tables with their
   row-ownership triggers; 2 (M.ORCH-T2615) adds `mesh_members.display_name` and `mesh_machine_stats` (each PC's drives
   and RAM for its pane's Resources section, its own row only); 3 (M.ORCH-T2624) adds `mesh_pins` (kind `repo` or `ticket`, target,
-  machine, login, `set_by`, `set_at` on the database's clock). `mesh_pins` has no row-ownership trigger on purpose: a pin
+  machine, login, `set_by`, `set_at` on the database's clock); 5 (M.ORCH-T2716) adds `mesh_agents` (each PC's live CLIs,
+  its own rows only), `mesh_mail` (mail between PCs: the sender writes its row, only the recipient PC sets the delivered and
+  read receipts) and `mesh_databases` (which PC hosts which named database, set only by that PC). Version 5 is an expand:
+  apply it with setup-node.ps1 on one PC, or as the server's administrator run the T-SQL from
+  `orchestrator mesh schema --print`; `orchestrator mesh schema --check` then exits 0. Until then a PC on this build logs
+  "mesh: agent directory waits for schema v5" once and publishes nothing. `mesh_pins` has no row-ownership trigger on purpose: a pin
   says where work goes rather than what a PC reports about itself, so any PC may set or clear any pin, and a pin to a PC
   that is away stays clearable. A PC whose build is newer than the schema keeps running on any version from 1 up,
   without the newer features (no display name or Resources sharing below 2, no pins below 3), shows "run setup-node.ps1
@@ -451,6 +456,53 @@ No PC's own clock decides anything, so a PC's wrong clock cannot steal or keep a
   `MeshClockOffsetAlertSeconds` off it (once, until it comes back) or the gap jumps by more than that between two reads (a
   step on either side). Fix a PC's time with `w32tm /resync`.
 
+## Starting a CLI on another PC
+
+`orchestrator mesh start <pc> <repo> --login <who> [--prompt <text> | --prompt-file <path>]` starts a CLI in a repo on
+another PC of the mesh (M.ORCH-T2715). It calls that PC's gateway (`POST /sessions`) with this PC's peer key, over the
+pinned certificate the mirrored tabs use. `<who>` is an email, or a member's name, alias or initials; that login must
+already be signed in on the other PC. The other PC runs its own `orchestrator start --peer` checks (repo pins, memory and
+disk guards, the CLIs-per-login limit). The prompt, when given, is the CLI's opening prompt.
+
+On success it prints `Session <id>, agent <agt-...>, host pid <n>.` so `orchestrator tell` can reach that CLI later.
+Exit 1 when the start is refused or the PC can't be reached, 2 for bad arguments.
+
+| Error | Meaning |
+| --- | --- |
+| No mesh machine named X is known here | No gateway remote by that name: run `orchestrator mesh join`. |
+| X is a gateway remote here but not a paired mesh peer | The remote has no peer key: `orchestrator mesh join --again`. |
+| X didn't accept this machine's peer key | Not paired with it, or its key was revoked: `orchestrator mesh join --again`. |
+| The host can't be reached / didn't answer in time | That PC is off, or its gateway or Tailscale is down: `orchestrator mesh doctor`. |
+| The host refused it: ... | The gateway's own refusal, such as a token without the start right (interact or peer), or a prompt over its limit. |
+| X's Orchestrator is older than this one | Update that PC. An older gateway that starts the CLI but drops the prompt is reported in yellow. |
+
+The prompt is limited to `MaxStartPromptChars` characters (8000 by default) on both PCs; a longer one is refused (413)
+before anything starts. The gateway's log and audit record a prompt only as its length and the start of its SHA-256,
+never its text. A CLI under a member's own Windows account (hub phase 2b) does not take a prompt yet; that start is
+refused as not supported.
+
+## Cross-machine mail
+
+`orchestrator tell <who> "<text>"` (M.ORCH-T2717) reaches a CLI on another PC of the mesh as it reaches one here.
+`<who>` is looked up on this PC first; when no CLI here is it, the shared agent directory (`mesh_agents`, which each
+daemon refreshes every `MeshAgentPublishSeconds`) is asked. Name a CLI on a given PC as `pc:folder`, `pc:agt-...`,
+`pc:login` or `pc:pid`; an agent id alone goes to the PC that runs it. When a name matches more than one agent across
+the mesh, nothing is sent and the candidates are listed as `pc:agt-... (folder, login)` to pick from.
+
+The message goes into `mesh_mail`, from this PC and signed by the real sender, as local mail is (its agent id, else its
+login; there is no `--from`). The output says which PC and CLI it went to. On the other PC the daemon, every
+`MeshMailRelaySeconds`, copies each message for that PC into its local mailbox under an id made from the `mesh_mail` id,
+then marks the row delivered only if no one has yet. A copy already in the mailbox is never made again, so a daemon that
+dies between the copy and the mark delivers the message once. The CLI takes it at its next prompt, like local mail, and
+the next relay pass sets the row's `read_at`. A message addressed to a session or folder with no CLI there yet waits,
+said once in the log. The CLI sees the sender as `pc:agent` under a heading that says the mail is from another machine
+and not from its user; `orchestrator tell pc:agent "..."` replies. Daemon logs record a message's id, PC, recipient
+and length, never its body.
+
+`--wait <seconds>` stays up to that long and says when the message was delivered and when its CLI read it, looking every
+`MeshMailWaitPollSeconds` (it works for local mail too). Not a mesh member, or a shared database older than schema
+version 5: `tell` behaves as before, and a `pc:name` target is refused with the reason.
+
 ## Mesh doctor
 
 `orchestrator mesh doctor` checks this PC's mesh links and prints one row per check: ok, warn or fail, what it found and
@@ -498,6 +550,39 @@ A PC can keep an always-on VPN (ProtonVPN or any other WireGuard VPN) and stay i
   tailnet, so the SQL rule names the `Tailscale` adapter instead (`enable-sql-tailnet.ps1`, MAT-T563). `firewall` fails
   when the rule names another adapter, the adapter is missing, or a broad inbound 1433 rule is enabled.
 
+## Sharing a node's own database
+
+A database can stay on the PC that owns it and still be used from the other PCs; it doesn't matter to an app whether a
+database lives on the shared server or on a node. The example: the rig keeps Prose in its own SQL Server, and omni's apps
+use it (M.ORCH-T2718).
+
+1. **On the rig, host it.** `orchestrator mesh db host Prose --database Prose` (add `--instance <name>` for a named
+   instance). It checks Prose exists on the rig's SQL Server (Windows authentication), records `Prose` in `mesh_databases`
+   as hosted by the rig, and shows the `firewall` row of `mesh doctor`: the rig's SQL Server has to admit 1433 on the
+   `Tailscale` adapter (`enable-sql-tailnet.ps1`). Only the host machine can set or change its rows.
+2. **On the rig, grant omni.** `orchestrator mesh db grant Prose omni`. omni has to be online and paired
+   (`mesh join`); if it isn't, nothing is made and nothing is queued: grant again when it is. The rig then makes, or
+   resets, the SQL login `meshdb_omni_prose` with a random password of `MeshDbPasswordChars` letters and digits that is
+   never printed or logged, adds it to Prose as a user in `db_datareader` and `db_datawriter` only (never `db_owner`), and
+   sends `{name, host address, database, login, password}` to omni's gateway on the rig's peer key over pinned TLS. The
+   host address is the rig's tailnet IPv4 at that moment, never a name. If omni doesn't keep it, the rig drops the login
+   again.
+3. **On omni, it is kept.** omni's gateway hands it to `orchestrator mesh db receive`, which keeps it only when
+   `mesh_databases` names the sender as Prose's host and the login is the one made for omni. It writes the `Prose` entry
+   in the Vault Databases bucket (`%APPDATA%\MindAttic\Databases\providers.json`: host, database, user,
+   `trustServerCertificate`) with **no password**; the password is DPAPI-sealed for omni's Windows user in
+   `%APPDATA%\MindAttic\Mesh\db-prose.json`, which the entry names as `passwordFile`. Vault's own entries hold passwords in
+   plain text, so the sealed file is the safer of the two; Vault's Databases reader (M.VALT-T271) ignores the extra field.
+4. **What omni's apps see.** `ConnectionStrings:Prose` from Vault, pointing at the rig's tailnet address with login
+   `meshdb_omni_prose`, read and write on Prose's tables and nothing else. Until apps fill the password from the sealed
+   file, read it with `MeshSqlLogin.Read`. `orchestrator mesh db connect-string Prose` on omni prints the connection
+   string with the password shown as `***` (or `(missing)` when the sealed file doesn't unseal there), for checking.
+
+`orchestrator mesh db list` shows every database in `mesh_databases` and, for those this PC hosts, which peers it has
+granted (its `meshdb_<peer>_<name>` logins). `orchestrator mesh db revoke Prose omni` on the rig drops omni's user and
+login; omni's sealed password then opens nothing. Grant again to reset a password. While the shared database's schema is
+older than version 5, `host`, `grant`, `revoke`, `list` and the receiving side stop and say so.
+
 ## Vault settings
 
 Every number is a Vault setting (Scheduler group, except where noted). Change one in the Vault app or the dashboard's
@@ -512,6 +597,7 @@ settings.
 | Mesh lease progress window, minutes (`MeshLeaseProgressMinutes`) | 45 | How long a claim's CLI may show no progress before its lease stops renewing and it is reported stalled. 0 renews regardless. Range 0 to 1440. |
 | Mesh max lease age, hours (`MeshMaxLeaseHours`) | 12 | Hours after a ticket's work started that its lease is no longer renewed, progress or not. 0 sets no cap. Range 0 to 168. |
 | Mesh serve wait, seconds (`MeshServeWaitSeconds`) | 60 | How long `orchestrator mesh serve` waits for the daemon to start the gateway. Range 5 to 600. |
+| Mesh database password, characters (`MeshDbPasswordChars`) | 40 | Length of the random password `orchestrator mesh db grant` makes for a peer's login. Range 32 to 128. |
 | Mesh join nonce, minutes (`MeshJoinNonceMinutes`) | 10 | How long the join nonce a PC writes on its member row stays good. Range 1 to 1440. |
 | Mesh clock offset alert, seconds (`MeshClockOffsetAlertSeconds`) | 5 | How far this PC's clock may be off the shared database's, or the gap may jump between two reads, before it warns. See "Clocks". Range 1 to 3600. |
 | Mesh doctor slow connect, ms (`MeshDoctorSlowConnectMilliseconds`) | 1500 | How long opening the mesh or Tickets database may take before `orchestrator mesh doctor` warns it is slow. See "Mesh doctor". Range 50 to 60000. |
@@ -527,9 +613,13 @@ settings.
 | Mesh backups kept, days (`MeshBackupKeepDays`) | 14 | Days of pulled `.bak` and `.trn` files `tools\mesh-backup-pull.ps1` keeps, and of log backups the server keeps. Range 1 to 365. |
 | Log backup interval, minutes (`meshLogBackupMinutes` in `settings.json`) | 15 | How often the server backs each database's log up; pushed to the server by every pull. Range 1 to 1440. Not on the Vault page yet (M.ORCH-T2642): set it in the rig's `settings.json`. |
 | Mesh dashboard read, seconds (`MeshDashboardReadSeconds`) | 30 | How often the dashboard reads the shared server for the logins grid and the outage banner. Range 5 to 3600. |
+| Mesh agent directory publish, seconds (`MeshAgentPublishSeconds`) | 30 | How often the daemon writes this PC's running CLIs to `mesh_agents` and removes those that ended (schema 5). Range 5 to 3600. |
+| Mesh mail relay, seconds (`MeshMailRelaySeconds`) | 15 | How often the daemon copies `mesh_mail` sent to this PC into its local mailbox and sends read receipts back (schema 5). Range 5 to 3600. |
+| Mail wait poll, seconds (`MeshMailWaitPollSeconds`) | 2 | How often `orchestrator tell --wait` looks at whether its message was delivered and read. Range 1 to 60. |
 | Mesh poke timeout, seconds (`MeshPokeTimeoutSeconds`) | 3 | How long a PC waits on each peer's gateway when it pokes it to read the mesh now (M.ORCH-T2693). Range 1 to 60. |
 | Mesh poke gather, ms (`MeshPokeDebounceMs`) | 1000 | How long a PC gathers changes before one poke goes to every peer. Range 500 to 60000, so a peer never asks the gateway before it has reread a sharing change. |
 | Mirror peers' CLIs as tabs (`MeshMirrorPeerTabs`) | on | Every CLI another PC shares opens as a tab of this dashboard by itself, and closes when it ends there (M.ORCH-T2694). |
+| Remote start prompt limit, characters (`Gateway.MaxStartPromptChars`, Gateway group) | 8000 | The longest opening prompt `orchestrator mesh start` sends, and this PC's gateway takes. See "Starting a CLI on another PC". Range 1 to 16000. |
 | Keyboard handoff, seconds (`InputHandoffSeconds`, Gateway group) | 2 | How long a keyboard holder must be idle before another viewer's keys take it. Applies to CLIs started after the change. Range 0 to 3600. |
 
 The mesh's connection itself is not a Vault setting. It is in `%APPDATA%\MindAttic\Mesh\database.json` on each PC
