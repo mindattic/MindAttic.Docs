@@ -63,3 +63,9 @@ Refinement:
 Refinements:
 - **R11.** Every call that waits on another system carries a bound, and running out of it is a reported failure for that one item, not a stall for the whole job. Measure progress at the system doing the work before calling something hung.
 - **R12.** Clean up an interrupted run at the start of the next one, not only at the end of a successful one: the run that would clean up is the run that was killed.
+
+**M7. 2026-12-04: Two copies of a secret drift; the migration that keeps one must check they agree.** With every reader deployed (M5), the migration that removes the plain-text SQL password was run on the rig. It refused: the sealed copy held a different, older password from the one both configuration files used, and the one the live connections proved. Stripping the plain copy would have left the node with only a password that no longer worked, and every claim, close and scheduled job on it would have failed at once. The migration's own rule (refuse unless every copy agrees) caught it; the stale sealed file was set aside, the live password sealed, and the plain copies removed, after which both shared databases and the ticket CLI connected through the sealed copy alone. A second lesson came from the same step: a diagnostic helper named `H` was taken by the shell for its built-in history command, and the error it threw echoed part of the secret into the operator's transcript. A check written to compare secrets without showing them must not depend on names the shell may already own.
+
+Refinements:
+- **R13.** Keep one copy of a secret. Where a transition needs two, the step that removes one must first prove they agree, against the system that uses them (a live connection), not against each other.
+- **R14.** Code that handles a secret must fail closed and quietly: errors on that path must not echo their inputs.
