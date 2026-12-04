@@ -52,3 +52,8 @@ Refinements:
 
 Refinement:
 - **R9.** In a shared store, the cost of work done inside a write transaction is paid by every node. Checks inside it must be bounded by what the write can actually affect, not by the size of the store.
+
+**M5. 2026-12-04: A credential's format has more readers than its writer knows.** Sealing the mesh SQL password (M.ORCH-T2711, M.TIX-T805) changed where two applications read it. A search of every repository for the configuration file's path found a third reader, the job scheduler's mesh lease (M.SCHD-T154), and a fourth inside the Orchestrator itself (the mesh doctor's own read of the Tickets file). Had the plain-text copy been stripped first, the scheduler's jobs would have lost their mesh leases on every node at once, and the doctor would have reported a healthy database as down. The migration was therefore ordered: every reader learns the sealed copy and is deployed, and only then is the plain copy removed, the same expand-then-contract order the design already requires for schema changes (S6, section g).
+
+Refinement:
+- **R10.** A change to where a shared secret lives is a contract change. Find every reader by searching for the path, not by memory; deploy readers that accept both forms first; remove the old form last.
