@@ -48,6 +48,12 @@
       href: 'research/hub-and-spoke.md'
     - name: 'One app on many PCs: replicating dashboard UI state across the mesh (M.ORCH-T2914)'
       href: 'research/MESH_UI_SYNC.md'
+    - name: 'dissertation-T2914'
+      items:
+        - name: 'Chapter 10: One Interface on Many Machines: Replicating Operator State'
+          href: 'research/dissertation-T2914/10-interface-state.md'
+        - name: 'Applying the M.ORCH-T2914 chapter to Dissertation.LeaseFencedAgentMesh'
+          href: 'research/dissertation-T2914/APPLY.md'
 - name: 'spikes'
   items:
     - name: 'Spike: a structured activity feed beside the real terminals (M.ORCH-T937)'
