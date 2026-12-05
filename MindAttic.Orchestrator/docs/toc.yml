@@ -46,6 +46,8 @@
   items:
     - name: 'Hub and spoke: org members on one central Orchestrator (M.ORCH-T1127)'
       href: 'research/hub-and-spoke.md'
+    - name: 'One app on many PCs: replicating dashboard UI state across the mesh (M.ORCH-T2914)'
+      href: 'research/MESH_UI_SYNC.md'
 - name: 'spikes'
   items:
     - name: 'Spike: a structured activity feed beside the real terminals (M.ORCH-T937)'
