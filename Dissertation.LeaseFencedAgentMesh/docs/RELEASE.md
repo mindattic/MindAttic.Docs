@@ -8,7 +8,7 @@ writer (see `docs/BIBLE.md`).
 
 ## 2. The milestone: submitted manuscript
 - **Published means:** the finished manuscript is exported (PDF, Word, Markdown) into `exports/` and submitted.
-- **The natural stopping point:** all ten chapters drafted, the literature review and references verified, the
+- **The natural stopping point:** all eleven chapters drafted, the literature review and references verified, the
   evaluation of Chapter 8 either run under its pre-registration or stated as designed only, and one whole-manuscript
   review pass recorded in the ledger.
 

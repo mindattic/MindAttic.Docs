@@ -5,7 +5,7 @@
 > the work is tracked under DNHA-T52.
 
 ## 1. Product definition
-A dissertation manuscript: front matter, ten chapters, references and a verification ledger, exported to PDF, Word
+A dissertation manuscript: front matter, eleven chapters, references and a verification ledger, exported to PDF, Word
 and Markdown and submitted.
 
 ## 2. Chapters
@@ -20,12 +20,14 @@ and Markdown and submitted.
 | 07 | Security and the overlay network | moved (6.5.4) plus 7.2 |
 | 08 | Evaluation | moved (6.7) plus pre-registration TODO |
 | 09 | Limitations | moved (6.6) |
-| 10 | Conclusion | moved (6.8) |
-| 80 | References | 17 moved + 3 re-used + 46 from the literature review |
-| 90 | Appendix A: verification ledger | moved section A.1; literature review section A.2 |
+| 10 | One interface on many machines | drafted from the M.ORCH-T2914 research pass (design only) |
+| 11 | Conclusion | moved (6.8) |
+| 80 | References | 17 moved + 3 re-used + 46 from the literature review + 14 for Chapter 10 |
+| 90 | Appendix A: verification ledger | moved section A.1; literature review section A.2; interface-state sources section A.3 |
 
 ## 3. Change log
 | Date | Change | Ticket |
 |---|---|---|
 | 2026-12-03 | Scaffolded; hardware chapter of *Vision Down, Build Up* moved in with its sources | DNHA-T52 / DNHA-T54 |
 | 2026-12-03 | Moved out of the Dissertations monorepo into its own repo, Dissertation.LeaseFencedAgentMesh, like every other dissertation (title still to be settled); research log added | DNHA-T56 |
+| 2026-12-04 | Chapter 10 added: replicating operator interface state across the mesh (design, cited); Conclusion renumbered 11 | M.ORCH-T2914 |

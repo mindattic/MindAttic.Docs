@@ -3,7 +3,7 @@
 *Coordinating Autonomous AI Coding Agents Across Personal Machines with a Single Serialized Writer* (subtitle draft)
 
 **Author:** MindAttic.
-**Status:** Scaffold (DNHA-T52). Chapters 3, 4, 6 to 10 hold material moved from *Vision Down, Build Up* (its former Chapter 6, "Hardware Is a Level Too", DNHA-T50) with its seventeen sources; Chapter 2 (literature review, research pass 1) and the reference list are drafted, and the TODOs in Chapters 3, 4, 6, 7 and 9 that depended on them are filled (DNHA-T52). Chapters 1 and 5 and the front matter are still placeholders, and the pre-registration in Chapter 8 is still to be written.
+**Status:** Scaffold (DNHA-T52). Chapters 3, 4, 6 to 9 and 11 hold material moved from *Vision Down, Build Up* (its former Chapter 6, "Hardware Is a Level Too", DNHA-T50) with its seventeen sources; Chapter 2 (literature review, research pass 1) and the reference list are drafted, and the TODOs in Chapters 3, 4, 6, 7 and 9 that depended on them are filled (DNHA-T52). Chapter 10 (interface state across machines) is drafted from a research pass as a design, with fourteen further sources (M.ORCH-T2914). Chapters 1 and 5 and the front matter are still placeholders, and the pre-registration in Chapter 8 is still to be written.
 
 ## Thesis in one paragraph (draft)
 
@@ -23,7 +23,8 @@ The capacity that executes a plan of nested tickets (a mesh of one owner's machi
 | `07-security.md` | Chapter 7: Security and the Overlay Network (moved material, partial) |
 | `08-evaluation.md` | Chapter 8: Evaluation (moved material) |
 | `09-limitations.md` | Chapter 9: Limitations (moved material) |
-| `10-conclusion.md` | Chapter 10: Conclusion (moved material) |
+| `10-interface-state.md` | Chapter 10: One Interface on Many Machines (research pass, M.ORCH-T2914) |
+| `11-conclusion.md` | Chapter 11: Conclusion (moved material) |
 | `80-references.md` | References |
 | `90-appendix-verification-ledger.md` | Appendix A: Source Verification Ledger |
 
