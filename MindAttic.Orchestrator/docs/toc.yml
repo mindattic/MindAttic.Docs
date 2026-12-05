@@ -48,6 +48,8 @@
       href: 'research/hub-and-spoke.md'
     - name: 'One app on many PCs: replicating dashboard UI state across the mesh (M.ORCH-T2914)'
       href: 'research/MESH_UI_SYNC.md'
+    - name: 'Streamlining the Orchestrator to its core: CLIs shown on two or more PCs (M.ORCH-T2915)'
+      href: 'research/STREAMLINE.md'
     - name: 'dissertation-T2914'
       items:
         - name: 'Chapter 10: One Interface on Many Machines: Replicating Operator State'
