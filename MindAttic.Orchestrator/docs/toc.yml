@@ -6,6 +6,8 @@
   href: 'BIBLE.md'
 - name: 'Data stores: SQLite or SQL Server'
   href: 'DATA_STORES.md'
+- name: 'Databases on mindattic-01'
+  href: 'DATABASES.md'
 - name: 'Elevated (Administrator) CLI tabs'
   href: 'ELEVATED_TABS.md'
 - name: 'Features reference (M.ORCH-T2150)'
