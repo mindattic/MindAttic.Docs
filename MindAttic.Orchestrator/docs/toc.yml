@@ -28,6 +28,8 @@
   href: 'RELEASE.md'
 - name: 'Running the Orchestrator on another machine'
   href: 'REMOTE_HOST.md'
+- name: 'Soak runs and node admission'
+  href: 'SOAK.md'
 - name: 'MindAttic.Orchestrator — Product specification'
   href: 'SPEC.md'
 - name: 'Talk to your Orchestrator from bed'
