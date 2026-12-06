@@ -36,6 +36,8 @@
   href: 'WORK_UNITS.md'
 - name: 'contracts'
   items:
+    - name: 'CLI launch contract (M.ORCH-T3316)'
+      href: 'contracts/CLI_LAUNCH.md'
     - name: 'Contract: the overlay seam'
       href: 'contracts/OVERLAY.md'
     - name: 'Contract: repo pushed (version 1)'
@@ -54,6 +56,8 @@
   items:
     - name: 'Hub and spoke: org members on one central Orchestrator (M.ORCH-T1127)'
       href: 'research/hub-and-spoke.md'
+    - name: 'MindAttic.Mesh overlay: build vs adopt (M.ORCH-T3365)'
+      href: 'research/MESH_OVERLAY_DECISION.md'
     - name: 'One app on many PCs: replicating dashboard UI state across the mesh (M.ORCH-T2914)'
       href: 'research/MESH_UI_SYNC.md'
     - name: 'Streamlining the Orchestrator to its core: CLIs shown on two or more PCs (M.ORCH-T2915)'
