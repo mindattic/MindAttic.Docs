@@ -34,6 +34,12 @@
   href: 'TAILSCALE.md'
 - name: 'Work units: eat minnows, not whales (M.ORCH-T1901)'
   href: 'WORK_UNITS.md'
+- name: 'contracts'
+  items:
+    - name: 'Contract: the overlay seam'
+      href: 'contracts/OVERLAY.md'
+    - name: 'Contract: repo pushed (version 1)'
+      href: 'contracts/REPO_PUSHED.md'
 - name: 'design'
   items:
     - name: 'hub-and-spoke'
