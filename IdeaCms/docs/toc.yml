@@ -2,7 +2,7 @@
   href: 'AUTHORING.md'
 - name: 'IdeaCms — Project Bible'
   href: 'BIBLE.md'
-- name: 'Deploying IdeaCms to Azure'
+- name: 'Deploying IdeaCms'
   href: 'DEPLOYMENT.md'
 - name: 'Dev login on localhost — IdeaCms Admin'
   href: 'DEV_LOGIN.md'
