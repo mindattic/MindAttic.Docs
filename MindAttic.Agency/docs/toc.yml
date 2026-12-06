@@ -28,5 +28,7 @@
           href: 'ops/azure-migration/DB-INVENTORY.md'
 - name: 'research'
   items:
+    - name: 'Hetzner Inference API: ways MindAttic could use it (MAT-T569)'
+      href: 'research/hetzner-inference-api.md'
     - name: 'SQL Server 2025 Express fit for Prose and IdiotProof_History (MAT-T229)'
       href: 'research/sql-express-2025-fit.md'
