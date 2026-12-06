@@ -38,6 +38,8 @@
   items:
     - name: 'CLI launch contract (M.ORCH-T3316)'
       href: 'contracts/CLI_LAUNCH.md'
+    - name: 'Node identity contract'
+      href: 'contracts/NODE_IDENTITY.md'
     - name: 'Contract: the overlay seam'
       href: 'contracts/OVERLAY.md'
     - name: 'Contract: repo pushed (version 1)'
