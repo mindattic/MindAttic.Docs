@@ -39,11 +39,11 @@ frame: the craft's at the controls, the command view's otherwise.
 | Camera | free swim (US-T184 swim tuning); F / double-click focus | chase, locked on the hull (`PilotLocked`) | chase | chase, wider | chase | the mount's rig (down the barrel) | chase on the craft | shoulder rig | boresight rig |
 | Mouse | look (right-drag), select | string mouse aim (US-T129/T168): nose follows a slack string, left fires | taut string, short lead | steers the heading target, broadside on hold | helm | aims the barrel | as fighter | torch (left = weld) | points the boresight |
 | W A S D Q E | swim the camera | thrust, strafe, rise (Shift: lateral boost on light hulls) | same, no boost | W S the engine telegraph, A D Q E turn | telegraph | no | as fighter | walk the hull | station-keeping |
-| Roll (Z / X) | no | roll | roll | roll; Shift+Del rolls weak patches round; the helm rolls to turn damaged facings away | roll | no | roll | no | no |
+| Roll (Ctrl+A / Ctrl+D) | no | roll | roll | roll; Shift+Del rolls weak patches round; the helm rolls to turn damaged facings away | roll | no | roll | no | no |
 | Flight model | n/a | Newtonian dogfight (US-T188): facing apart from velocity, catalog turn, roll, thrust and braking; named manoeuvres | heavier, same model | `CapitalFlightModel`: limited turn rate, come-about when the engaged broadside is depleted (US-T187) | `HaulerFlight`: slow, deliberate | no motion | as fighter | no | station-keeping |
 | Flight assist (F) | no: F focuses | toggles assist | toggles | toggles | toggles | no | toggles | no | no |
-| Flip (Alt hold) | no | turn and burn | turn and burn | broadside stance | no | no | turn and burn | no | no |
-| Drift (R hold) | no (R taps auto-reorient) | yes | yes | no | no | no | yes | no | no |
+| Flip (Right Alt hold) | no | turn and burn | turn and burn | broadside stance | no | no | turn and burn | no | no |
+| Drift (Left Alt hold) | no (R taps auto-reorient) | yes | yes | no | no | no | yes | no | no |
 | Reactor power (arrows) | no | yes | yes | yes | yes | n/a | no | no | no |
 | Cruise drive (Shift+J), tactical cruise (J) | no | yes, out of a fight | yes | yes | yes (long haul) | no | no | no | no |
 | Drive regime (`DriveRegime`: Normal, CruiseSpool, Cruise, Lane, Ftl) | n/a | all five | all five | all five | all five | n/a | Normal | n/a | n/a |
@@ -95,12 +95,16 @@ is who may hold them and how a seat is asked for.
 - **Which seats are shared.** A seat travels as a key (`UnitySpaceApp::CoopSeatKey`, resolved back by
   `CoopResolveSeat`), because each peer numbers seats as the frames name them. Keys exist for a fighter or launched craft
   (`FighterSeat`, `F`), a gun (`MountedTurret`, `T`), a station (`StationSeat`, `S`, or `SB` in a battle), a repair robot
-  (`RepairWorker`, `W`), a mech (`MechWalker`, `M`) and a satellite (`SatelliteSeat`, `SAT`). A seat with no key is not
-  taken in co-op: the toast says "Can't share ... in co-op". The round trip over all of them is checked by
+  (`RepairWorker`, `W`), a mech (`MechWalker`, `M`) and a satellite (`SatelliteSeat`, `SAT <constellation> <slot>`,
+  resolved back through `SatelliteSeat::Of`, US-T1130), so a satellite is shared in co-op like any other seat. A seat with
+  no key is not taken in co-op: the toast says "Can't share ... in co-op". The round trip over all of them is checked by
   `sg.CoopSeatKeys` (`CoopSeatKeysCommand.cpp`).
 - **Each seat is flown from its own peer.** A holder's controls go as `SeatControlCommand` (the stick, the reactor split,
   self-destruct and helm ability once each), every peer steps every player's seat, and a peer that has not changed its
   controls sends nothing.
+- **Every seat change is the one transition (US-T1153).** A take granted by the host's frame, the helm's included, starts
+  the same seat transition as a solo take (docs/Possession.md), on the peer whose own player it is and nowhere else. A
+  take asked for from the controls goes seat to seat in a blink instead of a glide.
 - **The time dial is the host's.** The clock runs from the host's frames. A peer's `,` `.` Space and a seat taken (which
   drops warp to real time) go to the host as a request, and the host applies it for everyone ("<name>: time ..." toast).
   The slow-to-standstill of a seat change never runs in co-op (docs/Possession.md).
