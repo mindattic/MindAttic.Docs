@@ -6,6 +6,8 @@
   href: 'claude-only-abilities.md'
 - name: 'Hook contract matrix'
   href: 'hook-contract-matrix.md'
+- name: 'Working from Claude Code while the Orchestrator is down'
+  href: 'ORCHESTRATOR_OUTAGE.md'
 - name: 'MindAttic.Agency — Release charter'
   href: 'RELEASE.md'
 - name: 'Single source: nested-hierarchy abstraction and reverse traversal (MAT-T462)'
