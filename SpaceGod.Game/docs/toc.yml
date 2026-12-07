@@ -52,7 +52,7 @@
   href: 'SPEC.md'
 - name: 'Third-party art'
   href: 'ThirdPartyArt.md'
-- name: 'True scale: audit and plan (US-T713)'
+- name: 'True scale: how hulls are drawn at real length (audit US-T713; built by US-T715 and US-T716)'
   href: 'TrueScale.md'
 - name: 'Vehicle data (US-T452)'
   href: 'Vehicles.md'
