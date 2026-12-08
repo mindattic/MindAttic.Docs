@@ -62,6 +62,8 @@
   items:
     - name: 'Electron desktop UI: architecture'
       href: 'electron/architecture.md'
+    - name: 'Cross-platform audit'
+      href: 'electron/cross-platform.md'
     - name: 'MindAttic mesh transport: design and threat model'
       href: 'electron/mesh-transport.md'
     - name: 'WPF to Electron parity'

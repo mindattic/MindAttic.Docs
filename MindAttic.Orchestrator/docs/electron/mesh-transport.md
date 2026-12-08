@@ -355,13 +355,18 @@ inclusive and `to` exclusive (null is the end), the hash over each row's key and
 other side skips a range whose count and hash match its own and splits one that differs by its own keys, sending those back;
 once either side holds at most `MeshUiDigestLeafKeys` (64, 1 to 5000) entries there it sends a `digest` of just that range
 (`from`, `to`) with `ask`, and each side answers with that range's rows and peer edits the other lacks. A digest without
-`from`, an older node's, still covers every key. The two settings reach the Gateway as `--mesh-ui-digest-fanout` and
-`--mesh-ui-digest-leaf-keys`. So a node shows the same whatever order rows and edits reach it (M.ORCH-T3916), a key keeps every
+`from`, an older node's, still covers every key, and marks that link's peer as an older node, which ignores `ranges`
+(M.ORCH-T4008): the newer side sends it the digest of every key back once, so it answers with the rows the newer one lacks,
+and on an epoch change or `CatchUp` sends it that digest with `ask` instead of ranges, so a rolling deploy still converges both
+ways. The two settings reach the Gateway as `--mesh-ui-digest-fanout` and `--mesh-ui-digest-leaf-keys`. So a node shows the same whatever order rows and edits reach it (M.ORCH-T3916), a key keeps every
 edit the store hasn't passed unless another held one makes it moot (a base as high and an HLC as high) and shows the one with the
 highest HLC among them: an edit the store passes no longer hides a lower one made on a later revision. `MeshUiSyncPropertyTests`
 runs seeded store rows, HLC edits and dropped and restored links over three nodes in a line (A-B, B-C) and checks every node
 ends with the rows of one replica fed every store row through `Apply(Batch)` and every edit through `Apply(PeerEdit)`; an equal
-HLC goes to the higher NodeId and an equal revision keeps the held row.
+HLC goes to the higher NodeId and an equal revision keeps the held row. Every row the store numbered that a replica takes in
+raises `MeshUiReplica.Took`, shown or not, and `PeerReplicaSync` sends it on to the other links from that rather than from
+`Changed`, so a row reaching a node under a peer edit it shows still reaches the next node at once, not at the next range
+compare (M.ORCH-T4007); the property test converges without `CatchUp`.
 
 **Terminal and chat streams (M.ORCH-T3705).** `TermStreamChannel` and `ChatSessionChannel` (Core/Mesh/Transport/StreamChannels.cs)
 carry the session's or chat's id in the `channel.open` metadata (`session` and `mode` = `watch`; `chat`), and the handler answers

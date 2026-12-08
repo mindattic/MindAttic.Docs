@@ -35,8 +35,9 @@ toasts alive, each a `ToastItem` of its id and `ToastRow`), `inbox` (`InboxSlice
 `PromptQueueState` with its `QueuedPrompt`s), `phases` (`PhasesSlice`: every repo's `PhaseRow` on the Roadmap with its
 `PhaseEpic`s), `activity` (`LiveActivitySlice`: the running sessions with no ticket, as `LiveActivityRow`), `billing`
 (`BillingSlice`: who every CLI bills and what the last switch said), `logins` (`LoginsSlice`: every `LoginCard` with its
-5-hour and weekly `UsageWindow`), `charts` (`ChartsSlice`: every `LoginChart`, its `ChartSeries` and cutoffs), and the four
-UiHost events.
+5-hour and weekly `UsageWindow`), `charts` (`ChartsSlice`: every `LoginChart`, its `ChartSeries` and cutoffs), `presence` (`PresenceSlice`: by CLI
+session id, the other nodes' `PresenceMarkInfo`), `sidebar` (`SidebarSlice`: every `SidebarMachine` > `SidebarLogin` >
+`SidebarCli`, each node's expansion and each login's lock included), and the four UiHost events.
 
 Where the generator writes (M.ORCH-T3789): `--records-out` is `src/MindAttic.Orchestrator.Core/Ui/Contract`
 (`Orchestrator.Contract.g.cs` and `contract.schema.json`), so the records compile in Core, which needs nothing from
@@ -50,6 +51,13 @@ stopped at exit, and built over this machine's settings `JsonStore` and the `Orc
 M.ORCH-T3816), its params handed over as their JSON and its result read back as the contract's record; refusals and
 commands only WPF runs answer the 2000-range errors of section 3.
 
+One codegen path (M.ORCH-T3719): the Contract package's `npm run build` is the only place the generator runs. The
+Electron app depends on that package (`@mindattic/orchestrator-contract`, a `file:` link) and imports its contract, and its
+`build` and `release` scripts run `gen:contract` (that package's build) first; run `npm ci` in the Contract package once
+before. The JSON Schema export is `src/MindAttic.Orchestrator.Core/Ui/Contract/contract.schema.json`. Two drift checks
+regenerate into a temp folder and compare with the checked-in files, failing when `contract.ts` changed without a build:
+`npm test` in the Contract package (`test/generated.test.ts`) and the NUnit `ContractDriftTests`.
+
 Slices (M.ORCH-T3646): a Core area model implements `IUiSliceSource` (`Core/Ui/IUiSliceSource.cs`: its contract state
 path, its current slice as a plain record whose JSON matches the path's contract type, and `Changed`). UiHost's
 `SliceAdapter` publishes every source registered as `IUiSliceSource` into the kit's state store at its path, once at
@@ -61,8 +69,10 @@ at `sessions` and `DashboardModel.Plans` at `plans` (the dashboard's one plans l
 works it out), `DashboardModel.Prompts` at `prompts` (read from the shared replica's `queue/` rows),
 `DashboardModel.Plans.PhasesSource` at `phases` (set when the Roadmap is read), and `DashboardModel.LiveActivity` at
 `activity` and `DashboardModel.Billing` at `billing` (WPF's global tab feeds both), and `DashboardModel.Logins`' two
-`UiSliceValue` sources at `logins` and `charts` (set by `LoginCardsModel.Update`, which WPF doesn't call yet). The
-remaining areas (presence, sidebar, assigned work, agents, repos, users, orgs) are M.ORCH-T3772's child tasks.
+`UiSliceValue` sources at `logins` and `charts` (set by `LoginCardsModel.Update`, which WPF doesn't call yet),
+`DashboardModel.Presence.Source` at `presence` (set by each `Snapshot` WPF takes) and `DashboardModel.Sidebar` at
+`sidebar` (set by `SidebarModel.Update`, which WPF doesn't call yet). Expansion and locks have no slice of their own: the
+sidebar carries them. The remaining areas (assigned work, agents, repos, users, orgs) are M.ORCH-T3772's child tasks.
 
 ## 1. Envelope
 
