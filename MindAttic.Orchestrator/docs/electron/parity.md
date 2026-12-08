@@ -77,9 +77,9 @@ in full. Electron ticket names are all `M.ORCH-T`; `none` means no ticket yet an
 | 52 | Git > Commit + push all dirty projects... | `MainWindow.MainMenu.cs`, cs `ToolbarCommitAllButton_Click`, `CommitAllProjects` | M.ORCH-T3744 |
 | 53 | Settings > Vault | `MainWindow.MainMenu.cs` | M.ORCH-T3748, M.ORCH-T4283 |
 | 54 | Settings > Users... (one UsersWindow at a time) | `MainWindow.MainMenu.cs` `OpenUsers` | M.ORCH-T3745 |
-| 55 | Settings > Project settings | `MainWindow.MainMenu.cs` | none |
-| 56 | Settings > Provider submenu (checked provider Add opens on) | `MainWindow.MainMenu.cs` `ProviderMenu` | none |
-| 57 | Settings > Model submenu per provider, written to the Launcher command | `MainWindow.MainMenu.cs` `ModelMenu`, `ModelItem` | none |
+| 55 | Settings > Project settings | `MainWindow.MainMenu.cs` | M.ORCH-T4284 |
+| 56 | Settings > Provider submenu (checked provider Add opens on) | `MainWindow.MainMenu.cs` `ProviderMenu` | M.ORCH-T4284 |
+| 57 | Settings > Model submenu per provider, written to the Launcher command | `MainWindow.MainMenu.cs` `ModelMenu`, `ModelItem` | M.ORCH-T4284 |
 | 58 | Shells > Command Prompt (Admin), PowerShell (Admin) | `MainWindow.MainMenu.cs`, cs `OpenAdminShell` | M.ORCH-T3612 |
 | 59 | CLI tab and tree-row menu: Rename..., Undock, Dock sessions, Move to login (and "no other signed-in login") | cs `ShowTerminalMenuAsync`, `AddDockItems`, `OnTerminalTabContextMenu` | M.ORCH-T3597 |
 | 60 | CLI menu: Copy PID, Copy host PID | cs `AddCopyPidItems`, `CopyPid` | none |
@@ -216,7 +216,7 @@ Most rules already live in Core's dashboard models (M.ORCH-T3679 to T3689, close
 | 44 | Shared toasts published and pruned across the mesh | logic | `SharedToasts.cs`, MVM (`PruneToasts`) | M.ORCH-T3604 |
 | 45 | Remote consent toasts from the consent client | logic | MVM.HostStats (`ShowConsentToasts`) | M.ORCH-T3604 |
 | 46 | Plans and phases read, phase fractions, roadmap | logic | MVM.Plans, MVM.Phases | M.ORCH-T3606, M.ORCH-T3900 |
-| 47 | Allocate tick each refresh and the allocate-paused line | service | MVM.Phases (`allocate.Tick`), MVM.HostStats | M.ORCH-T3773, M.ORCH-T3825 |
+| 47 | Allocate tick each refresh and the allocate-paused line | service | MVM.Phases (`allocate.Tick`), MVM.HostStats | M.ORCH-T3773, M.ORCH-T3825, M.ORCH-T4286 |
 | 48 | Disk and node admission gate before a session starts | logic | MVM (`StartSessionAsync`: `DiskGuard`, `NodeAdmission`) | M.ORCH-T3839, M.ORCH-T3877 |
 | 49 | Restore state captured on exit and reselected on start; restore-all on start | service | MVM.Restore, MVM.Save (`RestoreAllOnStartAsync`) | M.ORCH-T3613 |
 | 50 | Stop all timers on shutdown | logic | MVM.TimerShutdown | WPF-only |
