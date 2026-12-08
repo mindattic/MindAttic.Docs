@@ -104,6 +104,8 @@
       href: 'release/Localization.md'
     - name: 'Offline and interruption audit (GG-T1549)'
       href: 'release/Offline.md'
+    - name: 'Review guidelines and Play policy audit (GG-T1534)'
+      href: 'release/ReviewCompliance.md'
     - name: 'Slice Acceptance Checklist'
       href: 'release/SLICE_ACCEPTANCE.md'
     - name: 'Store readiness (GG-T1509)'
