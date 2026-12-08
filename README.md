@@ -26,7 +26,7 @@ pointer to that page.
 
 ## Stats from the last build
 
-81 repos, 903 pages, 13 private repos excluded.
+81 repos, 904 pages, 13 private repos excluded.
 
 Not in the hub (1 public wip repo(s)): SendToYouTube (no README.md and no published docs/).
 

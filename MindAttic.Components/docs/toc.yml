@@ -2,6 +2,10 @@
   href: 'RELEASE.md'
 - name: 'MindAttic.Components — Product specification'
   href: 'SPEC.md'
+- name: 'electron'
+  items:
+    - name: 'MindAttic.Components.Electron — architecture'
+      href: 'electron/ARCHITECTURE.md'
 - name: 'unity'
   items:
     - name: 'MindAttic Components for Unity'
