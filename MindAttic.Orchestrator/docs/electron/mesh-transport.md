@@ -245,6 +245,7 @@ kind and metadata; the receiver checks the peer is allowed that kind and either 
 | `rpc` | one per link, opened first | JSON-RPC 2.0: `hello` (protocol, build vN, roster version, capabilities), roster fetch, ping, health, `/mesh/join` and `/mesh/poke` equivalents, CLI start | every member | highest |
 | `ui-sync` | one per link | MeshUiReplica rows and batches exactly as MESH_ARCHITECTURE.md section j (`{scope, k, v, deleted, rev, by, byUser, at, op}`, `{epoch, from, to, rows}`), acks with watermark | every member | high |
 | `roster` | one per exchange | the roster `hello` each way, then the signed roster from the side holding the newer one (section 5), as 4-byte length-prefixed JSON of at most 4 MiB on the channel's stream | every member | high |
+| `capacity` | one per exchange | a node's capacity (free RAM, CPU load, free subagent slots, admission level, its age when sent, how often it is measured) each way, one channel message of JSON (`CapacityExchange`, T3800) | every member | high |
 | `term-stream` | one per watched or driven session | the bytes and control messages `/sessions/{id}/stream` carries today, with the keyboard-holder rules | peer scope: list, watch, interact (as today) | normal |
 | `chat-session` | one per remote chat | the `chat.*` subset the Gateway's `/chats` routes proxy to ChatHost | peer scope, same ACL and sharing as `/sessions` | normal |
 | `file-transfer` | one per file | 1 MiB chunks, SHA-256 per chunk and for the whole file, resume from the last verified chunk, written to a temp name and renamed | every member, into the receiving node's inbox folder only | low |
@@ -294,6 +295,16 @@ there is no link or the peer refuses the channel. The Gateway uses the settings'
 carry them, and `orchestrator mesh deploy` choosing the channel needs a route from the CLI to the Gateway's link manager
 (follow-ups).
 
+**Node capacity (M.ORCH-T3800).** The daemon writes each reading it takes for its `mesh_resources` row (every
+`MeshResourcePublishSeconds`, 30) to this machine's `CapacityBook` too (`capacity.json` in the node keys folder) before it
+publishes the row, so a node whose shared database is out of reach still has one to send. The Gateway's `CapacityExchange`
+serves the `capacity` channel and, on each link this node dialled, opens an exchange as the link comes up and again every
+interval the reading names: the opener sends its reading, the answerer keeps it and answers with its own, so one exchange
+refreshes both sides. Each peer's latest reading is kept with when it arrived (`peer-capacity.json`) and dropped when its
+link goes down. `NodeCapacity.PeersFor` (the placement `orchestrator next --claim` runs, T3775) takes a peer's link reading
+over its row while the reading's age (its age when sent plus the time since) is within `MeshPaceStaleSeconds` (120); with
+no MindAttic link (as under Tailscale) or a stale reading it falls back to the row.
+
 **UI state over peers (T3704).** Stage 1: rows keep their order from the shared database's `mesh_ui_rev`; ui-sync
 replaces the `/mesh/poke` hint and the `/mesh/ui/stream` WebSocket as the push path, and the 30 s read of the store stays
 as the floor. Stage 2, so the database can become optional: a row written while the store is unreachable carries a
@@ -301,6 +312,28 @@ hybrid logical clock `(wallMs, counter, NodeId)`; merge stays last-writer-wins p
 have one and by the clock otherwise, ties broken by NodeId; the outbox writes it to the store when it is back with
 `if-unchanged`, as section j already says. Anything that must happen at most once (claims) stays in the database with
 fencing.
+
+**UI sync on a live node (M.ORCH-T3802).** The Gateway hosts `PeerReplicaSync` (T3704) beside its link manager: it builds a
+`MeshUiReplica` on this machine's live `JsonStore`, whose `mesh-ui` state row in orchestrator.db is the kept copy the
+dashboard, daemon and CLI already share, and attaches it to `MeshLinkHost.Manager` once the node is enrolled. So the Gateway
+needs no store of its own and no route to the dashboard: rows those processes take in reach it on the next look at the kept
+copy (every `MeshUiPeerSyncMs`, 1000) and go to the peers, and the rows peers send are kept in that same row, where the other
+processes' replicas take them in. The daemon passes `MeshUiPeerBatchRows` (500) and `MeshUiPeerSyncMs` as the Gateway's
+`--mesh-ui-peer-batch-rows` and `--mesh-ui-peer-sync-ms`. When the replica's restore epoch changes after a link came up, its
+digest goes again on every live ui-sync channel marked `ask`, and the peer answers with the rows it lacks and its own
+digest, so two nodes that move to a new epoch one after the other (each ignoring the other's digest until it gets there)
+still catch up.
+
+**Terminal and chat streams (M.ORCH-T3705).** `TermStreamChannel` and `ChatSessionChannel` (Core/Mesh/Transport/StreamChannels.cs)
+carry the session's or chat's id in the `channel.open` metadata (`session` and `mode` = `watch`; `chat`), and the handler answers
+once more (`ChannelAdmission`, a `ChannelAnswer`) after its own ACL decides, before anything else crosses; a refusal there is a
+`StreamRefusedException`, final, never retried on the other path. A term-stream then carries WebSocket frames (RFC 6455 over the
+channel's stream, no upgrade, no keep-alive), one TermHost frame per binary message, exactly as `/sessions/{id}/stream`: the
+Gateway serves it with `GatewayTermChannel`, which calls the route's own `GatewayApp.ServeStreamAsync` as a mesh peer (the owner,
+peer scope, named by its roster machine), so grants, sharing, masking, pause, consent, audit and the keyboard rules don't fork,
+and the stream ends when the roster refuses the node. `TermStreamChannel.ConnectAsync` opens it over the link when the manager
+holds one and falls back to the Gateway over the overlay otherwise. A chat-session carries one JSON-RPC 2.0 object per channel
+message (the `chat.*` subset, notifications for what a chat streams); the chat relay that serves it is M.ORCH-T3711.
 
 **SQL (db-tunnel).** SQL Server on mindattic-01 then listens on loopback only. The node's connection string points at a
 local port the Gateway opens, which tunnels to it. SQL keeps its own logins and TLS; the tunnel adds mesh
@@ -322,6 +355,13 @@ authentication in front, and removes the need to expose 1433 on any network.
 - **The setting.** `mesh.transport` = `tailscale` (default until cut-over), `mindattic` or `both`. With `both`, peer
   traffic tries the transport first and falls back to the Tailscale URL in `mesh_members`; each request logs which one
   it used.
+- **As built (M.ORCH-T3706).** The setting is `GatewaySettings.MeshTransport` (Settings modal, Vault Gateway group;
+  `orchestrator gateway --transport tailscale|mindattic|both`), read through `Term.MeshTransportChoice`. The overlay is
+  `Mesh/Transport/TransportOverlay` (kind `MindAtticTransport`), which `MeshLinkHost` registers with
+  `MeshOverlayChoice.Register` when it starts the links. Its peers are named by machine with the NodeId as `DnsName`;
+  `ResolveAsync` answers null, since a transport peer has no IP address. `MeshPeers.Routes(transport, machine)` gives
+  the ways to reach a machine in the order to try them: the transport before Tailscale under `both`, and an online route
+  before an offline one.
 
 ## 11. Threat model
 
@@ -344,13 +384,6 @@ CLIs directly) and a compromised owner who approves a join.
 | Logs | n/a | n/a | n/a | no keys, codes, tokens or channel payloads logged; NodeIds and machine names are | log growth capped by LogPruner | n/a |
 
 **Security review (M.ORCH-T3709)** checks each row: key storage, certificate validation (including the expected
-- **As built (M.ORCH-T3706).** The setting is `GatewaySettings.MeshTransport` (Settings modal, Vault Gateway group;
-  `orchestrator gateway --transport tailscale|mindattic|both`), read through `Term.MeshTransportChoice`. The overlay is
-  `Mesh/Transport/TransportOverlay` (kind `MindAtticTransport`), which `MeshLinkHost` registers with
-  `MeshOverlayChoice.Register` when it starts the links. Its peers are named by machine with the NodeId as `DnsName`;
-  `ResolveAsync` answers null, since a transport peer has no IP address. `MeshPeers.Routes(transport, machine)` gives
-  the ways to reach a machine in the order to try them: the transport before Tailscale under `both`, and an online route
-  before an offline one.
 NodeId on dial), replay, downgrade, join brute force, relay abuse, secrets in logs. Each finding is fixed or filed.
 
 ## 12. Migration off Tailscale (M.ORCH-T3706 to T3710)
