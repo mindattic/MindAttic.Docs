@@ -69,7 +69,7 @@ in full. Electron ticket names are all `M.ORCH-T`; `none` means no ticket yet an
 | 44 | Dashboard > Open Tickets | `MainWindow.MainMenu.cs` `OpenTicketsAppCommand` | M.ORCH-T3905 |
 | 45 | Dashboard > User Management | `MainWindow.MainMenu.cs` | M.ORCH-T3745 |
 | 46 | Dashboard > Settings | `MainWindow.MainMenu.cs` | M.ORCH-T3748 |
-| 47 | Dashboard > Quick Save All, Quicksave shown CLI, Quick Load All | `MainWindow.MainMenu.cs` | none |
+| 47 | Dashboard > Quick Save All, Quicksave shown CLI, Quick Load All | `MainWindow.MainMenu.cs` | M.ORCH-T4113 (Quicksave shown CLI), M.ORCH-T4082 |
 | 48 | Dashboard > About | `MainWindow.MainMenu.cs` | M.ORCH-T3612 |
 | 49 | Projects > Open Project... | `MainWindow.MainMenu.cs`, cs `ShowOpenProjectWindow` | M.ORCH-T3742 |
 | 50 | Git > Commit and push projects... | `MainWindow.MainMenu.cs`, cs `OpenCommitProjects` | M.ORCH-T3744 |
@@ -105,6 +105,18 @@ in full. Electron ticket names are all `M.ORCH-T`; `none` means no ticket yet an
 | 75 | Ctrl+V and Shift+Insert paste (bracketed when the CLI asks) | `TerminalPaste.cs` | M.ORCH-T3601, M.ORCH-T3753 |
 | 76 | Ctrl+C and Ctrl+X copy or cut a selection, else go to the CLI | `TerminalCopy.cs` | M.ORCH-T3601, M.ORCH-T3753 |
 | 77 | Ctrl+Plus, Ctrl+Minus, Ctrl+0 zoom; Ctrl+mouse wheel | cs ctor `model.Zoom.Attach`, `MainWindow_PreviewMouseWheel` | M.ORCH-T3753 |
+
+State of the keys checked by reading Electron's code against these rows (M.ORCH-T4109; read, not run):
+
+- Shortcuts help: the kit has no shortcuts overlay (M.COMP-T537). Until it does, Help > Keyboard shortcuts opens the kit's
+  command palette (`shell.showCommands`, Ctrl+Shift+P), which lists each command with its accelerator.
+- Row 68, Esc: matches. `isKeptChord` does not keep Esc, so a focused terminal sends it to the CLI; elsewhere the kit's dialogs close on it.
+- Row 21, prompt queue: Alt+Up/Down and Delete match (`PromptQueuePanel.tsx`), and drag reorders. F2 edit, double-click edit and the
+  Edit and Cancel context menu are missing; F2 there now reaches Rename CLI tab.
+- Row 23, compose box: Enter, Shift+Enter, Alt+V and an image-only Ctrl+V match (`PromptCompose.tsx`). Esc, the arrows, Tab and Ctrl+C
+  are not passed through to the CLI.
+- Rows 75 and 76, terminal: match. Ctrl+V and Shift+Insert paste through `pastePayload` (bracketed when the CLI asks); Ctrl+C copies and
+  Ctrl+X cuts a selection, and both go to the CLI with none (`TerminalPage.tsx`, `termRules.ts`).
 
 ### Window and tray behaviours
 
