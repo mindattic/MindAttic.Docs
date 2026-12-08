@@ -66,6 +66,8 @@
       href: 'electron/mesh-transport.md'
     - name: 'Electron UI protocol'
       href: 'electron/protocol.md'
+    - name: 'Rendezvous runbook (M.ORCH-T3697)'
+      href: 'electron/rendezvous-runbook.md'
 - name: 'research'
   items:
     - name: 'Hub and spoke: org members on one central Orchestrator (M.ORCH-T1127)'
