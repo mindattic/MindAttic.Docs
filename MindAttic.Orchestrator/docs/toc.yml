@@ -66,6 +66,8 @@
       href: 'electron/cross-platform.md'
     - name: 'Flow: the graph, its metrics, health rules and slices'
       href: 'electron/flow.md'
+    - name: 'Frontend comparison: metrics and decision rule'
+      href: 'electron/frontend-comparison.md'
     - name: 'Frontends and the shell boundary'
       href: 'electron/frontends.md'
     - name: 'MAUI parity map'
