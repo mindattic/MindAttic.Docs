@@ -164,6 +164,9 @@ The renderer reaches both through main: `window.mindattic.ui.*` and `window.mind
 the sockets and applies per-window backpressure (a window that stops reading gets a snapshot when it catches up rather
 than an unbounded queue).
 
+The renderer reaches main only through the kit preload; which native things it may use, and how the desktop, browser
+and mobile shells answer each, is [frontends.md](frontends.md).
+
 ## 6. ChatHost and Claude
 
 - **Same Claude as WPF.** ChatHost drives the same `claude.exe` the WPF path launches for that login, through the SDK's
@@ -212,6 +215,9 @@ Each node runs its own Electron, UiHost and ChatHost. UiHost publishes slices fr
 (`MeshUiReplica`, MESH_ARCHITECTURE.md section j), so Electron UIs on every node, and WPF beside them, show the same
 state except the selected CLI, which is per machine (M.ORCH-T3756). Remote chats and terminals are listed, started and
 driven through the Gateway (M.ORCH-T3757, T3758, T3759). Nothing in UiHost or ChatHost talks to another node directly.
+
+The Flow tab draws these processes, their sockets and pipes and each mesh link with its channels, with what each carries
+and its health: [flow.md](flow.md).
 
 ## 10. Parity scope
 
