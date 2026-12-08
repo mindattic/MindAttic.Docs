@@ -349,7 +349,19 @@ every node. The two paths are `IReplicaSync`s (M.ORCH-T3913): `SqlReplicaSync` s
 above the watermark, as the follower, the CLI and the dashboard's settings flush always did, and `PeerReplicaSync` stamps and
 gossips. With `peer` there is no `SqlReplicaSync`: the follower, the CLI and the dashboard leave the database alone, the edits
 wait in the kept outbox until the Gateway's `PeerReplicaSync` stamps them, and a stamped edit leaves the outbox (`Settle`) and
-stands as the peer edit. Still to come: key-range digests and the three-node convergence property test.
+stands as the peer edit. Anti-entropy goes by key ranges (M.ORCH-T3915): on (re)connect, an epoch change or `CatchUp` each side
+sends `ranges`, its sorted keys split into at most `MeshUiDigestFanout` (16, 2 to 256) ranges `{from, to, count, hash}`, `from`
+inclusive and `to` exclusive (null is the end), the hash over each row's key and revision and each peer edit's key and HLC. The
+other side skips a range whose count and hash match its own and splits one that differs by its own keys, sending those back;
+once either side holds at most `MeshUiDigestLeafKeys` (64, 1 to 5000) entries there it sends a `digest` of just that range
+(`from`, `to`) with `ask`, and each side answers with that range's rows and peer edits the other lacks. A digest without
+`from`, an older node's, still covers every key. The two settings reach the Gateway as `--mesh-ui-digest-fanout` and
+`--mesh-ui-digest-leaf-keys`. So a node shows the same whatever order rows and edits reach it (M.ORCH-T3916), a key keeps every
+edit the store hasn't passed unless another held one makes it moot (a base as high and an HLC as high) and shows the one with the
+highest HLC among them: an edit the store passes no longer hides a lower one made on a later revision. `MeshUiSyncPropertyTests`
+runs seeded store rows, HLC edits and dropped and restored links over three nodes in a line (A-B, B-C) and checks every node
+ends with the rows of one replica fed every store row through `Apply(Batch)` and every edit through `Apply(PeerEdit)`; an equal
+HLC goes to the higher NodeId and an equal revision keeps the held row.
 
 **Terminal and chat streams (M.ORCH-T3705).** `TermStreamChannel` and `ChatSessionChannel` (Core/Mesh/Transport/StreamChannels.cs)
 carry the session's or chat's id in the `channel.open` metadata (`session` and `mode` = `watch`; `chat`), and the handler answers

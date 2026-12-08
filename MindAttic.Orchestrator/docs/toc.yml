@@ -64,6 +64,8 @@
       href: 'electron/architecture.md'
     - name: 'MindAttic mesh transport: design and threat model'
       href: 'electron/mesh-transport.md'
+    - name: 'WPF to Electron parity'
+      href: 'electron/parity.md'
     - name: 'Electron UI protocol'
       href: 'electron/protocol.md'
     - name: 'Rendezvous runbook (M.ORCH-T3697)'
