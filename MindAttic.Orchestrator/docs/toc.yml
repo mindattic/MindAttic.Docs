@@ -56,6 +56,12 @@
           href: 'design/hub-and-spoke/2-plan.md'
         - name: 'Implementation plan: hub and spoke (M.ORCH-T1127)'
           href: 'design/hub-and-spoke/3-implementation-plan.md'
+- name: 'electron'
+  items:
+    - name: 'Electron desktop UI: architecture'
+      href: 'electron/architecture.md'
+    - name: 'Electron UI protocol'
+      href: 'electron/protocol.md'
 - name: 'research'
   items:
     - name: 'Hub and spoke: org members on one central Orchestrator (M.ORCH-T1127)'
