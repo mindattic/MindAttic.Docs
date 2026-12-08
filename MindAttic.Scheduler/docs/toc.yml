@@ -6,5 +6,7 @@
   href: 'RELEASE.md'
 - name: 'Scheduled-task audit (M.WD-T3)'
   href: 'SCHEDULED_TASK_AUDIT.md'
+- name: 'Backing up mindattic-01 (Sql.BackupServerNightly)'
+  href: 'SERVER_BACKUP.md'
 - name: 'MindAttic.Scheduler — Product specification'
   href: 'SPEC.md'
