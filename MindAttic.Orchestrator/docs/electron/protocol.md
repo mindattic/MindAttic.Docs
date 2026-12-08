@@ -171,6 +171,26 @@ Slices (filled in by M.ORCH-T3646 and the Core extraction tasks T3679 to T3690):
 `presence`, `sidebar`, `notices`, `inbox`, `queue`, `plans`, `work`, `agents`, `activity`, `hostStats`, `people`,
 `orgs`, `settings`.
 
+### Who drives each slice (M.ORCH-T4022)
+
+A slice is live in UiHost with no WPF only when Core reads its data itself; one set only from the WPF project stays at
+its empty value in a WPF-less UiHost. The audit of every published `IUiSliceSource` and `UiSliceValue`, and the ticket
+moving each WPF-fed one into Core (all required by the cut-over, M.ORCH-T3766):
+
+| Slice | Driven by | Follow-up |
+|---|---|---|
+| `phases` (and the `plans` Roadmap percent) | Core: `DashboardModel.Roadmap` (`RoadmapWatch`) reads the Roadmap while the model runs, again when the ticket database's change version moves; WPF pokes it on each ticket change | - |
+| `ticketTree` | Core: `TicketTreeModel.WatchAsync` | - |
+| `dashboard` | Core: the shared UI replica's offline state | - |
+| `unattended`, `guard` | Core: `UnattendedModel` and `GuardModel` read on their own timers while UiHost listens | - |
+| `logins`, `charts` | Core: `DashboardModel.LoginsFeed` (`LoginCardsFeed`) every `DashboardPollSeconds`; WPF no longer feeds them | - |
+| `sidebar` | Core: `SidebarFeed` builds this machine's section from the cards and tabs, and every other machine's from `DashboardModel.MeshFeed`'s mesh read every `MeshDashboardReadSeconds` (none outside a mesh); the same read gives `LoginsFeed` the other nodes' roster readings | M.ORCH-T4030 |
+| `assigned`, `agents`, `repos` | Core: `DashboardModel.WorkFeed` after each `LoginsFeed` pass, from its snapshot and logins plus the plan, the agents, the closed tickets and the names; WPF still sets its own model | M.ORCH-T4024 |
+| `users`, `orgs` | Core: `DashboardModel.PeopleFeed` after each `LoginsFeed` pass: every login's row from its tab, lock and CLI tabs, the roster's credential state every `UsersCredentialReadSeconds` (never a password), the orgs read and their pills; WPF still sets its own model | M.ORCH-T4025 |
+| `plans` rows, `activity` | Core: `DashboardModel.PlansActivityFeed` after each `LoginsFeed` pass: the saved plans of the workspace and the snapshot's repos, and the snapshot's agent board; WPF still sets its own model | M.ORCH-T4026 |
+| `presence`, `waiting`, `sessions`, `tabs` | WPF (`PresenceModel.Publish`, the waiting badge, quick save and load, the tab strip) | M.ORCH-T4046 |
+| `notices`, `notifications`, `inbox`, `prompts`, `billing`, `hostStats` | Mostly WPF, with some Core callers; to confirm | M.ORCH-T4046 |
+
 ## 5. UiHost methods
 
 - `cmd.*`: one method per dashboard action (M.ORCH-T3691), declared in Core's `DashboardCommands` (on
@@ -178,8 +198,10 @@ Slices (filled in by M.ORCH-T3646 and the Core extraction tasks T3679 to T3690):
   names through `MainViewModel.RunCommand`. Params arrive as the record's JSON (web casing); a command that takes none
   accepts null. Each takes ids, never display text. A refusal (unknown name, params of another shape, a failed check,
   or a command the host doesn't run) returns its problems, never a guess. A command needing the window's own process
-  (open or reveal a file, open Tickets Desktop) returns a `HostInstruction { kind, target }` that Electron main or WPF
-  carries out; UiHost never opens a window. Billing is only ever set by a person's explicit `cmd.billing.set`.
+  (open or reveal a file, open Tickets Desktop) returns a `HostInstruction { kind, target, launch? }` that Electron main or WPF
+  carries out; UiHost never opens a window. The ticket kinds carry `launch`, Tickets Desktop's path and arguments, since
+  only Core knows where it is installed; Electron's renderer hands the result to `carryOut` (app/hostInstruction.ts) and Main
+  runs it (shared/hostInstruction.ts), starting no program but Tickets Desktop (M.ORCH-T4031). Billing is only ever set by a person's explicit `cmd.billing.set`.
 
   | Method | Params | Result | WPF origin | Run by |
   |---|---|---|---|---|
@@ -202,11 +224,11 @@ Slices (filled in by M.ORCH-T3646 and the Core extraction tasks T3679 to T3690):
   | `cmd.sessions.quicksaveShown` | `{ sessionId? }` | bool | Dashboard menu > Quicksave this CLI (QuicksaveShownCommand) | host |
   | `cmd.sessions.quickSaveAll` | none | bool | Dashboard menu and tray > Quick Save All (QuickSaveAllCommand) | host |
   | `cmd.sessions.quickLoadAll` | none | bool | Dashboard menu and tray > Quick Load All (QuickLoadAllCommand) | host |
-  | `cmd.report.usage` | none | `HostInstruction openFile` | Dashboard menu > Usage report (UsageReportCommand) | host |
-  | `cmd.users.addLogin` | `AddLoginCommand { email, displayName? }` | bool | Users > Add login (AddAccountCommand) | host |
-  | `cmd.users.signIn` | `SignInCommand { email? }` (none: sign in all) | bool | a login card's Sign in, Sign in all | host |
-  | `cmd.users.signOut` | `SignOutCommand { email }` | bool | a login card's Log out (LogOutCommand) | host |
-  | `cmd.users.rename` | `RenameLoginCommand { email, newName }` | bool | user settings' name (SaveUserSettingsCommand) | host |
+  | `cmd.report.usage` | none | `HostInstruction openFile` | Dashboard menu > Usage report (UsageReportCommand) | Core (LoginCommands, M.ORCH-T4036) |
+  | `cmd.users.addLogin` | `AddLoginCommand { email, displayName? }` | bool | Users > Add login (AddAccountCommand) | Core (LoginCommands, M.ORCH-T4036) |
+  | `cmd.users.signIn` | `SignInCommand { email? }` (none: sign in all) | bool | a login card's Sign in, Sign in all | Core (LoginCommands, M.ORCH-T4036) |
+  | `cmd.users.signOut` | `SignOutCommand { email }` | bool | a login card's Log out (LogOutCommand) | Core (LoginCommands, M.ORCH-T4036) |
+  | `cmd.users.rename` | `RenameLoginCommand { email, newName }` | bool | user settings' name (SaveUserSettingsCommand) | Core (LoginCommands, M.ORCH-T4036) |
   | `cmd.orgs.limit` | `SetOrgLimitCommand { email, weeklyPercent?, fiveHourPercent?, reset }` (0 to 100) | bool | user settings' limits, Reset | Core |
   | `cmd.orgs.switch` | `SwitchOrgCommand { orgId }` | bool | the org switcher | host |
   | `cmd.billing.set` | `SetBillingCommand { mode }` (team or api) | bool | the billing switch | host |
