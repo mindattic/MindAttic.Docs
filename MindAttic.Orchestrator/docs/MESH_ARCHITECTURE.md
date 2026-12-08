@@ -748,11 +748,27 @@ authority and `PUT /sessions/{id}/tab` (M.ORCH-T2795) writes it; mirrors pick it
   shared value is never overwritten.
 - Which mirrored tabs are open and which one is focused stay local, as the owner's rule says.
 
+**A machine's own tab order and colours in UiHost (M.ORCH-T4227).** In a mesh or not, a tab of this machine keeps its place
+and colour in its session's `terms\<id>.pane` file (`TermPaneFile`), the store WPF's strip uses: `cmd.tabs.reorder` stamps
+`PaneRequest.Order` on each of the login's tabs in their new order (`TabsFeed.KeepOrder`, as WPF's `Restamp`) and
+`TabActions.Recolor` sets `PaneRequest.CustomColor`. Every `TabsFeed` pass lays a login's tabs out by `Order` (one with none
+after those, in the order they started) and paints each in its `CustomColor` (`TabsFeed.Kept`) before the shared
+`tab/{gateway|id}/order` and `/color` rows are laid over them. So a reorder or recolour holds across passes and a UiHost
+restart with no mesh, where no shared row is read or written, and WPF and UiHost list the tabs alike.
+
 **6. Latency budget.** A local edit shows within 100 ms (optimistic apply, no network on the path). Every other
 dashboard applies it within about one second: p50 under 250 ms and p95 under 500 ms on a direct tailnet path, under 1 s
 when DERP-relayed, never worse than the 30 s poll. Each applied row logs `now - set_at` (corrected by `MeshClock`'s
 offset) and the path it came by (push, hint, poll); `mesh doctor` reports p50/p95 per peer (M.ORCH-T3022). Acceptance:
 set a key on node A, assert it on node B's replica within 1 s, and `orchestrator mesh compare` reads identical sidebars.
+
+**The hint for what arrives over ui-sync (M.ORCH-T4209).** Rows and edits a peer sends on the ui-sync channel land in the
+Gateway's replica and its kept copy with no `POST /mesh/poke`, and with `replica.sync = peer` nothing else pokes at all. So
+`PeerReplicaSync` raises `Absorbed` for each `rows` or `edits` message of a peer's that changed what the replica holds (the
+highest revision taken, none for edits, and the restore epoch), and the Gateway answers it as it answers a peer's `ui` poke:
+it has the UI stream's feed read at once and puts a `mesh-ui` hint on the daemon's inbox, which relays it to the dashboards
+and UiHost, whose `MeshUiFollower`s then read the kept copy without waiting for their timed pass. An edit made on this
+machine, or a message that changes nothing, raises none. The hint carries no key, value or credential.
 
 **Failure rules.** A node that can't reach the store keeps working on its replica and queues edits, with a "shared UI
 offline" badge. A peer gateway that is down misses pushes and catches up from the store on wake. A node on a build
