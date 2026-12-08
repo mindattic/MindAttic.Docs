@@ -158,6 +158,8 @@
       href: 'research/dissertation-multilingual-section.md'
     - name: 'Research note: examining non-native English speakers, Korean first'
       href: 'research/esl-and-korean.md'
+    - name: 'Research note: Gemini 4 Live as the examiner''s voice'
+      href: 'research/gemini-4-live.md'
     - name: 'The science behind Gadfly: research notes'
       href: 'research/README.md'
     - name: 'Research note: realtime speech-to-speech models for the examiner''s turn-taking'
