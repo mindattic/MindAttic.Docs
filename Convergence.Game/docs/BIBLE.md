@@ -5596,9 +5596,24 @@ road plates slide steadily left behind the hub, far plates slower than near ones
 living backdrop (the staged sky of GG-T576) exactly as before; a theme with road plates shows them in its place.
 
 Now and then, at a random moment 6 to 14 seconds after the last and never on a beat, the moving road takes a small
-quick jolt, like a wheel running over a rock: up about 0.4% of the screen's height over 70 ms, then back down over
-250 ms with one small dip past level. The nearest plate takes the whole jolt, the farthest 40% of it. Nothing jolts
-while the plates hold still. `ScrollingBackdrop.Bumped` is raised as each jolt starts, for the travel sound to follow.
+quick jolt, like a wheel running over a rock: up about 1.2% of the screen's height over 70 ms, then back down over
+250 ms with one small dip past level (**amended 2026-12-08, GG-T2473**: was 0.4%, which the owner could barely see).
+The nearest plate takes the whole jolt, the farthest 60% of it; a theme with one plate takes the whole jolt. Nothing
+jolts while the plates hold still. `ScrollingBackdrop.Bumped` is raised as each jolt starts, for the travel sound to
+follow.
+
+Tint (GG-T2473). Over road plates the hub washes its backdrop with `Palette.Backdrop.Road`, lighter than the
+`Palette.Backdrop.Hub` every other hub backdrop keeps, so the painted land reads as land.
+
+**One corner rule for actor tiles and their outlines (GG-T2474, owner 2026-12-08: "make sure the actor tiles match the
+selection outline, so they are mathematically perfect and scalable").** An actor tile's corner is a fixed share of its
+side (`Radius.Card`: 16 on 150, the `.thumb` frame), so the tile is the same shape at any size. Anything drawn around
+or inside a tile (selection outline, turn and approach rings, team keyline, glow, HP ring) takes its corner from
+`Radius.Offset(tile corner, gap)`: the tile's corner plus the distance it runs outside the tile, or minus the distance
+inside. The two curves then share a centre and the gap between them is equal all the way round; no outline carries a
+corner radius of its own. This holds for the battle unit card and its keyline, rings and glow, the board's approach,
+selection and active-hero cues, the timeline diamonds' selection rings, and the hub party strip, whose HP ring is a
+rounded square around the thumbnail (it was a circle), filling clockwise from the top centre.
 
 Art contract. One plate is one image, 4096x2048 pixels (2:1), whose left and right edges match so it tiles side by
 side; top and bottom need not. It is drawn at the full screen height, so every screen from 9:23 to 3:4 sees a window
@@ -6455,7 +6470,7 @@ Status: **Proposed**, owner-approved 2026-11-27, epic GG-T1652. Design only; not
 ### 28.7 Fog of war, clouds, weather, day and night
 
 - **Fog of war:** unexplored land is under fog. Travel reveals a band around the route, camp reveals its circle, a woken waystone its surroundings. Saved as a low-res reveal mask per region. Wild events and locations under fog are hidden.
-- **Clouds:** soft cloud shadows drift across the map, never hiding the route line or markers.
+- **Clouds:** separate clouds drift slowly across the map, each a soft puff with its shadow on the land and clear map between them; never a mist or haze over the whole map (GG-T2475, owner). How many show follows the weather's cloud cover (`MinCount` under the clearest sky up to `Count` under a full one, the next cloud fading in). They are placed from the world seed and the region, each on its own band of the map so they stay apart, and move with the world clock plus a slow real-time drift (the world clock alone under Reduce Motion). They sit under the route line and the markers, so they never hide either, and take no taps. Tuning is `MapClouds` in `Content/sky.json` (`MapCloudsDef`: `Count`, `MinCount`, `MinSize`/`MaxSize` as a share of the map's shorter side, `Opacity`, `ShadowOpacity`, `ShadowOffset`, `DriftSeconds`); validation refuses a setting that would blanket the map. Drawn by `WorldMapSky`.
 - **Weather** per region and season: clear, overcast, rain, fog banks, storm, snow (mountains), drifting mist (swamp). Weather slows travel a little, nudges danger, and carries into battle as a backdrop overlay (rain, snow, mist) and, for storm and fog, a light rule (such as reduced range).
 - **Day/night grade:** each period (dawn, day, dusk, night) has an HSV grade (hue, saturation, brightness, contrast) that drives the map, the camp backdrop (`LivingBackdrop`) and the backdrop of a battle started at that hour. **Night is the classic jRPG purple, not black.** At night travel is slower, danger rises faster and foes are stronger (a level bonus, more elites), so camping for the night is often the smart move.
 - Clock and weather are ported as pure C# into `Core/World/` from `Unity.Rea.Overworld` (`WorldClock`, `Clock`, `time.json`, `Weather`, `Clouds`, their tests), with the RGB tint replaced by the HSV grade.
