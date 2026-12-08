@@ -6,6 +6,8 @@
   items:
     - name: 'MindAttic.Components.Electron — architecture'
       href: 'electron/ARCHITECTURE.md'
+    - name: 'MindAttic.Components.Electron — Bridge protocol'
+      href: 'electron/PROTOCOL.md'
 - name: 'unity'
   items:
     - name: 'MindAttic Components for Unity'
