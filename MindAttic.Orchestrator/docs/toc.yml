@@ -86,6 +86,8 @@
       href: 'electron/rendezvous-runbook.md'
     - name: 'WPF freeze: open MindAttic.Orchestrator tickets by class'
       href: 'electron/wpf-freeze.md'
+    - name: 'The WPF shell'
+      href: 'electron/wpf-shell.md'
 - name: 'research'
   items:
     - name: 'Hub and spoke: org members on one central Orchestrator (M.ORCH-T1127)'
