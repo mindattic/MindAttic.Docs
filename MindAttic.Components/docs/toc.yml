@@ -8,6 +8,10 @@
       href: 'electron/ARCHITECTURE.md'
     - name: 'MindAttic.Components.Electron — Bridge protocol'
       href: 'electron/PROTOCOL.md'
+- name: 'maui'
+  items:
+    - name: 'MindAttic.Components.Maui — architecture'
+      href: 'maui/ARCHITECTURE.md'
 - name: 'unity'
   items:
     - name: 'MindAttic Components for Unity'
