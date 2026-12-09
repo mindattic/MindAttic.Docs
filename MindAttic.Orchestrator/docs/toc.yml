@@ -84,6 +84,8 @@
       href: 'electron/remote-clients.md'
     - name: 'Rendezvous runbook (M.ORCH-T3697)'
       href: 'electron/rendezvous-runbook.md'
+    - name: 'The Tauri app (M.ORCH-T3911)'
+      href: 'electron/tauri.md'
     - name: 'WPF freeze: open MindAttic.Orchestrator tickets by class'
       href: 'electron/wpf-freeze.md'
     - name: 'The WPF shell'
