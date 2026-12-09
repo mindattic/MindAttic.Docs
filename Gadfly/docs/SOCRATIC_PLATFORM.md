@@ -112,7 +112,11 @@ A live spoken cross-examination is far harder to fake:
    (the claim ledger) → **judge** (Legion panel: accuracy against the source, depth of reasoning,
    completeness; each criterion cites chunks; voters can dissent) → **mastery update** for the concept → the
    **question generator** (Legion drafts, a judge fuses the sharpest question), grounded in the concept's
-   chunks, the conversation and the ledger, and never revealing the answer.
+   chunks, the conversation and the ledger, and never revealing the answer. The prompt lists the claims the
+   student still stands by on the objective (`ClaimLedger.Standing`, fenced as student text) and the writer
+   tests those; while the last answer added an untested claim the planner favours Probe, Counterexample and
+   AssumptionTesting over a new comprehension item (`QuestionPlanner.UntestedClaimBonus`); a Counterexample
+   is a hypothetical case the writer invents, never one from the source (GAD-T1083, prompt set v16).
    - **Consistency only when confronted** (GAD-T816, prompt set v11; ElenchusAtScale 3.4, M7). The judge
      scores consistency on a Contradiction move alone, as the quality of the student's resolution of the two
      claims put to them. On every other move `PanelAnswerJudge.WeightsFor` weighs accuracy, reasoning and
@@ -136,11 +140,21 @@ A live spoken cross-examination is far harder to fake:
      a question to the examiner is answered by the StudentQuestion prompt (restate, reword, explain a word of the question,
      say what kind of answer is wanted; never an answer point) through the fail-closed leak guard, recorded on the turn
      (`Turn.StudentQuestions`), and the same question stays open and unjudged, up to three times per turn.
+     The gate (GAD-T1080) also sends a one-word "Pardon?", any request to repeat or rephrase (`LanguageText.AsksToRephrase`)
+     and, in an utterance of at most 12 words, any sign of not understanding or not hearing ("I don't understand", "one more
+     time", "más despacio", "천천히") to that check; an utterance with none of these never costs a model call. A bare request
+     for time ("give me a moment", "잠깐만요", "un momento": `LanguageText.AsksForTime`) gets a fixed "Take your time." in the
+     exam language, is never scored and does not count toward the three.
    - **A clarifying conversation** (GAD-T1047, prompt set v15). An explaining reply ends "Does that make sense?"
-     (`StudentExchangeKind.Explained`). A short "yes, I understand" then gets a fixed "put the question in your own words"
-     (`Understood`); the restatement is thanked and the question handed back unchanged (`Restated`); a short "I still
-     don't" gets another explanation, with the open turn's exchanges in the prompt. Nothing in it is judged, and an
-     utterance that is none of these is judged as the answer, so a student who starts answering is never held up.
+     (`StudentExchangeKind.Explained`). A bare "yes, I understand" then gets the question handed back unchanged
+     (`Understood`); a bare "no" or "I still don't" gets another explanation, with the open turn's exchanges in the prompt.
+     Nothing in it is judged. Anything with substance ("yes, it makes glucose", "no, it's the chloroplast") is judged as
+     the answer, once: there is no compulsory restatement (GAD-T1081). A question past the turn's three gets a spoken
+     "answer as best you can, or say you don't know" instead of being judged silently; "say it another way" always rewords
+     the question as first asked; the fixed lines are neutral in English, Korean and Spanish (the examiner never praises).
+     Every such exchange (rewordings, questions to the examiner, holds) is in the downloadable transcript and on the
+     reviewer's session page under its question, marked "clarification exchange, not an answer, not graded" (GAD-T1087,
+     `RepairExchanges`, read from the saved conversation); a transcript without any keeps its content hash.
    - **One question per turn** (GAD-T815; ElenchusAtScale 3.1, 3.2, 4.3.4). A draft is cut after its first
      question (the first `?`, the full-width `？` in Korean, the closing mark of a Spanish `¿…?` pair; a
      question mark inside a quotation belongs to the quoted words), and a first question longer than
@@ -159,6 +173,16 @@ A live spoken cross-examination is far harder to fake:
    (`ConceptStatus`, GAD-T823): "aporia" is kept for the student's honest "I don't know", never a settled
    level below Level 3. Stored rows written as Mastered, Aporia or Exhausted read as the new names
    (`ConceptStatusNames.Parse`).
+   - **Natural endings** (GAD-T1082). A line of inquiry closes on an elenctic outcome: the student's position
+     was tested and held (evidence sufficient, ceiling tested), or it reached aporia. After a first honest
+     "I don't know" the planner returns once to the student's last standing claim on that objective; a second
+     one closes the line once it has had `MinTurnsBeforeAporia` questions, and it reads as aporia
+     (`ObjectiveAssessment.ClosedInAporia`) when what was shown stands at or below `AporiaThreshold`. The
+     session then ends as Mastery (every objective sufficient at Level 3 or above), Aporia (every line closed
+     in aporia) or EvidenceComplete. The question limits are a safety net only: an objective they close is
+     marked `CutOff` and the session ends as TurnLimit, so a report can tell a natural ending from a cutoff.
+     Publishing gives every objective at least `QuestionPlanner.MinThreadDepth` questions, raising the
+     question limit to objectives × that depth when it is set lower (`AssessmentService.BuildSessionPolicy`).
 5. **Closing reflection** (GAD-T817, GAD-T818; ElenchusAtScale 3.4, 2.6.1). When the examiner ends the exam
    (EvidenceComplete, TurnLimit), it asks one fixed question aloud in the exam language: which claim
    the student is least sure they could defend, and why. The student answers aloud (typed only under the

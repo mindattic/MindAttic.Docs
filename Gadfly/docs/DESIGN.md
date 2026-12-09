@@ -382,6 +382,17 @@ Publication requires Finalized, which requires an approval. The one edge from an
 Finalized, exists only for an exam whose grading mode is `AiOnly` (`GradeStatusMachine.CanMove(from, to, mode)`): the system
 finalizes and publishes the AI's grade, writing the Finalize and Publish approval records itself. This is an owner decision
 (2026-11-23, GAD-T703) that overrides the dissertation's Part 8.1 rule that a human examiner takes part in every grade.
+A panel outage is never such a grade (GAD-T1077): when no voter returns a valid evaluation the `AiOnly` job fails without
+storing a Level 0 row (a row flagged `ai-panel-failed` is graded again by the next run and never scored), and when only one
+voter survives (`single-voter`, mock panel excepted) the attempt is marked for instructor review, so it is finalized but a
+person publishes it.
+
+A finished attempt is not left without a result in silence (GAD-T1085). `GradingSweeper` queues a grade's failed
+`grading.ai` job again once the failure is `Gadfly:Grading:RetryFailedAfterMinutes` old (default 30), up to
+`Gadfly:Grading:MaxFailedJobs` failed jobs (default 3). An attempt ended with `PromptSetChanged` (not a used attempt) is
+never graded. When an attempt waits on a person (transcript verification, a human grade, an instructor-review hold on a
+finalized grade) or its grading has failed for good, `StaffAttention` tells the exam's creator once per attempt: an inbox
+message (`grade.needs-staff`) and a `grading-needs-attention` email through the usual outbox.
 
 ---
 
@@ -420,6 +431,15 @@ mode, the student gets a `grade.final` message (final grade, per-objective level
 linking to `/my-results/{session}`, and the "result released" email is staged from the same hook, so a system publish
 emails the student exactly as a human one does. The text is in the student's primary language (en, ko, es;
 `Strings/inbox.*.json`), as their emails are.
+
+**Written review (GAD-T1078).** After the AI grades are saved, `Grading/StudentReview.cs` sends one more panel request (the
+first usable reply is kept) for a short review addressed to the student, in the attempt's language, built only from the
+stored grades and their verified quotes: what they argued well, where a position was challenged and how they responded,
+what to think about next; no scores and no model answers. It is stored as a `grade.student-review` audit event (no schema
+change), shown on `/my-results/{session}` and in the `grade.final` message in place of the panel's notes to the examiner
+(the older text stays when no review exists; a review written after the message was sent is put into it). A mock panel
+stores a labelled mock review and sends nothing. `Gadfly:Grading:StudentReview` (default true) turns the request off. It
+runs after the grade is saved and published, and a failure is logged and changes nothing.
 
 The `Combined` flow:
 
