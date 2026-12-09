@@ -28,7 +28,7 @@ uptimeSeconds }`, the `dashboard` state path (`DashboardSlice { meshUiOffline }`
 state path (`TabsSlice`: every login's tabs in order and the moves in flight), `hostStats` (`HostStatsSlice`: this
 machine's drives and RAM, the memory guard's `MemoryState`, the disk floor's `DiskHold`, the /allocate switch, connected
 members, every mesh node's `NodeHostStats` and `daemonRunning`, whether this machine's daemon holds its mutex, null
-until a host reads it, M.ORCH-T4088), `sessions` (`SessionsSlice { saving, loading }`), `plans` (`PlansSlice`:
+until a host reads it, M.ORCH-T4088), `sessions` (`SessionsSlice { saving, loading, shown, chosen }`: `shown` the CLI tab a window last had on screen, null for none, and `chosen` by login email the tab it last had there, both kept over a restart, M.ORCH-T4349), `plans` (`PlansSlice`:
 every saved plan newest first, whether the list is open, its texts and the Roadmap's done share), `notices`
 (`NoticesSlice`: the status-bar messages not dismissed, as `StatusNotice`), `notifications` (`NotificationsSlice`: the shared
 toasts alive, each a `ToastItem` of its id and `ToastRow`), `inbox` (`InboxSlice`: the `InboxRow`s waiting on the owner),
@@ -163,14 +163,24 @@ Capabilities let an older Electron talk to a newer host and the reverse: a featu
 
 ## 4. State slices
 
-- `state.subscribe { slices: ["tabs", "logins"], from?: { "tabs": 41 } }` returns `{}` then, per slice, either a
-  `state.snapshot` or (when `from` is still in the host's patch window) the missed `state.patch` notifications.
-- `state.snapshot { slice, rev, value }`: the whole slice.
-- `state.patch { slice, fromRev, rev, ops }`: RFC 6902 ops turning the value at `fromRev` into the value at `rev`. A
-  client whose rev is not `fromRev` drops the patch and re-subscribes that slice with `from`.
-- `state.unsubscribe { slices }`.
-- Patches are batched for `UiHostSliceCoalesceMs` (per slice, in UiHost's `SliceAdapter`); revs are per slice, start at 1 on each host start, and the snapshot carries a
-  host `epoch` so a restarted host forces fresh snapshots.
+These are the kit's own methods (`@mindattic/electron-bridge`'s `StateMirror` and `MindAttic.Components.Electron.Host`'s
+`StateStore` and `PatchPublisher`); a slice is named by its state path (M.ORCH-T4370):
+
+- `state.subscribe { paths: ["tabs", "logins"] }` (the `state` capability) returns `{ paths }`, then one `state.snapshot`
+  per path. An unknown path is refused, and so is `paths` that isn't an array of strings.
+- `state.snapshot { path, epoch, seq, value }`: the whole slice, the host's `epoch` (a string, new at each host start)
+  and the path's `seq`.
+- `state.patch { path, seq, ops }` (sent only to a session with the `state.patch` capability; one without it gets a
+  `state.snapshot` at each change): RFC 6902 ops turning the value at `seq - 1` into the value at `seq`. A client drops a
+  patch at or below the seq it has; one that skips a seq, or doesn't apply, makes it call `state.subscribe` for that path
+  again and wait for the snapshot.
+- `state.resume { epoch, paths: { "tabs": 41 } }` (the `state.resume` capability), after a reconnect, with the epoch and
+  each path's last seq the client has: returns `{ replayed, snapshots }` (the paths in each), then the missed
+  `state.patch` notifications for a path whose seq is still in the host's kept patches under the same epoch, else a
+  `state.snapshot`.
+- `state.unsubscribe { paths }` returns `{}`.
+- Patches are batched for `UiHostSliceCoalesceMs` (per slice, in UiHost's `SliceAdapter`); seqs are per path and start
+  again with each host start, when the new `epoch` makes every resume a snapshot.
 
 Slices (filled in by M.ORCH-T3646 and the Core extraction tasks T3679 to T3690): `host`, `tabs`, `logins`, `usage`,
 `presence`, `sidebar`, `notices`, `inbox`, `queue`, `plans`, `work`, `agents`, `activity`, `hostStats`, `people`,
@@ -201,7 +211,7 @@ moving each WPF-fed one into Core (all required by the cut-over, M.ORCH-T3766):
 | `tabs` | Core: `DashboardModel.TabsFeed` after each `LoginsFeed` pass mirrors this machine's hosted CLIs (`TermSessions.Enumerate`) under their logins, each one's badge (`TermActivity`) as its status and a locked login's tabs locked; WPF still mirrors its own strip into its own model | M.ORCH-T4046 |
 | `hostStats`, `billing` | Core: `DashboardModel.HostStatusFeed` after each `LoginsFeed` pass: this machine's drives, RAM, memory and disk guards, allocate's switch, the host's connected members and whether the daemon is running (`Installer.DaemonRunning`, M.ORCH-T4088), every node's RAM and CPU from `MeshFeed`'s last read, and the snapshot's billing; WPF still sets its own model | M.ORCH-T4046 |
 | `prompts` | Core: `PromptsModel` follows the shared UI replica's queue rows | - |
-| `sessions` | Core: `SessionsModel`'s saving and loading flags, set only by quick save and load: Quick Save All runs in Core (M.ORCH-T4111), and so does Quick Load All (M.ORCH-T4112), so UiHost shows both. At UiHost's start `StartRestore` (M.ORCH-T4085) reopens the last run's tabs whose TermHost died, with no prompt as WPF does, then (M.ORCH-T4290) runs Quick Load All on its own when the newer of the last save state and that autosave was saved after the state last restored: a CLI that outlived the last run gets only its /crossrepo and /allocate back, a reopened one its `/quickload` or a "carry on". It keeps the open CLIs in the session-restore file for the next start, each with the Claude session its badge names (`TermActivityEntry.SessionId`, M.ORCH-T4292), so it reopens with `claude --resume`. None of it runs while a running WPF dashboard owns that file; no command or slice carries it. Each person's last chosen tab isn't reselected: no slice holds it | - |
+| `sessions` | Core: `SessionsModel`'s saving and loading flags, set only by quick save and load: Quick Save All runs in Core (M.ORCH-T4111), and so does Quick Load All (M.ORCH-T4112), so UiHost shows both. At UiHost's start `StartRestore` (M.ORCH-T4085) reopens the last run's tabs whose TermHost died, with no prompt as WPF does, then (M.ORCH-T4290) runs Quick Load All on its own when the newer of the last save state and that autosave was saved after the state last restored: a CLI that outlived the last run gets only its /crossrepo and /allocate back, a reopened one its `/quickload` or a "carry on". It keeps the open CLIs in the session-restore file for the next start, each with the Claude session its badge names (`TermActivityEntry.SessionId`, M.ORCH-T4292), so it reopens with `claude --resume`. None of it runs while a running WPF dashboard owns that file. The tab a window reports on screen (`cmd.presence.report`) and each login's last one there are kept in that file (M.ORCH-T4302) and, while `StartRestore` tracks, on the slice as `shown` and `chosen` (`TermHostOpenClis.Kept` through `SessionsModel.Keep`, M.ORCH-T4349; `chosen` lists a login only while that tab is open on this machine). The renderer's main window, still on its start page when the sessions and tabs slices first arrive (no saved page, no start link), opens on `shown` if that tab is open, and a login's page opens on its `chosen` tab; a page asked for stands | - |
 | `waiting`, `notices` | Core: `DashboardModel.NoticesFeed` after each `LoginsFeed` pass: the CLIs asking the person, this machine's hosted ones by their badge (`TermActivity`) and every online peer's from `MeshFeed`'s last read, through `NoticesModel.Waiting.Update`, and the status bar's notices (`StatusNotices.Gather`: the snapshot's warnings, the host readout's disk hold and allocate pause, the mesh read's outage and schema lag, the shared UI's offline state, the stale checkouts and the waiting joins) through `NoticesModel.Shown`, capped at `MaxNotices`; WPF gathers its own the same way | M.ORCH-T4055 |
 | `notifications`, `inbox` | Core: `DashboardModel.InboxFeed`: after each `LoginsFeed` pass the owner inbox of its snapshot and plan (`OwnerInbox`), with the host's consent requests on a member's PC (`DashboardModel.Consents`, a `ConsentPoll` every `HubConsentPollSeconds` that WPF's `ConsentsNow` delegates to; `ReadConsents` stands in for it in tests), into `NoticesModel.Inbox`, and the shared toasts read through `NoticesModel.Live` on each pass, whenever a toast's shared row changes and when the next live one expires, the expired rows deleted; WPF still sets its own model | M.ORCH-T4056, M.ORCH-T4063 |
 | `presence` | This window's row: Electron reports its shown and open tabs and last input through `cmd.presence.report`, which Core `PresenceModel.Publish`es as WPF's presence timer does; the slice of the other nodes' marks is worked out in Core by `PresenceFeed` (`PresenceModel.Snapshot` over the shared replica's presence rows and `MeshFeed`'s last read, each node named as the sidebar names it), after every mesh read and presence row change, as WPF's ShowPresence does | M.ORCH-T4057, M.ORCH-T4074 |
@@ -339,6 +349,14 @@ its wire are unchanged.
   frame. Other text is ignored.
 - **Sizes:** one message carries at most 64 KB either way; larger output goes as several messages, and a larger message
   from the page closes the socket with 1009.
+- **A peer machine's tab** (a tabs slice entry with a `node`, M.ORCH-T4248): the stream is that machine's session, opened
+  through its gateway (`PeerTabStream`); each try, the first and every one after a drop, may take
+  `PeerTermConnectTimeoutSeconds` (default 5, 1 to 120). When the stream drops the socket stays open and the page gets
+  `Reconnecting to <peer>…` (the gateway's name here), then it is tried again at the next mesh read, or after
+  `PeerTermReattachSeconds` (default 5, 0 to 3600; 0 waits for a mesh read) when none came sooner. Keys typed meanwhile
+  are held up to `MirrorPendingInputMaxBytes` and sent once it is back; past that the page gets
+  `Keys typed while reconnecting passed <N> bytes: none of them will be sent.` and none are. Both notices are binary
+  output bytes (a yellow line of their own), not a message type. A session that is gone ends the attach.
 - **Electron:** main owns the socket and relays it to the renderer over a MessagePort as the same binary and text
   messages (no base64 JSON).
 

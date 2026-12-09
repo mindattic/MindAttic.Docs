@@ -80,6 +80,8 @@
       href: 'electron/parity.md'
     - name: 'Electron UI protocol'
       href: 'electron/protocol.md'
+    - name: 'Remote clients: a browser or phone app that is not a mesh node'
+      href: 'electron/remote-clients.md'
     - name: 'Rendezvous runbook (M.ORCH-T3697)'
       href: 'electron/rendezvous-runbook.md'
     - name: 'WPF freeze: open MindAttic.Orchestrator tickets by class'
