@@ -10,6 +10,8 @@
   href: 'CODE_STYLE.md'
 - name: 'Copy and label style (GG-T2045)'
   href: 'COPY_STYLE.md'
+- name: 'The demo: "Convergence: Descent of Somnolith" - The Last Year'
+  href: 'DEMO.md'
 - name: 'Convergence design system (GG-T2044)'
   href: 'DESIGN_SYSTEM.md'
 - name: 'Fresh-player run (GG-T494, 2026-11-20)'
