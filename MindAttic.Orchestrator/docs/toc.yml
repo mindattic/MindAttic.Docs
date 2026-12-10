@@ -62,6 +62,8 @@
   items:
     - name: 'Electron desktop UI: architecture'
       href: 'electron/architecture.md'
+    - name: 'ChatHost: credentials, hooks and billing'
+      href: 'electron/chathost.md'
     - name: 'Cross-platform audit'
       href: 'electron/cross-platform.md'
     - name: 'Flow: the graph, its metrics, health rules and slices'
