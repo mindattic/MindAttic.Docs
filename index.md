@@ -10,8 +10,8 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">86</span><span class="l">repos</span></li>
-<li><span class="n">936</span><span class="l">pages</span></li>
+<li><span class="n">87</span><span class="l">repos</span></li>
+<li><span class="n">939</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">13</span><span class="l">private, excluded</span></li>
 </ul>
@@ -431,7 +431,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">15</span>
+## Other repos <span class="ma-hub-count">16</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
@@ -449,6 +449,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Mods.BattletechUCU.CampaignCoop/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.CampaignCoop</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.CareerCoop/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.CareerCoop</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.Shared/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Shared</span></a>
+<a class="ma-hub-card" href="Mods.BattletechUCU.SkirmishCoop/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.SkirmishCoop</span></a>
 <a class="ma-hub-card" href="SpaceGod.Game/index.md"><span class="ma-hub-card-name">SpaceGod.Game</span></a>
 <a class="ma-hub-card" href="Unity.Eve/index.md"><span class="ma-hub-card-name">Unity.Eve</span></a>
 </div>
@@ -456,12 +457,11 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Not in the hub yet <span class="ma-hub-count">2</span>
+## Not in the hub yet <span class="ma-hub-count">1</span>
 
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
 <ul>
-<li>Mods.BattletechUCU.SkirmishCoop: no README.md and no docs/</li>
 <li>SendToYouTube: no README.md and no published docs/</li>
 </ul>
 </div>

@@ -1,25 +1,25 @@
-# Mods.BattletechUCU.MechCommander.CareerCoop
+# Mods.BattletechUCU.CareerCoop
 
 **Career co-op for up to four players** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU), played with the game's own saves. The host starts the game, up to three friends join from Steam, a new player is a **spectator** until the host gives them a Mech, and **the team stays together** through every load, mission and trip to the main menu.
 
-Part of the **MechCommander** mods. CareerCoop and **CampaignCoop** are the two halves of what was SeamlessCoop: the same co-op, one mod per mode. Install CareerCoop for Career co-op, CampaignCoop for Campaign co-op, or both; each works alone, and with both installed they share one co-op core (whichever loads first runs it for both modes). **MechCommander BattleLog** adds a full battle log and names each player in it. The co-op code lives in [MechCommander Shared](https://github.com/mindattic/Mods.BattletechUCU.MechCommander.Shared) and is compiled into this mod.
+Part of the **BattletechUCU** mods. CareerCoop and **CampaignCoop** are the two halves of what was SeamlessCoop: the same co-op, one mod per mode. Install CareerCoop for Career co-op, CampaignCoop for Campaign co-op, or both; each works alone, and with both installed they share one co-op core (whichever loads first runs it for both modes). **BattletechUCU BattleLog** adds a full battle log and names each player in it. The co-op code lives in [BattletechUCU Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared) and is compiled into this mod.
 
 Requires BATTLETECH UCU installed with **Mod support** ticked (ModTek). Every player installs the same mods at the same version.
 
 ## Install
 
-**Download the release:** [`MechCommander.CareerCoop.2.4.4-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.MechCommander.CareerCoop/raw/main/dist/MechCommander.CareerCoop.2.4.4-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
+**Download the release:** [`CareerCoop.2.4.4-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.CareerCoop/raw/main/dist/CareerCoop.2.4.4-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
 
 ```
-BATTLETECH-UCU\Mods\Mods.BattletechUCU.MechCommander.CareerCoop\Mods.BattletechUCU.MechCommander.CareerCoop.dll
-BATTLETECH-UCU\Mods\Mods.BattletechUCU.MechCommander.CareerCoop\mod.json
+BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop\Mods.BattletechUCU.CareerCoop.dll
+BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop\mod.json
 ```
 
-Remove any older `Mods.BattletechUCU.MechCommander.SeamlessCoop` folder (building with `build.ps1` does that for you): SeamlessCoop and CareerCoop must not be installed together.
+Remove any older `Mods.BattletechUCU.SeamlessCoop` folder (building with `build.ps1` does that for you): SeamlessCoop and CareerCoop must not be installed together.
 
-**Or build it** (Windows, PowerShell, game closed): clone this repo and run `build.ps1` (`-GameDir "<your BATTLETECH-UCU folder>"` for another path). It clones MechCommander Shared beside this folder if it isn't there, builds against your UCU, writes `dist\`, and installs into `Mods\Mods.BattletechUCU.MechCommander.CareerCoop`. `test.ps1` also runs the tests.
+**Or build it** (Windows, PowerShell, game closed): clone this repo and run `build.ps1` (`-GameDir "<your BATTLETECH-UCU folder>"` for another path). It clones BattletechUCU Shared beside this folder if it isn't there, builds against your UCU, writes `dist\`, and installs into `Mods\Mods.BattletechUCU.CareerCoop`. `test.ps1` also runs the tests.
 
-Check it loaded: start UCU, then open `Mods\Mods.BattletechUCU.MechCommander.CareerCoop\Mods.BattletechUCU.MechCommander.CareerCoop.log`. It should say `patches applied` (or, with CampaignCoop installed too, that CampaignCoop runs the co-op core).
+Check it loaded: start UCU, then open `Mods\Mods.BattletechUCU.CareerCoop\Mods.BattletechUCU.CareerCoop.log`. It should say `patches applied` (or, with CampaignCoop installed too, that CampaignCoop runs the co-op core).
 
 ## The team stays together
 
@@ -55,7 +55,7 @@ The seats are what own Mechs, and the save keeps them: the host gives each seat 
    - Prefer the old fixed split (host 1-2, friend 3-4)? Set `NewPlayersSpectate` to `false`.
    - Portrait borders show it in each player's colour: **blue = Player 1 (host)**, **orange = Player 2**, **green = Player 3**, **magenta = Player 4**.
    - A popup explains all this at the start of each co-op battle.
-   - **Battle log:** install the separate [BattleLog](https://github.com/mindattic/Mods.BattletechUCU.MechCommander.BattleLog) mod for a log of every shot, hit chance, hit location, damage and move. With both installed, it names the player commanding each Mech in their colour.
+   - **Battle log:** install the separate [BattleLog](https://github.com/mindattic/Mods.BattletechUCU.BattleLog) mod for a log of every shot, hit chance, hit location, damage and move. With both installed, it names the player commanding each Mech in their colour.
 4. **On the ship (Argo/Leopard) your friend has every screen** you have: Mech Bay and Mech Lab, Store, Barracks and Hiring Hall, Engineering, Star Map, contracts and events, and in the Captain's Quarters the spending level, faction alliances and the company's heraldry. They're given all of it when they connect (`GuestFullAccess`), with no MULTIPLAYER checkboxes to tick. Their changes go through your game, so both games stay the same. The ship's exit menu works for them too (Save and Quit saves into their own folder).
    - **One player per Mech:** the first of you to refit or repair a Mech has it. The other player can still look, but their Mech Lab opens it read-only, and repairing, scrapping, storing or moving it is refused with who has it (`OneEditorPerMech`). Each Mech is repaired by one player alone, so there's never a question of whose change counts. If that player leaves, the Mech is free again. To free every Mech after each mission instead, set `MechClaimsResetEachContract`.
    - Your friend may load a save too: they're asked to leave your campaign first (you keep playing), then it loads on their game alone.
@@ -139,11 +139,11 @@ The battle itself is still single player, so this tests control and saving, not 
 
 ## Staying up to date with UCU
 
-Every MechCommander mod is built for one UCU release at a time (`TARGET_VERSION.txt`). On the owner's PC a nightly job keeps all of them there and installed, with no one at the keyboard (MechCommander Shared, `tools\ucu-watch.ps1`): when UCU releases, it updates UCU, moves every mod to the new release, builds and tests them, and if nothing had to change commits the new `dist\` zips, pushes them and installs them in the game. When code has to change, Claude Code ports the mods on branch `auto/ucu-<release>` and opens pull requests; once merged, the next night installs them. Details in Shared's README.
+Every BattletechUCU mod is built for one UCU release at a time (`TARGET_VERSION.txt`). On the owner's PC a nightly job keeps all of them there and installed, with no one at the keyboard (BattletechUCU Shared, `tools\ucu-watch.ps1`): when UCU releases, it updates UCU, moves every mod to the new release, builds and tests them, and if nothing had to change commits the new `dist\` zips, pushes them and installs them in the game. When code has to change, Claude Code ports the mods on branch `auto/ucu-<release>` and opens pull requests; once merged, the next night installs them. Details in Shared's README.
 
 ## Problems
 
-Send `Mods.BattletechUCU.MechCommander.CareerCoop.log` (in the mod's folder) and `Player.log` (`%USERPROFILE%\AppData\LocalLow\Harebrained Schemes\BattleTech\Player.log`).
+Send `Mods.BattletechUCU.CareerCoop.log` (in the mod's folder) and `Player.log` (`%USERPROFILE%\AppData\LocalLow\Harebrained Schemes\BattleTech\Player.log`).
 
 ## Status
 

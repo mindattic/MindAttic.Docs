@@ -182,6 +182,8 @@
     href: 'Mods.BattletechUCU.CareerCoop/index.md'
   - name: 'Mods.BattletechUCU.Shared'
     href: 'Mods.BattletechUCU.Shared/index.md'
+  - name: 'Mods.BattletechUCU.SkirmishCoop'
+    href: 'Mods.BattletechUCU.SkirmishCoop/index.md'
   - name: 'SpaceGod.Game'
     href: 'SpaceGod.Game/index.md'
   - name: 'Unity.Eve'
