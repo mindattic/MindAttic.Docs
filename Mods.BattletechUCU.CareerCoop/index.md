@@ -1,0 +1,173 @@
+# Mods.BattletechUCU.MechCommander.CareerCoop
+
+**Career co-op for up to four players** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU), played with the game's own saves. The host starts the game, up to three friends join from Steam, a new player is a **spectator** until the host gives them a Mech, and **the team stays together** through every load, mission and trip to the main menu.
+
+Part of the **MechCommander** mods. CareerCoop and **CampaignCoop** are the two halves of what was SeamlessCoop: the same co-op, one mod per mode. Install CareerCoop for Career co-op, CampaignCoop for Campaign co-op, or both; each works alone, and with both installed they share one co-op core (whichever loads first runs it for both modes). **MechCommander BattleLog** adds a full battle log and names each player in it. The co-op code lives in [MechCommander Shared](https://github.com/mindattic/Mods.BattletechUCU.MechCommander.Shared) and is compiled into this mod.
+
+Requires BATTLETECH UCU installed with **Mod support** ticked (ModTek). Every player installs the same mods at the same version.
+
+## Install
+
+**Download the release:** [`MechCommander.CareerCoop.2.4.4-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.MechCommander.CareerCoop/raw/main/dist/MechCommander.CareerCoop.2.4.4-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
+
+```
+BATTLETECH-UCU\Mods\Mods.BattletechUCU.MechCommander.CareerCoop\Mods.BattletechUCU.MechCommander.CareerCoop.dll
+BATTLETECH-UCU\Mods\Mods.BattletechUCU.MechCommander.CareerCoop\mod.json
+```
+
+Remove any older `Mods.BattletechUCU.MechCommander.SeamlessCoop` folder (building with `build.ps1` does that for you): SeamlessCoop and CareerCoop must not be installed together.
+
+**Or build it** (Windows, PowerShell, game closed): clone this repo and run `build.ps1` (`-GameDir "<your BATTLETECH-UCU folder>"` for another path). It clones MechCommander Shared beside this folder if it isn't there, builds against your UCU, writes `dist\`, and installs into `Mods\Mods.BattletechUCU.MechCommander.CareerCoop`. `test.ps1` also runs the tests.
+
+Check it loaded: start UCU, then open `Mods\Mods.BattletechUCU.MechCommander.CareerCoop\Mods.BattletechUCU.MechCommander.CareerCoop.log`. It should say `patches applied` (or, with CampaignCoop installed too, that CampaignCoop runs the co-op core).
+
+## The team stays together
+
+Invite your friends once, even from the main menu, and they stay in your game:
+- **Load any save** (Campaign or Career, on the Argo/Leopard or mid-battle): everyone follows. A save from another campaign, or a switch from Campaign to Career, is loaded fresh on their games, not patched onto the old one.
+- **Finish a mission:** everyone sees the same after-action screens and comes back to the ship with you.
+- **Go back to the main menu:** the session stays open. Your friends are told you're choosing the next game and wait in the session; NEW or LOAD (Campaign or Career) brings them along.
+- **Someone drops out:** in battle you get their Mechs until they're back. When they rejoin they keep their player number, colour and Mechs (seats last for as long as your game runs).
+
+Players are numbered by when they first joined: **Player 1 is the host (blue), then Player 2 (orange), Player 3 (green) and Player 4 (magenta)**: two complementary pairs, so the four are as different as colours get. A 5th player can't join a full session.
+
+The seats are what own Mechs, and the save keeps them: the host gives each seat one or more Mechs, and whoever sits in that seat controls them, today or on another day with other friends on the same save. Whatever the seats hold when the host saves is what that save brings back. It is kept inside the game's own save as one company tag (a text label like the game's story flags), so there is still one save file, and it loads as usual in a solo or vanilla game, which ignores the tag. A save with no seats assigned has no tag, and everyone joining it starts as a spectator.
+
+## Play
+
+**Start from the main menu:** CAMPAIGN (or CAREER) → **COOP** (it replaces UCU's MULTIPLAYER button) opens COOP; NEW or LOAD in its bottom bar starts the game. In short: the host starts or loads (the party opens by itself); friends join through a Steam invite and take the next free **seat**; COOP → MECHS gives each lance Mech to a seat; a seat with no Mechs is a **spectator** (sees everything, commands nothing). HOW TO PLAY is also the first tab of the COOP window in game.
+
+**Party, seats and Mechs.** The party has four seats, Players 1-4, one colour each (blue, orange, green, magenta). The host is Player 1; a friend takes the next free seat and keeps it if they drop out and come back. **Seats own Mechs, not people:** each lance Mech belongs to one seat, a seat can have any number of Mechs or none (spectator), and whoever sits in a seat commands its Mechs (an empty seat's Mechs are the host's until someone sits there). The host can move a friend to another seat (COOP → PLAYERS; they swap if it's taken) and give any Mech to any seat (COOP → MECHS), at any time: on the ship the lance screen follows at once, in battle a Mech changes hands between Mech turns, and the save keeps the plan. The top of COOP → PLAYERS always says what to do next, for the host (open the party, invite, give out Mechs) and for each friend (how to join, which seat they're in, what they command).
+
+
+1. **Host:** load any Campaign save (ship or battle, even one made single player). Hosting starts by itself: no MULTIPLAYER panel needed.
+2. **Invite:** in Steam, right-click your friend → **Invite to Game**. This works at the main menu, on the Argo/Leopard and in battle.
+   - Your friend accepts **from their main menu** (not from inside their own campaign). Their game opens Join Campaign by itself.
+   - Your friend is in a game of their own when they accept? Their game asks once (**JOIN YOUR FRIEND?**, with a warning that unsaved progress is lost; NOT NOW lets them save first), then goes to the main menu and joins you by itself.
+   - Invited before you loaded a save? Their game keeps trying for up to 5 minutes (`WaitForHostSeconds`) until you're hosting.
+   - They're let in automatically (banned players excepted), and you see **"GunGreenEyes has connected."** When they leave you're told too, and in battle you get their Mechs back until they rejoin.
+   - **In the middle of a mission too:** every battle you start while hosting can be joined, even if you launched it alone. Your friend is sent the battle and spectates until you give them a Mech (COOP → MECHS); it changes hands between two Mech turns. (A single chat line reminds you of this; no popup when you play alone.)
+   - If your friend accepts while inside their own campaign, their game tells them to go to the main menu and accept again.
+   - Also possible: **Esc → COOP → INVITE FRIEND** (Steam's invite list).
+3. **Who controls what:** the host starts with every Mech; a new player is a **spectator** (sees everything, commands nothing) until the host gives their seat at least one in COOP → MECHS.
+   - On the lance screen the owners follow that plan, set for you.
+   - Joining mid-battle: the guest is sent the battle and spectates; a Mech the host gives them changes hands between two Mech turns.
+   - Prefer the old fixed split (host 1-2, friend 3-4)? Set `NewPlayersSpectate` to `false`.
+   - Portrait borders show it in each player's colour: **blue = Player 1 (host)**, **orange = Player 2**, **green = Player 3**, **magenta = Player 4**.
+   - A popup explains all this at the start of each co-op battle.
+   - **Battle log:** install the separate [BattleLog](https://github.com/mindattic/Mods.BattletechUCU.MechCommander.BattleLog) mod for a log of every shot, hit chance, hit location, damage and move. With both installed, it names the player commanding each Mech in their colour.
+4. **On the ship (Argo/Leopard) your friend has every screen** you have: Mech Bay and Mech Lab, Store, Barracks and Hiring Hall, Engineering, Star Map, contracts and events, and in the Captain's Quarters the spending level, faction alliances and the company's heraldry. They're given all of it when they connect (`GuestFullAccess`), with no MULTIPLAYER checkboxes to tick. Their changes go through your game, so both games stay the same. The ship's exit menu works for them too (Save and Quit saves into their own folder).
+   - **One player per Mech:** the first of you to refit or repair a Mech has it. The other player can still look, but their Mech Lab opens it read-only, and repairing, scrapping, storing or moving it is refused with who has it (`OneEditorPerMech`). Each Mech is repaired by one player alone, so there's never a question of whose change counts. If that player leaves, the Mech is free again. To free every Mech after each mission instead, set `MechClaimsResetEachContract`.
+   - Your friend may load a save too: they're asked to leave your campaign first (you keep playing), then it loads on their game alone.
+   - Still yours: clicking through the after-action screens after a mission (your friend sees them and follows you back to the ship, so both games agree on the results).
+5. **Save as usual** (Esc → Save), on the ship or in battle, host or guest. Every save is named **"Campaign Coop: ..."** or **"Career Coop: ..."**, exactly once, whatever name you give it (repeats like "Campaign Coop: Campaign Coop: ..." are trimmed). The game writes each save to a new file, so nothing is overwritten. The guest's saves go to their own save folder and never touch the host's.
+6. **Resume:** the host loads any save, as in step 1. Any save also plays single player: just don't invite anyone. A friend who is connected stays connected when you load another save: their game gets the newly loaded campaign as soon as it's up.
+
+### The COOP menu (Esc → COOP, or click the players list)
+
+COOP is one screen laid out like the game's Settings: tabs on the left, the chosen tab's sections on the right, « and CLOSE (or Esc) to leave. Buttons that can't be used right now are greyed out, not hidden. Risky buttons ask once more in place: the button turns into CONFIRM.
+
+- **PLAYERS**: the four **seats** (colour, who sits there, away or open, and its Mechs or Spectator), with SEAT 2-4 buttons for the host to move a friend; INVITE FRIEND.
+- **MECHS**: each seat and what it holds (SPECTATE gives a seat's Mechs back to Player 1), then one row per lance Mech with a button per seat (P1-P4, open seats included), filled in the seat's colour, plus SHARE EVENLY and ALL TO PLAYER 1. On the ship it plans the next contract; in battle the Mech changes hands between Mech turns (its row says so until it has).
+- **CHEATS**: REPAIR ALL (ship), WIN MISSION (battle; pays the maximum).
+- **OPTIONS**: IMPERSONATE PLAYER, ACTING AS PLAYER 1-4, the players list on/off, the version.
+- **SELF TEST**: RUN SELF TEST checks inside the running game that co-op works: hooks in place, hosting, Steam lobby, COOP replacing MULTIPLAYER, the friend's ship access, one player per Mech and per MechWarrior (with Impersonate Player as the second player), UCU's own check-outs and story sharing, the lance split (each Mech to each of the four players), four players seated, seats kept when someone leaves and comes back, and that the party came back to the ship together after a mission. Run it on the ship and again in battle; results also go to the mod log. Only a real friend joining over Steam can't be checked alone.
+
+
+While you play co-op, the **left edge of the screen** lists the players: each one's colour, name and Mechs (on the ship, in battle and at the main menu while the party waits there, for everyone). Click it to open this menu (`ShowPlayersOverlay`). At the main menu COOP also opens from CAMPAIGN or CAREER → COOP, with HOW TO PLAY, PLAYERS (the party and its seats, which the host can rearrange there), MECHS and OPTIONS.
+
+The first page sums up the players and the lance (each Mech's pilot and Mech, with a box in the colour of the player who controls it; on the ship, who gets each slot in the next contract). Its buttons are tabs, and every tab has **BACK**:
+
+- **PLAYERS:** everyone connected, host first, each with a colour box and their Mechs.
+  - **INVITE FRIEND** (host): Steam's invite list.
+- **MECHS:** who has which Mech. For the host, one button per Mech, marked with the colour of the player who controls it. On the Argo/Leopard each click gives that lance slot to the next player for the next contract (default: every Mech the host's, new players spectate; the lance screen and your friend's menu follow at once). In battle each click hands the Mech over; its row and portrait border change colour. Your friend sees the list.
+- **CHEATS:**
+  - **REPAIR ALL** (on the ship; host, or your friend with full access): asks first, then every Mech in the Mech Bay is fully repaired (structure, armour, components) at once and for free. Repairs already queued stay queued.
+  - In battle (in co-op the host only), **WIN MISSION:** asks first, then completes every objective (primary and secondary) and wins the mission at the most the contract can pay: 100% of the C-Bills, salvage share and reputation. The after-action screens follow as normal. Your friend's game follows yours back to the ship.
+- **OPTIONS** (host): **IMPERSONATE PLAYER: ON/OFF**, the solo test (below), for this game session. With it on, **ACTING AS Player 1-4** chooses whose your refits, repairs, training and (in battle) orders count as, so you can try everything alone.
+
+### No keys to learn
+
+Everything is done with the mouse. The players list (on screen whenever two players are in the game) has a handle bar on top: drag it to move the list anywhere, and the spot is remembered. Under the list, **COOP** opens the COOP window; in the solo test's battles, **PLAY AS PLAYER n** switches to the next pretend player (1 → 2 → 3 → 4 → 1). Hand-overs, WIN MISSION and everything else are buttons in the COOP window.
+
+## Settings (`mod.json` → `Settings`)
+
+| Setting | Default | What it does |
+|---|---|---|
+| `FixedLanceSplit` | `true` | Owners on the lance screen follow the host's plan (COOP → MECHS) with no clicks, for every player (a Mech planned for someone who isn't here is the host's) |
+| `MaxPlayers` | `4` | Players per session, the host included (2-4; UCU's limit is 4) |
+| `FollowHostAcrossSaves` | `true` | When the host loads another campaign or switches between Campaign and Career, everyone's game loads it fresh |
+| `MirrorCrewChats` | `true` | One-on-one crew chats on the host's ship reach every guest, like story conversations |
+| `ShowPartnerChanges` | `true` | Ship toasts tell you what another player changed ("GunGreenEyes refit Blackjack.", "Gideonkain hired Medusa.") |
+| `WinTakesAllSalvage` | `true` | WIN MISSION first takes out every enemy pilot, so every enemy Mech is fully salvageable |
+| `NewPlayersSpectate` | `true` | A new player has no Mechs until the host gives them one. `false`: the fixed split, host 1-2 and friend 3-4 |
+| `BattleSavesAreCoop` | `true` | Any battle save reopens co-op when loaded: the host plays at once, and whoever joins spectates until given a Mech |
+| `PrefixCoopSaves` | `true` | Name every Campaign/Career save "Campaign Coop: ..." / "Career Coop: ..." (once) |
+| `GuestCanSave` | `true` | Let the guest save, on the ship and in battle, into their own save folder (UCU allows only the host to save) |
+| `ImpersonatePlayer` | `false` | Solo test: while hosting with nobody connected, pretend Players 2-4 take part as spectators (give them Mechs in COOP → MECHS), and you switch between playing each of them |
+| `ImpersonatedPlayers` | `3` | With `ImpersonatePlayer`: how many pretend players (1-3) |
+| `ShowOwnerColors` | `true` | Colour portrait borders by owner: blue = Player 1, orange = Player 2, green = Player 3, magenta = Player 4 |
+| `ShowCoopHelp` | `true` | Explain co-op in a popup at the start of each co-op or solo-test battle |
+| `AutoHost` | `true` | Loading a save starts hosting, so Steam's Invite to Game works without the MULTIPLAYER panel |
+| `InviteFromMainMenu` | `true` | Invite to Game works at the main menu too; the friend waits until you load a save |
+| `AutoAcceptJoins` | `true` | Let in anyone who joins (banned players excepted) without approving them in MULTIPLAYER |
+| `WaitForHostSeconds` | `300` | Guest: how long to keep trying a host who hasn't loaded a save yet |
+| `HostedBattlesAreCoop` | `true` | A battle you launch while hosting with nobody connected can still be joined mid-battle (UCU would refuse until it ends) |
+| `ShowCoopMenu` | `true` | The COOP button in the Esc menu |
+| `HideMultiplayerButton` | `true` | Hide UCU's MULTIPLAYER buttons for Campaign and Career (Esc menu, main menu > CAMPAIGN and > CAREER): COOP replaces them |
+| `GuestWatchesConversations` | `true` | Every guest sees conversations but only the host picks answers |
+| `WinMissionMaxRewards` | `true` | WIN MISSION pays 100% C-Bills, salvage share and reputation |
+| `PlayersOverlayLeftPercent` / `PlayersOverlayTopPercent` | `1` / `50` | Where the players list starts, in percent of the screen (drag it in game) |
+| `ShowPlayersOverlay` | `true` | In co-op, list the players (colour, name, Mechs) at the left edge (drag to move); click it to open COOP |
+| `GuestFullAccess` | `true` | Your friend gets every ship screen (Mech Bay, Store, Barracks, Engineering, Star Map, contracts, events) when they connect. Off = UCU's MULTIPLAYER checkboxes decide |
+| `OneEditorPerMech` | `true` | On the ship, the first player to refit or repair a Mech has it while they're in the session; the other can't change it |
+| `MechClaimsResetEachContract` | `false` | With `OneEditorPerMech`: free every Mech when a contract starts |
+
+
+## Test alone
+
+Turn on **Esc → COOP → OPTIONS → IMPERSONATE PLAYER** (or set `"ImpersonatePlayer": true` to have it on from the start) and take a contract.
+
+You get three pretend players, **Player 2, 3 and 4 (impersonated)**, who start as spectators just like real friends.
+
+- **On the ship:** COOP → MECHS gives each Mech to any of the four players. OPTIONS → ACTING AS picks whose work your clicks count as: refit a Mech as Player 2, switch to Player 3 and try to change it (refused: checked out), and the same for training a MechWarrior.
+- **Lance screen:** the OWNER buttons follow the plan, e.g. **you, Player 2 (impersonated), Player 3 (impersonated), Player 4 (impersonated)**.
+- **In battle:** a popup explains the controls. You start as **Player 1**. The other players' Mechs are dimmed with their names on the portraits and can't be selected, just as your friends' Mechs look in a real co-op battle. Click **PLAY AS PLAYER 2** under the players list to become Player 2, again for Player 3, and so on round to Player 1, as often as you like within a turn. If nothing is selectable, the units left in this phase belong to another player: switch. COOP → MECHS hands a Mech to any pretend player; the border colours follow.
+- **Saves:** named "Campaign Coop: ..." (or "Career Coop: ..."), and they load like any save.
+
+The battle itself is still single player, so this tests control and saving, not the network. Turn IMPERSONATE PLAYER off before playing with a friend (a real friend replaces the impersonated one anyway).
+
+## Staying up to date with UCU
+
+Every MechCommander mod is built for one UCU release at a time (`TARGET_VERSION.txt`). On the owner's PC a nightly job keeps all of them there and installed, with no one at the keyboard (MechCommander Shared, `tools\ucu-watch.ps1`): when UCU releases, it updates UCU, moves every mod to the new release, builds and tests them, and if nothing had to change commits the new `dist\` zips, pushes them and installs them in the game. When code has to change, Claude Code ports the mods on branch `auto/ucu-<release>` and opens pull requests; once merged, the next night installs them. Details in Shared's README.
+
+## Problems
+
+Send `Mods.BattletechUCU.MechCommander.CareerCoop.log` (in the mod's folder) and `Player.log` (`%USERPROFILE%\AppData\LocalLow\Harebrained Schemes\BattleTech\Player.log`).
+
+## Status
+
+v2.4.3-5B, now for up to four players (built, checked against UCU's code and deployed; not yet played with real friends). Loading a battle save as co-op hung on a black screen in v3; v2.4.3-5B fixes that, gives your friend every ship screen (also spending, alliances and heraldry), and keeps each Mech to one editor. It has not been played in-game yet. What is proven automatically (`.\test.ps1`, NUnit):
+- **The rules:**
+  - New players spectate until given a Mech; with `NewPlayersSpectate` off, the host gets Mechs 1-2 and the guest 3-4, for any lance size and any previous owners.
+  - Any battle save opens co-op. The host owns every Mech until the others join; each then gets the Mechs planned for their seat (none: they spectate). Never the host or a banned player, and at most three others.
+  - Four players (`FourPlayerTests`): seats in join order, kept when a player leaves and comes back, a 5th player has none; each slot goes to its planned seat or to the host when that seat is empty; battle-save owners rewritten by seat; the plan and the seats travel to the guests; PLAY AS cycles all four; the team follows the host to another campaign or to Career, and is told once while the host is at the main menu.
+  - Saves get exactly one "Campaign Coop: " / "Career Coop: " prefix; repeated, mixed and old "COOP: " prefixes are trimmed.
+  - The HOW TO PLAY introduction covers starting, the team, Mechs, spectators, the ship, saving and cheats, and names no keys.
+  - Auto-host happens in exactly one state (every combination is tested); joins are accepted unless banned; a friend waits for a host at the main menu for `WaitForHostSeconds`, then gives up.
+  - The player list: host first, then Players 2-4 in seat order, each once; players who left aren't listed; the impersonated players only when alone.
+  - Colours (four fixed: blue #409FFF ↔ orange #FF9F40, green #40FF40 ↔ magenta #FF40FF, two complementary pairs), lance rows, unique button labels, and who a clicked Mech goes to.
+  - Every control is a click: no help text names a key.
+  - One trainer per MechWarrior: check-out, check-in, and a player who left holds nothing.
+  - The popup text fits the host, the guest and the solo test. Action-feed wording.
+  - Your friend is granted every ship permission UCU has for a guest, never the host's own. The first player to work on a Mech keeps it, the other is refused, and a player who left no longer holds anything. Your friend's spending, alliance and heraldry requests survive UCU's request channel intact.
+- **Steam Invite to Game, step by step, in UCU's own code** (`InviteFlowTests`): every session opens a friends-only Steam lobby whose rich presence is what Invite to Game sends; the friend's game joins it, reads the host's SteamID and probes the host from Join Campaign; an open lobby doesn't stop a friend accepting; the host's join gate reaches the mod's auto-accept; the connected friend is in UCU's roster (which leaves out the host and keeps players who left, so the menu fixes both); a probe that gets no answer ends in the method the mod turns into a retry.
+- **Joining a battle the host started alone** (`Step6`): UCU makes a battle co-op only with a guest connected at launch; with the mod's widening, `BeginCoopContract` needs only the host, gives the host every slot, UCU writes the co-op record, and a player connecting during a co-op battle is treated as a rejoin and sent the battle.
+- **UCU's own code, run** (`UcuRuntimeTests`, UCU's DLL loaded and called): the lance split and a Mech handed over arrive in the guest's game the way UCU sends them; an absent Player 2's Mechs go to the host; the co-op record the mod writes for any battle save is one UCU's reload accepts; the join gate's Accept lets a waiting friend in and keeps a denied one out; a game without the mod ignores the mod's messages.
+- **The mod's host-to-guest messages** (colours, version check) ride UCU's campaign channel, and a guest's UCU ignores payloads it doesn't know. Encoding round-trips, bad entries are dropped.
+- **That every patch attaches to UCU:** every patched method (also those found by name), every parameter name and type, and every private or Unity-typed member the mod reaches by reflection. A mismatch compiles fine but makes the patch silently do nothing, so after a UCU update run `.\test.ps1` first.
+- **The package:** every `mod.json` setting is a real setting with the code's default; versions agree; the DLL needs only the game's code, Harmony and .NET; the zip in `dist/` holds this build.
+
+Not proven: real network play (Steam itself can't run in a test), what the game draws on screen (the menu layout), and how long a mid-battle join takes in practice. `TARGET_VERSION.txt` says which UCU it was checked against.
+
+This is a fan-made mod, not affiliated with Harebrained Schemes, Paradox Interactive or the UCU team.
