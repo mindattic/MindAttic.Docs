@@ -456,7 +456,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
 <ul>
-<li>Mods.Battletech-UCU.BattleLog: no README.md and no docs/</li>
+<li>Mods.BattletechUCU.MechCommander.BattleLog: no README.md and no docs/</li>
 <li>SendToYouTube: no README.md and no published docs/</li>
 </ul>
 </div>
