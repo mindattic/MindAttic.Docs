@@ -14,7 +14,7 @@ frontends is the owner's, not the report's.
 |---|---|---|---|
 | Electron | `MindAttic.Orchestrator.Electron.exe` | the shell and renderer are built | [frontends.md](frontends.md), [parity.md](parity.md) |
 | Tauri | `MindAttic.Orchestrator.Tauri.exe` | the shell is built around the same renderer; `/term` and `/chat` relays are separate tickets (M.ORCH-T4170, M.ORCH-T4178) | [frontends.md](frontends.md) section 1 |
-| WPF shell | `MindAttic.Orchestrator.WpfShell.exe` | the same renderer in WebView2 (M.ORCH-T4578) | [wpf-shell.md](wpf-shell.md) |
+| WPF shell | `MindAttic.Orchestrator.WpfShell.exe` | the same renderer in WebView2 (M.ORCH-T4578): the WPF kit's `WebShellWindow`, registered as Platform `WPF`, so its routes are Electron's (M.ORCH-T4588); its `bridge`, `term` and `chat` streams relay to UiHost and ChatHost (M.ORCH-T4585, M.ORCH-T4719). Built: Open in own window, deep links, its own WebView2 user data folder, dropped paths, the tray. Not built: native application menus and global shortcuts (the kit reports them off) and a second launch's other arguments. The harness drives it as `wpf` with the `webview2` engine, like MAUI (M.ORCH-T4537) | [wpf-shell.md](wpf-shell.md), [frontends.md](frontends.md) sections 1 and 3 |
 | MAUI | `MindAttic.Orchestrator.Maui.exe` | the same renderer in WinUI's WebView2 (M.ORCH-T4578) | [maui.md](maui.md) |
 
 All four attach to the same UiHost and run the same renderer. None runs a CLI or holds dashboard logic, so a difference
@@ -72,6 +72,7 @@ Test suites behind M14, each as the repo has it today:
 |---|---|
 | Electron | `npm test` (`node --test test/*.test.ts`), `npm run typecheck`, `npm run test:e2e` (Playwright, `e2e`) in `src/MindAttic.Orchestrator.Electron` |
 | Tauri | `npm run typecheck` in `src/MindAttic.Orchestrator.Tauri`; it has no test script yet |
+| WPF shell | none of its own; it shows Electron's renderer, whose suites are above |
 | MAUI + Blazor | `tests/MindAttic.Orchestrator.Blazor.Tests` (bUnit; the host-finding tests are written and not run, M.ORCH-T4287) |
 
 A single script that runs every suite is M.ORCH-T4276.
@@ -79,21 +80,24 @@ A single script that runs every suite is M.ORCH-T4276.
 ### 3.1 What the harness can measure today
 
 The harness has eight verbs: `plan`, `load`, `sample`, `measure`, `run`, `soak`, `mesh-latency` and `report`. In the
-code only `plan` is built (M.ORCH-T4180). The other seven (`load`, `sample`, `measure`, `run`, `soak`,
-`mesh-latency`, `report`) print "not built yet" and exit with code 3. So no metric in section 3 can be measured yet:
+code four are built: `plan` (M.ORCH-T4180), `load` (fake CLIs in stress-N tabs, and with `chats` above 0 fake chats on a
+fake ChatHost: M.ORCH-T4777), `sample` (M.ORCH-T4266) and `measure` (start times and install size, M.ORCH-T4268; stalls,
+tab switches and input-to-echo while the stress-N tabs stream, M.ORCH-T4771 and M.ORCH-T4270). The other four (`run`,
+`soak`, `mesh-latency`, `report`) print "not built yet" and exit with code 3. Nothing has been measured yet:
 
-| Metric | Needs verb | Blocked because |
+| Metric | Needs verb | State |
 |---|---|---|
-| M4 to M7 | `load`, `sample`, `measure`, `run` | no fake CLIs are started and no process tree is sampled yet |
-| M8, M9, M10 | `measure`, `run` | the probes are not written; the harness's only named limits are `thresholds.echoMs` and `thresholds.stallMs`, M9 has no limit in it |
+| M1, M2, M3 | `measure` | built, not run |
+| M4 to M7 | `load`, `sample` | built, not run |
+| M8, M9, M10 | `load`, `measure` | built, not run; M10 through a frontend is a best case (the first paint after the keystroke), the floor through UiHost's /term is exact |
 | M12 | `soak` | not built |
 | M11 | `mesh-latency` | not built; it also needs a second node |
 | M13 | `run`, `soak` | not built |
-| M1, M2, M3 | none named | the harness names no verb for size or start time; the rule below needs a verb (or the report generator) to read them |
 | M14 | none | the suites are the frontends' own; the script that runs them is M.ORCH-T4276 |
 
 The report that writes the tables from a results folder is the `report` verb (M.ORCH-T4275), also not built. Which
-frontends can be measured at all is limited further by section 1: MAUI has no pages, so its loaded rows wait for them.
+frontends can be measured is set by section 1: since M.ORCH-T4578 all four show the same renderer, and the harness
+drives each through its Chromium debugging port (`electron`, `tauri`, `maui` and `wpf`).
 
 ## 4. Decision rule (draft)
 
@@ -132,7 +136,8 @@ the owner confirms the rule and the pick.
 
 The tables between the markers are filled by the report generator (M.ORCH-T4275). The marker lines below are the
 proposed names; the generator has not been written, so they change if it needs other ones. Nothing is entered by hand.
-A cell is empty until a run fills it.
+A cell is empty until a run fills it. No frontend has been measured; the WPF shell's rows are measurable through the
+`webview2` engine (M.ORCH-T4537) and not measured.
 
 ### 5.1 Installed size and start (M1 to M3)
 
@@ -142,6 +147,7 @@ A cell is empty until a run fills it.
 |---|---|---|---|
 | Electron | | | |
 | Tauri | | | |
+| WPF shell | | | |
 | MAUI | | | |
 
 <!-- results:size-start:end -->
@@ -154,6 +160,7 @@ A cell is empty until a run fills it.
 |---|---|---|
 | Electron | | |
 | Tauri | | |
+| WPF shell | | |
 | MAUI | | |
 
 <!-- results:idle:end -->
@@ -172,8 +179,11 @@ One row per frontend and CLI count; the counts are the `cliCounts` setting.
 | Tauri | 4 | | |
 | Tauri | 16 | | |
 | Tauri | 32 | | |
+| WPF shell | 4 | | |
 | MAUI | 4 | | |
+| WPF shell | 16 | | |
 | MAUI | 16 | | |
+| WPF shell | 32 | | |
 | MAUI | 32 | | |
 
 <!-- results:loaded:end -->
@@ -190,8 +200,11 @@ One row per frontend and CLI count; the counts are the `cliCounts` setting.
 | Tauri | 4 | | | | |
 | Tauri | 16 | | | | |
 | Tauri | 32 | | | | |
+| WPF shell | 4 | | | | |
 | MAUI | 4 | | | | |
+| WPF shell | 16 | | | | |
 | MAUI | 16 | | | | |
+| WPF shell | 32 | | | | |
 | MAUI | 32 | | | | |
 
 <!-- results:responsiveness:end -->
@@ -204,6 +217,7 @@ One row per frontend and CLI count; the counts are the `cliCounts` setting.
 |---|---|---|---|---|---|
 | Electron | | | | | |
 | Tauri | | | | | |
+| WPF shell | | | | | |
 | MAUI | | | | | |
 
 <!-- results:soak-tests:end -->
@@ -216,6 +230,7 @@ One row per frontend and CLI count; the counts are the `cliCounts` setting.
 |---|---|---|
 | Electron | | |
 | Tauri | | |
+| WPF shell | | |
 | MAUI | | |
 
 Recommendation (keep one or keep several, and why):
