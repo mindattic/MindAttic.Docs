@@ -36,6 +36,8 @@
   href: 'RELEASE.md'
 - name: 'Skill map topology: research spike (GG-T83)'
   href: 'research-skill-map-topology.md'
+- name: 'Sequel Features'
+  href: 'SEQUEL_FEATURES.md'
 - name: 'Sound effects: coverage audit (GG-T465)'
   href: 'SFX.md'
 - name: 'Somnolith visual spec (shared: Convergence.Unity and SpaceGod)'
