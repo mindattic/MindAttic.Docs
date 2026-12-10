@@ -451,13 +451,16 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Not in the hub yet <span class="ma-hub-count">3</span>
+## Not in the hub yet <span class="ma-hub-count">6</span>
 
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
 <ul>
 <li>Mods.BattletechUCU.MechCommander.Armory: no README.md and no docs/</li>
 <li>Mods.BattletechUCU.MechCommander.BattleLog: no README.md and no docs/</li>
+<li>Mods.BattletechUCU.MechCommander.CampaignCoop: no README.md and no docs/</li>
+<li>Mods.BattletechUCU.MechCommander.CareerCoop: no README.md and no docs/</li>
+<li>Mods.BattletechUCU.MechCommander.Shared: no README.md and no docs/</li>
 <li>SendToYouTube: no README.md and no published docs/</li>
 </ul>
 </div>
