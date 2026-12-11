@@ -1,7 +1,7 @@
 # MW5 Save Editor — Project Bible
 
 > Single source of truth for what the MW5 Save Editor IS, is NOT, and the rules that keep it coherent.
-> README says how to build and run it; this says how to think about it. The finish line lives in
+> `docs/overview.md` (the former README) says how to build and run it; this says how to think about it. The finish line lives in
 > `docs/RELEASE.md`.
 
 ## 1. The one sentence <a id="M5SE-§1"></a>
@@ -44,7 +44,8 @@ through one interface styled after the games' own HUDs.
 - `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Wpf` — game-neutral code, folded in from the
   archived Mods.MechWarrior5.Shared repo (M5SE-T90); split back out with `git subtree split --prefix shared`.
 - `tests/` and `shared/tests/` — NUnit tests, including a headless RenderTargetBitmap UI harness.
-- `tools/package.ps1` (release zip), `tools/nexus-description.ps1`, `tools/AddonPack`, `tools/CatalogCheck`.
+- `tools/package.ps1` (release zip, signs the exe when a certificate is set), `tools/virustotal-check.ps1`,
+  `tools/nexus-description.ps1`, `tools/AddonPack`, `tools/CatalogCheck`.
 
 ### 4.2 Domain model
 Save (GVAS / Clans archive), save index (`Campaign.json`, `UserSaveMetaData`), 'Mech, loadout, pilot, trait,
@@ -68,16 +69,17 @@ Inherits `MindAttic.HouseRules.md` by reference.
 7. **Work on copies of real saves** when testing; never on the live save folders. <a id="M5SE-LAW-7"></a>
 
 ## 6. Verified state <a id="M5SE-§6"></a>
-7.0.0 is tagged and released on GitHub (e2e9136); 6.0.0 is the last version published to both NexusMods pages
+8.0.0 is the version in `Directory.Build.props` (the 7.0.0 editor with current docs and optional exe signing);
+7.0.0 is the last GitHub release (e2e9136); 6.0.0 is the last version published to both NexusMods pages
 (b2da639, `.publish-state.json`). Details in `docs/RELEASE.md` §6.
 
 ## 7. Active frontier <a id="M5SE-§7"></a>
-`docs/RELEASE.md`: milestone MS-31, 7.0.0 on both NexusMods pages and proven in both games.
+`docs/RELEASE.md`: milestone MS-31, 8.0.0 on both NexusMods pages and proven in both games.
 
 ## 8. Quality bar <a id="M5SE-§8"></a>
 A feature is done when it builds clean (warnings are errors), works for both games where it applies, is
 translated in all six languages, is checked by an off-screen render on a copy of a real save, and is in the
-README changelog and the user guide.
+changelog in `docs/overview.md` and the user guide.
 
 ## 9. Glossary <a id="M5SE-§9"></a>
 - **Stamp** — the `Mech5SaveEditorStamp` property marking a save the editor wrote.
