@@ -8,18 +8,18 @@ Requires BATTLETECH UCU installed with **Mod support** ticked (ModTek). Every pl
 
 ## Install
 
-**Download the release:** [`CareerCoop.2.4.6-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.CareerCoop/raw/main/dist/CareerCoop.2.4.6-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
+**Download the release:** [`Mods.BattletechUCU.CareerCoop.2.4.6-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.CareerCoop/raw/main/dist/Mods.BattletechUCU.CareerCoop.2.4.6-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
 
 ```
-BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop\Mods.BattletechUCU.CareerCoop.dll
-BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop\mod.json
+BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop.2.4.6-5B\Mods.BattletechUCU.CareerCoop.dll
+BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop.2.4.6-5B\mod.json
 ```
 
 Remove any older `Mods.BattletechUCU.SeamlessCoop` folder (building with `build.ps1` does that for you): SeamlessCoop and CareerCoop must not be installed together.
 
 **Or build it** (Windows, PowerShell, game closed): clone this repo and run `build.ps1` (`-GameDir "<your BATTLETECH-UCU folder>"` for another path). It clones BattletechUCU Shared beside this folder if it isn't there, builds against your UCU, writes `dist\`, and installs into `Mods\Mods.BattletechUCU.CareerCoop`. `test.ps1` also runs the tests.
 
-Check it loaded: start UCU, then open `Mods\Mods.BattletechUCU.CareerCoop\Mods.BattletechUCU.CareerCoop.log`. It should say `patches applied` (or, with CampaignCoop installed too, that CampaignCoop runs the co-op core).
+Check it loaded: start UCU, then open `Mods\Mods.BattletechUCU.CareerCoop.2.4.6-5B\Mods.BattletechUCU.CareerCoop.log`. It should say `patches applied` (or, with CampaignCoop installed too, that CampaignCoop runs the co-op core).
 
 ## The team stays together
 
