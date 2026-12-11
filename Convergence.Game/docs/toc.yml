@@ -58,6 +58,8 @@
   href: 'STORY_SLICE.md'
 - name: 'Convergence: story (a pointer, not a source)'
   href: 'STORY.md'
+- name: 'Storylines'
+  href: 'STORYLINES.md'
 - name: 'Tap-tip audit (GG-T2766, for GG-T2708)'
   href: 'TAPTIP_AUDIT.md'
 - name: 'Gameplay trailer plan (GG-T488)'
