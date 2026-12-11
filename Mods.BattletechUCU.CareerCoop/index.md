@@ -8,7 +8,7 @@ Requires BATTLETECH UCU installed with **Mod support** ticked (ModTek). Every pl
 
 ## Install
 
-**Download the release:** [`CareerCoop.2.4.5-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.CareerCoop/raw/main/dist/CareerCoop.2.4.5-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
+**Download the release:** [`CareerCoop.2.4.6-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.CareerCoop/raw/main/dist/CareerCoop.2.4.6-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
 
 ```
 BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop\Mods.BattletechUCU.CareerCoop.dll
@@ -151,7 +151,7 @@ Send `Mods.BattletechUCU.CareerCoop.log` (in the mod's folder) and `Player.log` 
 
 ## Status
 
-v2.4.5-5B, for up to four players (built and checked against UCU 2.4.5-5B's code; not yet played start to finish with real friends). 2.4.5-5B fixes a guest's conversation stopping at the first choice the host made, saving being refused in co-op, the host's LOAD ending the party, and friends invited after a mission launched being refused; a dropped friend now rejoins by itself. Loading a battle save as co-op hung on a black screen in v3; v2.4.3-5B fixes that, gives your friend every ship screen (also spending, alliances and heraldry), and keeps each Mech to one editor. It has not been played in-game yet. What is proven automatically (`.\test.ps1`, NUnit):
+v2.4.6-5B, for up to four players (built and checked against UCU 2.4.6-5B's code; not yet played start to finish with real friends). 2.4.5-5B fixes a guest's conversation stopping at the first choice the host made, saving being refused in co-op, the host's LOAD ending the party, and friends invited after a mission launched being refused; a dropped friend now rejoins by itself. Loading a battle save as co-op hung on a black screen in v3; v2.4.3-5B fixes that, gives your friend every ship screen (also spending, alliances and heraldry), and keeps each Mech to one editor. It has not been played in-game yet. What is proven automatically (`.\test.ps1`, NUnit):
 - **The rules:**
   - New players spectate until given a Mech; with `NewPlayersSpectate` off, the host gets Mechs 1-2 and the guest 3-4, for any lance size and any previous owners.
   - Any battle save opens co-op. The host owns every Mech until the others join; each then gets the Mechs planned for their seat (none: they spectate). Never the host or a banned player, and at most three others.
@@ -178,4 +178,4 @@ This is a fan-made mod, not affiliated with Harebrained Schemes, Paradox Interac
 
 ## NexusMods
 
-The NexusMods page is in [`nexus/`](nexus/): `summary.txt` (the short summary) and `description.bbcode` (the page). Requirement: BATTLETECH UCU 2.4.5-5B with Mod support.
+The NexusMods page is in [`nexus/`](nexus/): `summary.txt` (the short summary) and `description.bbcode` (the page). Requirement: BATTLETECH UCU 2.4.6-5B with Mod support.
