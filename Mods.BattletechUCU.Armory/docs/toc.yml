@@ -1,2 +1,6 @@
 - name: 'Armory plan: new weapons and ammo'
   href: 'plan.md'
+- name: 'plans'
+  items:
+    - name: 'Plan: the 18 Heavy Metal weapons only for its owners (MAT-T643)'
+      href: 'plans/heavy-metal-gating.md'
