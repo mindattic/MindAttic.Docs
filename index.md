@@ -444,12 +444,12 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="MindAttic.Docs/index.md"><span class="ma-hub-card-name">MindAttic.Docs</span></a>
 <a class="ma-hub-card" href="MindPuck.Unity/index.md"><span class="ma-hub-card-name">MindPuck.Unity</span></a>
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>
-<a class="ma-hub-card" href="Mods.BattletechUCU.Armory/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Armory</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.BattleLog/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.BattleLog</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.CampaignCoop/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.CampaignCoop</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.CareerCoop/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.CareerCoop</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.Shared/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Shared</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.SkirmishCoop/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.SkirmishCoop</span></a>
+<a class="ma-hub-card" href="Mods.BattletechUCU.Weapons/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Weapons</span></a>
 <a class="ma-hub-card" href="SpaceGod.Game/index.md"><span class="ma-hub-card-name">SpaceGod.Game</span></a>
 <a class="ma-hub-card" href="Unity.Eve/index.md"><span class="ma-hub-card-name">Unity.Eve</span></a>
 </div>
