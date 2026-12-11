@@ -8,7 +8,7 @@ Requires BATTLETECH UCU installed with **Mod support** ticked (ModTek). Every pl
 
 ## Install
 
-**Download the release:** [`CareerCoop.2.4.4-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.CareerCoop/raw/main/dist/CareerCoop.2.4.4-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
+**Download the release:** [`CareerCoop.2.4.5-5B.zip`](https://github.com/mindattic/Mods.BattletechUCU.CareerCoop/raw/main/dist/CareerCoop.2.4.5-5B.zip) (also in [`dist/`](dist/); notes in `release/CHANGES.md`). Unzip it into `BATTLETECH-UCU\Mods\`, so you have:
 
 ```
 BATTLETECH-UCU\Mods\Mods.BattletechUCU.CareerCoop\Mods.BattletechUCU.CareerCoop.dll
@@ -171,3 +171,7 @@ v2.4.3-5B, now for up to four players (built, checked against UCU's code and dep
 Not proven: real network play (Steam itself can't run in a test), what the game draws on screen (the menu layout), and how long a mid-battle join takes in practice. `TARGET_VERSION.txt` says which UCU it was checked against.
 
 This is a fan-made mod, not affiliated with Harebrained Schemes, Paradox Interactive or the UCU team.
+
+## NexusMods
+
+The NexusMods page is in [`nexus/`](nexus/): `summary.txt` (the short summary) and `description.bbcode` (the page). Requirement: BATTLETECH UCU 2.4.5-5B with Mod support.
