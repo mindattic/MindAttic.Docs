@@ -144,3 +144,35 @@ Run a one-time data migration mapping your old user rows → `AuthUser`, carryin
 `LegacyHashScheme = "bcrypt"` (or `"sha256"`), so they upgrade to Argon2id+pepper on next login. Force a
 reset for any known-bad/hardcoded/dormant accounts. Map your old admin role onto `MaRoles.Admin` (the one
 canonical admin role name; the library has no option to rename it).
+
+## 8. Optional: Google, Facebook, GitHub, Amazon and Steam sign-in
+
+External sign-in (M.AUTH-T131) puts each provider on the same footing as a password: it ends in the same session row,
+claims (`amr` = `ext` and the provider name), MFA step-up and audit entries.
+
+1. Have the DbContext implement `IExternalLoginDataContext` (`DbSet<AuthExternalLogin> AuthExternalLogins`), apply
+   `ApplyMindAtticAuthConfiguration(externalLogins: true)` and add a migration (table `auth.AuthExternalLogins`,
+   fingerprint `AuthModel.ExternalLoginModelFingerprint`).
+2. After `AddMindAtticAuthentication`, call
+   `builder.Services.AddMindAtticExternalSignIn<AppDbContext>(builder.Configuration, o => { o.SignUpRole = "User"; o.NewUserPath = "/welcome"; });`
+   `MapMindAtticAuthEndpoints` already maps `/_ma-auth/external/{provider}` and `/_ma-auth/external/done`.
+3. Put `<MaExternalSignIn ReturnUrl="@ReturnUrl" />` on the sign-in (and sign-up) page. It renders one same-size
+   button per switched-on provider and nothing when none is on. Each button is also its own component for use alone:
+   `<MaGoogleButton />`, `<MaFacebookButton />`, `<MaGitHubButton />`, `<MaAmazonButton />`, `<MaSteamButton />` (or `<MaProviderButton
+   Provider="google" />`): the provider's 32x32 logo (Simple Icons, CC0, in `currentColor`) with "Sign in with Google" to
+   its right; `Label` changes the words before the name (null: the name alone) and `Class` adds the host's classes (M.AUTH-T135). Style `.ma-ext`,
+   `.ma-ext-icon` and `.ma-ext-google`, `-facebook`, `-github`, `-amazon`, `-steam`.
+4. Optionally, `<MaLoginModal ButtonClass="btn" />` puts a sign-in button anywhere (a header, say) that opens a popup
+   with the provider buttons above the email-and-password form (M.AUTH-T134). It is an HTML popover, so it needs no
+   JavaScript; it uses MindAttic.Components' Modal classes (`ma-modal__dialog`, `__header`, `__title`, `__close`,
+   `__footer`); style its container `.ma-login-pop` and `.ma-login-pop::backdrop`. Footer links go in its child content.
+   Pass the app's own sign-up form as `<SignUp>` and the popup gains a "Create an account" panel (provider buttons over
+   that form) with links to switch between the two.
+5. Add the provider keys (CONFIGURATION.md, "External provider keys") and register each callback URL with its provider.
+
+How an identity finds its account: first by its stored link (provider + the provider's own stable user id, never the
+address); else by an address the provider has verified, which links that account; else, when `SignUpRole` is set, a
+new account is made, keeping the address only if verified (Steam gives none; Amazon's is never treated as verified, since Amazon doesn't say). A new account has a random password no
+one knows, so the owner can set one later through reset once it has an address. An account holds at most one identity
+per provider; no provider token is stored. Deleting the account deletes its links (cascade).
+
