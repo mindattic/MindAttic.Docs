@@ -71,7 +71,7 @@ The seats are what own Mechs, and the save keeps them: the host gives each seat 
 
 COOP is one screen laid out like the game's Settings: tabs on the left, the chosen tab's sections on the right, « and CLOSE (or Esc) to leave. Buttons that can't be used right now are greyed out, not hidden. Risky buttons ask once more in place: the button turns into CONFIRM.
 
-- **PLAYERS**: the four **seats** (colour, who sits there, away or open, and its Mechs or Spectator), with SEAT 2-4 buttons for the host to move a friend; INVITE FRIEND.
+- **PLAYERS**: the four **seats** (colour, who sits there, away or open, and its Mechs or Spectator), with SEAT 2-4 buttons for the host to move a friend; KICK (out of the party; they can come back on a new invite) and BAN (kept out of this campaign; unblock in BLOCKED PLAYERS) for each friend, each asking first; INVITE FRIEND.
 - **MECHS**: each seat and what it holds (SPECTATE gives a seat's Mechs back to Player 1), then one row per lance Mech with a button per seat (P1-P4, open seats included), filled in the seat's colour, plus SHARE EVENLY and ALL TO PLAYER 1. On the ship it plans the next contract; in battle the Mech changes hands between Mech turns (its row says so until it has).
 - **CHEATS**: REPAIR ALL (ship), WIN MISSION (battle; pays the maximum).
 - **OPTIONS**: IMPERSONATE PLAYER, ACTING AS PLAYER 1-4, the players list on/off, the version.
