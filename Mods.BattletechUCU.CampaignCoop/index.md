@@ -29,7 +29,7 @@ Invite your friends once, even from the main menu, and they stay in your game:
 - **Go back to the main menu:** the session stays open. Your friends are told you're choosing the next game and wait in the session; NEW or LOAD (Campaign or Career) brings them along.
 - **Someone drops out:** in battle you get their Mechs until they're back. When they rejoin they keep their player number, colour and Mechs (seats last for as long as your game runs).
 
-Players are numbered by when they first joined: **Player 1 is the host (blue), then Player 2 (orange), Player 3 (green) and Player 4 (magenta)**: two complementary pairs, so the four are as different as colours get. A 5th player can't join a full session.
+Players are numbered by when they first joined: **P1 is the host (blue), then P2 (orange), P3 (red) and P4 (green)**; each seat can pick another colour from a palette of ten in COOP → PLAYERS (the host any seat, a friend their own), never one another seat has. A 5th player can't join a full session.
 
 The seats are what own Mechs: the host gives each seat one or more Mechs, and whoever sits in that seat controls them. **Nothing is put in the save** (owner's rule): saves are the game's own, written exactly as always, in any mode. The seats and their Mechs last until the game closes (through loads and missions); after starting the game again, the host assigns them again when the party has loaded in.
 
@@ -37,7 +37,7 @@ The seats are what own Mechs: the host gives each seat one or more Mechs, and wh
 
 **Start from the main menu:** CAMPAIGN (or CAREER) → **COOP** (it replaces UCU's MULTIPLAYER button) opens COOP; NEW or LOAD in its bottom bar starts the game. In short: the host starts or loads (the party opens by itself); friends join through a Steam invite and take the next free **seat**; COOP → MECHS gives each lance Mech to a seat; a seat with no Mechs is a **spectator** (sees everything, commands nothing). HOW TO PLAY is also the first tab of the COOP window in game.
 
-**Party, seats and Mechs.** The party has four seats, Players 1-4, one colour each (blue, orange, green, magenta). The host is Player 1; a friend takes the next free seat and keeps it if they drop out and come back. **Seats own Mechs, not people:** each lance Mech belongs to one seat, a seat can have any number of Mechs or none (spectator), and whoever sits in a seat commands its Mechs (an empty seat's Mechs are the host's until someone sits there). The host can move a friend to another seat (COOP → PLAYERS; they swap if it's taken) and give any Mech to any seat (COOP → MECHS), at any time: on the ship the lance screen follows at once, in battle a Mech changes hands between Mech turns, and the plan lasts until the game closes (never in the save). The top of COOP → PLAYERS always says what to do next, for the host (open the party, invite, give out Mechs) and for each friend (how to join, which seat they're in, what they command).
+**Party, seats and Mechs.** The party has four seats, Players 1-4, one colour each (blue, orange, red, green to start; each can pick another). The host is Player 1; a friend takes the next free seat and keeps it if they drop out and come back. **Seats own Mechs, not people:** each lance Mech belongs to one seat, a seat can have any number of Mechs or none (spectator), and whoever sits in a seat commands its Mechs (an empty seat's Mechs are the host's until someone sits there). The host can move a friend to another seat (COOP → PLAYERS; they swap if it's taken) and give any Mech to any seat (COOP → MECHS), at any time: on the ship the lance screen follows at once, in battle a Mech changes hands between Mech turns, and the plan lasts until the game closes (never in the save). The top of COOP → PLAYERS always says what to do next, for the host (open the party, invite, give out Mechs) and for each friend (how to join, which seat they're in, what they command).
 
 
 1. **Host:** load any Campaign save (ship or battle, even one made single player). Hosting starts by itself: no MULTIPLAYER panel needed.
@@ -55,7 +55,7 @@ The seats are what own Mechs: the host gives each seat one or more Mechs, and wh
    - On the lance screen the owners follow that plan, set for you.
    - Joining mid-battle: the guest is sent the battle and spectates; a Mech the host gives them changes hands between two Mech turns.
    - Prefer the old fixed split (host 1-2, friend 3-4)? Set `NewPlayersSpectate` to `false`.
-   - Portrait borders show it in each player's colour: **blue = Player 1 (host)**, **orange = Player 2**, **green = Player 3**, **magenta = Player 4**.
+   - Portrait borders show it in each player's colour: **blue = P1 (host)**, **orange = P2**, **red = P3**, **green = P4** by default, or the colour each seat picked.
    - A popup explains all this at the start of each co-op battle.
    - **Battle log:** install the separate [BattleLog](https://github.com/mindattic/Mods.BattletechUCU.BattleLog) mod for a log of every shot, hit chance, hit location, damage and move. With both installed, it names the player commanding each Mech in their colour.
 4. **On the ship (Argo/Leopard) your friend has every screen** you have: Mech Bay and Mech Lab, Store, Barracks and Hiring Hall, Engineering, Star Map, contracts and events, and in the Captain's Quarters the spending level, faction alliances and the company's heraldry. They're given all of it when they connect (`GuestFullAccess`), with no MULTIPLAYER checkboxes to tick. Their changes go through your game, so both games stay the same. The ship's exit menu works for them too (Save and Quit saves into their own folder).
@@ -74,7 +74,7 @@ COOP is one screen laid out like the game's Settings: tabs on the left, the chos
 - **PLAYERS**: the four **seats** (colour, who sits there, away or open, and its Mechs or Spectator), with SEAT 2-4 buttons for the host to move a friend; KICK (out of the party; they can come back on a new invite) and BAN (kept out of this campaign; unblock in BLOCKED PLAYERS) for each friend, each asking first; INVITE FRIEND.
 - **MECHS** is one page, **WHO PILOTS WHAT**: the four players (P1 is always the host) and what each has; then one row per Mech in the bay and per MechWarrior, each with one button showing whose it is (P1-P4, or NOBODY: anyone may work on it and the host pilots it). The host clicks it to give it to the next player; a friend clicks TAKE on a free one or GIVE BACK on their own. The lance follows: each lance slot goes to whoever has its Mech, else its MechWarrior. SHARE EVENLY deals the Mechs out to everyone here; CLEAR gives them all back to nobody. In battle the page lists the lance Mechs, and clicking a Mech's player hands it to the next one between Mech turns.
 - **CHEATS**: REPAIR ALL (ship), WIN MISSION (battle; pays the maximum).
-- **OPTIONS**: IMPERSONATE PLAYER, ACTING AS PLAYER 1-4, the players list on/off, the version.
+- **OPTIONS**: IMPERSONATE PLAYER, ACTING AS P1-P4, the players list on/off, the version.
 - **SELF TEST**: RUN SELF TEST checks inside the running game that co-op works: hooks in place, hosting, Steam lobby, COOP replacing MULTIPLAYER, the friend's ship access, one player per Mech and per MechWarrior (with Impersonate Player as the second player), UCU's own check-outs and story sharing, the lance split (each Mech to each of the four players), four players seated, seats kept when someone leaves and comes back, and that the party came back to the ship together after a mission. Run it on the ship and again in battle; results also go to the mod log. Only a real friend joining over Steam can't be checked alone.
 
 
@@ -88,11 +88,11 @@ The first page sums up the players and the lance (each Mech's pilot and Mech, wi
 - **CHEATS:**
   - **REPAIR ALL** (on the ship; host, or your friend with full access): asks first, then every Mech in the Mech Bay is fully repaired (structure, armour, components) at once and for free. Repairs already queued stay queued.
   - In battle (in co-op the host only), **WIN MISSION:** asks first, then completes every objective (primary and secondary) and wins the mission at the most the contract can pay: 100% of the C-Bills, salvage share and reputation. The after-action screens follow as normal. Your friend's game follows yours back to the ship.
-- **OPTIONS** (host): **IMPERSONATE PLAYER: ON/OFF**, the solo test (below), for this game session. With it on, **ACTING AS Player 1-4** chooses whose your refits, repairs, training and (in battle) orders count as, so you can try everything alone.
+- **OPTIONS** (host): **IMPERSONATE PLAYER: ON/OFF**, the solo test (below), for this game session. With it on, **ACTING AS P1-P4** chooses whose your refits, repairs, training and (in battle) orders count as, so you can try everything alone.
 
 ### No keys to learn
 
-Everything is done with the mouse. The PARTY panel (on screen whenever two players are in the game) moves, snaps to a corner and collapses by mouse, as above. Under the list, **COOP** opens the COOP window; in the solo test's battles, **PLAY AS PLAYER n** switches to the next pretend player (1 → 2 → 3 → 4 → 1). Hand-overs, WIN MISSION and everything else are buttons in the COOP window.
+Everything is done with the mouse. The PARTY panel (on screen whenever two players are in the game) moves, snaps to a corner and collapses by mouse, as above. Under the list, **COOP** opens the COOP window; in the solo test's battles, **PLAY AS Pn** switches to the next pretend player (P1 → P2 → P3 → P4 → P1). Hand-overs, WIN MISSION and everything else are buttons in the COOP window.
 
 ## Settings (`mod.json` → `Settings`)
 
@@ -109,7 +109,7 @@ Everything is done with the mouse. The PARTY panel (on screen whenever two playe
 | `GuestCanSave` | `true` | Saving works in co-op for everyone, on the ship and in battle, into each player's own save folder (UCU allows only the host, and nobody while joining or after a drop) |
 | `ImpersonatePlayer` | `false` | Solo test: while hosting with nobody connected, pretend Players 2-4 take part as spectators (give them Mechs in COOP → MECHS), and you switch between playing each of them |
 | `ImpersonatedPlayers` | `3` | With `ImpersonatePlayer`: how many pretend players (1-3) |
-| `ShowOwnerColors` | `true` | Colour portrait borders by owner: blue = Player 1, orange = Player 2, green = Player 3, magenta = Player 4 |
+| `ShowOwnerColors` | `true` | Colour portrait borders by owner: each seat's colour (P1 blue, P2 orange, P3 red, P4 green by default; pick in COOP → PLAYERS) |
 | `ShowCoopHelp` | `true` | Explain co-op in a popup at the start of each co-op or solo-test battle |
 | `AutoHost` | `true` | Loading a save starts hosting, so Steam's Invite to Game works without the MULTIPLAYER panel |
 | `InviteFromMainMenu` | `true` | Invite to Game works at the main menu too; the friend waits until you load a save |
@@ -134,9 +134,9 @@ Turn on **Esc → COOP → OPTIONS → IMPERSONATE PLAYER** (or set `"Impersonat
 
 You get three pretend players, **Player 2, 3 and 4 (impersonated)**, who start as spectators just like real friends.
 
-- **On the ship:** COOP → MECHS gives each Mech to any of the four players. OPTIONS → ACTING AS picks whose work your clicks count as: refit a Mech as Player 2, switch to Player 3 and try to change it (refused: checked out), and the same for training a MechWarrior.
+- **On the ship:** COOP → MECHS gives each Mech to any of the four players. OPTIONS → ACTING AS picks whose work your clicks count as: refit a Mech as P2, switch to P3 and try to change it (refused: checked out), and the same for training a MechWarrior.
 - **Lance screen:** the OWNER buttons follow the plan, e.g. **you, Player 2 (impersonated), Player 3 (impersonated), Player 4 (impersonated)**.
-- **In battle:** a popup explains the controls. You start as **Player 1**. The other players' Mechs are dimmed with their names on the portraits and can't be selected, just as your friends' Mechs look in a real co-op battle. Click **PLAY AS PLAYER 2** under the players list to become Player 2, again for Player 3, and so on round to Player 1, as often as you like within a turn. If nothing is selectable, the units left in this phase belong to another player: switch. COOP → MECHS hands a Mech to any pretend player; the border colours follow.
+- **In battle:** a popup explains the controls. You start as **P1**. The other players' Mechs are dimmed with their names on the portraits and can't be selected, just as your friends' Mechs look in a real co-op battle. Click **PLAY AS P2** under the players list to become Player 2, again for Player 3, and so on round to Player 1, as often as you like within a turn. If nothing is selectable, the units left in this phase belong to another player: switch. COOP → MECHS hands a Mech to any pretend player; the border colours follow.
 - **Saves:** the game's own, untouched by the mod; they load like any save.
 
 The battle itself is still single player, so this tests control and saving, not the network. Turn IMPERSONATE PLAYER off before playing with a friend (a real friend replaces the impersonated one anyway).
@@ -159,7 +159,7 @@ v2.4.6-5B, for up to four players (built and checked against UCU 2.4.6-5B's code
   - The HOW TO PLAY introduction covers starting, the team, Mechs, spectators, the ship, saving and cheats, and names no keys.
   - Auto-host happens in exactly one state (every combination is tested); joins are accepted unless banned; a friend waits for a host at the main menu for `WaitForHostSeconds`, then gives up.
   - The player list: host first, then Players 2-4 in seat order, each once; players who left aren't listed; the impersonated players only when alone.
-  - Colours (four fixed: blue #409FFF ↔ orange #FF9F40, green #40FF40 ↔ magenta #FF40FF, two complementary pairs), lance rows, unique button labels, and who a clicked Mech goes to.
+  - Colours (a palette of ten in one style, P1-P4 starting blue #409FFF, orange #FF9F40, red #FF4040, green #40FF40; a seat never takes another seat's colour), lance rows, unique button labels, and who a clicked Mech goes to.
   - Every control is a click: no help text names a key.
   - One trainer per MechWarrior: check-out, check-in, and a player who left holds nothing.
   - The popup text fits the host, the guest and the solo test. Action-feed wording.
