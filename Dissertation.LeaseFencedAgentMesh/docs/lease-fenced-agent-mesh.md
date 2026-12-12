@@ -11,15 +11,15 @@ _by MindAttic_
 
 ## Abstract
 
-*Placeholder (DNHA-T52). To be written when Chapters 1 to 10 are drafted.*
+One person directing many language-model coding agents soon outgrows one machine: memory caps the sessions a computer can host, and each model account's usage window caps what it can spend. This dissertation studies how a single owner's personal machines can be made to act as one application, a *lease-fenced agent mesh*, around one serialised writer. It argues that the execution capacity of an agent-built portfolio is itself a nested hierarchy (mesh, node, session, agent) that mirrors the plan's hierarchy of epics, features, stories and tasks, and that the two meet only at the leaf, where a task is whatever one agent can hold and the plan never names a machine. Given units of work decomposed that way, the dissertation argues that established mechanisms suffice in place of consensus: claims held as leases, fencing tokens that refuse a stale holder's close, one database that serialises every claim, membership judged only by an observer that is still connected, and a shared table from which every machine computes the same pace against each account's ceiling. A peer transport with the mesh's own certificates keeps network membership from serving as a credential, and the operator's interface is replicated through the same writer so that every window on every machine shows one application, each keeping only its own selection. The case is the orchestration tool of one software portfolio, built as the dissertation was written. A first, exploratory run on two machines on different networks and accounts (11 December 2026) found their replicated interface state identical and terminal text crossing between them in a median of 12 to 13 ms, after four faults beneath the design, in key storage, firewall prompts, an overlay adapter's packet size and a transport's stream limit, were found and fixed. The central claims, one live holder across machines, safe behaviour through outages, and pacing near a cutoff, are designed and built but not yet measured; the dissertation states them with the pre-registered run that will test them.
 
-TODO: the problem (one owner's agents outgrow one machine), the system model (a mesh of the owner's own machines around one source of truth for the plan), the coordination design (leases, fencing tokens and one serialized writer instead of consensus), membership and failure, pacing against model-account ceilings, security on an overlay network, the evaluation design, and what is claimed and not claimed.
-
-**Keywords:** TODO
+**Keywords:** distributed coordination; leases; fencing tokens; single serialised writer; AI coding agents; large language models; peer-to-peer mesh; replicated interface state; QUIC; nested hierarchy abstraction
 
 ## Statement on Authorship and Method
 
-TODO: as in the sibling dissertations: written with a language model under the verification rule (no source cited as checked unless it was; levels recorded in Appendix A).
+This dissertation was written by language-model agents under the direction of the owner of the software portfolio it studies, who plays the Visionary in the case it reports. The owner supplied the question and the vision, set the requirements the mesh was built to (among them that every window on every machine be one application), approved each change to the machines on which it was tested, and holds the final sign-off. Agent sessions wrote the design record, the code and the chapters, and took the measurements of Section 8.2 with the system's own checks. Chapter 9 records what this cannot show, above all that the designer is the system: the agents that wrote the design also built it, measured it and described it here.
+
+No source is cited as checked unless it was. Every cited work is recorded in the verification ledger (Appendix A) at the level at which it was read: full text, abstract or publisher page, or record located. Claims rest only on what was read at that level, and quotations appear only where the exact text was seen.
 
 ## Relation to Vision Down, Build Up
 
@@ -37,9 +37,44 @@ The labels are kept as they were in *Vision Down, Build Up* so that the moved te
 
 ## Chapter 1 — Introduction
 
-*Placeholder (DNHA-T52).*
+### 1.1 The problem
 
-TODO: the problem, the research questions, the case (one owner's machines running language-model coding agents against one ticket store), the contributions, and the structure of the dissertation.
+One person can now direct many software agents at once. In the case this dissertation studies, a single owner, the Visionary, runs command-line coding agents built on large language models against one store of tickets: an epic is broken down into features, stories and tasks, and each task is small enough for one agent to finish and land as one commit in one session (*Vision Down, Build Up*, VDBU, Section 3.4.5). Once the plan is broken down that finely, the limit on how much gets built stops being the plan and becomes the machine. One computer can host only so many agent sessions before its memory runs out, and each model account can spend only so much before its usage window closes.
+
+The obvious answer is more machines. The owner already has them: a desktop rig, a laptop, perhaps a small rented server. The difficulty is making several machines behave as one. Two agents on two machines must never take the same task. A machine that loses its network, sleeps, or crashes mid-task must not leave work stranded, and must not wake to close a task someone else has since finished. The spending of one account, used on several machines at once, must stay under that account's limit, though no single machine can see the total. And the person directing all this needs one view of it, not one per machine: what they open on the laptop should be what they left on the rig.
+
+This dissertation calls the arrangement that solves these problems a *lease-fenced agent mesh*: many copies of one application, on the owner's own machines, acting as one by talking to each other constantly, around one serialised writer that settles every question of who holds what.
+
+### 1.2 The approach
+
+The approach is deliberately conservative. It invents no new consensus protocol. Every mechanism it uses is established practice from distributed systems: a single database that serialises every claim, so there is never a question of which machine's view wins (Chapter 4); claims held as *leases* that lapse unless renewed, so a dead holder's task comes back; a *fencing token*, the claim's generation number, carried by every close, so a stale holder is refused (Chapter 4); membership with heartbeats, judged only by an observer that is itself still connected (Chapter 5); and a shared table of spending from which every machine computes the same pace (Chapter 6). Around these sit a peer transport with the mesh's own identities, so that being on the network is never a credential (Chapter 7), and the replication of interface state, so that every window on every machine shows one application (Chapter 10).
+
+What is new is the setting and the fit. The scheduling literature assumes units of work that are independent and of bounded size. Agent-built software does not supply such units by itself; a product asked of an agent whole is neither. The claim of Chapter 3 is that the planning conditions of Nested Hierarchy Abstraction (disjoint siblings, explicit requirements, a task budget) are what produce such units, and that once they do, the classical mechanisms suffice. The machines then form a second hierarchy (mesh, node, session, agent) that mirrors the plan's, and the two meet at the leaf, where a task is whatever one agent can hold.
+
+### 1.3 Research questions
+
+1. **Correspondence.** Can the execution capacity of an agent-built portfolio be described as a nested hierarchy that mirrors the plan level for level, meeting it only at the leaf, without the plan ever naming a machine? (Chapter 3.)
+2. **Sufficiency.** Given units of work produced that way, are leases, fencing tokens and a single serialised writer enough to keep every task to one live holder across machines, through crashes, sleep and network loss? (Chapters 4 and 5.)
+3. **Pacing.** Can the spending of one model account, used on several machines at once, be held below its cutoff without any machine seeing the others' sessions directly? (Chapter 6.)
+4. **One application.** Can the operator's interface be replicated so that every window on every machine is the same application, each keeping only its own selection? (Chapter 10.)
+5. **Practice.** What does it take, on ordinary desktop operating systems, to get such a mesh running between two machines at all, and what does the first run show? (Chapters 7 and 8.)
+
+### 1.4 The case
+
+The case is MindAttic's orchestration tool (the Orchestrator), the program that runs the Visionary's agents, and the mesh it grew into from 2 December 2026. Its design record (Supplementary Data S6) and build status (S8) are this dissertation's primary sources, and the tool's code and commits are cited by ticket throughout. The first run between two machines on different networks and accounts took place on 11 December 2026 and is reported as an exploratory run in Section 8.2.
+
+The dissertation is written by agents of the kind the case schedules, under the same Visionary, from that record. The threats this raises are stated in Chapter 9 and are not small: the designer is the system, nothing here has been examined outside the case, and much of what is described is built but not yet measured.
+
+### 1.5 Contributions
+
+- A model of agent execution capacity as a nested hierarchy that mirrors the plan, with six conditions joining the two at the leaf (Chapter 3).
+- An application of leases, fencing and a single writer to fleets of coding agents, with the departures from standard practice stated and justified (Chapters 4 to 6).
+- A design for replicating an operator interface across a mesh through its single writer, per window rather than per machine (Chapter 10).
+- A record of what it took to make the first two-machine run work, including four platform faults beneath the design, and the first measurements of the mesh as one application (Sections 7.5 and 8.2).
+
+### 1.6 Structure
+
+Chapter 2 reviews the literature. Chapter 3 sets out the system model and its two hierarchies; Chapter 4 the coordination (leases, fencing, the single writer); Chapter 5 membership and failure; Chapter 6 pacing across machines; Chapter 7 security and the overlay network, including the peer transport; Chapter 8 the evaluation, its plan and the first run; Chapter 9 the limitations; Chapter 10 the replication of interface state; and Chapter 11 concludes. Appendix A records, for every source, how far it was checked.
 
 ## Chapter 2 — Literature Review
 
@@ -151,7 +186,11 @@ Three clarifications keep the distinction from claiming too much. First, it does
 
 ### 3.2 Two hierarchies and their correspondence
 
-Let $T$ be the plan of VDBU Section 3.4.1, with levels $L$ and parent function $\pi$. Let $H$ be the capacity tree at a given moment, with levels
+**In plain terms.** There are two trees. The *plan* breaks a product down into epics, features, stories and tasks, and only tasks are ever worked. The *capacity tree* breaks the owner's computing power down the same way: the mesh holds machines (*nodes*), each node runs command-line *sessions*, and each session runs *agents*. A *placement* is simply the current list of which agent is working which task. This section states six rules about that list. Each rule is given in words first; the symbols that follow it are a compact shorthand for the same sentence, and a reader can skip them without losing the argument.
+
+**A worked example.** Take the two machines of Section 8.2. SnowCrash runs two sessions, one on each of two model accounts, and Omni runs one; each session runs one agent. That is the capacity tree: one mesh, two nodes, three sessions, three agents. In the plan, a story has three tasks whose prerequisites are done, so all three are ready: T1, T2 and T3. One placement is "T1 is held by SnowCrash's first agent, T2 by Omni's agent, and T3 is not yet placed". The six rules below say what makes such a list legal: T1 may not also be held by Omni's agent; SnowCrash's first agent may not also take T3; T3 must be small enough for whichever agent takes it; SnowCrash cannot run more sessions than its memory holds; the spending of each account, added across both machines, must stay under that account's limit; and none of T1 to T3 may say which machine it should run on.
+
+**The same, in symbols.** Let $T$ be the plan of VDBU Section 3.4.1, with levels $L$ and parent function $\pi$. Let $H$ be the capacity tree at a given moment, with levels
 
 $$
 L_H = \{\textit{mesh} \succ \textit{node} \succ \textit{session} \succ \textit{agent}\},
@@ -163,17 +202,17 @@ $$
 \kappa_\tau : \mathrm{task}(T) \rightharpoonup A
 $$
 
-recording which agent holds which task. Six conditions relate the two trees.
+recording which agent holds which task. Read the symbols as follows: $\pi$ ("parent of") gives the container one level up; $\succ$ reads "contains"; $\tau$ is a moment in time; and the half-headed arrow $\rightharpoonup$ marks a *partial* function, one that may leave some tasks unplaced, as T3 is in the example. Six conditions relate the two trees.
 
 **Leaves meet leaves.** Only tasks are placed, and only agents hold them: the domain of $\kappa_\tau$ contains no container of $T$ and its range no container of $H$. This is the condition of VDBU Section 3.4.5 (only leaves are worked) stated for both trees at once, and it is the first rule of the case's work-unit design, "Only leaves are work" (`docs/WORK_UNITS.md` in the orchestration tool's repository, Supplementary Data S7).
 
-**One live holder.** $\kappa_\tau$ is a function, so a task has at most one live holder per claim generation, and it is injective, so an agent holds at most one task. The first half is the property a distributed claim must guarantee across machines. It is a property of holders and not of execution: a holder that stalls and is replaced may still do work before it is fenced, so execution is at-least-once, and only the stale holder's close is refused (Section 4.1). The second half is the scope rule of VDBU Section 5.4 applied to an agent rather than to a repository window.
+**One live holder.** No task is held by two agents at once, and no agent holds two tasks. In symbols, $\kappa_\tau$ is a function, so a task has at most one live holder per claim generation, and it is injective, so an agent holds at most one task. The first half is the property a distributed claim must guarantee across machines. It is a property of holders and not of execution: a holder that stalls and is replaced may still do work before it is fenced, so execution is at-least-once, and only the stale holder's close is refused (Section 4.1). The second half is the scope rule of VDBU Section 5.4 applied to an agent rather than to a repository window.
 
-**Fit.** For every placed task, $\mathrm{cost}(t) \le \mathrm{budget}(\kappa_\tau(t))$: the task fits the agent that holds it. In the case the budget is a setting of the orchestration tool, 80,000 uncached tokens by default (S7), and a task that runs past it lands what is complete and splits the rest. This is the condition by which the leaf of the plan is defined by the leaf of the capacity tree.
+**Fit.** A task must be small enough for the agent that holds it: its expected cost may not exceed that agent's budget. In symbols, for every placed task $t$, $\mathrm{cost}(t) \le \mathrm{budget}(\kappa_\tau(t))$. In the case the budget is a setting of the orchestration tool, 80,000 uncached tokens by default (S7), and a task that runs past it lands what is complete and splits the rest. This is the condition by which the leaf of the plan is defined by the leaf of the capacity tree.
 
-**Capacity composes.** The capacity of a container of $H$ is the sum of its parts' capacities, bounded by the container's own resources: $\mathrm{cap}(h) = \min\big(\sum_{c \in C_H(h)} \mathrm{cap}(c),\ r(h)\big)$, where $r(h)$ is, for a node, the number of sessions its free memory can hold. This is the capacity form of the covering condition of VDBU Section 3.4.3: a container's work is the union of its parts' work, and a container's capacity is the sum of its parts' capacity, less what it cannot host.
+**Capacity composes.** What a container can do is what its parts can do added together, but never more than its own resources allow. In the example, if each session works one task at a time but SnowCrash's free memory holds only one session, SnowCrash's capacity is one, not two; the mesh's is then two (one from each machine). In symbols, $\mathrm{cap}(h) = \min\big(\sum_{c \in C_H(h)} \mathrm{cap}(c),\ r(h)\big)$, where $r(h)$ is, for a node, the number of sessions its free memory can hold. This is the capacity form of the covering condition of VDBU Section 3.4.3: a container's work is the union of its parts' work, and a container's capacity is the sum of its parts' capacity, less what it cannot host.
 
-**Accounts cross the tree.** One resource does not nest. A model account (a login) has usage windows, and the same account may run sessions on several nodes. Its constraint is a sum across the tree, $\sum_{s :\ \mathrm{acct}(s) = a} \mathrm{burn}(s) \le \mathrm{limit}(a)$, and no single node can check it alone. Structurally this is the situation of VDBU Section 3.4.3's one-owner rule: a concern that crosses trees is given one owner, and every product that needs it requires that owner's work rather than keeping its own copy. In the capacity tree the concern is the account's spending, and its owner is a single table in the shared store, from which every node computes the same pace (Section 3.4).
+**Accounts cross the tree.** One resource does not nest. A model account (a login) has usage windows, and the same account may run sessions on several nodes. Its rule is that the account's spending, added up over every session that uses it on every machine, stays under the account's limit; in symbols, $\sum_{s :\ \mathrm{acct}(s) = a} \mathrm{burn}(s) \le \mathrm{limit}(a)$ (the sum, over the sessions $s$ whose account is $a$, of what each spends). No single node can check it alone, because no node sees the other machines' sessions. Structurally this is the situation of VDBU Section 3.4.3's one-owner rule: a concern that crosses trees is given one owner, and every product that needs it requires that owner's work rather than keeping its own copy. In the capacity tree the concern is the account's spending, and its owner is a single table in the shared store, from which every node computes the same pace (Section 3.4).
 
 **One source, and the plan never names the hardware.** Both $T$ and $\kappa$ are recorded in one store, and every node reads it before acting. No ticket of $T$ names a node, a session or an account, and no level of $H$ above the agent knows which tasks its agents hold except through the store. This extends the vocabulary condition of VDBU Section 3.4.2 across the two hierarchies: as an epic never names a file, the plan never names a machine. Kruchten (1995), describing the physical view of an architecture, asks the same of the mapping from software to processing nodes: it "needs to be highly flexible and have a minimal impact on the source code itself". In NHA the plan plays the part of the source code: a node can be added, lost or replaced without one ticket changing.
 
@@ -300,7 +339,7 @@ These weaknesses are planned for repair in the hardening tickets M.ORCH-T2631 to
 
 ## Chapter 5 — Membership and Failure
 
-> **Draft.** Section 5.1 is written (M.ORCH-T3405). The rest of the chapter is still a placeholder (DNHA-T52): how a failed node or session is detected, how its leases expire and its tasks return to the ready pool, and what happens when the single writer is unreachable. Part of the moved material in Sections 4.2 and 9.1 bears on those sections.
+> **Draft.** Section 5.1 was written under M.ORCH-T3405 and Sections 5.2 to 5.6 under M.ORCH-T4847 (11 December 2026), from the design record (S6) and the built settings. Every figure below is a setting's default, chosen, not found; Chapter 9 says what has been measured.
 >
 ### 5.1 Joining: the workspace is derived from GitHub
 
@@ -311,6 +350,30 @@ Nothing is copied to the node ahead of time. A repository that is on GitHub but 
 The consequence for failure is the point of the design. Because a node's workspace is a function of GitHub and not of what was installed on it, any node can take any task: a replacement machine, or a laptop that has been asleep, becomes a full member by joining and opening what it is given, and no node holds state the others cannot reconstruct. Nodes are interchangeable in the sense Chapter 3 needs for placement, and a lost node costs its uncommitted work and its in-flight leases (Section 4.1), not a workspace that someone must rebuild by hand.
 
 The limits are stated plainly. The workspace derivation covers code that is pushed: work a node has committed but not pushed, or left uncommitted, is not on GitHub and is lost with the node, which is the exposure Section 4.1 describes for commits under a stale claim. The topic is a manual tag, so a repository nobody tagged `wip` is invisible to a joining node. Pull-on-open is fast-forward only, so a diverged checkout needs a person. The step was verified from the command line on one machine (the roster of 95 repositories, a clone and a fast-forward of a behind checkout in a scratch folder); the two-machine run is step 10 of the mesh acceptance list and is not reported here as done (M.ORCH-T3347).
+
+### 5.2 Noticing that a node is gone
+
+Every node writes a heartbeat to the shared database. A peer is shown as lost when it has written none for ten minutes (`MeshPeerStaleSeconds`, 600), and every dashboard then labels it "unreachable since" the time it was last seen (M.ORCH-T2567). The rule has one qualification, and it is the one that matters: a node judges another lost only when it is not itself cut off from the database (M.ORCH-T2640). A laptop that has lost its own network sees every heartbeat stop at once; without the qualification it would declare the whole mesh dead, when the fault is its own. The observer's own connectivity is therefore part of every verdict, which is the practical form of the point that, in an asynchronous system, a missing message cannot by itself distinguish a dead peer from a slow link (Chapter 2).
+
+Being shown as lost has no effect on the peer's work. It is a label for the person, not an action: nothing is taken from a lost node because of the label. What returns its tasks is the lease, below, which expires on its own clock whether or not anyone has noticed the node is gone.
+
+### 5.3 Leases lapse, and tasks come back
+
+A claim is a lease of ten minutes (`ClaimLeaseMinutes`), renewed by the claimant's daemon every third of that (M.ORCH-T2565). A node that crashes, sleeps or loses the database stops renewing. Its lease then lapses, but the task does not return at once: a grace of thirty minutes (`ClaimOrphanGraceMinutes`) follows before any other node may claim it. The grace is the design's answer to the commonest failure in a personal mesh, a laptop lid closed for a short while: the laptop wakes inside the grace, renews, and finishes its own task, and no work is done twice. The cost is the delay of Section 9.1: a task abandoned for good waits up to forty minutes before another node takes it.
+
+A lease renewed by a daemon proves only that the daemon is alive, not that the agent is working. Renewal therefore requires progress: a session that has shown none for forty-five minutes (`MeshLeaseProgressMinutes`), or twelve hours for one marked long-running, stops renewing and releases its task (M.ORCH-T2633). When a task does return, it returns with a new generation. The old holder, if it was only slow and comes back, finds its generation refused at its next commit, push or close (Chapter 4), so a task that came back cannot be closed twice.
+
+### 5.4 When the single writer is unreachable
+
+Every claim and every ticket write goes through one database (Chapter 4), so its loss stops the whole mesh from taking new work, on every node at once; the design states that cost and chooses it (Section 9.1). What it rules out is the worse failure, divergence. While a node cannot reach the database it grants itself no claim and writes no ticket; it keeps running the work it already holds, its agents keep committing and pushing code, and the person can still read tickets from a read-only local mirror. When the database returns, no lease that lapsed during the outage frees its task until the grace period has passed from the moment of recovery, not from the lapse (`ClaimOrphanGraceMinutes`), so a node that was cut off for the whole outage has the same window to renew as a node that slept.
+
+### 5.5 Links between peers fail and heal
+
+Beside the database, nodes talk to each other directly over the mesh's own transport (Section 7.5): replicated interface state, presence, mail and remote procedure calls. These links fail far more often than the database does, and they are allowed to: nothing that decides who holds a task rides on them. Each node keeps one link per peer and redials a dropped one with a backoff from half a second to thirty seconds (`MeshLinkRetryMinMs`, `MeshLinkRetryMaxSeconds`). A link tries QUIC first; if every QUIC path fails it falls back to the peer gateway's WebSocket over TCP, and it moves back to QUIC when a path opens (M.ORCH-T4836, M.ORCH-T4839). The membership the links serve is a roster signed by the mesh's root and gossiped between peers, so a node learns of a join or a removal from whichever peer it reaches first.
+
+### 5.6 Leaving, and being removed
+
+A node leaves by `mesh remove`, which deletes its membership row and its database login, and by a revocation that the mesh's root signs and every peer applies: a revoked node's links are closed and its next request is refused, rather than its last token being left to expire (Section 7.1). A node that rotates its key keeps its old key valid for a short grace (`MeshPeerKeyGraceMinutes`, fifteen minutes), so that links in flight are not cut by an orderly rotation. What a removed node loses is only what Section 5.1 says a lost node loses: its unpushed work and its in-flight leases, which lapse and return as in Section 5.3.
 
 ## Chapter 6 — Pacing Across Machines
 
@@ -362,6 +425,14 @@ Not every database belongs on the shared server. A node may keep its own applica
 
 The shared databases themselves may also move to a node (Chapter 9). The tooling for that moves the two databases together, because the fenced close needs them on one instance; freezes the source rather than deleting it, so that it remains the rollback; refuses to repoint any node unless every table's row count matches; and bumps the restore epoch, since a move is a restore as far as the fencing counters are concerned (Chapter 4; M.ORCH-T2719).
 
+### 7.5 The peer transport, its fallback, and the MTU floor
+
+Section 7.3 was written when every mesh protocol ran over TCP. The build since added a transport of the mesh's own beside the overlay: each node's gateway keeps one link per peer, mutually authenticated with the mesh's own certificates (TLS 1.3, one application protocol, `mindattic-mesh/1`), and carries remote procedure calls and replicated interface state over it (Chapter 10). A link is dialled on QUIC first, over UDP, on the peer's LAN address and then its overlay address. The rule of Section 7.1 holds on every path: the certificates inside decide who the peer is, never the address it arrived from, and a node that forbids the overlay refuses links that arrive from the overlay's range.
+
+The first run between two machines on different networks and logins (SnowCrash and Omni, 11 December 2026) found that QUIC never came up, and the reasons are instructive for any mesh that lives beside a VPN. Three faults were stacked. First, Windows' TLS stack refused the gateway's own key because it was loaded as an ephemeral key, which the platform's QUIC and TLS servers reject; the certificate is now loaded into a non-persisted user key set (M.ORCH-T4832). Second, each new build of the gateway installs to a new path, and Windows Firewall, on an unattended machine, answered its prompt with a block rule; the deploy now grants the gateway's own path (M.ORCH-T4835). Third, and decisive, the rig's overlay adapter had an MTU of 1200 bytes. QUIC sends datagrams of at least 1200 bytes of payload with Don't Fragment set, 1228 bytes with its IP and UDP headers, so every QUIC packet was refused by the sending host before it left. Plain UDP of the same sizes crossed, because it was sent without Don't Fragment, which hid the fault for most of the investigation. Setting the adapter back to the overlay's default of 1280 made QUIC connect in about 100 ms in both directions, and the mesh's diagnostic now fails any overlay MTU under 1228 and names the fix (M.ORCH-T4838).
+
+Two design rules follow. A peer transport must not depend on one path class: the gateway already answered links over a TLS WebSocket on its TCP port, so a dialler whose QUIC paths all fail now falls back to that WebSocket (M.ORCH-T4836), and while a link is on the fallback it keeps retrying QUIC and moves to it when a path opens, with both ends preferring a QUIC link over a WebSocket one so that they agree which link survives (M.ORCH-T4839). And a diagnosis of "packets dropped" must separate the sender's refusal from the network's loss: the error that settled this case (a datagram larger than the link allows) was raised locally and was visible only to a probe that set Don't Fragment as QUIC does. A fourth fault surfaced only once QUIC got through: the dialler accepted no streams its peer opened, the platform's default for a client, so each QUIC link closed the moment it came up (M.ORCH-T4842); a transport that had never carried traffic between two machines had never met it. The run also found a test-harness fault worth recording: a QUIC probe offering an application protocol the listener does not serve gets no answer at all, which reads exactly like a dropped packet.
+
 ## Chapter 8 — Evaluation
 
 > **Draft, moved material.** The text below was moved from *Vision Down, Build Up* (Nested Hierarchy Abstraction), former Chapter 6 "Hardware Is a Level Too" (DNHA-T50), by DNHA-T54/DNHA-T52 on 3 December 2026, with its sources (Appendix A, Section A.1). Its headings and its references to its own sections are renumbered for this manuscript (DNHA-T52). "VDBU Section N.N" and "VDBU Chapter N" name *Vision Down, Build Up* (VDBU), which sets out Nested Hierarchy Abstraction (NHA); a bare "Section N.N" or "Chapter N" names this manuscript. Sources marked S1 to S8 are the supplementary data of that manuscript; S6 and S8 (the mesh design record and build status) become this manuscript's own primary sources.
@@ -384,7 +455,46 @@ Neither pre-registration covers the mesh, and no result for it is claimed. The r
 
 **Correspondence.** The number of placements that needed knowledge of the plan's structure beyond a task's own requirements, which the vocabulary condition across views says should be none.
 
-TODO: the pre-registration for the two-machine acceptance run, written before any result.
+#### 8.1.1 Pre-registration of the two-machine acceptance run (written 11 December 2026, before the run)
+
+This section is fixed before the run. Its bars were set after the exploratory run of Section 8.2, which informed what is realistic but is not part of the evidence; any change to a bar after the run starts is reported as a deviation, with its reason.
+
+**Set-up.** Two machines (the rig and the laptop of Section 8.2), each on the same build, on different networks, each with at least two command-line sessions under at least two model accounts, one account used on both machines. Both run the mesh's own transport with the overlay as fallback. At least two repositories have open tasks, some of whose files overlap.
+
+**Procedure.** Five working sessions of at least two hours each, on different days. In each, both machines take work through their normal allocation, and the following are injected once each at a time chosen in advance by lot: (a) the laptop's network is cut for ten minutes; (b) the laptop sleeps for twenty minutes mid-task; (c) the shared database is made unreachable from the rig for ten minutes; (d) one machine's orchestrator is killed and restarted; (e) the operator sends a prompt and edits shared interface state from each machine's windows while the other machine is watched.
+
+**Measures and bars.** Each is pass or fail; the run passes only if every one does.
+
+| # | Measure | Bar |
+|---|---|---|
+| 1 | Tasks held by two live holders at once, over every claim in the run | 0 |
+| 2 | Fenced closes, commits or pushes accepted from a stale generation | 0 (refusals are counted and each traced to its cause) |
+| 3 | During (a) to (c): claims granted or ticket rows written by the cut-off machine | 0 |
+| 4 | After (a) to (c): a task requeued before its lease plus grace expired | 0 |
+| 5 | Pacing: the shared account's combined spending past its cutoff, in any window | none past the cutoff plus the offline margin of Section 6.2 |
+| 6 | Interface state: keys differing between the machines' replicas, sampled every five minutes, excluding writes younger than 5 s | 0 at every sample |
+| 7 | Interface latency: a change in one window seen in every window on both machines | median under 250 ms, 95th percentile under 1 s |
+| 8 | Terminal mirroring: text typed on one machine seen on the other | median under 100 ms over at least 200 samples |
+| 9 | Per-window state: a selection or open dialog in one window changing any other window | 0 occurrences |
+| 10 | Peer link: share of the run the machines are linked (any path) | at least 99% outside the injected cuts |
+
+**Reported, without a bar.** Leaves closed per hour per account with one machine and with two; rejected pushes and merge conflicts per landed commit; which transport path carried the link, and for how long; every fault found, whether in the design or beneath it.
+
+**Analysis.** Measures 1 to 4 and 9 are counted from the claim table, the commit trailers and the interface's own event log; 5 from the shared burn table; 6 to 8 by the mesh's comparison and mirror checks; 10 from the gateways' link logs. Nothing is excluded after the fact except what this section excludes now.
+
+### 8.2 First two-machine results (11 December 2026)
+
+These results were not pre-registered, so they are reported as an exploratory run, not as the acceptance run of Section 8.1. Two Windows machines took part: the rig (SnowCrash) and a laptop (Omni), on different networks with the overlay relaying between them (a commercial VPN on the rig, Section 7.3), each running the same build, with CLIs signed in to different accounts on each. The mesh transport was set to prefer the mesh's own links with the overlay as the fallback.
+
+**Shared interface state.** The rig read the laptop's replicated interface state over the mesh link and found it identical to its own: 2,305 keys at the same watermark (Chapter 10). The dashboards' window captures were not compared in this run.
+
+**Two-way terminal mirroring.** Fifteen consecutive rounds of the mirror check, in which text typed into a CLI on one machine must appear, unchanged, in the other machine's view of it, and then the reverse, all passed. Text typed on the rig appeared on the laptop in a median of 12 ms (95th percentile 23 ms, maximum 29 ms) and its echo returned in a median of 15 ms (95th percentile 32 ms); from the laptop to the rig the medians were 13 ms and 17 ms (95th percentiles 32 and 35 ms). Whether that traffic rode the mesh link or the overlay's gateway path was not separated.
+
+**Presence and mail.** A CLI started on the laptop under a second account appeared in the rig's live directory of agents, and mail sent from the rig was delivered into its mailbox across the mesh; it was not read during the run, because the receiving CLI reads its mail at its next prompt.
+
+**The link itself.** During the run the link ran over the WebSocket fallback (Section 7.5), at a round trip of 56 to 154 ms through the overlay's relay; QUIC between the machines was shown to connect, at about 100 ms in each direction, only after the MTU fault was fixed. The first build that preferred QUIC then exposed one more fault: the dialling side accepted no streams opened by its peer (the platform's client default is none), so every QUIC link closed the instant it opened and the pair had no link at all for some minutes (M.ORCH-T4842). With that fixed, the link came up over QUIC on the direct path and held, with no drop in the minute it was watched; the mirror-check figures above were taken before that, so none of this section's latencies were measured over QUIC.
+
+**Joining.** Bringing the laptop to the current build needed five fixes before an unattended update succeeded (missing sibling sources, a stale package pin, an unbuilt shared kit, packages absent from the local feed, and a firewall prompt answered by nobody), each now automated (M.ORCH-T4825, T4827, T4829, T4835). The measure of Section 8.1 ("no manual step other than the sign-ins and approvals") was therefore not met on this run; whether it is met on the next fresh machine is the test.
 
 ## Chapter 9 — Limitations
 
@@ -427,6 +537,8 @@ TODO: the pre-registration for the two-machine acceptance run, written before an
 **Collaboration across machines is built, not exercised.** A directory of every node's live agents, mail between agents on different machines with delivery and read receipts that a relay delivers exactly once, and starting an agent on another machine with its opening instructions were built on 4 December 2026 (M.ORCH-T2715 to T2717). They depend on a schema change the Visionary has not yet applied, and with one node in the mesh none has carried a real message between two machines.
 
 **The designer is the system.** The design record was written by agents of the kind it schedules, under the same Visionary, in one day, and this chapter was written by the same kind of agent from that record. The threats of VDBU Section 10.1 apply in full, and nothing here has been examined by anyone outside the case.
+
+**The two-machine run is one run.** The results of Section 8.2 come from one evening, on two machines owned by one person, measured by the system's own checks, without a pre-registered bar. They show that the mesh works end to end on that pair; they do not show its behaviour under loss, under a machine sleeping mid-task, or with more than two nodes. The faults of Section 7.5 were all of the platform beneath the design (key storage, firewall prompts, an adapter's MTU) rather than of its coordination, which is a reminder that the hard part of a peer mesh on desktop operating systems is often getting packets between peers at all.
 
 ## Chapter 10 — One Interface on Many Machines: Replicating Operator State
 
@@ -508,6 +620,8 @@ The owner's one exception is principled. Which session a screen has open is a pr
 
 The terminal windows of Section 10.3.1 show why the line falls where it does. Whether a machine draws its CLIs in their own windows (`CliWindows`) is machine-local, because it describes that machine's screen and its remote-desktop use. Which window is in front, and which CLI the compose box is bound to, is selection: clicking a CLI focuses a window on this machine and changes nothing on any other. The CLI's host, its replay buffer and its queue are the opposite, shared and single: a prompt queued from one screen is the same item on every screen, and is delivered once, by the node that hosts the CLI. Two people can therefore watch different CLIs, or one person can watch the same CLI in a window on each of two machines, without either view being anyone's selection. What is shared about selection is *presence*: a screen may show that a session is open on another machine. Presence is published with the connection and expires with it, and it is never stored as anyone's selection.
 
+**Per window, not per machine (11 December 2026).** The rule above was first stated per machine. Once the same interface ran in four frontends at once (Electron, Tauri, MAUI and a native WPF shell, all drawing one renderer through one local host), the owner restated it per window: with four windows open on each of two machines, all eight are one application, and a question asked in any one of them appears in the other seven, but each window keeps its own selected CLI and its own open dialog (M.ORCH-T4851). The renderer already kept selection per window, because selection follows each window's own route. Presence did not: it was one row per machine, so the last window to select overwrote the others. It now carries every CLI any of the machine's live windows shows, each window reporting under its own id and dropping out when it stops reporting. The same day the owner retired the fallback viewers of Section 10.3.1: a CLI is never shown in a raw terminal window of its own; it runs headless, and every frontend renders its text (M.ORCH-T4850). The mapping of this chapter's rules to the code that implements them is kept in the Orchestrator's design record (S6, "The design source").
+
 ### 10.5 Conformance, departures and threats
 
 The design conforms to the server-ordered model of Wallace (2019) in its essentials (per-field last-writer-wins, server order instead of timestamps, fractional indexing, optimistic apply with suppression of stale updates, refetch and replay after offline work) and to the convergence property of state-based CRDTs, which it obtains by construction rather than by a library. It departs from the local-first ideals of Kleppmann et al. (2019) by keeping the authoritative copy on a server; for a single owner's mesh whose coordination already depends on that server, a second source of truth for the interface would add a merge problem without adding availability that matters. It departs from plain last-writer-wins in one stated case, the conditional replay of offline edits.
@@ -518,11 +632,21 @@ The chapter's general claim is narrower than its title. A system that already ha
 
 ## Chapter 11 — Conclusion
 
-> **Draft, moved material.** The text below was moved from *Vision Down, Build Up* (Nested Hierarchy Abstraction), former Chapter 6 "Hardware Is a Level Too" (DNHA-T50), by DNHA-T54/DNHA-T52 on 3 December 2026, with its sources (Appendix A, Section A.1). Its headings and its references to its own sections are renumbered for this manuscript (DNHA-T52). "VDBU Section N.N" and "VDBU Chapter N" name *Vision Down, Build Up* (VDBU), which sets out Nested Hierarchy Abstraction (NHA); a bare "Section N.N" or "Chapter N" names this manuscript. Sources marked S1 to S8 are the supplementary data of that manuscript; S6 and S8 (the mesh design record and build status) become this manuscript's own primary sources.
+> **Draft, moved material, extended 11 December 2026 (M.ORCH-T4849).** The text below was moved from *Vision Down, Build Up* (Nested Hierarchy Abstraction), former Chapter 6 "Hardware Is a Level Too" (DNHA-T50), by DNHA-T54/DNHA-T52 on 3 December 2026, with its sources (Appendix A, Section A.1). Its headings and its references to its own sections are renumbered for this manuscript (DNHA-T52). "VDBU Section N.N" and "VDBU Chapter N" name *Vision Down, Build Up* (VDBU), which sets out Nested Hierarchy Abstraction (NHA); a bare "Section N.N" or "Chapter N" names this manuscript. Sources marked S1 to S8 are the supplementary data of that manuscript; S6 and S8 (the mesh design record and build status) become this manuscript's own primary sources.
 >
 ### 11.1 Summary
 
-The capacity that builds a portfolio is itself a nested hierarchy: a mesh of nodes, each hosting sessions under model accounts, each running agents, with containers that host and leaves that work. It mirrors the plan level for level, hangs from the same single source, and is composed upward as the plan is built upward. The two hierarchies meet at the leaf, where a task is whatever one agent can hold, and the plan names no machine. Decomposing work to its smallest unit is what lets any idle agent on any machine take any ready leaf, and NHA's planning conditions are what make software tasks independent enough for that; the established mechanisms of leases, fencing tokens, a single serialised writer and pull-based scheduling then suffice. The mesh conforms to the standards and practice that bear on it in substance and departs from them in stated ways: one unreplicated server instead of consensus, one clock instead of bounded drift, long grace instead of short terms, a network perimeter kept as one layer beneath per-peer identity, and commits left to version control. The limits are a single point of failure, contention on the main line, a ceiling set by accounts, and a serial fraction that is the Visionary. Chapter 10 extends the single writer from the state that must be held once to the interface state that must be seen alike, as a design. None of it is yet measured. VDBU Chapter 7 describes the case and the evaluations that were.
+The capacity that builds a portfolio is itself a nested hierarchy: a mesh of nodes, each hosting sessions under model accounts, each running agents, with containers that host and leaves that work. It mirrors the plan level for level, hangs from the same single source, and is composed upward as the plan is built upward. The two hierarchies meet at the leaf, where a task is whatever one agent can hold, and the plan names no machine. Decomposing work to its smallest unit is what lets any idle agent on any machine take any ready leaf, and NHA's planning conditions are what make software tasks independent enough for that; the established mechanisms of leases, fencing tokens, a single serialised writer and pull-based scheduling then suffice. The mesh conforms to the standards and practice that bear on it in substance and departs from them in stated ways: one unreplicated server instead of consensus, one clock instead of bounded drift, long grace instead of short terms, a network perimeter kept as one layer beneath per-peer identity, and commits left to version control. The limits are a single point of failure, contention on the main line, a ceiling set by accounts, and a serial fraction that is the Visionary. Chapter 10 extends the single writer from the state that must be held once to the interface state that must be seen alike, so that every window on every machine is one application, each keeping only its own selection.
+
+### 11.2 What has been shown, and what has not
+
+One part is now measured, and only one. On 11 December 2026 two machines on different networks and accounts ran the mesh as one application for the first time (Section 8.2): their replicated interface state was identical, text typed into an agent's terminal on either machine reached the other in a median of 12 to 13 ms and passed fifteen rounds in fifteen, and an agent started under a second account on one machine appeared live on the other. Getting there took four fixes beneath the design rather than in it: how the platform stores a key, a firewall prompt nobody answered, an overlay adapter whose packets were too small for QUIC, and a transport client that accepted no streams (Section 7.5). That is itself a finding: on desktop operating systems the hard part of a peer mesh was moving packets between peers, not coordinating them.
+
+What remains unmeasured is the heart of the design. No pre-registered run has yet tested the claim of one live holder across machines, the outage rules, pacing near a cutoff on two machines, or contention on the main line (Section 8.1); the run of Section 8.2 was exploratory, on one pair, on one evening, by the system's own checks. The correspondence of Chapter 3 is argued, not measured. The next step is the acceptance run of Section 8.1, registered before it is run.
+
+### 11.3 Closing
+
+The thesis of this dissertation is modest in mechanism and larger in consequence. Nothing in the mesh is new to distributed systems; leases, fencing tokens and a single serialised writer are decades old. What changes is who the workers are. When the workers are language-model agents and the plan is decomposed until each task fits one of them, a fleet of personal machines can be coordinated with the oldest, simplest tools in the field, and the bottleneck moves from hardware to the accounts and, finally, to the one person whose approvals the whole hierarchy waits on. VDBU Chapter 7 describes the case and the evaluations on one machine; this dissertation describes how that case became many machines acting as one.
 
 ## References
 
@@ -754,3 +878,7 @@ Chapter 10 cites fourteen works beyond those of A.1 and A.2, and re-uses six at 
 **Record (2).** Shapiro et al. (2011), cited for the standard state-based and operation-based characterisation, not quoted; Ellis and Gibbs (1989), cited for originating operational transformation.
 
 **Not reached.** Valve's *Source Multiplayer Networking* page (HTTP 403); no claim about Source-engine tick or interpolation figures is made. Vector clocks (Fidge, 1988; Mattern, 1989) are mentioned in the Orchestrator note only, not in this chapter.
+
+### A.4 Two-machine run sources (M.ORCH-T4826 and M.ORCH-T4840, 11 December 2026)
+
+Sections 7.5 and 8.2 cite no outside work. Their sources are the Orchestrator's own commits on `main` and the run's record on ticket M.ORCH-T4826, each read in full by the author of those sections: 46d6544a3 (T4832, key storage for TLS and QUIC), 29f31a5b0 (T4835, the gateway's firewall grant), 0c05d82ba (T4836, the WebSocket fallback), 1f5c1aee2 (T4839, the move to QUIC), 4e7cdb781 (T4838, the diagnostic's MTU check), 59cfc9343 (T4842, the dialler's stream limit), and 276f47c62, f8f338d7a and ea89a23c2 (T4825, T4827, T4829, unattended updates). The figure of 1200 bytes as QUIC's smallest datagram is RFC 9000's (Iyengar & Thomson, 2021, Section 14), cited from the standard's text as known to the author and not re-opened for this pass; it must be re-opened before it is quoted. The latency figures were computed from the fifteen mirror-check rounds recorded on M.ORCH-T4826.
