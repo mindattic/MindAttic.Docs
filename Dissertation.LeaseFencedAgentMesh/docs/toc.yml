@@ -1,6 +1,8 @@
 - name: 'Lease-Fenced Agent Mesh — Project Bible'
   href: 'BIBLE.md'
 - name: 'Lease-Fenced Agent Mesh'
+  href: 'lease-fenced-agent-mesh.md'
+- name: 'Lease-Fenced Agent Mesh'
   href: 'overview.md'
 - name: 'Lease-Fenced Agent Mesh — Release charter'
   href: 'RELEASE.md'
