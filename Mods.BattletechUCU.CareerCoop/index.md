@@ -1,5 +1,7 @@
 # Mods.BattletechUCU.CareerCoop
 
+> **Archived (2026-12-11):** CampaignCoop, CareerCoop and SkirmishCoop are now one mod, **[Mods.BattletechUCU.SeamlessCoop](https://github.com/mindattic/Mods.BattletechUCU.SeamlessCoop)**. Install it instead and delete the `Mods.BattletechUCU.CareerCoop` folder from `BATTLETECH-UCU\Mods`.
+
 **Career co-op for up to four players** in [BATTLETECH UCU](https://github.com/BATTLETECH-Unofficial-Community-Update/BattleTech-UCU), played with the game's own saves. The host starts the game, up to three friends join from Steam, a new player is a **spectator** until the host gives them a Mech, and **the team stays together** through every load, mission and trip to the main menu.
 
 Part of the **BattletechUCU** mods. CareerCoop and **CampaignCoop** are the two halves of what was SeamlessCoop: the same co-op, one mod per mode. Install CareerCoop for Career co-op, CampaignCoop for Campaign co-op, or both; each works alone, and with both installed they share one co-op core (whichever loads first runs it for both modes). **BattletechUCU BattleLog** adds a full battle log and names each player in it. The co-op code lives in [BattletechUCU Shared](https://github.com/mindattic/Mods.BattletechUCU.Shared) and is compiled into this mod.
