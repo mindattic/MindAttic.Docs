@@ -86,7 +86,7 @@ in full. Electron ticket names are all `M.ORCH-T`; `none` means no ticket yet an
 | 35 | `PlansModal` and Roadmap | xaml `PlansModal`, Dashboard menu Plans and Roadmap | M.ORCH-T3606 | as Electron (M.ORCH-T4588) |
 | 36 | `NotificationsModal` | xaml `NotificationsModal` | M.ORCH-T3604 | as Electron (M.ORCH-T4588) |
 | 37 | About message box (version, Debug or Release) | `MainWindow.MainMenu.cs` `ShowAbout`, `AboutText`, `VersionedTitle` | M.ORCH-T3612 | OrchestratorWebShell native (M.ORCH-T4585), `app_build` |
-| 38 | Quick Save All and Quick Load All confirm and elapsed-time report | cs `RunQuickAllAsync` | none for the confirm and elapsed-time report; Quick Load All is in Core and toasts what it did (M.ORCH-T4112), which Electron's menu item calls (M.ORCH-T4300) | not built |
+| 38 | Quick Save All and Quick Load All confirm and elapsed-time report | cs `RunQuickAllAsync` | none for the confirm and elapsed-time report; Quick Load All is in Core and toasts what it did (M.ORCH-T4112), which Electron's menu item calls (M.ORCH-T4300) | built (M.ORCH-T4875): each asks first with what it does, Core toasts what it did, and a second toast says how long it took |
 
 ### Menus
 
@@ -163,9 +163,9 @@ State of the keys checked by reading Electron's code against these rows (M.ORCH-
 | 78 | Tray icon: left or double click shows the window, tooltip says daemon running or down | `Tray.cs` | M.ORCH-T3613, M.ORCH-T4288 | tray menu and hide-to-tray (M.ORCH-T4531) |
 | 79 | Tray menu: Daemon status label, Open Dashboard, Restart Daemon, Exit | `Tray.cs` | M.ORCH-T3613, M.ORCH-T4288 | tray menu and hide-to-tray (M.ORCH-T4531) |
 | 80 | Minimize or close hides to the tray; Exit quits for real; an upgrade asks the dashboard to exit | `Tray.cs`, cs `OnClosing` | M.ORCH-T3613 | tray menu and hide-to-tray (M.ORCH-T4531) |
-| 81 | Daemon restart error balloon | `Tray.cs` | M.ORCH-T3613 | not built |
+| 81 | Daemon restart error balloon | `Tray.cs` | M.ORCH-T3613, M.ORCH-T4877 | built: a failed `cmd.daemon.restart` publishes a shared "Couldn't restart the daemon" notice with why, shown by every frontend |
 | 82 | Window title `v{X}` | cs `VersionedTitle` | M.ORCH-T3597, M.ORCH-T4299 (`MindAttic Orchestrator v{N} ({Platform})` in Electron, Tauri and MAUI) | title (M.ORCH-T4588, M.ORCH-T4611) |
-| 83 | Single instance; second start hands its arguments over (`--quickload-all`, capture, replica, show worker, start repo) | cs `QuickLoadAllRequestedAsync`, `CaptureRequested`, `ReplicaRequested`, `StartRepoAsync`, `ShowAsync` | M.ORCH-T3750 | second launch hands over only a route or `orchestrator://` link (M.ORCH-T4601); `--quickload-all`, capture and replica not built |
+| 83 | Single instance; second start hands its arguments over (`--quickload-all`, capture, replica, show worker, start repo) | cs `QuickLoadAllRequestedAsync`, `CaptureRequested`, `ReplicaRequested`, `StartRepoAsync`, `ShowAsync` | M.ORCH-T3750 | second launch hands over only a route or `orchestrator://` link (M.ORCH-T4601); `orchestrator quickload-all` with no WPF dashboard calls UiHost's `cmd.sessions.quickLoadAll` itself (UiHostDirect, M.ORCH-T4878); capture and replica are WPF-only and not applicable |
 | 84 | Taskbar flash on a toast; toast announced to screen readers | cs `OnToastAdded`, `FlashWindowEx`, `Announce` | M.ORCH-T3604 | as Electron (M.ORCH-T4588) |
 | 85 | Restore: reattach every CLI still in its own TermHost, reselect each person's last tab, restore all on start from a save state | cs `Loaded` handler, `HostTerminals`, `ListenForStatus` | M.ORCH-T3613; restore all at start in Core (M.ORCH-T4290), saved tabs reopen with `claude --resume` (M.ORCH-T4292); last-tab reselect not done (M.ORCH-T4302) | as Electron (M.ORCH-T4588) |
 | 86 | Term-session resync every 45s while the status stream is down | cs `TermResyncInterval` | M.ORCH-T3622 | as Electron (M.ORCH-T4588) |
@@ -223,7 +223,7 @@ Most rules already live in Core's dashboard models (M.ORCH-T3679 to T3689, close
 | 25 | Commit all dirty projects | command | MVM.Tabs (`CommitAllProjectsAsync`) | M.ORCH-T3744 | as Electron (M.ORCH-T4588) |
 | 26 | Prompt queue: move up, move down, cancel; compose and add with images | command | `PromptQueueViewModel.cs` | M.ORCH-T3605 | as Electron (M.ORCH-T4588) |
 | 27 | Send a prompt to a repo's CLI from its tile | command | `RepoTileViewModel.cs` (`SendCommand`) | M.ORCH-T3749 | as Electron (M.ORCH-T4588) |
-| 28 | Per-pane share, mask, pause; Pause all, Share all | command | TVM (`ToggleShareCommand`, `ToggleMaskCommand`, `TogglePauseCommand`, `PauseAllCommand`, `ShareAllCommand`) | none | not built |
+| 28 | Per-pane share, mask, pause; Pause all, Share all | command | TVM (`ToggleShareCommand`, `ToggleMaskCommand`, `TogglePauseCommand`, `PauseAllCommand`, `ShareAllCommand`) | M.ORCH-T4876 | pause and Pause all built (`cmd.broadcast.pause`, BroadcastBanner, Ctrl+Shift+B); share, mask and Share all deferred with the mesh, which they serve |
 | 29 | Mesh sidebar actions: pop out, add on a peer, stop on a peer, open here, sign in on a peer | command | MVM.Mesh, `MeshSidebar.cs` | M.ORCH-T3722, M.ORCH-T3622, M.ORCH-T4129; peer CLIs mirrored as tabs in Core (M.ORCH-T4181) | as Electron (M.ORCH-T4588) |
 
 ### Timers, refreshes and background services
@@ -232,7 +232,7 @@ Most rules already live in Core's dashboard models (M.ORCH-T3679 to T3689, close
 | --- | --- | --- | --- | --- | --- |
 | 30 | The dashboard refresh pass (snapshot read off the UI thread, scoped per login, queued when one is running) and its apply in slices | timer | MVM (`RefreshPassAsync`, `ApplyAsync`), `UiSlices.cs` | M.ORCH-T3771, M.ORCH-T3772 | as Electron (M.ORCH-T4588) |
 | 31 | Pushed state and figures from the stream, live five-hour and weekly numbers | service | MVM.Stream, MVM.State | M.ORCH-T3720, M.ORCH-T3900 | as Electron (M.ORCH-T4588) |
-| 32 | Live-dialed intervals read from the Vault setting at each refresh | logic | `DashboardTimings.cs` | none | not built |
+| 32 | Live-dialed intervals read from the Vault setting at each refresh | logic | `DashboardTimings.cs` | M.ORCH-T4874 | built in Core: LoginCardsFeed reads DashboardPollSeconds from the settings at every pass; a hidden window costs nothing since UiHost pushes |
 | 33 | Mesh dashboard read every MeshDashboardReadSeconds (logins, members, stats, resources, accounts) | timer | MVM.Mesh (`meshTimer`, `MeshTick`) | M.ORCH-T3756 | as Electron (M.ORCH-T4588) |
 | 34 | Mesh UI replica follow: shared colours, tab order, expand state, hints, lost-edit and not-applied toasts | service | MVM.Mesh, MVM.TaskColors, MVM.Terminals, MVM.Expansion | M.ORCH-T3623, M.ORCH-T3756 | as Electron (M.ORCH-T4588) |
 | 35 | Presence mark published every 5 s and read for the sidebar | timer | MVM.Presence (`presenceTimer`), MVM.PresenceSidebar | M.ORCH-T3873 | as Electron (M.ORCH-T4588) |
