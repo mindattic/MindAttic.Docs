@@ -1,4 +1,4 @@
-# Writing brief: Vision Down, Build Up (DNHA)
+# Writing brief: Nested Hierarchy Abstraction (DNHA)
 
 Every chapter of this manuscript is one story ticket, written by one agent, in the wave order the `requires` links set.
 That is part of the evidence for criterion C7 (`docs/PREREGISTRATION.md`), so follow this brief exactly.
