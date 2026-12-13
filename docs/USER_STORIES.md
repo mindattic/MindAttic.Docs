@@ -48,3 +48,8 @@ _Nothing recorded yet._
 | MAD-T25 | 2026-12-01 | chore | closed | Built membrane (R13, R17): tools/build-hub.ps1 is one pipeline joining E1 (aggregation, secret scan, homepage) and E2 (incremental restage) into one DocFX site | 4440b00, b4b9518 (tools/build-hub.ps1) |
 | MAD-T26 | 2026-12-01 | chore | open | Abstract and rebuild the hub's secret scan: drop Protect-Secrets and its pattern table from build-hub.ps1 and call the owner repo's shared scanner in redact mode (one of three drifted copies, R35) | — |
 | MAD-T27 | 2026-12-01 | feature | closed | Membrane of MAD-T12: the hub's own docs (MAD-T13), the source pages (MAD-T15) and the coverage report (MAD-T17) meet in one full rebuild and one front page; the owner's sign-off follows it | 2b6dbbf (full rebuild run 46659814464) |
+| MAD-T28 | 2026-12-03 | fix | closed | Match the mindattic.com .ma-btn button look for hub cards: red outline, black back, no hover lift (section container, not a button) | — |
+| MAD-T29 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| MAD-T30 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| MAD-T31 | 2026-12-04 | docs | open | Docs mirror names the old Orchestrator install path | — |
+| MAD-T32 | 2026-12-13 | docs | open | Hub guide: releasing an Android app on Google Play (from TrekUI's release), linked from the hub front page and overview | — |

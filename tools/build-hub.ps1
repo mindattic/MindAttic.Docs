@@ -476,6 +476,11 @@ if (Test-Path -LiteralPath (Join-Path $sourceDir 'ECOSYSTEM.md')) {
     $md.Add("flows from; [the waterfall](MindAttic.Docs/docs/source/WATERFALL.md) is every open story and task, in build order.")
     $md.Add('')
 }
+# Guides (MAD-T32): MindAttic-wide how-tos kept in this repo's docs/guides/.
+if (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\docs\guides\PLAY_STORE_RELEASE_GUIDE.md')) {
+    $md.Add('**Guides.** [Releasing an Android app on Google Play](MindAttic.Docs/docs/guides/PLAY_STORE_RELEASE_GUIDE.md): every step from a finished build to a live listing.')
+    $md.Add('')
+}
 $md.Add('Rebuilt automatically (minutes after any repo''s docs change, daily in full, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)')
 $md.Add('straight from each repo''s own docs, with a mandatory secret scan on every file before anything is')
 $md.Add('written here. Private repos are intentionally excluded &mdash; workspace policy is that a private repo')
