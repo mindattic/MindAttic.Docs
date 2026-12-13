@@ -52,4 +52,4 @@ _Nothing recorded yet._
 | MAD-T29 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
 | MAD-T30 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
 | MAD-T31 | 2026-12-04 | docs | open | Docs mirror names the old Orchestrator install path | — |
-| MAD-T32 | 2026-12-13 | docs | open | Hub guide: releasing an Android app on Google Play (from TrekUI's release), linked from the hub front page and overview | — |
+| MAD-T32 | 2026-12-13 | docs | closed | Hub guide: releasing an Android app on Google Play (from TrekUI's release), linked from the hub front page and overview | 7d38544; hub build 49168704824 staged MindAttic.Docs/docs/guides/PLAY_STORE_RELEASE_GUIDE.md and the front-page link |
