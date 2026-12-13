@@ -176,6 +176,8 @@
     href: 'Mods.BattletechUCU.Shared/index.md'
   - name: 'Mods.BattletechUCU.Weapons'
     href: 'Mods.BattletechUCU.Weapons/index.md'
+  - name: 'RapidRead'
+    href: 'RapidRead/index.md'
   - name: 'SpaceGod.Game'
     href: 'SpaceGod.Game/index.md'
   - name: 'Unity.Eve'
