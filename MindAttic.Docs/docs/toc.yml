@@ -8,6 +8,10 @@
   href: 'RELEASE.md'
 - name: 'MindAttic.Docs — Product specification'
   href: 'SPEC.md'
+- name: 'guides'
+  items:
+    - name: 'Releasing an Android app on Google Play: the complete guide'
+      href: 'guides/PLAY_STORE_RELEASE_GUIDE.md'
 - name: 'source'
   items:
     - name: 'MindAttic — the source'

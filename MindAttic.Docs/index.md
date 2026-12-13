@@ -10,6 +10,10 @@ concern; [MindAttic.Docs.Wiki](https://github.com/mindattic/MindAttic.Docs.Wiki)
 is written down in [`SPEC.md`](docs/SPEC.md); the current finish line is [`RELEASE.md`](docs/RELEASE.md). Every other repo writes
 its documentation only in its own `docs/` folder; it reaches the wiki through this hub.
 
+## Guides
+
+- [Releasing an Android app on Google Play](docs/guides/PLAY_STORE_RELEASE_GUIDE.md): the complete path from a finished build to a live Play listing (signing, pricing, testing tracks and the 12-testers rule, store graphics including foldables, App content forms, review, checklists).
+
 ## How it is built
 
 - `tools/build-hub.ps1` runs daily, on every push and on demand (`.github/workflows/docs.yml`). For every public repo
