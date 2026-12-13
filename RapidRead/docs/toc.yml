@@ -1,2 +1,6 @@
+- name: 'RapidRead — Release charter'
+  href: 'RELEASE.md'
+- name: 'RapidRead — Product specification'
+  href: 'SPEC.md'
 - name: 'Google Play store listing (draft)'
   href: 'STORE_LISTING.md'
