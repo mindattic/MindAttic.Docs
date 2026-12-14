@@ -94,7 +94,7 @@
       href: 'electron/wpf-shell.md'
 - name: 'plans'
   items:
-    - name: 'Engine and UI: the plan (M.ORCH-T5022)'
+    - name: 'Engine and UI: the plan (M.ORCH-T5022, rewritten for choice B in M.ORCH-T5114)'
       href: 'plans/ENGINE-UI-PLAN.md'
 - name: 'research'
   items:
