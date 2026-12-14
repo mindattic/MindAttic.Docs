@@ -47,7 +47,7 @@ never run it: several steps need a person at each machine.
    *Pass:* the laptop keeps its CLIs, refuses new claims, reads tickets from its local copy, and shows "shared database
    unreachable". `tailscale up`: it renews its claims and resumes; nothing was requeued meanwhile.
 9. **Rig alone, and restore.** With the laptop off, the rig works as before, reading and writing tickets on the shared
-   server. Then check last night's restore test: `<Temp folder>\Backup\MindAttic\mesh\mesh-backup.log` (on the rig `R:\Backup\...`) has a `RESTORE OK` line for
+   server. Then check last night's restore test: `<Temp folder>\Backups\Databases\mesh\mesh-backup.log` (on the rig `R:\Backups\Databases\...`) has a `RESTORE OK` line for
    both databases (the Scheduler job `Orchestrator.Mesh.RestoreTest`, 04:00), or run `tools\mesh-restore-test.ps1` now.
    *Pass:* both databases restore and their row counts match the live server.
 10. **Open a missing repo on the other machine.** On the laptop (say Omni), pick a wip repo whose folder is not in its

@@ -120,10 +120,11 @@ to 24 hours.
 | Log files (server) | `/var/opt/mssql/backup/log/<tickets\|mesh>-<yyyyMMdd-HHmmss>.trn` (UTC stamps), kept `MeshBackupKeepDays` |
 | Scheduler jobs (rig) | `Orchestrator.Mesh.Backup` 03:15 daily; `Orchestrator.Mesh.LogPull` every 15 minutes; `Orchestrator.Mesh.RestoreTest` 04:00 daily |
 | Scripts (rig) | `tools\mesh-backup-pull.ps1` (`-LogsOnly` for the frequent pull), `tools\mesh-restore-test.ps1` |
-| Destination | `R:\Backup\MindAttic\mesh` (full backups), its `log` subfolder (log backups) |
+| Destination | `R:\Backups\Databases\mesh` (full backups), its `log` subfolder (log backups) |
 | Files | `tickets-<yyyyMMdd-HHmmss>.bak` and `mesh-<yyyyMMdd-HHmmss>.bak` (rig local time); `log\<db>-<stamp>.trn` (UTC) |
 | Log | `mesh-backup.log` in the destination folder |
 | Retention | `MeshBackupKeepDays` (Vault setting, default 14 days), on the rig and on the server |
+| Failures | Each ssh call runs with `-n` (stdin from NUL; without it the Windows ssh client hung after the remote command under the Scheduler's headless console, M.ORCH-T5019) and is capped at `MeshBackupSshTimeoutSeconds`. A failed or hung call is counted and the run carries on, so the fulls are still taken. The exit code is the number of failures and any failure is sent to the owner through Psst, because Task Scheduler shows 0 for every job (conhost `--headless` drops the code); the Scheduler run log (`mindattic-scheduler runs`) has the real result. |
 
 The jobs are defined in MindAttic.Scheduler's `jobs.json`, not in this repo. The scripts are what they run.
 
@@ -152,7 +153,7 @@ records what each one has. Taildrop needs no share, no elevation and no new port
 hands out its SQL certificate; both ends must be devices of the same tailnet user. On the receiving side
 `mesh-backup-pull.ps1` (`Orchestrator.Mesh.Backup` and `.LogPull`, unchanged jobs) sees from `database.json` that the
 databases aren't on the Linux server (`-SourceKind Auto`; `Linux` or `Windows` forces it), runs `tailscale file get`, and
-files the `.bak` in `R:\Backup\MindAttic\mesh`, the `.trn` in its `log` folder and the counts files beside them; any
+files the `.bak` in `R:\Backups\Databases\mesh`, the `.trn` in its `log` folder and the counts files beside them; any
 other file that arrived (a host's `.pem`) goes to `%APPDATA%\MindAttic\Mesh\taildrop` for setup-node. Each received
 `.bak` is checked with `RESTORE VERIFYONLY`.
 
@@ -251,7 +252,7 @@ the tickets.
 The nightly restore test (above) restores both databases every night; `RESTORE OK` lines in `mesh-backup.log` show the
 newest that worked. SQL Server backups restore across Windows and Linux, so the target can be either.
 
-1. Pick the newest full in `R:\Backup\MindAttic\mesh` that a `RESTORE OK` line names, and the `.trn` files in `log\`
+1. Pick the newest full in `R:\Backups\Databases\mesh` that a `RESTORE OK` line names, and the `.trn` files in `log\`
    after it. If the server's disk survived, its own `/var/opt/mssql/backup/log` may hold newer log backups: copy them
    off first (they are what makes the 15-minute RPO).
 2. On the target SQL Server restore each database's full `WITH NORECOVERY`, then each log after it in stamp order
