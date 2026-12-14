@@ -12,6 +12,8 @@
   items:
     - name: 'Releasing an Android app on Google Play: the complete guide'
       href: 'guides/PLAY_STORE_RELEASE_GUIDE.md'
+    - name: 'Taking Play Store screenshots on emulators'
+      href: 'guides/STORE_SCREENSHOTS_GUIDE.md'
 - name: 'source'
   items:
     - name: 'MindAttic — the source'

@@ -13,6 +13,7 @@ its documentation only in its own `docs/` folder; it reaches the wiki through th
 ## Guides
 
 - [Releasing an Android app on Google Play](docs/guides/PLAY_STORE_RELEASE_GUIDE.md): the complete path from a finished build to a live Play listing (signing, pricing, testing tracks and the 12-testers rule, store graphics including foldables, App content forms, review, checklists).
+- [Taking Play Store screenshots on emulators](docs/guides/STORE_SCREENSHOTS_GUIDE.md): every Play screenshot section from scripted emulator runs (test one section first, demo mode and the device clock, demo data, waiting for a stable screen, checking, padding to Play's sizes, and the pitfalls that spoiled TrekUI's first runs).
 
 ## How it is built
 

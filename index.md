@@ -11,7 +11,7 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 
 <ul class="ma-hub-stats">
 <li><span class="n">84</span><span class="l">repos</span></li>
-<li><span class="n">945</span><span class="l">pages</span></li>
+<li><span class="n">946</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">13</span><span class="l">private, excluded</span></li>
 </ul>
@@ -21,6 +21,7 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 flows from; [the waterfall](MindAttic.Docs/docs/source/WATERFALL.md) is every open story and task, in build order.
 
 **Guides.** [Releasing an Android app on Google Play](MindAttic.Docs/docs/guides/PLAY_STORE_RELEASE_GUIDE.md): every step from a finished build to a live listing.
+[Taking Play Store screenshots on emulators](MindAttic.Docs/docs/guides/STORE_SCREENSHOTS_GUIDE.md): every screenshot section from scripted emulator runs, and the pitfalls to avoid.
 
 Rebuilt automatically (minutes after any repo's docs change, daily in full, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)
 straight from each repo's own docs, with a mandatory secret scan on every file before anything is
