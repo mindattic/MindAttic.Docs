@@ -1,3 +1,5 @@
+- name: 'Import smoke test (RR-T22)'
+  href: 'IMPORT_SMOKE_TEST.md'
 - name: 'Claude in Chrome prompt: put RapidRead on Google Play'
   href: 'PLAY_CONSOLE_PROMPT.md'
 - name: 'Google Play release runbook: RapidRead (RR-T21)'
