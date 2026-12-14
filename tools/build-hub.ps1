@@ -479,6 +479,9 @@ if (Test-Path -LiteralPath (Join-Path $sourceDir 'ECOSYSTEM.md')) {
 # Guides (MAD-T32): MindAttic-wide how-tos kept in this repo's docs/guides/.
 if (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\docs\guides\PLAY_STORE_RELEASE_GUIDE.md')) {
     $md.Add('**Guides.** [Releasing an Android app on Google Play](MindAttic.Docs/docs/guides/PLAY_STORE_RELEASE_GUIDE.md): every step from a finished build to a live listing.')
+    if (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\docs\guides\STORE_SCREENSHOTS_GUIDE.md')) {
+        $md.Add('[Taking Play Store screenshots on emulators](MindAttic.Docs/docs/guides/STORE_SCREENSHOTS_GUIDE.md): every screenshot section from scripted emulator runs, and the pitfalls to avoid.')
+    }
     $md.Add('')
 }
 $md.Add('Rebuilt automatically (minutes after any repo''s docs change, daily in full, and on demand) by [`tools/build-hub.ps1`](tools/build-hub.ps1)')
