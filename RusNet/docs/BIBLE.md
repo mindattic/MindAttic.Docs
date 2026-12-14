@@ -24,12 +24,12 @@ JSON map and a self-contained interactive HTML report.
  discovery/ (interfaces, ping, arp, dns, ports, ssdp, mdns, oui)
         └─► scanner.py ─► model.py (Scan) ─► network-map.json (docs/SCHEMA.md, v1)
                                └─► classify.py         └─► report.py ─► network-map.htm
- viewer (assets/ + vendored MindAttic.Components) hosted by:
-   browser  |  rusnet/desktop.py (pywebview)  |  dotnet/RusNet.Viewer (WPF + WebView2)
+ HTML export (assets/ + vendored MindAttic.Components) opens in any browser
+ app/ (Electron, MindAttic kit) ─► RusNet.Electron.exe: scanning (python -m rusnet), live connections, views
 ```
 ### 4.1 Modules
-`rusnet/` Python package (CLI `python -m rusnet`), `dotnet/RusNet.Viewer` .NET host (no network code; Scan runs
-`python -m rusnet scan`), `tests/` stdlib unittest suite.
+`rusnet/` Python package (CLI `python -m rusnet`), `app/` the RusNet app (Electron; scans run
+`python -m rusnet scan` from the folder holding `rusnet\`), `tests/` stdlib unittest suite.
 ### 4.2 Domain model
 Scan, Interface, Host/Device (addresses, MAC, vendor, hostname, OS guess, services, device type) — see
 `rusnet/model.py` and `docs/SCHEMA.md`.
@@ -40,13 +40,14 @@ Scanner (orchestrates discovery), classifier (offline heuristics), report builde
 Inherits `MindAttic.HouseRules.md` by reference.
 1. Discovery stays local and benign (§3). <a id="RN-LAW-1"></a>
 2. `docs/SCHEMA.md` and `rusnet/model.py` change together. <a id="RN-LAW-2"></a>
-3. The core uses the standard library only; extras (pywebview) stay optional. <a id="RN-LAW-3"></a>
+3. The core uses the standard library only; extras (psutil) stay optional. <a id="RN-LAW-3"></a>
 4. Reports are self-contained: vendored components, nothing fetched at view time. <a id="RN-LAW-4"></a>
-5. A changed component is re-copied and the embedded .NET `viewer.htm` regenerated. <a id="RN-LAW-5"></a>
+5. A changed component is re-copied into `rusnet/assets/components/`. <a id="RN-LAW-5"></a>
 
 ## 6. Verified state <a id="RN-§6"></a>
 1.0.0 (2da6032): scan, JSON + HTML report, both desktop viewers with Scan; parser and classification fixes
-(ec6062c, 0da6305). Deploys to `<Release folder>\RusNet\` (R:\Apps\RusNet here) with its own 337-line `run.ps1` (MAT-T550).
+(ec6062c, 0da6305). One suite since RN-T49: `run.ps1` (the shared run menu) deploys the RusNet app with the Python side to
+`<Release folder>\RusNet\` (R:\Apps\RusNet here); the .NET and pywebview viewers are retired.
 
 ## 7. Active frontier <a id="RN-§7"></a>
 `docs/RELEASE.md` — milestone MS-79 "RusNet 1.0 on R:".
