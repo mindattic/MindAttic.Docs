@@ -1,0 +1,198 @@
+# The slide-in sidebar
+
+After a deploy, work through [slide-sidebar-live-check.md](slide-sidebar-live-check.md) once.
+
+Helm's everyday face (story M.ORCH-T5110). Every CLI is its own process, a TermHost, with its own Windows Terminal window.
+Helm is a separate process that only switches between them. It waits off screen. You call it in, pick a CLI, and it gets out
+of the way, so the screen stays free for the three or so CLIs you are working in. Any other CLI is under two seconds away.
+
+
+### Changes of 2026-12-15 (owner's first live look)
+
+- One click on a CLI row brings that CLI forward with the keyboard in its typing box, also when the row was already selected.
+- Every CLI row has an × (chats too), always shown; a person's card counts every CLI listed under them, chats included.
+- The always-disabled **General Prompt** stand-in row is gone.
+- Idle duplicate chat rows clean themselves up: a chat over the same Claude session as another open chat is closed (archived, reopenable) after "Stale chat clean-up (seconds)", 120 by default (M.ORCH-T5146, docs/SERVICES.md "Open chats").
+- Right-click menus on rows and person cards open at the pointer (the OS menu).
+- Every icon is a rounded box, never a circle.
+- The slide-in and the cover's fade are instant by default and share one speed (`slideMs` in slide.json, 0 = instant); the
+  settings cog's **Slide & fade in** slider makes both slower.
+
+## Using it
+
+| To | Do |
+|---|---|
+| Bring the sidebar in | Rest the pointer on the leftmost pixel column of the leftmost screen for 0.5 s, or press the hotkey (Ctrl+Alt+Space by default) |
+| Put it away | Press Escape, press the hotkey again, or click anywhere outside it. An Escape in a dialog, menu or the hotkey capture only closes that |
+| See what's waiting on you | Just bring the sidebar in. **Find** at the top lists every CLI waiting on you, across all people, with what it asks |
+| Jump to a CLI by name | Start typing part of its repo, its person's name, its ticket or what it's doing, then press Enter. The arrows move the highlight; with nothing typed, 1–9 pick from the waiting list. Each result shows its wait and ticket; pinned CLIs list right after the waiting ones |
+| Answer from Find | With a waiting CLI highlighted, **Ctrl+Y** answers Yes and **Ctrl+N** answers No. **Tab** moves into the tree |
+| Glance at what a CLI is doing | Rest the pointer on its row (or highlight it in Find). Its last eight screen lines show at the sidebar's foot under its name, person, wait and ticket, and read again every 3 s while you stay |
+| Go to whoever has waited longest | Press the next-waiting hotkey (Ctrl+Alt+N by default), with or without the sidebar in. Each press brings the next CLI waiting on you forward, longest wait first, round again. With nothing waiting it says so in a quiet notification |
+| See how long a CLI has waited | Its row shows the wait ("12m"); from 10 minutes (a setting) it turns warm. Each person's card and this PC's row say how many wait on you |
+| Keep a CLI at the top | Right-click its row › **Pin to the top**. A pin shows before its name; **Unpin** takes it off. A pinned CLI's window also stays where it is when you Arrange, and a CLI brought forward never takes its place |
+| Mark a CLI with a colour | Right-click its row › **Colour tag** › a colour; a dot shows before its name. **None** takes it off |
+| Filter in Find | Type `is:idle`, `is:busy`, `is:waiting` or `is:pinned` for a state and `@amy` for a person, with or without other words (`@bo is:idle helm`). A misspelt `is:` matches nothing |
+| Look at one person's work | Right-click their card › **Show only this person**. A strip at the top says whose CLIs show; **Show everyone** brings the rest back. It's remembered (`orch.onlyLogin`) |
+| Quiet a CLI for a while | Right-click its row › **Snooze** › 15 minutes, 30 minutes, 1 hour or until 8:00 tomorrow. No notification, no glow, and the next-waiting hotkey skips it; **Wake** ends it early |
+| Answer a CLI's question without opening it | Its row shows **Yes** and **No** while it asks. Yes presses Enter (the highlighted first choice), No presses Escape. Nothing is sent if it has stopped asking |
+| Reply to a CLI | Right-click its row › **Reply...**, type one line, **Send**. It's typed in with Enter at once, while the CLI is asking or idle (never while it's working) |
+| Tell all of someone's CLIs the same thing | Their person row's menu › **Message its CLIs…**. The message is queued on each and sent as soon as that CLI is idle (e.g. "quicksave") |
+| Pause a CLI's /allocate | Right-click its row › **Pause /allocate** (its subagents finish, then it stops taking tickets); **Resume /allocate** starts it again. Shown only for a CLI the unattended page lists |
+| See who is working on what | Slide-in settings › **Group CLIs by repo**. Each repo gets a heading with its CLI count, and each row names its person. **+ Add** and people with no CLI are in the person view |
+| See which ticket a CLI is on | A small chip on its row (e.g. **T5129**): the newest ticket its notifications named. Click it to open the ticket |
+| See what a CLI is doing | Its row's tooltip, and the top of the hover preview, give the live activity summary when one is published for it |
+| See what finished lately | **Recent** at the sidebar's foot lists the newest ticket events and CLIs that went quiet, with its repo and how long ago; what came since you last opened it is marked, and the count says how many ("Recent (6, 2 new)"). Click one to bring its CLI forward (or open its ticket) |
+| Spot a hung CLI | A busy CLI whose screen hasn't changed for 15 minutes (a setting; it can be turned off) shows **stuck?** after its name. Right-click › **Restart (looks stuck)** restarts it on the same login, resuming the same session |
+| Hand a CLI to someone else | Right-click its row › **Hand off to** › a person (or drag its row onto theirs). It moves to their login once it's idle; locked logins aren't offered. People are listed with their week used ("Amy · wk 42%"), most room first |
+| Drag a row to reorder or hand it off | Press its row and move at least 8 px with the button held (the sidebar's `dragThreshold` setting, 2 to 30 px). A press that moves less is a click, so it selects the row and doesn't drag. A copy of the row follows the pointer and a line or outline shows where it lands. Escape cancels the drag |
+| Copy what a CLI last printed | Right-click its row › **Copy its last lines** |
+| Work the tree from the keyboard | Click into the tree (or Tab from Find); the arrows move, Home and End jump, Enter brings the highlighted CLI forward, Delete asks to stop it |
+| Bring a CLI to the front | Click its row. Its window opens if it had none, and keeps its own screen, place and size |
+| Start a CLI for someone | Use **+ Add** under that person. The CLI starts on their login, and its window opens and comes forward |
+| Work on one CLI alone | **Shift+Enter** in Find, or right-click its row › **Focus on this alone**. It comes forward and every other CLI window is minimised |
+| Stop a CLI | Click the **×** on its row and confirm. The CLI stops and its terminal tab closes. For a minute its toast offers **Reopen**, which starts it again in the same repo on the same login |
+| Lay CLI windows out | Drag (or hover) across the **Arrange** picker from its top-left, for example 3 right and 2 down, and release (or click): the label says "3 x 2 · 6 CLIs". Arrows size it, Enter applies. **Waiting** lays out just the CLIs waiting on you. Pinned CLIs are left where they are and the grid fills the screen they leave free |
+| Change any setting | Click the **cog** in the sidebar's upper right, beside Find. Every Vault setting is listed by section with its value, default and help; type in **Find a setting** to narrow it. A switch, number, choice or text box saves as you change it (a number or text when you leave it or press Enter); a value the engine refuses says why under the row, and **Reset** puts the default back. **Slide-in** at the top sets the slide speed and the overlay fade (ms). **Sidebar** under it sets when a wait turns warm and when a busy CLI counts as stuck. **Open in Vault app** opens MindAttic.Vault.Desktop. Escape closes it |
+| Keep a set of CLIs for later | **Layouts › Save** keeps the CLIs whose windows are open. Its button later reopens and arranges them |
+
+### Find
+
+Find takes the keyboard every time the sidebar slides in, so you can type at once. With nothing typed it lists the CLIs
+waiting on you (status *asking*), in tree order, each with its person and the question it's asking. Typing narrows every CLI
+on this PC to those whose repo or person contains each word you typed, in any case, with those waiting on you first. It lists
+up to nine. Enter, or a click, brings that CLI's window forward, and the sidebar slides away.
+
+A CLI waiting on you glows, both here and in the tree. With reduced motion set in Windows, the glow holds still instead of
+pulsing.
+
+Find, the glow and the waiting list are the Legion panel's top three picks of twenty proposed improvements
+(docs/research/SIDEBAR_IMPROVEMENTS_VOTE.md).
+
+### Notifications
+
+When one of this PC's CLIs starts waiting on you, Windows shows a notification naming the CLI, its person and what it asks.
+Clicking it brings that CLI's window forward, with no need to slide the sidebar in. It fires once per CLI each time it
+starts waiting, and never for what was already waiting when Helm started. Several CLIs starting to wait at once give one
+notification naming them; clicking it brings the first forward. A snoozed CLI gives none. To turn them off, set localStorage
+`orch.waitingNotifications` to `off`.
+
+### The tree
+
+**Machines › SnowCrash** (this PC, always open). Under it:
+
+- each person (login) with their 5-hour and weekly use as plain bars;
+- under each person, one row per running CLI, then **+ Add**;
+- **Resources**: this PC's CPU, RAM and drives.
+
+Other machines (Omni and peers) are shuttered for now, because they can't be reached reliably yet. To bring them back, set
+`orch.peers` to `on` in the renderer's localStorage.
+
+### Arrange
+
+The picker is a grid of small cells, like a rich-text editor's table picker. It shows 6 x 3 at first and grows one past the
+selection up to 12 x 6, the most the engine lays out. Its label says the size and how many CLIs it will place, capped by
+how many run. Releasing a drag, or clicking a cell, lays this machine's CLI windows out in that many columns and rows over
+the screen the pointer is on. CLIs whose windows are already open go first, then the rest in tree order, up to as many as the grid holds. Each cell is worked out
+from the screen's work area (`left + i × width / cols`). The cells therefore fill the area exactly and differ by a pixel at
+most. Each window is grown by its invisible resize border so the visible edges meet. On a 5120×1392 work area, 3x2 gives
+cells of 1706 or 1707 by 696 pixels. Every window stays its own process; drag one away and it simply leaves the grid.
+
+Pinned CLIs are left out of the arrangement (M.ORCH-T5144). Their windows stay where they are, and the grid fills the largest
+rectangle of the screen's work area that no open pinned window overlaps. Every such rectangle has its edges on the screen's
+or a pinned window's edges, so those are all that are tried. With two pinned windows side by side over the left half of a
+3840-wide screen, 3x1 lays three windows 640 wide over the right half. When the pinned windows leave less than a tenth of that
+screen free, the largest free rectangle of another screen is used. When every screen is covered, the grid goes over them.
+
+Helm remembers the last arrangement: which CLI sits in which cell (M.ORCH-T5143). Bringing forward a CLI whose window isn't
+on screen (closed or minimised, and not in a cell already) puts it in a cell held by an unpinned window, and that window is
+minimised. A cell whose window has gone is taken first; otherwise the cell given away longest ago, so a fresh arrangement
+gives up its last cell first and later ones go round in turn. A pinned CLI keeps its own place, and with no arrangement yet
+the CLI comes forward where it is, as before.
+
+### Saved layouts
+
+**Save** keeps the CLIs whose windows are open (none open: every running CLI), each as its person and repo, together with the
+grid you last arranged with. If that grid is too small, it uses one that fits them all. The layout is named after its repos,
+for example "Helm, Docs, Prose". Up to eight are kept, newest first, and saving one with the same name replaces it.
+
+A layout's button reuses the running CLIs of the same person and repo, open windows first, and starts any that are missing
+the way **+ Add** would. It waits up to 20 seconds for those to appear, then arranges them all in the saved order. **×**
+forgets a layout. Layouts live in the renderer's localStorage (`orch.layouts`).
+
+## Settings
+
+Kept in `%LOCALAPPDATA%\MindAttic\Helm\slide.json`. A change is picked up within a second, with no restart.
+
+```json
+{
+  "cover": false,
+  "hotkey": "Control+Alt+Space"
+}
+```
+
+The easiest way to change them is **Slide-in settings** at the sidebar's foot. **Change** then press the keys you want
+(Ctrl, Alt or Win with a key, or an F-key on its own), **Off** to turn the hotkey off, and the **Dim the desktop** checkbox.
+The tray has the cover checkbox too, and the file can still be edited by hand.
+
+| Setting | Default | What it does | Where to change it |
+|---|---|---|---|
+| `cover` | `false` | A translucent, click-blocking cover over the desktop while the sidebar is in | Slide-in settings, or Tray › **Dim the desktop behind the sidebar** |
+| `nextHotkey` | `Control+Alt+N` | The global hotkey that brings forward the next CLI waiting on you. `""` turns it off | Slide-in settings › **Next waiting** |
+| `hotkey` | `Control+Alt+Space` | The global hotkey that slides the sidebar in or away, as an [Electron accelerator](https://www.electronjs.org/docs/latest/api/accelerator). `""` turns it off | Slide-in settings › **Change** / **Off**, or Tray › **Slide-in hotkey: … (edit…)** opens the file |
+
+If another app already holds the hotkey, Helm keeps running without it and says so in the log. Pick another hotkey.
+
+**List CLIs waiting on you first** (after any pinned ones), **Dense rows** (fit more CLIs), **Group CLIs by repo**, **Warm
+after** (5, 10, 15 or 30 minutes), **Stuck after** (off, 10, 15, 30 or 60 minutes) and **Reset sidebar preferences** are in
+Slide-in settings too. Pins, snoozes and colours of a CLI gone for an hour, while every machine is online, are dropped on their
+own. The waiting counts (person cards, this PC's row, the tray) leave out snoozed CLIs.
+They, the pins and the snoozes are this window's own, in localStorage (`orch.waitingFirst`, `orch.dense`, `orch.pinned`,
+`orch.snoozed`, `orch.groupBy`, `orch.cliColours`, `orch.warmMinutes`, `orch.stuckMinutes`), not in `slide.json`.
+
+## Shuttered for now
+
+These are packed away, not deleted. Each comes back with one switch:
+
+| What | Bring it back with |
+|---|---|
+| The full Helm window (tabs, title bar, status bar, Tickets, Flow) | Start Helm with `MINDATTIC_HELM_FULL_WINDOW=1` |
+| The phone (compact) layout | localStorage `orch.phoneLayout` = `on` |
+| Other machines in the tree | localStorage `orch.peers` = `on` |
+| The WPF fallback viewers ("lifeboats") | The daemon's `ShowFallbackViewers` (off) |
+
+## How it's built
+
+| Part | Where |
+|---|---|
+| Slide, cover, hotkey, Escape, put-away on blur | `src/MindAttic.Helm.Electron/src/main/slide.ts`; Escape asks the page `escapeTakenScript()` (`shared/slide.ts`) before sliding away |
+| `slide.json` read, write and watch | `src/main/slideSettings.ts` (tested in `test/slideSettings.test.ts`) |
+| Geometry (`edgeDisplay`, `slideBounds`) and the settings' shape | `src/shared/slide.ts` (tested in `test/slide.test.ts`) |
+| Slide-in settings | `SlideSettingsPanel.tsx`; keys to hotkey `acceleratorOf` in `shared/slide.ts` (tested); Main's `orchestrator:slide-settings-get`/`-set` in `main/index.ts`, through the preload (tested in `test/native.test.ts`) |
+| Tray items | `src/shared/tray.ts`, `src/main/tray.ts` |
+| Tree only (`html.orch-slide`) | `src/renderer/theme/orchestrator.css` |
+| Tree rows, Resources, × | `src/renderer/sidebar/sidebarNodes.ts` (tested in `test/sidebarNodes.test.ts`), `SidebarTree.tsx`, `rows/LeafRow.tsx` |
+| Find | `src/renderer/sidebar/CliFinder.tsx`, `finder.ts` (matching and keys, `finderKeyAction`, tested in `test/finder.test.ts`); Main fires `orch-slide-in` on each reveal |
+| Notifications | `src/renderer/sidebar/WaitingNotifier.tsx`, `newlyWaiting` and `waitingNotices` in `finder.ts` (tested); the `notifications` permission in `main/index.ts` |
+| Arrange strip | `src/renderer/sidebar/ArrangeStrip.tsx` (the table-size picker `GridPicker`, with **Waiting**), `arrangeGrid.css`, `arrange.ts` (picker maths and order, tested in `test/arrange.test.ts`) |
+| Tray waiting count | `NextWaiting.tsx` reports `waitingCountOf` over `trayWaiting` (`TRAY_WAITING_CHANNEL`); `main/tray.ts` changes the tooltip in place (`trayToolTip`, tested in `test/tray.test.ts`) |
+| Saved layouts | `SavedLayouts` in `ArrangeStrip.tsx`, `layouts.ts` (tested in `test/layouts.test.ts`) |
+| Hover preview | `CliPreview.tsx`, `hoverPreview.ts` (tested), `cmd.cli.peek` in `CliWindows.cs` (`PeekLines`, tested in `CliPeekTests`), reading through `WallModel.ReadHostAsync`, a one-shot that never joins the CLI's viewers |
+| Waits, next waiting, pins, snooze, waiting first, dense rows | `waitClock.ts` (tested in `test/waitClock.test.ts`), `NextWaiting.tsx`, `cliPrefs.ts` (tested in `test/cliPrefs.test.ts`), the ordering in `sidebarNodes.ts` (tested); Main's second hotkey fires `orch-next-waiting` (`main/slide.ts`) |
+| Yes, No and Reply | `AnswerButtons` and `useReply` in `rows/LeafRow.tsx`; `cmd.cli.answer` and `cmd.cli.reply` in `CliWindows.Input.cs`, which type through `TermHostInput` and refuse a CLI that isn't asking (answer) or is working (reply) (tested in `CliInputTests`) |
+| Ticket chip, what it's doing, Recent | `TicketChip` in `rows/LeafRow.tsx`, `CliPreview.tsx`, `DoneFeed.tsx`; `cliActivity.ts` (tested in `test/cliActivity.test.ts`), from the `notifications` and `activity` slices |
+| Stuck warning | `StuckWatcher.tsx` reads each busy CLI's screen once a minute (`cmd.cli.peek`); `stuckWatch.ts` (tested in `test/stuckWatch.test.ts`); Restart is `cmd.tab.restart` |
+| Hand off | `handOffTargets` in `tabs/drops.ts` (tested in `test/drops.test.ts`), through the same `cmd.tab.move` a drag uses |
+| Group by repo | `repoGroupNodes`, `repoGroupKeys` in `sidebarNodes.ts` (tested); `SidebarTree.tsx` keeps the groups open unless closed |
+| Message its CLIs | `useMessageClis` in `LoginMenu.tsx`, through the prompt queue (`cmd.prompts.queue`) |
+| Focus mode | `focusMode.ts` (renderer), `cmd.cli.solo` in `CliWindows.cs` (`Solo`, tested in `CliSoloCommandTests`) |
+| Focus, + Add's window, Arrange in UiHost | `src/MindAttic.Helm.Core/Ui/Dashboard/CliWindows.cs` (`cmd.cli.focus`, `cmd.cli.tile`; grid maths tested in `CliWindowsGridTests`), `CliWindows.Layout.cs` (the free area beside pinned windows and the slot a CLI brought forward takes, tested in `CliWindowsPinTests`; the renderer sends its pins with `withPins` in `cliPrefs.ts`, on every `cmd.cli.focus` and `cmd.cli.tile`), `NewCli.cs` (`OpenWindow`) |
+| Settings cog | `src/renderer/sidebar/SettingsCog.tsx` (the cog, the panel, the Slide-in sliders through the native bridge's `slideSettings`/`setSlideSettings`), `settingsList.ts` (grouping, search and the value check, tested in `test/settingsList.test.ts`), `theme/settingsCog.css`; `cmd.settings.list` is `SettingChange.List` in `Core/Ui/Dashboard/WorkCommands.cs` (tested in `DashboardWorkCommandsTests`), saved through `cmd.settings.set` |
+| Stop | `cmd.tab.close`, which the daemon carries out (`engine.cli.stop`); `orchestrator attach` exits 0 once the session is gone, so Windows Terminal closes the tab (`SessionGoneAsync`; it and the engine defaults, lifeboats off and new CLIs headless unless + Add asks, are tested in `SlideSwitcherDefaultsTests`) |
+
+What the slide-in does is logged, one line per event, to `%LOCALAPPDATA%\MindAttic\Helm\slide.log`.
+
+Tickets: M.ORCH-T5117 (slide-in), M.ORCH-T5121 (Find and the glow), M.ORCH-T5123 (notifications), M.ORCH-T5124 (saved layouts), M.ORCH-T5125 (focus mode), M.ORCH-T5127 (hover preview), M.ORCH-T5128 (Slide-in settings), M.ORCH-T5129 (round two: waits, next waiting, pins, snooze, waiting first, dense rows), M.ORCH-T5118 (Arrange), M.ORCH-T5132 (table-size picker), M.ORCH-T5119 (cover switch), M.ORCH-T5120 (hotkey), M.ORCH-T5115
+(tiling), M.ORCH-T5116 (× and lifeboats), M.ORCH-T5111 (click to front).
+
+The tests are written to be run with `/test`; none runs on its own.

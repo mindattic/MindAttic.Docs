@@ -10,10 +10,10 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">84</span><span class="l">repos</span></li>
-<li><span class="n">951</span><span class="l">pages</span></li>
+<li><span class="n">85</span><span class="l">repos</span></li>
+<li><span class="n">1006</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
-<li><span class="n">14</span><span class="l">private, excluded</span></li>
+<li><span class="n">15</span><span class="l">private, excluded</span></li>
 </ul>
 </div>
 
@@ -429,7 +429,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">14</span>
+## Other repos <span class="ma-hub-count">15</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
@@ -440,6 +440,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Dissertation.NestedHierarchyAbstraction/index.md"><span class="ma-hub-card-name">Dissertation.NestedHierarchyAbstraction</span></a>
 <a class="ma-hub-card" href="MindAttic.Cryptography/index.md"><span class="ma-hub-card-name">MindAttic.Cryptography</span></a>
 <a class="ma-hub-card" href="MindAttic.Docs/index.md"><span class="ma-hub-card-name">MindAttic.Docs</span></a>
+<a class="ma-hub-card" href="MindAttic.Helm/index.md"><span class="ma-hub-card-name">MindAttic.Helm</span></a>
 <a class="ma-hub-card" href="MindAttic.MessageBus/index.md"><span class="ma-hub-card-name">MindAttic.MessageBus</span></a>
 <a class="ma-hub-card" href="MindPuck.Unity/index.md"><span class="ma-hub-card-name">MindPuck.Unity</span></a>
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>

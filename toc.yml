@@ -166,6 +166,8 @@
     href: 'MindAttic.Cryptography/index.md'
   - name: 'MindAttic.Docs'
     href: 'MindAttic.Docs/index.md'
+  - name: 'MindAttic.Helm'
+    href: 'MindAttic.Helm/index.md'
   - name: 'MindAttic.MessageBus'
     href: 'MindAttic.MessageBus/index.md'
   - name: 'MindPuck.Unity'
