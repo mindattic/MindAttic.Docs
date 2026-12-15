@@ -4,7 +4,7 @@ Epic M.ORCH-T3575 (Electron desktop UI), feature M.ORCH-T3578, story M.ORCH-T357
 
 **Direction, owner 2026-12-07 (M.ORCH-T3807 and its notes; the latest note wins).**
 
-- **One backend, several frontends.** The backend is .NET and headless: UiHost, ChatHost, the Gateway, TermHost and
+- **One backend, several frontends.** The backend is .NET and headless: UiHost, ChatHost, the Gateway, CliHost and
   the Daemon over Core. It is not rewritten for any frontend. It also talks to SQL Server on a web server (tickets and
   the UI replica store).
 - **A desktop app, not a web app.** The CLIs need direct terminal access, so the product is a desktop app on Windows,
@@ -21,7 +21,7 @@ Epic M.ORCH-T3575 (Electron desktop UI), feature M.ORCH-T3578, story M.ORCH-T357
   shell's window is its platform's shell kit (Electron, Tauri M.COMP-T502, WebView2 for WPF and MAUI). No app-local one-off
   controls.
 - **CLIs are headless.** A CLI never runs inside a frontend process and never depends on a UI thread. It runs in its own
-  host (TermHost for terminals, ChatHost for Claude chats); a frontend attaches to its streams and sends input, and can
+  host (CliHost for terminals, ChatHost for Claude chats); a frontend attaches to its streams and sends input, and can
   close without stopping anything (section 9).
 - **Three top-level tabs** (M.ORCH-T3828): Code, the existing dashboard; Tickets, the full tickets app with the nested
   hierarchy visualised (M.ORCH-T3822); and Flow, a live health dashboard of data flow, open CLIs and pipes
@@ -33,7 +33,8 @@ Epic M.ORCH-T3575 (Electron desktop UI), feature M.ORCH-T3578, story M.ORCH-T357
 
 The rest of this document describes the Electron frontend and the backend it shares with the other two: which
 processes exist, who starts whom, how long each lives, how they find and authenticate each other, what goes over each
-socket, where they log and what happens when one fails. The wire format is in [protocol.md](protocol.md); the mesh
+socket, where they log and what happens when one fails. Which service owns each fact (logins, running CLIs, their windows, pacing, claims) and the
+contract the others read it by is [SERVICES.md](../SERVICES.md). The wire format is in [protocol.md](protocol.md); the mesh
 transport that replaces the Tailscale dependency is in [mesh-transport.md](mesh-transport.md). The design docs still to
 come are listed in section 12.
 
@@ -56,9 +57,9 @@ it. Anything generic it finds missing is added to the kit first, then used.
 
 The Orchestrator owns:
 
-- **ChatHost** (`src/MindAttic.Orchestrator.ChatHost`): the Claude Agent SDK engine. It speaks the kit's envelope and
+- **ChatHost** (`src/MindAttic.SideBar.ChatHost`): the Claude Agent SDK engine. It speaks the kit's envelope and
   hello, but its sessions, events, transcripts and launch rules are the Orchestrator's.
-- **DashboardModel** (`src/MindAttic.Orchestrator.Core/Ui/Dashboard`): the UI-neutral model of everything the WPF
+- **DashboardModel** (`src/MindAttic.SideBar.Core/Ui/Dashboard`): the UI-neutral model of everything the WPF
   dashboard shows and does, extracted from the WPF view models one area at a time (M.ORCH-T3594). WPF and UiHost both
   hold one.
 - **The Orchestrator UI contract** (`Core/Ui/Protocol` and the generated `contract.ts`): its slices, `cmd.*` methods,
@@ -68,10 +69,15 @@ The Orchestrator owns:
 
 ## 2. Processes
 
+Each part runs under its own name (M.ORCH-T4955): the dashboard is SideBar's, `MindAttic.SideBar.Electron.exe`; the engine
+below it keeps the Orchestrator's names for good, `MindAttic.Orchestrator.UiHost.exe`, `.ChatHost.exe`, `.CliHost.exe`,
+`.Daemon.exe`, `.Gateway.exe` and `.Rendezvous.exe`, with the Orchestrator's data folders. The source projects are all
+`src\MindAttic.SideBar.*`. The Tauri, WPF shell and MAUI rows below are the archived Orchestrator's and kept its names.
+
 ```text
-+------------------ MindAttic.Orchestrator.Electron.exe ------------------+
++---------------------- MindAttic.SideBar.Electron.exe ----------------------+
 | Electron main (@mindattic/electron-main)                                |
-|   windows, tray, orchestrator:// links, single instance, logs           |
+|   windows, tray, sidebar:// links, single instance, logs                   |
 |   starts or reuses UiHost and ChatHost; the only holder of their tokens |
 | preload (window.mindattic: typed IPC, no Node in the renderer)          |
 | renderer (React, sandboxed): shell, sidebar, panels, chat, terminals    |
@@ -92,7 +98,7 @@ The Orchestrator owns:
        : MeshUiReplica, Tickets.db          :                              
        v                                    v                              
 +------------------------------+     +------------------------------------+
-| TermHost (ConPTY, one per    |     | Gateway (7443, TLS)                |
+| CliHost (ConPTY, one per    |     | Gateway (7443, TLS)                |
 | hosted CLI; outlives the UI) |     |   /sessions, /chats, /mesh/*       |
 | Daemon and Core services     |     |   peers: Tailscale HTTP today,     |
 |                              |     |   MindAttic transport (QUIC) next  |
@@ -103,19 +109,20 @@ The Orchestrator owns:
 
 | Process | Exe | Started by | Instances | Lifetime | Listens on |
 |---|---|---|---|---|---|
-| Electron main | `MindAttic.Orchestrator.Electron.exe` | the person (shortcut, logon autostart once default, `orchestrator://` link) | one per Windows user session (single-instance lock; a second start hands its args to the first and exits) | until Quit from the tray or menu; closing the last window hides to the tray | nothing |
+| Electron main | `MindAttic.SideBar.Electron.exe`, productName `MindAttic SideBar`, its own Electron profile | the person (shortcut, logon autostart once default, `sidebar://` link; `orchestrator://` links still open) | one per Windows user session (single-instance lock; a second start hands its args to the first and exits) | until Quit from the tray or menu; closing the last window hides to the tray | nothing |
 | Renderer | (Electron child) | Electron main, one per window | one per window | the window's; a crash is reloaded by main | nothing |
 | UiHost | `MindAttic.Orchestrator.UiHost.exe` | Electron main, detached; or reused | one per machine and Windows user | survives renderer reloads and main restarts; exits `UiHostIdleExitMinutes` (Vault setting, default 10) after its last client disconnects | `127.0.0.1:<free port>`, paths `/ui` and `/term` |
-| ChatHost | `MindAttic.Orchestrator.ChatHost.exe` (Node single-executable application) | Electron main, detached; or reused; the Gateway may also start it for a peer's chat | one per machine and Windows user | outlives the UI like TermHost: never exits while a chat is open or a turn is running; with no open chats and no clients it exits after `ChatHostIdleExitMinutes` (default 10) | `127.0.0.1:<free port>`, path `/chat` |
+| ChatHost | `MindAttic.Orchestrator.ChatHost.exe` (Node single-executable application) | Electron main, detached; or reused; the Gateway may also start it for a peer's chat | one per machine and Windows user | outlives the UI like CliHost: never exits while a chat is open or a turn is running; with no open chats and no clients it exits after `ChatHostIdleExitMinutes` (default 10) | `127.0.0.1:<free port>`, path `/chat` |
 | claude.exe | the login's own Claude Code | ChatHost through the SDK (`pathToClaudeCodeExecutable`) | one per open chat | the chat's; ended by `chat.close`, ChatHost exit, or an SDK error | stdio to ChatHost only |
-| TermHost, Daemon, Gateway | unchanged | as today | as today | as today; a redeploy never stops a TermHost (ORCH-LAW-8) | as today |
+| CliHost | `MindAttic.Orchestrator.TermHost.exe` | the daemon only, through the Engine API's `engine.cli.start` (M.ORCH-T5044, T5045, T5047) | one per CLI | outlives every UI: a SideBar or UiHost crash or restart never stops it, and a redeploy never does (ORCH-LAW-8) | its pipe `mindattic-term-<user>-<id>` |
+| Daemon, Gateway | `.Daemon.exe`, `.Gateway.exe` | as today | as today | as today | the daemon also serves the Engine API at `127.0.0.1:<free port>/engine` (docs/SERVICES.md 1a, M.ORCH-T5042) |
 
 **Frontends.** The diagram and table show the Electron frontend. The other three take the place of the top box and attach
 to the same UiHost sockets with the same hello; nothing below the top box changes.
 
 | Frontend | Exe (installed in) | UI | Shell kit (MindAttic.Components) | Ticket |
 |---|---|---|---|---|
-| Electron | `MindAttic.Orchestrator.Electron.exe` (`Electron\`) | the React renderer | Electron kit | M.ORCH-T3575 |
+| Electron | `MindAttic.SideBar.Electron.exe` (`Electron\`) | the React renderer | Electron kit | M.ORCH-T3575 |
 | Tauri 2 | `MindAttic.Orchestrator.Tauri.exe` (`Tauri\`) | the same renderer in the system's WebView2; the Rust shell relays to UiHost | Tauri kit (M.COMP-T502) | M.ORCH-T3911 |
 | WPF shell | `MindAttic.Orchestrator.WpfShell.exe` (`WpfShell\`) | the same renderer in WebView2 | WPF WebShell kit | M.ORCH-T4333, T4578 |
 | MAUI | `MindAttic.Orchestrator.Maui.exe` (`Maui\`) | the same renderer in WinUI's WebView2 | MAUI WebShell kit | M.ORCH-T3927, T4578 |
@@ -129,12 +136,12 @@ another's process.
 
 | Word | What it is | Its job | Code |
 |---|---|---|---|
-| **CLI** | the program itself (claude.exe, codex, a raw shell) on a pseudo-terminal, under its own TermHost, started detached | the work; it runs headless whether or not anything shows it, and outlives every UI | `TermLauncher.Start` (Core), `MindAttic.Orchestrator.TermHost` |
-| **bridge** | UiHost's `/term` socket, one per page, joined to the TermHost's pipe as one of its viewers | carries the CLI's console output out and typed input in, and nothing else; a peer machine's CLI comes through `PeerTabStream` | `UiHost/Term/TermSocket.cs`; Electron main relays it (`shared/termWire.ts`) |
-| **CLIProxy** | the page a frontend shows for a CLI: the output as selectable text and one input line, with the login's usage strip under it | renders what the bridge carries and sends what is typed; it never starts, hosts or owns the CLI | `renderer/terminal/BridgePage.tsx`, `termConnection.ts` |
+| **CLI** | the program itself (claude.exe, codex, a raw shell) on a pseudo-terminal, under its own CliHost, started detached by the daemon (UiHost asks through `engine.cli.start`) | the work; it runs headless whether or not anything shows it, and outlives every UI | `EngineCliOwner` over `TermLauncher.Start` (Core), `MindAttic.Orchestrator.TermHost` |
+| **bridge** | UiHost's `/term` socket, one per page, joined to the CliHost's pipe as one of its viewers | carries the CLI's console output out and typed input in, and nothing else; a peer machine's CLI comes through `PeerTabStream` | `UiHost/Term/TermSocket.cs`; Electron main relays it (`shared/termWire.ts`) |
+| **CLIProxy** | the page a frontend shows for a CLI: its screen drawn as Windows Terminal draws it (xterm on WebGL, Cascadia Mono 12pt, the repo's MindAttic-<repo> scheme, M.ORCH-T5028) and an input box under it that sends every key as it is pressed (each key, and what the screen sends by itself, in [terminal-keys.md](terminal-keys.md)), with the login's usage strip under that | renders what the bridge carries and sends what is typed; it never starts, hosts or owns the CLI | `renderer/terminal/BridgePage.tsx`, `termConnection.ts` |
 
 When the owner says "the CLI" about what Orchestrator shows, that is the CLIProxy; the responsibilities stay as the table
-puts them. Messages typed into a CLI from outside a page (`orchestrator send`, the prompt queue) also go in through TermHost's
+puts them. Messages typed into a CLI from outside a page (`orchestrator send`, the prompt queue) also go in through CliHost's
 pipe as a viewer (`TermSendKeys`), never through a frontend. A chat (ChatHost, section 6) is not a CLI and has no CLIProxy.
 
 **Platforms** (M.ORCH-T3824). The backend and the desktop app run on Windows, macOS and Linux. What this document
@@ -143,7 +150,7 @@ states in Windows terms is the Windows case of a per-platform seam, fixed by
 
 - "Windows user session" and "Windows user" read as the signed-in OS user.
 - `%LOCALAPPDATA%\MindAttic\Orchestrator\` is the per-user application data folder of the OS.
-- TermHost hosts a CLI on ConPTY on Windows and on a Unix pseudo-terminal elsewhere (M.ORCH-T3843).
+- CliHost hosts a CLI on ConPTY on Windows and on a Unix pseudo-terminal elsewhere (M.ORCH-T3843).
 - User-only ACLs and DPAPI become user-only file modes, the Keychain and the Linux secret service (M.ORCH-T3844).
 - Named mutexes, logon autostart and the Daemon's and Gateway's scheduled tasks have launchd and systemd counterparts
   (M.ORCH-T3847).
@@ -201,7 +208,7 @@ Other failures:
 |---|---|
 | Renderer crashes or hangs | Main reloads the window; the page re-subscribes and rebuilds from snapshots. No state lives only in the renderer except unsent composer text, kept in session storage. |
 | Electron main crashes | Hosts keep running. The next start reuses them. Running chat turns continue. |
-| UiHost crashes | Main restarts it. Slices come back by snapshot. Commands in flight fail with a typed `HostUnavailable` error; the page shows it and does not retry a non-idempotent command on its own. |
+| UiHost crashes | Main restarts it. Slices come back by snapshot. Commands in flight fail with a typed `HostUnavailable` error; the page shows it and does not retry a non-idempotent command on its own. Every CLI keeps running: the new UiHost's tabs come from the daemon's `engine.cli.list` (the CliHosts' registry when the daemon doesn't answer), and each view reattaches through `/term` with its scrollback replayed; none is restarted (M.ORCH-T5049). |
 | ChatHost crashes | Running turns are lost from the point of the crash; transcripts hold every event already written. Main restarts it; every open chat is back in `chat.list` and resumes its Claude session by `sdkSessionId` on its next message (M.ORCH-T3660). |
 | claude.exe exits mid-turn | ChatHost ends the turn with a `turn.error` event naming the exit code and stderr tail (secrets redacted); the chat stays open and the next message starts a resumed query. |
 | Redeploy (`run.ps1`) | Obeys the busy gate. The new UiHost replaces the old one at once (clients reconnect transparently). The new ChatHost starts only after the old one has drained: no turn running; then the old one exits and chats resume by session id (M.ORCH-T3714). |
@@ -217,9 +224,9 @@ Summary; the full wire is [protocol.md](protocol.md).
   `state.patch` notifications (RFC 6902 with a per-slice `rev`). `cmd.*` methods for every action the WPF menus,
   buttons and tray take (M.ORCH-T3691). `event.*` notifications for one-shot things (toast, sound, focus a tab).
   `log.write` for ChatHost's and main's records.
-- **`/term` (UiHost).** Binary WebSocket per terminal page: attach to one TermHost session through the same relay the
+- **`/term` (UiHost).** Binary WebSocket per terminal page: attach to one CliHost session through the same relay the
   WPF TerminalView uses, scrollback replay on attach, then output bytes one way and input and resize the other
-  (M.ORCH-T3692). TermHost itself is unchanged.
+  (M.ORCH-T3692). CliHost itself is unchanged.
 - **`/chat` (ChatHost).** JSON-RPC 2.0. `chat.create|list|send|subscribe|history|respond|interrupt|setMode|setModel|
   searchFiles|dequeue|close` and `chat.event` notifications carrying one sequenced `ChatEvent` union (M.ORCH-T3654).
 
@@ -272,7 +279,7 @@ and mobile shells answer each, is [frontends.md](frontends.md).
 - Sockets: loopback only, per-start token in a user-only file, hello within 5 s, protocol version checked, message size
   capped (1 MB text; `/term` frames 64 KB), per-connection send queue capped.
 - No secret reaches the renderer or a log. Vault stays the only key store; it is read by .NET (UiHost and Core) only.
-- `orchestrator://` links are parsed by main against a fixed route table (M.ORCH-T3750); an unknown route is logged and
+- `sidebar://` and `orchestrator://` links are parsed by main against a fixed route table (M.ORCH-T3750); an unknown route is logged and
   dropped, never passed to a shell.
 - Remote access is never through these sockets. A peer reaches chats and terminals on this machine only through the
   Gateway's `/sessions` and `/chats` routes with its peer key and the existing ACL and sharing rules (M.ORCH-T3711),
@@ -291,7 +298,7 @@ the same state except the selected CLI, which is per machine (M.ORCH-T3756). Rem
 started and driven through the Gateway (M.ORCH-T3757, T3758, T3759). Nothing in UiHost or ChatHost talks to another
 node directly.
 
-CLIs are headless and never hosted in a UI process (M.ORCH-T3807). Between machines the path is CLI, its host (TermHost
+CLIs are headless and never hosted in a UI process (M.ORCH-T3807). Between machines the path is CLI, its host (CliHost
 or ChatHost), that node's Gateway, the MindAttic mesh, the other node's Gateway, its host, its CLI. A frontend attaches
 only to its own node and reaches remote CLIs through it, so the mesh keeps working with every frontend closed.
 
@@ -339,6 +346,7 @@ The values in brackets are defaults.
 
 | Doc | Says | Design task | State |
 |---|---|---|---|
+| [SERVICES.md](../SERVICES.md) | every service, what it owns, its contract and who subscribes; one owner per fact; the daemon's tangles and the Launcher's duplicates, each with its ticket | M.ORCH-T4977 | written |
 | [frontends.md](frontends.md) | the backend, renderer and shell layers and ShellApi | M.ORCH-T3868 | written |
 | [flow.md](flow.md) | the Flow graph, its metrics, health rules and slices | M.ORCH-T3874 | written |
 | [cross-platform.md](cross-platform.md) | every Windows-only use and the plan for the platform seams | M.ORCH-T3878, T3879, T3881, T3910 | audit of Core and hosts written; scripts and the plan to come |

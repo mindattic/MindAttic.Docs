@@ -1,7 +1,7 @@
 # The app bus (M.ORCH-T879)
 
-Orchestrator.Wpf (the dashboard, `MindAttic.Orchestrator.Wpf.exe`; `MindAttic.Orchestrator.Desktop.exe` before the Electron UI) and Tickets.Desktop are separate apps that share one local message bus. The
-Orchestrator daemon is the hub. The bus is the status bus of M.ORCH-T854 and M.ORCH-T872: two named pipes, each carrying
+The dashboard (SideBar's Electron app, `MindAttic.SideBar.Electron.exe`; before it `MindAttic.Orchestrator.Wpf.exe` and `MindAttic.Orchestrator.Desktop.exe`) and Tickets.Desktop are separate apps that share one local message bus. The
+Orchestrator daemon (`MindAttic.Orchestrator.Daemon.exe`; the engine keeps the Orchestrator's names, M.ORCH-T4955) is the hub. The bus is the status bus of M.ORCH-T854 and M.ORCH-T872: two named pipes, each carrying
 one JSON envelope per line (NDJSON, UTF-8, no BOM). Both pipes accept only the current Windows user.
 
 | Pipe | Direction | Use |
@@ -20,14 +20,14 @@ Every line is an envelope:
 A subscriber skips any kind it doesn't read, and any `v` higher than the version it reads. A field added to a payload
 keeps its version; a breaking change bumps it. Payload property names are read case-insensitively.
 
-The contract is `src/MindAttic.Orchestrator.Core/Status/AppBus.cs`. It depends only on System.Text.Json, so Tickets
+The contract is `src/MindAttic.SideBar.Core/Status/AppBus.cs`. It depends only on System.Text.Json, so Tickets
 can carry a copy of it.
 
 ## Behaviour on connect and reconnect
 
 - When an app connects, the daemon first sends the full status state (`state`), then the messages it keeps: the last
   snapshot's figures, every app's latest `app-present`, every live CLI session's latest `activity` (the activity
-  snapshot), and the latest `members`, `orgs`, `settings`, `pause` and `reminders` of its own store. After that it sends each message as it happens. A heartbeat
+  snapshot), the latest `logins`, and the latest `members`, `orgs`, `settings`, `pause` and `reminders` of its own store. After that it sends each message as it happens. A heartbeat
   arrives every 20 seconds. If the stream is silent for 65 seconds, treat it as dead and reconnect.
 - When the daemon is down, the pipe doesn't exist. Keep working without it and retry the connection with a backoff
   (1 second, doubling up to 10 seconds). Send `app-present` again after every connect, because the daemon forgets
@@ -146,7 +146,7 @@ How a client sends it (MindAttic.Media.Capture's PreviewLauncher, the /preview a
 
 ### `term-session` (v1): a hosted CLI started, changed or ended (M.ORCH-T925)
 
-Each TermHost (one detached process per hosted CLI, M.ORCH-T924) writes these to the inbox, and the daemon relays them
+Each CliHost (one detached process per hosted CLI, M.ORCH-T924) writes these to the inbox, and the daemon relays them
 to every subscriber unchanged (it keeps none). The payload is the host's registry record plus `event`:
 
 ```json
@@ -166,13 +166,13 @@ to every subscriber unchanged (it keeps none). The payload is the host's registr
 
 The host sends with a 50 ms connect timeout, off its CLI's path, and drops a message it can't send. The bus is only
 the fast path: the registry files under `%LOCALAPPDATA%\MindAttic\MindAttic.Orchestrator\terms\<id>.json` are the truth
-(`TermSessions.Enumerate()` in `src/MindAttic.Orchestrator.Term`), so a subscriber reads them on start and after a
-reconnect. The contract is `src/MindAttic.Orchestrator.Term/TermBus.cs` and `TermSessionRecord.cs`. In .NET, read it
+(`TermSessions.Enumerate()` in `src/MindAttic.SideBar.Term`), so a subscriber reads them on start and after a
+reconnect. The contract is `src/MindAttic.SideBar.Term/TermBus.cs` and `TermSessionRecord.cs`. In .NET, read it
 with `bus.On<TermSessionEvent>(TermBus.Kind, handler, TermBus.Version)`.
 
 ### `term-watchers` (v1): a remote viewer attached or detached (M.ORCH-T935)
 
-The team gateway (`src/MindAttic.Orchestrator.Gateway`) writes one of these to the inbox each time a remote viewer
+The team gateway (`src/MindAttic.SideBar.Gateway`) writes one of these to the inbox each time a remote viewer
 attaches to a hosted session or detaches from it, and once as it starts and as it stops. The daemon relays it unchanged.
 The dashboard's Terminals tab uses it to show the owner a "being watched" banner on that CLI.
 
@@ -195,7 +195,7 @@ The dashboard's Terminals tab uses it to show the owner a "being watched" banner
 It never carries a token, a key or a byte of terminal output. The bus is only the fast path: the gateway also rewrites
 `%LOCALAPPDATA%\MindAttic\MindAttic.Orchestrator\gateway\watchers.json` on each change and deletes it as it stops, so a
 subscriber reads `TermWatchersBus.Current()` on start and after a reconnect. That method returns nothing unless the
-gateway runs. The contract is `src/MindAttic.Orchestrator.Term/TermWatchers.cs`. In .NET, read it with
+gateway runs. The contract is `src/MindAttic.SideBar.Term/TermWatchers.cs`. In .NET, read it with
 `bus.On<TermWatchersEvent>(TermWatchersBus.Kind, handler, TermWatchersBus.Version)`.
 
 ### `activity` (v1): what one CLI session is doing now (M.ORCH-T962)
@@ -239,12 +239,73 @@ out, whatever else the record holds.
 Snapshot and end: the daemon keeps the latest message per session and hands them all to each subscriber as it connects,
 so a late viewer is complete at once. A session whose record says `ended`, or that sends nothing for
 `ActivityEndedMinutes` (10 by default) while its CLI's process is gone, is sent once as `ended` and no longer kept. The
-three times are Vault settings. The contract is `ActivityPayload` in `src/MindAttic.Orchestrator.Core/Status/AppBus.cs`.
+three times are Vault settings. The contract is `ActivityPayload` in `src/MindAttic.SideBar.Core/Status/AppBus.cs`.
 In .NET, read it with `bus.On<ActivityPayload>(AppBus.Activity, handler, AppBus.ActivityVersion)`.
+
+### `logins` (v1): every login on this machine (M.ORCH-T4978)
+
+The whole list each time, in the dashboard's order, so the latest replaces the last and a missed message loses nothing. Read it
+instead of scanning `.claude-accounts` yourself.
+
+```json
+{"kind":"logins","v":1,"at":"2026-12-14T12:00:00Z","pid":1234,"payload":{"atUtc":"2026-12-14T12:00:00Z","logins":[
+  {"email":"someone@example.com","displayName":"Someone","color":"#3A7BD5","signedIn":true,"locked":false,"apiKey":false,
+   "org":"MindAttic","plan":"Max","fiveHourPercent":41.5,"fiveHourResetUtc":"2026-12-14T14:00:00Z",
+   "weeklyPercent":63.2,"weeklyResetUtc":"2026-12-18T09:00:00Z"}]}}
+```
+
+| Field | Meaning |
+|---|---|
+| `email` | The login's email (the key). Empty for a global sign-in whose email isn't known yet. |
+| `displayName` | The name the dashboard shows for it. The API key's reads `API key (…4921)`. |
+| `color` | Its colour as `#RRGGBB` (the mesh's shared pick when one is set), when it has one. |
+| `signedIn` | Whether it is signed in. |
+| `locked` | Whether it is locked, so it takes no work. |
+| `apiKey` | Whether it is the API key's login. |
+| `org`, `plan` | Its org and its plan, when known. |
+| `fiveHourPercent`, `fiveHourResetUtc` | The 5-hour window's percent used (to a tenth) and when it resets. Null before any reading. |
+| `weeklyPercent`, `weeklyResetUtc` | The week's percent used (to a tenth) and when it resets. Null before any reading. |
+| `atUtc` | When the list was read. |
+
+Where it comes from: after each snapshot the daemon works every login's card out as the dashboard does (`LoginCardsFeed`)
+and publishes the list when any field differs from the last one sent (`LoginsPublisher`). A sign-in shows within a refresh; a
+lock or unlock publishes `locks`, which brings the daemon's next refresh forward at once. The daemon keeps the latest for apps
+that connect later. The contract is `LoginsPayload` in `src/MindAttic.SideBar.Core/Status/AppBus.cs`. In .NET, read it with
+`bus.On<LoginsPayload>(AppBus.Logins, handler, AppBus.LoginsVersion)`.
+
+### `clis` (v1): every CLI running on this machine (M.ORCH-T4979)
+
+The whole list each time, so the latest replaces the last and a missed message loses nothing. A CLI missing from a newer list
+has ended. Read it instead of enumerating the CliHost registry, the viewer slots and the badges yourself.
+
+```json
+{"kind":"clis","v":1,"at":"2026-12-14T12:00:00Z","pid":1234,"payload":{"machine":"DESKTOP-1","atUtc":"2026-12-14T12:00:00Z","clis":[
+  {"session":"73ff73abb9c6","login":"someone@example.com","repo":"Repo","kind":"claude","pid":51220,"hostPid":68708,
+   "window":true,"windowPid":70112,"state":"busy","startedUtc":"2026-12-14T11:58:02Z"}]}}
+```
+
+| Field | Meaning |
+|---|---|
+| `machine`, `atUtc` | The machine the CLIs run on, and when the daemon looked. |
+| `session` | The CliHost session id (the key; the same id as `term-session`'s `id`). |
+| `login`, `repo` | The login's email (null for the global login) and the repo it works in. |
+| `kind` | The CLI program (`claude`, `codex`, `kimi`, ...), or `launcher` for a Launcher menu. |
+| `pid`, `hostPid` | The CLI's own process (null until its badge names it) and its CliHost process. |
+| `window`, `windowPid` | Whether its own window is shown (a viewer holds the session's viewer slot, `TermViewerSlot`), and that window's process (a TermViewer, or an `attach`), null while hidden or not found yet. |
+| `state` | `busy`, `idle` or `asking`, as its badge reads (`TermActivity`; paced counts as busy). Null while not known. |
+| `startedUtc` | When its host started it. |
+
+Where it comes from: the daemon (`CliBusPublisher`) looks at every running session in `TermSessions.Enumerate()` (an
+exited CLI whose host only lingers is left out), each one's viewer slot and the badges file, once a second and at once when a
+hosted CLI starts or ends (the hub's `TermSessionChanged`), and publishes the list when any field differs from the last one
+sent. So a CLI appearing, its window opening or closing, its turn starting or ending and the CLI ending each show within a
+second. A window's pid is searched for (by the session id on its command line) only while its slot is held, at most once per
+10 seconds while it isn't found. The daemon keeps the latest for apps that connect later. The contract is `CliList` in
+`src/MindAttic.SideBar.Core/Status/AppBus.cs`. In .NET, read it with `bus.On<CliList>(AppBus.Clis, handler, AppBus.ClisVersion)`.
 
 ## Fallback viewers (M.ORCH-T960)
 
-When Orchestrator.Wpf is down, every hosted CLI appears in its own standalone window and keeps working. No new kind is
+When the dashboard is down, every hosted CLI appears in its own standalone window and keeps working. No new kind is
 needed: the daemon reads the registry, and the windows fold back on the dashboard's existing `app-present`.
 
 - **Dashboard down.** The daemon (one at a time, by the `Local\MindAttic.Orchestrator.FallbackViewers` mutex) looks once a
@@ -267,7 +328,7 @@ needed: the daemon reads the registry, and the windows fold back on the dashboar
 ## The Orchestrator's own state (M.ORCH-T891)
 
 Five kinds carry what the dashboard used to learn only by rereading the store: `members`, `orgs`, `settings`, `pause`
-and `reminders`, each at v1. The contract is `src/MindAttic.Orchestrator.Core/Status/StateBus.cs`.
+and `reminders`, each at v1. The contract is `src/MindAttic.SideBar.Core/Status/StateBus.cs`.
 
 Each message is the whole of its kind, read back from the store right after the change, so the latest one is the
 truth and one missed loses nothing. Numbers and times are carried at full precision. Whoever makes the change

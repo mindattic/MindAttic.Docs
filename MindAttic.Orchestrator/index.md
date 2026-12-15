@@ -1,18 +1,18 @@
-# MindAttic.Orchestrator
+# MindAttic.SideBar
 
-A Windows daemon, dashboard and CLI that keeps Claude agents working the workspace's tickets around the clock and spends each 5-hour usage window to just under its limit, never over.
+SideBar (formerly MindAttic.Orchestrator, renamed in M.ORCH-T4930) is a daemon, an Electron dashboard and a CLI that keep Claude agents working the workspace's tickets around the clock and spend each 5-hour usage window to just under its limit, never over.
 
-[![C#](https://img.shields.io/badge/C%23-.NET%2010-512BD4)](https://dotnet.microsoft.com/) [![Platform](https://img.shields.io/badge/platform-Windows%20WPF-0078D4)](https://learn.microsoft.com/dotnet/desktop/wpf/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](#license) [![Status](https://img.shields.io/badge/status-in%20daily%20use-2ea44f)](https://github.com/mindattic/MindAttic.Orchestrator/blob/main/docs/USER_STORIES.md)
+[![C#](https://img.shields.io/badge/C%23-.NET%2010-512BD4)](https://dotnet.microsoft.com/) [![Platform](https://img.shields.io/badge/platform-Electron-47848F)](https://www.electronjs.org/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](#license) [![Status](https://img.shields.io/badge/status-in%20daily%20use-2ea44f)](https://github.com/mindattic/MindAttic.Orchestrator/blob/main/docs/USER_STORIES.md)
 
 ```text
- Claude Code (every CLI, tab, subagent)                MindAttic.Orchestrator
+ Claude Code (every CLI, tab, subagent)                MindAttic.SideBar
  ---------------------------------------               -------------------------------------------
  statusline  --> ~/.claude/claude-usage.json  ---->    Daemon (Scheduler job, every 15s)
  transcripts --> ~/.claude/projects/**/*.jsonl ---->     measure: Claude's own 5-hour percent
                                                          pace:    target left / hours to reset
  hooks <------ ~/.claude/rl-status.json  <---------      steer:   allowance, hold, stop
    pace-gate.py    (before every tool call)
-   context-gate.py (prompt / turn end)                 Dashboard (WPF)         CLI (orchestrator)
+   context-gate.py (prompt / turn end)                 Dashboard (Electron)    CLI (orchestrator)
                                                          status, budget, queue,  status, budget, queue,
  /allocate in a CLI --> orchestrator next --claim       agents, settings        next, ledger, audit ...
    one subagent per ticket, all in the repo's own checkout on main
@@ -92,12 +92,12 @@ dotnet run --project src/MindAttic.Orchestrator.Wpf   # a dev build: never insta
 Redeploy (MAT-T298) builds Release only (the self-contained drag-and-drop exe and its daemon), staged in
 `<Temp folder>\MindAttic\Stage\MindAttic.Orchestrator`; Debug is never deployed, Run Debug runs it from the repo. The one
 installed copy is `<Release folder>\MindAttic.Orchestrator` (`R:\Apps\MindAttic.Orchestrator` on the rig, MAT-T550,
-M.ORCH-T2669). After the build it publishes the CLI to its `Cli\`, adds new TermHost, Gateway and
+M.ORCH-T2669). After the build it publishes the CLI to its `Cli\`, adds new CliHost, Gateway and
 TermViewer version folders beside the old ones, and runs `--install`. Nothing installs while another Claude CLI is still working:
-`orchestrator busy` decides, and `-WaitForIdle` or `-IgnoreBusyClis` change that. A TermHost is never stopped, so hosted CLIs
+`orchestrator busy` decides, and `-WaitForIdle` or `-IgnoreBusyClis` change that. A CliHost is never stopped, so hosted CLIs
 survive. `-UiOnly` installs only the dashboard, and `-LauncherOnly` only rewrites the shortcuts' launcher,
 `<install>\run.bat`. A machine still installed in the old `C:\Apps\MindAttic.Orchestrator` moves on its next redeploy: the
-dashboard, daemon and gateway running from there are stopped (TermHosts keep running), the user PATH's Cli entry, the
+dashboard, daemon and gateway running from there are stopped (CliHosts keep running), the user PATH's Cli entry, the
 scheduled tasks and the shortcuts that ran from there are pointed at the new install, and the old folder is left to delete
 by hand.
 
@@ -194,7 +194,7 @@ optionally `repo`, `provider`, `configDir`, `email`, `initials`, `tabColor`) and
 opened, else why not. No listener means no dashboard is open, and the caller opens its own window. Every terminal in the
 panel has `MINDATTIC_ORCHESTRATOR_TERMINALS` set to that pipe's name, so a MindAttic.Launcher running inside one sends its
 new CLIs here as tabs instead of opening a standalone window (M.LNCH-T77). `PaneBroker.TrySend` in
-`MindAttic.Orchestrator.Core` is the client side.
+`MindAttic.SideBar.Core` is the client side.
 
 Each signed-in login gets its own Launcher tab (M.ORCH-T699), opened idle when the dashboard first sees the login: the
 Launcher's menu signed in to it (`--account <email>`, with its `CLAUDE_CONFIG_DIR` and long-lived token set first), so
@@ -252,7 +252,7 @@ The daemon is what makes budgets and pacing always on: it keeps `~/.claude/rl-st
 
 ## Commands
 
-The same core drives a CLI, deployed as `orchestrator.exe` in `<Release folder>\MindAttic.Orchestrator\Cli` (or `dotnet run --project src/MindAttic.Orchestrator.Cli -- <command>`):
+The same core drives a CLI, deployed as `orchestrator.exe` in `<Release folder>\MindAttic.Orchestrator\Cli` (or `dotnet run --project src/MindAttic.SideBar.Cli -- <command>`):
 
 | Command | |
 | --- | --- |
@@ -278,7 +278,7 @@ The same core drives a CLI, deployed as `orchestrator.exe` in `<Release folder>\
 | `move <repo\|pid\|session> --account <email>`, `move <repo\|pid\|session> --global` | move a running Claude CLI to another signed-in login: its Launcher tab restarts it with `claude --resume` on that login at its next idle point, keeping its session |
 | `clis [--json]` | every open Claude CLI and whether `/allocate` is on in it (the roster the daemon keeps in `orchestrator.db`) |
 | `memory [--json]` | what each hosted CLI's whole process tree holds (private and working-set MB, by exe), beside the dashboard, the daemon, the hubs and the other MindAttic processes (M.ORCH-T1733) |
-| `busy [--json] [--wait] [--poll 30] [--timeout <min>] [--self <pid>] [--all] [--running-only] [--skip-goal]` | whether any Claude CLI on this machine (any login) is still working: exits 1 when any is working or can't be read, 0 when all are idle; the calling CLI is left out; `--wait` polls (`--poll` seconds apart, default 30) until all are idle or `--timeout` minutes pass; `--all` also judges CLIs hosted in a TermHost; `--running-only` counts only work actually running; `--skip-goal` leaves out CLIs on a `/goal`. `run.ps1` runs it before a redeploy (M.ORCH-T873) |
+| `busy [--json] [--wait] [--poll 30] [--timeout <min>] [--self <pid>] [--all] [--running-only] [--skip-goal]` | whether any Claude CLI on this machine (any login) is still working: exits 1 when any is working or can't be read, 0 when all are idle; the calling CLI is left out; `--wait` polls (`--poll` seconds apart, default 30) until all are idle or `--timeout` minutes pass; `--all` also judges CLIs hosted in a CliHost; `--running-only` counts only work actually running; `--skip-goal` leaves out CLIs on a `/goal`. `run.ps1` runs it before a redeploy (M.ORCH-T873) |
 | `inbox [--json]` | everything waiting on the owner now: tickets to approve, tickets parked as waiting-on-owner, stale and orphaned tickets, logins to sign in again, consent requests, each with the command that answers it (M.ORCH-T1689) |
 | `claim <ID>` | claim one named ticket this CLI starts by hand at the user's request: `/allocate` and other CLIs skip it until it closes or is released; refused when another live CLI holds it (M.ORCH-T1696) |
 | `send <Repo> "text" [--no-submit]` | type text + Enter (or just the text) into that repo's Launcher tab(s) |
@@ -543,7 +543,7 @@ Never deleted, whatever its owner's state: a worktree; anything outside `<Worktr
 
 **Heavy-process lease** (M.ORCH-T1680). The agent standard's rule is one heavy process per machine: one game player, one Unity/Unreal build, or one long soak at a time (parallel players and engine builds once grew the pagefile to 43 GB). The pace gate enforces it on every CLI it's wired into:
 
-- **What counts as heavy** is a pattern list, data not code. The default list is generated into `pace-gate.py` from `HeavyGate.DefaultPatternsJson` (`src/MindAttic.Orchestrator.Core/Setup/HeavyGate.cs`): the Unity editor and `-batchmode` builds or players, Unreal's `RunUAT`, `BatchFiles\Build.bat`, `UnrealEditor`/`UE4Editor`, `UnrealBuildTool` and `AutomationTool`, s&box (`sbox`, `sbox-dev`, `sbox-server`), a built game `.exe` run from a `Build`/`Builds`, `Binaries\Win64`, `WindowsNoEditor` or `StagedBuilds` folder, and soak, balance and harness-campaign runners. A repo adds its own in `<repo>/.agent/heavy-patterns.json`, the same shape as the test gate's per-repo file (`{"patterns": [{"name", "regex", "at"}]}`), added to the default list, never replacing it. `regex` is a case-insensitive Python regex; `at` is `command` (the default: at the start of each command in the shell call, once wrappers such as quotes, `&`, `cmd /c`, `powershell -Command`, `Start-Process` and an interpreter are stripped and the program's folder dropped), `program` (the same, with the program's folder kept) or `anywhere`.
+- **What counts as heavy** is a pattern list, data not code. The default list is generated into `pace-gate.py` from `HeavyGate.DefaultPatternsJson` (`src/MindAttic.SideBar.Core/Setup/HeavyGate.cs`): the Unity editor and `-batchmode` builds or players, Unreal's `RunUAT`, `BatchFiles\Build.bat`, `UnrealEditor`/`UE4Editor`, `UnrealBuildTool` and `AutomationTool`, s&box (`sbox`, `sbox-dev`, `sbox-server`), a built game `.exe` run from a `Build`/`Builds`, `Binaries\Win64`, `WindowsNoEditor` or `StagedBuilds` folder, and soak, balance and harness-campaign runners. A repo adds its own in `<repo>/.agent/heavy-patterns.json`, the same shape as the test gate's per-repo file (`{"patterns": [{"name", "regex", "at"}]}`), added to the default list, never replacing it. `regex` is a case-insensitive Python regex; `at` is `command` (the default: at the start of each command in the shell call, once wrappers such as quotes, `&`, `cmd /c`, `powershell -Command`, `Start-Process` and an interpreter are stripped and the program's folder dropped), `program` (the same, with the program's folder kept) or `anywhere`.
 - **The lease** is a `heavy-N` row of `data/orchestrator.db`'s `leases` table, N up to the limit, taken in one write transaction so two calls sent at once can't both get it. Its holder is JSON: the session, subagent, CLI pid, repo, login and command, and, once found, the processes running it (each a pid with its start time, so a reused pid isn't taken for it).
 - **When it's free.** While the gate that took it is still deciding (it may hold the call for the pace) it's held. For 60 seconds after that it's held while the holder's CLI is alive. After those 60 seconds the next heavy command's hook lists the machine's processes: one running the lease's command that started since the lease was taken makes the lease that process's, held for as long as it lives (a background or detached launch included, whatever its CLI does); none means the call is over and the lease is free. A crashed holder never blocks the machine. If the processes can't be listed, a lease lapses 15 minutes after it was taken.
 - **The refusal** says what is running, who holds it and for how long, and tells the agent not to kill it or ask you, but to do other work and try again on a background timer. The hook never kills, stops or waits on the holder. The same agent's next heavy command (a harness driving the player it started) reuses its own lease; a subagent of the same session is someone else.
@@ -574,17 +574,17 @@ There's no tray icon: closing the window quits the dashboard (the daemon keeps r
 
 | Path | What's there |
 | --- | --- |
-| `src/MindAttic.Orchestrator.Core` | budget and pacing, the pace ledger, scheduling and allocate, session discovery and control, activity readers, audit, installer and the hook scripts |
+| `src/MindAttic.SideBar.Core` | budget and pacing, the pace ledger, scheduling and allocate, session discovery and control, activity readers, audit, installer and the hook scripts |
 | `src/MindAttic.Orchestrator.Wpf` | the dashboard and daemon entry point (`MindAttic.Orchestrator.Wpf.exe`) |
-| `src/MindAttic.Orchestrator.Cli` | the `orchestrator` CLI (Spectre.Console) |
-| `src/MindAttic.Orchestrator.Daemon` | the headless daemon exe (no window): keeps the budget file, pace and hooks current |
-| `src/MindAttic.Orchestrator.Term` | the terminal-hosting library: session records, the pipe protocol, the bus, the gateway and its grants and tokens |
-| `src/MindAttic.Orchestrator.TermHost` | the process that owns a CLI on a ConPTY so it outlives the dashboard; its `Replay` folder keeps the screen replay ring and terminal modes for a viewer that attaches late |
+| `src/MindAttic.SideBar.Cli` | the `orchestrator` CLI (Spectre.Console) |
+| `src/MindAttic.SideBar.Daemon` | the headless daemon exe (no window): keeps the budget file, pace and hooks current |
+| `src/MindAttic.SideBar.Term` | the terminal-hosting library: session records, the pipe protocol, the bus, the gateway and its grants and tokens |
+| `src/MindAttic.SideBar.CliHost` | the process that owns a CLI on a ConPTY so it outlives the dashboard; its `Replay` folder keeps the screen replay ring and terminal modes for a viewer that attaches late |
 | `src/MindAttic.Orchestrator.Term.Wpf` | the WPF terminal control that mirrors a hosted CLI over the relay (the dashboard's Terminals panel and the viewer use it) |
 | `src/MindAttic.Orchestrator.TermViewer` | a standalone window that watches (and, when granted, types into) a hosted CLI |
-| `src/MindAttic.Orchestrator.Gateway` | the team gateway: serves hosted CLIs to teammates' viewers over TLS, with grants, masking and an audit log; off by default |
+| `src/MindAttic.SideBar.Gateway` | the team gateway: serves hosted CLIs to teammates' viewers over TLS, with grants, masking and an audit log; off by default |
 | `prototypes/T923-relay` | the throwaway relay prototype from the CLI-host spike (M.ORCH-T923); not in the solution |
-| `tests/MindAttic.Orchestrator.Tests` | NUnit tests for all of the above, including the Python hooks run for real |
+| `tests/MindAttic.SideBar.Tests` | NUnit tests for all of the above, including the Python hooks run for real |
 | `run.ps1` | build the single-file exe and the CLI, then install |
 
 It targets `net10.0-windows` and uses the MindAttic.Log, MindAttic.Vault, MindAttic.Tickets and MindAttic.Components.Wpf packages.
@@ -619,13 +619,13 @@ on the right model, across repos).
 - [docs/MESH.md](docs/MESH.md): the mesh user guide: what it is, adding and removing a machine, the logins grid, outages, FAQ (M.ORCH-T2582).
 - [docs/MESH_OPERATIONS.md](docs/MESH_OPERATIONS.md): the mesh operator runbook: the shared server, SQL logins, backups and restore, revoking a lost laptop, every mesh Vault setting (M.ORCH-T2582).
 - [docs/MESH_ARCHITECTURE.md](docs/MESH_ARCHITECTURE.md): the mesh design record, decisions and what is built so far (M.ORCH-T2543).
-- [docs/electron/architecture.md](docs/electron/architecture.md): the Electron desktop UI's processes (Electron main, renderer, UiHost, ChatHost, TermHost, Gateway, mesh transport), who starts whom, lifetimes, sockets, tokens, logs and parity scope; [protocol.md](docs/electron/protocol.md) is its wire (M.ORCH-T3642).
+- [docs/electron/architecture.md](docs/electron/architecture.md): the Electron desktop UI's processes (Electron main, renderer, UiHost, ChatHost, CliHost, Gateway, mesh transport), who starts whom, lifetimes, sockets, tokens, logs and parity scope; [protocol.md](docs/electron/protocol.md) is its wire (M.ORCH-T3642).
 - [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md): how the measure, pace and steer loop works, and what happens when something fails.
 - [docs/USER_STORIES.md](https://github.com/mindattic/MindAttic.Orchestrator/blob/main/docs/USER_STORIES.md): every ticket, open and closed (a view generated from the ticket database).
 - [docs/FEATURES.md](docs/FEATURES.md): the team gateway, broadcast, milestones, branches, named agents, mail, inbox, health probes, dock/undock/quickload-all and pace-watch: what each is for, its commands, defaults and limits (M.ORCH-T2150).
 - [docs/HEALTH.md](docs/HEALTH.md): the health-check probe contract and which parts are reused (M.ORCH-T2019).
 - [docs/WORK_UNITS.md](docs/WORK_UNITS.md): why every dispatch is one small task, and the epic > feature > story > task tree (M.ORCH-T1901).
-- [docs/ELEVATED_TABS.md](docs/ELEVATED_TABS.md): how an Administrator CLI tab is started under a TermHost (M.ORCH-T1656).
+- [docs/ELEVATED_TABS.md](docs/ELEVATED_TABS.md): how an Administrator CLI tab is started under a CliHost (M.ORCH-T1656).
 - [docs/app-bus.md](docs/app-bus.md): the local message bus between the dashboard, Tickets Desktop and the daemon: pipes, message kinds and a sender example (M.ORCH-T879).
 - [docs/AGENTIC_ROADMAP.md](docs/AGENTIC_ROADMAP.md): the roadmap from one ticket per login toward role-configured agents running jobs.
 - [docs/design/hub-and-spoke/](https://github.com/mindattic/MindAttic.Orchestrator/tree/main/docs/design/hub-and-spoke): the first hub-and-spoke pass (research spike, plan, implementation plan), closed as wont-do; superseded by the research note below.

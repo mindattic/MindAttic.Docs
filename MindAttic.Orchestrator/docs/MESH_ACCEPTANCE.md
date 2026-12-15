@@ -47,7 +47,7 @@ never run it: several steps need a person at each machine.
    *Pass:* the laptop keeps its CLIs, refuses new claims, reads tickets from its local copy, and shows "shared database
    unreachable". `tailscale up`: it renews its claims and resumes; nothing was requeued meanwhile.
 9. **Rig alone, and restore.** With the laptop off, the rig works as before, reading and writing tickets on the shared
-   server. Then check last night's restore test: `<Temp folder>\Backups\Databases\mesh\mesh-backup.log` (on the rig `R:\Backups\Databases\...`) has a `RESTORE OK` line for
+   server. Then check last night's restore test: `<Temp folder>\Backup\MindAttic\mesh\mesh-backup.log` (on the rig `R:\Backup\...`) has a `RESTORE OK` line for
    both databases (the Scheduler job `Orchestrator.Mesh.RestoreTest`, 04:00), or run `tools\mesh-restore-test.ps1` now.
    *Pass:* both databases restore and their row counts match the live server.
 10. **Open a missing repo on the other machine.** On the laptop (say Omni), pick a wip repo whose folder is not in its
@@ -89,8 +89,42 @@ owner's CLIs; the owner-run half of step 11 is still to do.
 | `mesh doctor` | ok (2 warn) | ok (1 warn) | ping relayed through DERP; ui-latency p50 646 ms, p95 1591 ms |
 | `mesh mirror-check --both` | ok | ok | echo 19 ms (to Omni) and 74 ms (to SnowCrash) |
 | CLI windows setting | on (default) | on (default) | Omni logs "CLI windows on: each CLI shows in its own window" |
-| CLIs hosted | 2 (old TermHost, own viewers) + 1 desktop | 0 | the dozen-CLI run is the owner's step 11 |
+| CLIs hosted | 2 (old CliHost, own viewers) + 1 desktop | 0 | the dozen-CLI run is the owner's step 11 |
 | UI stalls since v709 | dashboard down | 0 UiStall lines (idle) | "Applying a refresh to the tabs" about 300 ms every refresh on Omni with no CLIs, up to 2.8 s on SnowCrash the night before: M.ORCH-T3443 |
+
+## Deploy and link check, 2026-12-15 (M.ORCH-T5158)
+
+An agent's run from SnowCrash, no input sent to either desktop. SnowCrash on v147 (a16bc294); Omni stayed on v1495
+(422b5503), because its tailnet path dropped before the deploy reached it.
+
+| Check | Result | Notes |
+| --- | --- | --- |
+| SnowCrash `run.ps1 -Redeploy` | ok | v147. UiHost, Daemon and Gateway restarted on the new build; ChatHost unchanged. The window running was a stale `MindAttic.Orchestrator.Electron` (v1505) from the engine folder, which run.ps1 neither stops nor restarts, so it was swapped for `R:\Apps\MindAttic.SideBar\Electron` by hand |
+| Omni's shared databases | fixed | Omni still wrote `MindAttic.Mesh` and `MindAttic.Tickets` on mindattic-01 after the move to SnowCrash's SQL, so its heartbeat stopped at 2026-12-14 14:40Z. `orchestrator mesh repoint snowcrash --address 100.64.100.7` was run on Omni (the old files are kept as `database.json.before-repoint-*`), and its `mesh_omni` users, orphaned by the move in `MindAttic.Mesh`, `MindAttic.Tickets` and `MindAttic.Orchestrator.omni`, were remapped. Omni's `mesh doctor` then passed db mesh and db tickets, and its heartbeat came back at 07:41Z (M.ORCH-T5175). SnowCrash's SQL has no tailnet certificate yet, so Omni trusts the server certificate without pinning it |
+| Gateway, Omni -> SnowCrash | ok | Omni's peer key accepted and tokens issued (SnowCrash gateway.log 07:41Z); Omni's `mesh doctor` health snowcrash ok |
+| Gateway, SnowCrash -> Omni | fail | `gateway remote` shows the omni remote with token "none here", so the sidebar says "Omni's gateway isn't answering: no token". Needs `orchestrator mesh join --again` once both PCs are reachable |
+| `mesh deploy --app MindAttic.SideBar` | fail | It fell back to SSH (no link), and SSH to Omni timed out: at 07:41:53Z ProtonVPN came up on SnowCrash and took the default route, Tailscale marked SnowCrash offline and `tailscale ping omni` stopped answering |
+| `mesh handshake --here` | fail | dashboard: the check counted only the WPF dashboard's processes, so Electron never passed (fixed in M.ORCH-T5207); mtu: the Tailscale adapter at 1200 under ProtonVPN |
+| Sidebar slice | partial | SnowCrash's pane is there with its 6 logins. Omni's pane is there with its logins, but marked offline |
+| `mesh mirror-check --both`, peer-tab read-only open | not run | Omni was unreachable |
+
+### Second pass, home LAN with Proton on (08:00Z-08:35Z)
+
+Both PCs on the home LAN. ProtonVPN is always on at SnowCrash, split-tunnelled to leave out 100.64.0.0/10. Tailscale
+reaches Omni directly on the LAN (`omni active; direct 100.72.13.174:41641`), with no DERP relay. SnowCrash stayed on v150
+(2157ec17). Omni went to ab040e27 (labelled v154), whose only change over SnowCrash's build that matters here is the run.ps1
+fix below.
+
+| Check | Result | Notes |
+| --- | --- | --- |
+| Omni deploy (`mesh deploy --app MindAttic.SideBar`, over SSH) | ok after 3 fixes | (1) Omni had no MindAttic.SideBar checkout: cloned with `clone-repo.ps1`. (2) The first deploy stopped at `npm ci --offline` with ENOTCACHED, because a fresh node's npm cache is empty; warmed with `npm ci --prefer-offline` from the pinned lockfiles (M.ORCH-T5214). (3) The engine installed, then the deploy died from session 0: run.ps1's new `Get-AppProcesses` replaced interactive-session.ps1's (fixed in M.ORCH-T5217, ab040e27). Omni had no CLIs throughout |
+| `mesh join --again` | ok after a fix | Omni refused with 403 "couldn't be read ... Try again": its host store's `database.json` still named mindattic-01, because `mesh repoint` doesn't rewrite it (M.ORCH-T5218). Repointed by hand, then "Paired with omni" and the omni remote is "self-renewing" |
+| `mesh handshake omni` | ok except builds | daemon, protocol, gateway (over its mesh link), dashboard and doctor are ok. builds fails because Omni's build is recorded dirty: the generated contract files differ only in line endings (M.ORCH-T5219) |
+| `mesh mirror-check omni --both` | ok | Echo 16 ms SnowCrash->Omni, 28 ms Omni->SnowCrash; live output 12 and 24 ms |
+| Read-only remote attach | ok (probe) | mirror-check's viewer B attaches to the other PC's probe session and reads its live output and replay without typing, both ways. No real CLI ran on Omni, so no peer tab of one was opened |
+| SnowCrash's sidebar lists Omni | ok | Omni is online with no problem, with its 6 logins (Ryan and Ultra signed in there) and 0 CLIs |
+| Omni's sidebar lists SnowCrash | ok | SnowCrash is online with its 6 logins and its CLIs (Amy 2, Jordan 2, Ryan 1) |
+| Tailscale adapter MTU | SnowCrash 1200, Omni 1280 | SnowCrash's `mesh doctor` mtu check still fails, and so does `handshake --here`'s doctor step. The threshold is right: QUIC sends 1200-byte datagrams, plus 28 bytes of IP and UDP headers, from SnowCrash's own Tailscale adapter whatever the path, so a direct LAN path doesn't help. The adapter was at 1280 before ProtonVPN started at 07:41Z. Links from SnowCrash fall back to the gateway's WebSocket until it is back at 1280 |
 
 ## Results
 

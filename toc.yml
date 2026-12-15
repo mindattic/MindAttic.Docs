@@ -168,8 +168,6 @@
     href: 'MindAttic.Docs/index.md'
   - name: 'MindAttic.MessageBus'
     href: 'MindAttic.MessageBus/index.md'
-  - name: 'MindAttic.SideBar'
-    href: 'MindAttic.SideBar/index.md'
   - name: 'MindPuck.Unity'
     href: 'MindPuck.Unity/index.md'
   - name: 'MindPuck.Unreal'

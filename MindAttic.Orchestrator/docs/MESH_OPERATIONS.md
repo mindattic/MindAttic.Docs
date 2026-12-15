@@ -120,11 +120,10 @@ to 24 hours.
 | Log files (server) | `/var/opt/mssql/backup/log/<tickets\|mesh>-<yyyyMMdd-HHmmss>.trn` (UTC stamps), kept `MeshBackupKeepDays` |
 | Scheduler jobs (rig) | `Orchestrator.Mesh.Backup` 03:15 daily; `Orchestrator.Mesh.LogPull` every 15 minutes; `Orchestrator.Mesh.RestoreTest` 04:00 daily |
 | Scripts (rig) | `tools\mesh-backup-pull.ps1` (`-LogsOnly` for the frequent pull), `tools\mesh-restore-test.ps1` |
-| Destination | `R:\Backups\Databases\mesh` (full backups), its `log` subfolder (log backups) |
+| Destination | `R:\Backup\MindAttic\mesh` (full backups), its `log` subfolder (log backups) |
 | Files | `tickets-<yyyyMMdd-HHmmss>.bak` and `mesh-<yyyyMMdd-HHmmss>.bak` (rig local time); `log\<db>-<stamp>.trn` (UTC) |
 | Log | `mesh-backup.log` in the destination folder |
 | Retention | `MeshBackupKeepDays` (Vault setting, default 14 days), on the rig and on the server |
-| Failures | Each ssh call runs with `-n` (stdin from NUL; without it the Windows ssh client hung after the remote command under the Scheduler's headless console, M.ORCH-T5019) and is capped at `MeshBackupSshTimeoutSeconds`. A failed or hung call is counted and the run carries on, so the fulls are still taken. The exit code is the number of failures and any failure is sent to the owner through Psst, because Task Scheduler shows 0 for every job (conhost `--headless` drops the code); the Scheduler run log (`mindattic-scheduler runs`) has the real result. |
 
 The jobs are defined in MindAttic.Scheduler's `jobs.json`, not in this repo. The scripts are what they run.
 
@@ -153,7 +152,7 @@ records what each one has. Taildrop needs no share, no elevation and no new port
 hands out its SQL certificate; both ends must be devices of the same tailnet user. On the receiving side
 `mesh-backup-pull.ps1` (`Orchestrator.Mesh.Backup` and `.LogPull`, unchanged jobs) sees from `database.json` that the
 databases aren't on the Linux server (`-SourceKind Auto`; `Linux` or `Windows` forces it), runs `tailscale file get`, and
-files the `.bak` in `R:\Backups\Databases\mesh`, the `.trn` in its `log` folder and the counts files beside them; any
+files the `.bak` in `R:\Backup\MindAttic\mesh`, the `.trn` in its `log` folder and the counts files beside them; any
 other file that arrived (a host's `.pem`) goes to `%APPDATA%\MindAttic\Mesh\taildrop` for setup-node. Each received
 `.bak` is checked with `RESTORE VERIFYONLY`.
 
@@ -252,7 +251,7 @@ the tickets.
 The nightly restore test (above) restores both databases every night; `RESTORE OK` lines in `mesh-backup.log` show the
 newest that worked. SQL Server backups restore across Windows and Linux, so the target can be either.
 
-1. Pick the newest full in `R:\Backups\Databases\mesh` that a `RESTORE OK` line names, and the `.trn` files in `log\`
+1. Pick the newest full in `R:\Backup\MindAttic\mesh` that a `RESTORE OK` line names, and the `.trn` files in `log\`
    after it. If the server's disk survived, its own `/var/opt/mssql/backup/log` may hold newer log backups: copy them
    off first (they are what makes the 15-minute RPO).
 2. On the target SQL Server restore each database's full `WITH NORECOVERY`, then each log after it in stamp order
@@ -579,7 +578,7 @@ seen with a new id. Only Stop (in the mesh sidebar) ends it.
 
 ### Acceptance: two-PC typing test
 
-Run this after any change to the gateway, TermHost, the relay or the mirrored tabs. You need two mesh PCs, A and B, both
+Run this after any change to the gateway, CliHost, the relay or the mirrored tabs. You need two mesh PCs, A and B, both
 on the same build, both paired (`orchestrator mesh doctor` clean on each), with `MeshMirrorPeerTabs` on.
 
 | # | Do | Expect |
@@ -783,7 +782,7 @@ database itself is left exactly as it was; this is a safety net, not the move.
 
 **3. Stop what writes to it.** Stop the daemon (`Stop-Process -Name MindAttic.Orchestrator.Daemon`) and, if one is
 running, the dashboard (`MindAttic.Orchestrator.Wpf`), so nothing writes to the node's store while it moves. A hosted
-CLI's TermHost is unaffected and keeps running.
+CLI's CliHost is unaffected and keeps running.
 
 **4. Bring the data back into the file, if it isn't there.** `orchestrator db migrate --mesh` always reads from
 `data/orchestrator.db` (`OrchestratorDb.LivePath`), never from whatever this node currently has configured. A node already
@@ -815,7 +814,7 @@ was altered since.
 stops at the first failure: it checks `MindAttic.Orchestrator.<machine>` opens with the sealed mesh login (refusing, and
 naming `db host-store --machine <name>`, when step 1 hasn't been done), records every table's row count, backs up the local
 SQL Server store (`COPY_ONLY` to `R:\Backups\Databases\MindAttic.Orchestrator_Local_<machine>_<yyyyMMdd>.bak`) or copies
-`data/orchestrator.db` there, stops the daemon and the dashboard (never a TermHost, TermViewer or the gateway), runs `db back`
+`data/orchestrator.db` there, stops the daemon and the dashboard (never a CliHost, TermViewer or the gateway), runs `db back`
 then `db migrate --mesh --replace`, compares every table's count with the recorded one and rolls back as above on any
 difference (naming the tables), starts the daemon again (and the dashboard, when it was running and there is a desktop to
 start it on), then reads back `status`, `budget` and `database.json` (the mesh server, `MindAttic.Orchestrator.<machine>`,

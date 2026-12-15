@@ -3,11 +3,15 @@
 Agreed with the owner on 2026-12-14 and changed the same afternoon (story M.ORCH-T5110). This is the one place that says
 what Orchestrator and SideBar are, and the order of the work that gets them there. Read it before any Orchestrator or SideBar work.
 
+> Moved here from the old MindAttic.Orchestrator repo on 2026-12-15 (M.ORCH-T5275), when that repo became the archived
+> MindAttic.Orchestrator.Legacy and this repo took the MindAttic.Orchestrator name. TermHost is now called CliHost
+> (M.ORCH-T5271). Open tickets from before Helm began (2026-12-13) were dropped for a fresh start (M.ORCH-T5274).
+
 ## What the owner wants: choice B
 
 "A real CLI is better than a fake CLI." Every CLI is a real terminal, and SideBar is the switcher beside it.
 
-- **Each CLI is its own Windows Terminal window**, attached to its own CliHost (today's TermHost) process. You type into the
+- **Each CLI is its own Windows Terminal window**, attached to its own CliHost process. You type into the
   real terminal, never into a copy SideBar draws.
 - **SideBar is a sidebar docked to the left edge of the screen.** It shows a tree of users, each with their CLIs under them. Each
   user's row shows their weekly and 5-hour use, with the percent and the time to each reset (week only on an Ultra login).

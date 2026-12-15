@@ -4,7 +4,7 @@
 > story the finished Orchestrator will have is listed here, built or not. The ticket tree mirrors this file one to
 > one: every ID below is a ticket. Nothing gets built unless it is here, and anything taken out of here is closed
 > wont-do in the tree. [`RELEASE.md`](RELEASE.md) is the active milestone; §7 is the whole sequence.
-> `MindAttic.Orchestrator.SIDEBAR` is a second checkout of this repo and has no spec of its own.
+> `MindAttic.SideBar.SIDEBAR` is a second checkout of this repo and has no spec of its own.
 
 ## 1. Product definition
 **In the ecosystem** (`docs/ECOSYSTEM.md` at the workspace root): Platform: owns **agent execution** (dispatching, pacing and supervising every agent against the ticket queue).
@@ -28,7 +28,7 @@ epic [M.ORCH-T2912](#e22-mesh-wide-synchronized-ui--morch-t2912--planned-1100) b
 - Pacing and the hard stop for every login (5-hour target, weekly reserve, subagent allowance, pace ledger).
 - Logins, people and organizations: per-CLI logins, orgs, members, move, rebalance, lock.
 - Ticket allocation: `/allocate`, the workspace queue, dispatch rules, suites on main, repo windows and guards.
-- Hosted terminals (TermHost), the team gateway and team wall, the remote host VM, the phone layout.
+- Hosted terminals (CliHost), the team gateway and team wall, the remote host VM, the phone layout.
 - The dashboard: per-login views, agent board, inbox, plans, reminders, a Roadmap entry that opens Tickets Desktop's roadmap, settings in Vault.
 - Watching and machine safety: stuck/stale detection, resource ownership, RAM and disk floors, health probes.
 - Install, setup, redeploy, data and backups, drift and duplication audit.
@@ -166,7 +166,7 @@ Approved leaf tasks are worked around the clock by subagents in each repo's own 
 
 ### E4. Hosted terminals and remote access — M.ORCH-T2454 — built
 #### F4.1 Hosted CLIs — M.ORCH-T2455 — built
-- **S4.1.1 TermHost sessions outlive the dashboard** — M.ORCH-T925 — built
+- **S4.1.1 CliHost sessions outlive the dashboard** — M.ORCH-T925 — built
 - **S4.1.2 Dock and undock** — M.ORCH-T1448 — built
 - **S4.1.3 Park an idle CLI** — M.ORCH-T1739 — built
 
@@ -255,7 +255,7 @@ Approved leaf tasks are worked around the clock by subagents in each repo's own 
   point at the Convergence names (related to GG-T2261).
 
 (E16 "Loose ends", M.ORCH-T2353, was a bucket and is dissolved: its features moved into E14 and E15, MAT-T462. Its
-wont-do feature F16.1 Launcher handoff, M.ORCH-T2362, is superseded by the TermHost work T2410/T2411/T2414.)
+wont-do feature F16.1 Launcher handoff, M.ORCH-T2362, is superseded by the CliHost work T2410/T2411/T2414.)
 
 ### E17. Jobs and pipelines — M.ORCH-T2475 — MS-109 (500)
 #### F17.1 Jobs from a goal — M.ORCH-T2476 — MS-109 (590)
@@ -476,7 +476,7 @@ built yet.
   Given a narrow window or a phone over RDP, when it renders, then compact mode and the phone layout work as in WPF.
 #### F24.7 Terminal pages — M.ORCH-T3601 — planned
 - **S24.7.1 Terminal CLIs work in Electron** — M.ORCH-T3602
-  Given any TermHost CLI, when the person opens it in Electron, then they can type, paste, resize, copy, scroll and use
+  Given any CliHost CLI, when the person opens it in Electron, then they can type, paste, resize, copy, scroll and use
   the mouse, with the WPF TerminalView's extras.
 #### F24.8 Dashboard panels in Electron — M.ORCH-T3603 — planned
 - **S24.8.1 The person hears about what needs them** — M.ORCH-T3604
@@ -551,7 +551,7 @@ built yet.
 
 #### E26. The WPF shell, a fourth frontend — M.ORCH-T4333 — planned (1600)
 Owner request 2026-12-08: rebuild the WPF app the way Electron, Tauri and MAUI are built, a thin shell over the shared
-backend (Core, Daemon, Gateway, UiHost, TermHost, ChatHost) and mesh, so four identical applications in four
+backend (Core, Daemon, Gateway, UiHost, CliHost, ChatHost) and mesh, so four identical applications in four
 architectures run on one code base. The shell is `src\MindAttic.Orchestrator.WpfShell`, not one of the three frozen WPF
 projects (M.ORCH-T3807); design and rules in [electron/wpf-shell.md](electron/wpf-shell.md). Since M.ORCH-T4578
 (2026-12-09) its window is the WPF kit's `WebShellWindow` showing the same React renderer as Electron, Tauri and MAUI, so
@@ -660,6 +660,47 @@ nodes, F25.8 holds.
   SnowCrash and Omni, when Electron, Tauri, MAUI and the WPF shell run on both, then they show the same shared state
   at once, drive each other's CLIs and deploy to each other, proven live and then made the default.
 
+## E27. Code-tab CLIs across the mesh — M.ORCH-T3484 — built in part (1900)
+Owner goal 2026-12-06: twelve or more interactive Claude CLIs across SnowCrash, Omni and later nodes, worked from any
+window, each read like the desktop app's Code tab, with one wall showing which needs you. Every one stays a real `claude`
+CLI hosted in CliHost so pacing and `/allocate` are unchanged. First built in the WPF dashboard; SideBar keeps the engine
+side and its Electron renderer carries the UI (M.ORCH-T4934 left the WPF-only stories behind). As built:
+FEATURES.md "CLIs across the mesh" and MESH_ARCHITECTURE.md section k. Acceptance for the epic: with 12 or more CLIs on
+two nodes, every window lists every CLI, a CLI waiting on you on either node finds you, and each paces and allocates on
+the machine that runs it.
+- **F27.1 Open a CLI on any node** — M.ORCH-T3485 — built, then narrowed. Given a machine, a signed-in login and a repo,
+  when a CLI is started, then it runs there and opens as a tab. Since M.ORCH-T4891 a window's New CLI starts on its own
+  machine only; another machine's login "+ Add" and `orchestrator mesh start` still start on that machine.
+  - S27.1.1 New CLI picks machine, login, repo — M.ORCH-T3486 (WPF: M.ORCH-T3489, M.ORCH-T3490) — built in WPF; SideBar's
+    New CLI has no machine pick (M.ORCH-T4891). Given New CLI, when Start is pressed, then the CLI starts on the chosen
+    login and repo here, or a refusal says why.
+  - S27.1.2 A peer-started CLI opens here — M.ORCH-T3487 (M.ORCH-T3488; SideBar: `cmd.mesh.openPeerTab`, M.ORCH-T4077) —
+    built. Given a CLI on another machine, when its row is clicked or it is started from here, then it is a selected,
+    attached tab here once that machine lists it.
+  - S27.1.3 Review and fixes — M.ORCH-T3491, M.ORCH-T3529 to M.ORCH-T3537 — built. Given a peer start, when its answer
+    shows, then it is masked (M.ORCH-T3536) and the dialog reads off the UI thread and announces its state.
+  - S27.1.4 Open a CLI on any node works as one — M.ORCH-T3538 — open.
+- **F27.2 CLI tabs read like the Code tab** — M.ORCH-T3492 — won't do in WPF; its engine parts are built.
+  - S27.2.1 Each tab says what its CLI does — M.ORCH-T3493 — built in part. Given a CLI waiting on you, when any node
+    lists it, then `GET /sessions` carries what it asks, masked, from the hook's data only (M.ORCH-T3495, M.ORCH-T3496).
+    The tab status strip (M.ORCH-T3497) was won't do; SideBar's tabs show the badge, not the question.
+  - S27.2.2 A waiting CLI finds you — M.ORCH-T3494 — built. Given a CLI on any node that starts waiting, when it does,
+    then one notice is raised that opens it (M.ORCH-T3499) and Ctrl+J walks every waiting CLI longest wait first
+    (M.ORCH-T3500; SideBar: M.ORCH-T4055, M.ORCH-T4106). Focus on waiting (M.ORCH-T3498) was won't do; SideBar's compose box
+    takes the focus when its CLI waits (M.ORCH-T3735).
+- **F27.3 Wall of every CLI** — M.ORCH-T3502 — won't do in WPF (M.ORCH-T3503 to M.ORCH-T3510); built in SideBar as the
+  Team Wall (M.ORCH-T3738, M.ORCH-T4072, M.ORCH-T4073, M.ORCH-T4140). Given CLIs on several nodes, when Dashboard > Team
+  Wall opens, then every CLI is a tile, those waiting on you first, only on-screen tiles read text, and a click opens it.
+- **F27.4 Remote CLIs pace and allocate like local** — M.ORCH-T3511 — built; review M.ORCH-T3517 open.
+  - S27.4.1 Remote-started CLIs pass the same gates — M.ORCH-T3512 (M.ORCH-T3514, M.ORCH-T3534, M.ORCH-T3550) — built.
+    Given a CLI started through a peer's gateway, when it runs, then its hooks, pace gate, `/allocate` claims, ticket
+    gates and billing are those of a local start on that machine.
+  - S27.4.2 Pace holds show everywhere — M.ORCH-T3513 (M.ORCH-T3515) — built in part. Given a CLI held by the pace
+    gate, when another node lists it, then `GET /sessions` says `paced` with its reset and an older peer reads busy.
+    SideBar's tabs read it as busy; no SideBar view says Held by pace yet.
+- **F27.5 Twelve CLIs across nodes work as one** — M.ORCH-T3518 — open. Docs M.ORCH-T3519 (this section); the live check
+  M.ORCH-T3520 was won't do; second-pass review M.ORCH-T3521 open.
+
 ### Added by MAT-T477 (owner stories and cross-repo links)
 - **F M.ORCH-T2522 Job and ticket events travel over Relay** (epic M.ORCH-T2475, MS-109)
   - S M.ORCH-T2523 Events reach every app over Relay: requires Relay's client library (M.RLY-T87); related M.RLY-T88. Given Relay is running, when a ticket closes or a job changes state, then the event appears on the Relay bus and Tickets Desktop shows it without the named pipe.
@@ -672,15 +713,15 @@ Open tickets filed after the last spec pass, listed under their parent until the
   - M.ORCH-T2365 (task) Vault tunables: Budget and Scheduling
   - M.ORCH-T2366 (task) Vault tunables: Activity, Status, rest
 - Under **M.ORCH-T2377** Main suite stays green
-  - M.ORCH-T2369 (task) Fails on main: MindAttic.Orchestrator.Tests.BranchBuildsTests.Each_work_branch_i
-  - M.ORCH-T2371 (task) Fails on main: MindAttic.Orchestrator.Tests.LinkProbeTests.A_source_that_throws_
-  - M.ORCH-T2372 (task) Fails on main: MindAttic.Orchestrator.Tests.AgentGateTests.A_commented_gemini_fi
-  - M.ORCH-T2373 (task) Fails on main: MindAttic.Orchestrator.Tests.PlanningTests.A_reserved_ticket_star
-  - M.ORCH-T2374 (task) Fails on main: MindAttic.Orchestrator.Tests.LampSettingsTests.EverySettingHasIts
-  - M.ORCH-T2379 (task) Fails on main: MindAttic.Orchestrator.Tests.SchedulerTests.A_task_under_a_non_ep
-  - M.ORCH-T2389 (task) Fails on main: MindAttic.Orchestrator.Tests.SidebarTicketsTests.The_sidebar_has_
-  - M.ORCH-T2390 (task) Fails on main: MindAttic.Orchestrator.Tests.LampSettingsTests.The_manifest_build
-  - M.ORCH-T2391 (task) Fails on main: MindAttic.Orchestrator.Tests.SettingsModalTests.A_single_cog_open
+  - M.ORCH-T2369 (task) Fails on main: MindAttic.SideBar.Tests.BranchBuildsTests.Each_work_branch_i
+  - M.ORCH-T2371 (task) Fails on main: MindAttic.SideBar.Tests.LinkProbeTests.A_source_that_throws_
+  - M.ORCH-T2372 (task) Fails on main: MindAttic.SideBar.Tests.AgentGateTests.A_commented_gemini_fi
+  - M.ORCH-T2373 (task) Fails on main: MindAttic.SideBar.Tests.PlanningTests.A_reserved_ticket_star
+  - M.ORCH-T2374 (task) Fails on main: MindAttic.SideBar.Tests.LampSettingsTests.EverySettingHasIts
+  - M.ORCH-T2379 (task) Fails on main: MindAttic.SideBar.Tests.SchedulerTests.A_task_under_a_non_ep
+  - M.ORCH-T2389 (task) Fails on main: MindAttic.SideBar.Tests.SidebarTicketsTests.The_sidebar_has_
+  - M.ORCH-T2390 (task) Fails on main: MindAttic.SideBar.Tests.LampSettingsTests.The_manifest_build
+  - M.ORCH-T2391 (task) Fails on main: MindAttic.SideBar.Tests.SettingsModalTests.A_single_cog_open
 
 ## 5. Non-functional requirements
 - Windows 11, .NET 10; the Release exe is self-contained. Python hooks run on stdlib only.

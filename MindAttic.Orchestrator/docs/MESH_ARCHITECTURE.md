@@ -36,6 +36,7 @@ code implement them. The traffic runs both ways:
 | Membership of a network is not a credential (7.1, 7.2) | Mesh certificates, never an address, decide who a peer is | `Mesh/Transport/MeshCa.cs`, `Mesh/Transport/NodeCertificate.cs`, `Mesh/Transport/PeerValidator.cs` |
 | The peer transport and its fallback (7.5) | QUIC first, the gateway's TCP WebSocket when UDP is blocked, back to QUIC when it opens | `Mesh/Transport/MeshLinkHost.cs`, `QuicPeerLink.cs`, `WssPeerLink.cs`, `PeerConnectionManager.cs` |
 | One interface on many machines (10) | Interface state replicated over the single writer, so every node shows the same app | `Mesh/MeshUiState.cs`, `Mesh/MeshUiReplica.cs`, `Mesh/Transport/PeerReplicaSync.cs`, `Mesh/Transport/Hlc.cs` |
+| A member's own machine (5.7) | A kept node joins by code with a keeper, takes only its org's repos (the database enforces it), spends its keeper's plan only while lent, under the keeper's cutoffs, and is typed into only by its keeper's grant | section l below (M.ORCH-T5002 to T5007, not built) |
 
 **Where the code still departs from LFAM** (each is an open ticket, and LFAM's Chapter 9 names it):
 the placement scorer of milestone 2 is not built (M.ORCH-T2573 to T2576); claim request IDs (M.ORCH-T2637) and marked
@@ -100,6 +101,10 @@ transactions across the two databases (M.ORCH-T2642) are open; and the mesh's ow
 16. **The dashboard is one app on every node** (j). Every piece of UI state is a keyed field in `mesh_ui_state`, ordered
     by one database sequence, last writer wins per field, pushed to every node within about a second and caught up from
     the store. Only the selected or open CLI is local to a machine.
+17. **A member's own machine is a kept node** (l). It joins with the mesh join code for a named member, who becomes its
+    keeper; no Tailscale. Its database role sees only its keeper's org's repos. Its keeper's own Max/Ultra plan takes org
+    tickets only while the keeper lends it, under the keeper's cutoffs, their own use first. Only the keeper types into
+    its CLIs unless they grant it; personal CLIs never leave it; it takes no pushed deploys or remote starts.
 
 ---
 
@@ -115,7 +120,7 @@ single serialised writer of:
   M.TIX-T344 made the SQLite mirror refresh incremental, M.TIX-T374 added the connect timeout and retry). That code
   path is reused as it is. Azure itself is decommissioned (MAT-T297) and is never used;
 - **claims**: today `NamedClaim.Claim` does its check and write as one step under the local assignments lock
-  (src/MindAttic.Orchestrator.Core/Scheduling/NamedClaim.cs:24-28). In the mesh the same step is one atomic conditional
+  (src/MindAttic.SideBar.Core/Scheduling/NamedClaim.cs:24-28). In the mesh the same step is one atomic conditional
   UPDATE (or one short transaction) on a claims table in the shared database (f gives the statements);
 - **membership**: who is in the mesh, their pins and key fingerprints, and each machine's last-seen time;
 - **published burn**: each machine's per-login meter reading, tokens per minute and running subagents, which every peer
@@ -131,8 +136,8 @@ single serialised writer of:
 - *Local, unchanged:* everything else in the Orchestrator's store of record: `accounts`, `usage_samples`,
   `pace_ledger`, `usage_history`, `ticket_costs`, `settings`, `assignments` (this machine's own dispatch queue), `state`,
   `leases` (process locks, one row naming the holding pid; OrchestratorDb.cs:369, which "mean nothing on another
-  machine"), `gate_events`, the subagent tables, session and grant tables, plus the CLIs, TermHost sessions,
-  `rl-status.json` per Claude home (src/MindAttic.Orchestrator.Core/Sessions/AccountDirs.cs:25) and `machine.json`. The
+  machine"), `gate_events`, the subagent tables, session and grant tables, plus the CLIs, CliHost sessions,
+  `rl-status.json` per Claude home (src/MindAttic.SideBar.Core/Sessions/AccountDirs.cs:25) and `machine.json`. The
   mesh `mesh_claims` table is new and is not the local `assignments` or `leases` table.
 
 The Orchestrator's store already runs against any SQL Server by connection string (M.ORCH-T716 handles a bad one; the
@@ -184,7 +189,7 @@ elected. It also reuses a store mode that already ran remotely.
   this machine's dispatch queue) on the wire for no gain, and make every daemon tick depend on the internet link.
 - *A Windows server on Hetzner.* About $257 a month. Rejected by the owner as too costly.
 - *Keep host/client.* It turns the second machine into a viewer and stops its daemon
-  (src/MindAttic.Orchestrator.Core/Setup/MachineSetup.cs:56-63, :453), which is the opposite of the goal.
+  (src/MindAttic.SideBar.Core/Setup/MachineSetup.cs:56-63, :453), which is the opposite of the goal.
 
 **Moved out of Rejected (2026-12-02): SQL Server opened to the tailnet so peers write it directly.** The first draft
 rejected this for three reasons, and the owner's choice answers each:
@@ -243,13 +248,37 @@ A commercial VPN running beside Tailscale (ProtonVPN, a WireGuard tunnel) does n
 path that falls back to a DERP relay is slower, not broken. `mesh doctor` reports direct vs relayed per peer, resolver
 drift, and firewall scope. Details and the rig's verification: `MESH_OPERATIONS.md`.
 
+### Slow-link warning (M.ORCH-T5206)
+
+The dashboard tells the owner when a peer link is slow, and why, without a panel of its own: one line on the machine row in
+the slide-in sidebar and one Windows notification per new problem (docs/electron/slide-sidebar.md, "The tree").
+
+- **Measurement.** No new prober. UiHost reads the round trips this machine's gateway already measures on each MindAttic
+  transport link (`GET /mesh/paths` on loopback, `PeerLinkMetrics.Rtt`) every `MeshSlowLinkSampleSeconds` (10). Only open
+  links with a measured round trip count; a closed or missing link drops its samples, so it is never called slow on old
+  numbers. A Tailscale-only mesh has no link round trips to read and shows no slow-link line.
+- **Sustained, not a spike.** A peer is slow when its last `MeshSlowLinkSamples` (5) samples are all in and their median is
+  over `MeshSlowLinkWarnMs` (300 ms, a slider in the settings cog, 50 to 2000 in steps of 50). With the defaults the link
+  has been slow for most of the last 50 seconds; one spike moves the median by at most one sample and never warns. The line
+  clears at the first read whose median is back at or under the threshold.
+- **ProtonVPN.** Only while a link is slow, the line adds "ProtonVPN is off" when no adapter named like `ProtonVPN` (for
+  example "ProtonVPN" or "ProtonVPN TUN") is up on this machine. Proton off with fine links says nothing.
+- **Overlay MTU.** A VPN can shrink the Tailscale adapter's IPv4 MTU at connect (ProtonVPN set SnowCrash's to 1200,
+  2026-12-15, LFAM R24). Under the 1228 bytes QUIC needs (`MeshDoctor.QuicMinMtu`, the same check `mesh doctor` runs), every
+  QUIC packet is refused and links fall back to the gateway's WebSocket. This machine's row then says "VPN lowered the
+  network packet size to 1200, so links use the slower fallback" with a copy button for the admin fix
+  `netsh interface ipv4 set subinterface Tailscale mtu=1280 store=persistent` (1280 is Tailscale's default).
+- **Code.** `MeshLinkWarning` (the pure rules) and `MeshLinkWatch` (the samples) in `src\MindAttic.SideBar.Core\Mesh\MeshLinkWarning.cs`,
+  joined into the sidebar slice by `SidebarFeed` (`SidebarMachine.link`, `linkFix`); `LinkNotifier.tsx` and
+  `linkWarnings.ts` in the renderer give the notification.
+
 ## b. Identity, trust and auth over Tailscale
 
 **The decision.**
 - **A peer key of its own.** At admission each side mints a random peer key for the other. The receiving machine stores
   it sealed for its Windows user, as `GatewayRemote.SealedOwnerKey` is today
-  (src/MindAttic.Orchestrator.Core/Settings/GatewayRemote.cs:34). `GatewayClient.MintIfDueAsync` gains a third key kind
-  next to the owner and member keys (src/MindAttic.Orchestrator.Core/Sessions/GatewayClient.cs:140-160). It mints a
+  (src/MindAttic.SideBar.Core/Settings/GatewayRemote.cs:34). `GatewayClient.MintIfDueAsync` gains a third key kind
+  next to the owner and member keys (src/MindAttic.SideBar.Core/Sessions/GatewayClient.cs:140-160). It mints a
   60-minute interact token whenever fewer than 10 minutes remain, so the link renews itself and never lapses. A peer
   token's subject is the owner, with scope `peer`. That grants list, watch, interact and start-CLI on that machine.
   Claims, pacing, membership and tickets no longer go through the gateway, because they live in the shared database
@@ -284,7 +313,7 @@ drift, and firewall scope. Details and the rig's verification: `MESH_OPERATIONS.
   not write. A node finding the schema behind its build is refused with the owner step named; it never tries DDL.
 - **Gateway exposure.** On a mesh peer the gateway binds to the machine's Tailscale 100.x address (plus loopback), never
   to every network. The default for non-mesh machines stays `127.0.0.1`
-  (src/MindAttic.Orchestrator.Core/Settings/GatewaySettings.cs:14).
+  (src/MindAttic.SideBar.Core/Settings/GatewaySettings.cs:14).
 - **Revocation.** `orchestrator mesh remove <peer>` on any peer: the peer's `mesh_members` row is deleted, every peer
   revokes its key, and its SQL login is dropped through `tailscale ssh` (or the command says how). A peer token carries
   the peer's name and every request checks it against the revocation list, so a revoked peer is cut off at once, not when
@@ -294,7 +323,7 @@ drift, and firewall scope. Details and the rig's verification: `MESH_OPERATIONS.
   Team Premium seat and the Ultra login are signed in on every machine, each by the owner by hand the first time on
   that machine (see the owner decisions at the end).
 
-**Why.** A 60-minute `--token` remote (src/MindAttic.Orchestrator.Gateway/GatewayOptions.cs:31) would drop every link
+**Why.** A 60-minute `--token` remote (src/MindAttic.SideBar.Gateway/GatewayOptions.cs:31) would drop every link
 within an hour. The self-renewing pattern already exists and is proven for the owner and member keys. A key per peer
 makes revocation local and leaves the owner key's power where it is.
 
@@ -315,7 +344,7 @@ makes revocation local and leaves the owner key's power where it is.
   (src/MindAttic.Orchestrator.Wpf/TeamWallWindow.cs:191 connects with `watch: true`, :427 pops out with
   `interact: false`). Each opens with interact when the gateway lists the session with `access=interact`, which every
   session does for a peer token.
-- **One keyboard per CLI.** TermHost tracks a keyboard holder per session. A viewer's keystrokes are delivered when that
+- **One keyboard per CLI.** CliHost tracks a keyboard holder per session. A viewer's keystrokes are delivered when that
   viewer holds the keyboard, or when the holder has been idle for `InputHandoffSeconds` (a Vault setting, default 2).
   The keyboard then passes to the new typist. Keystrokes from a non-holder inside that window are dropped. Every
   viewer's frame shows "Typing: RIG" (the holder's machine name). "Take keyboard" takes it at once, and the previous
@@ -327,7 +356,7 @@ makes revocation local and leaves the owner key's power where it is.
   an owner viewer for the same gap. Attribution is unchanged: every viewer still gets the Typing frame naming the
   holder's machine, so a switch between SnowCrash and Omni shows on both screens.
 - **No consent between the owner's own peers.** HubPolicy and TermHubPolicy govern org members' CLIs and Windows
-  accounts on a host (src/MindAttic.Orchestrator.Core/Setup/HubPolicy.cs:8, src/MindAttic.Orchestrator.Term/TermHubPolicy.cs:5).
+  accounts on a host (src/MindAttic.SideBar.Core/Setup/HubPolicy.cs:8, src/MindAttic.SideBar.Term/TermHubPolicy.cs:5).
   A peer token's subject is the owner, so those rules never fire for it. Member grants and consents work unchanged on
   every peer.
 
@@ -350,11 +379,11 @@ interfaces". Members keep the gap because two different people can interleave.
 ## d. Cluster-wide pacing
 
 **What is per machine today.** The *level* of a window is already account-wide. `ClaudeMeterProbe` asks Claude's own
-usage endpoint, the one `/usage` shows (src/MindAttic.Orchestrator.Core/Budget/ClaudeMeterProbe.cs, class summary), so
+usage endpoint, the one `/usage` shows (src/MindAttic.SideBar.Core/Budget/ClaudeMeterProbe.cs, class summary), so
 spending on another machine shows up there. Three things are only local:
 
 - the burn rate estimated from this machine's transcripts;
-- the subagent allowance computed from this machine's subagent marks (src/MindAttic.Orchestrator.Core/Budget/AccountPacer.cs:18-22);
+- the subagent allowance computed from this machine's subagent marks (src/MindAttic.SideBar.Core/Budget/AccountPacer.cs:18-22);
 - the time between meter readings.
 
 With one login on two machines, each machine grants the full allowance and predicts from half the burn. Their combined
@@ -366,7 +395,7 @@ spend can run past the cutoff between readings.
   M.ORCH-T2570.
 - **Every peer computes the same pace** (M.ORCH-T2571). Each tick it reads all `mesh_burn` rows in one query and runs
   the existing math: `Pacer` and, for the Ultra login that has no 5-hour window, `Pacer.WeeklyPace`
-  (src/MindAttic.Orchestrator.Core/Budget/Pacer.cs:518, called at AccountPacer.cs:275). The inputs are the newest meter
+  (src/MindAttic.SideBar.Core/Budget/Pacer.cs:518, called at AccountPacer.cs:275). The inputs are the newest meter
   reading from any machine and the **sum** of burn and subagents across machines. A row older than
   `MeshPaceStaleSeconds` (a Vault setting) is ignored, so a machine that went quiet stops counting.
 - **The split is deterministic**, so peers agree without talking. It is a pure function of the rows read: machines are
@@ -546,7 +575,7 @@ database that is backed up and restorable, instead of a machine that has to be e
   machine does not run it. The tickets CLI picks its server from `MINDATTIC_TICKETS_SQLSERVER` or `database.json` in
   `%APPDATA%\MindAttic\MindAttic.Tickets` (TicketsServer.cs:21, :29, :57-58), so `mesh join` writes the per-machine
   connection string there (the machine's own SQL login, in plain text under that Windows user's profile). Each CLI keeps its local SQLite mirror for reads.
-- **The host and client roles stay as they are** (src/MindAttic.Orchestrator.Core/Setup/MachineRole.cs:7-18,
+- **The host and client roles stay as they are** (src/MindAttic.SideBar.Core/Setup/MachineRole.cs:7-18,
   MachineTopology.cs:39) for the remote-VM case in docs/REMOTE_HOST.md. A machine in the client role cannot join a mesh,
   because the client role stops its daemon. It must first go back to standalone. `MachineRole.HostRemoteName`
   (MachineRole.cs:32, one host) is untouched. Mesh peers are a separate list.
@@ -601,7 +630,7 @@ NUnit tests:
 ## i. Session continuity
 
 Written under M.ORCH-T2811 (2026-12-04) for feature M.ORCH-T2810, "A session outlives its host node", in epic M.ORCH-T2776.
-Today each CLI has exactly one host node: its TermHost, ConPTY and Claude process live there, and every other dashboard
+Today each CLI has exactly one host node: its CliHost, ConPTY and Claude process live there, and every other dashboard
 is a viewer through that node's gateway (M.ORCH-T2694 mirrors it as a tab). That stays the model for live I/O. This
 section decides what happens when the host goes away.
 
@@ -619,7 +648,7 @@ section decides what happens when the host goes away.
 - **The transcript is shadowed while the host is alive.** A host that is asleep or off cannot hand anything over, so
   every peer that mirrors a session pulls its transcript tail through the host's gateway every `SessionShadowSeconds`
   (Vault, default 30) on the peer token: `GET /sessions/{id}/shadow?offset=N` returns the JSONL bytes after N (whole
-  lines only) and the tail of the TermHost output (the `ReplayBudget` bytes a newly attached viewer gets). The peer keeps
+  lines only) and the tail of the CliHost output (the `ReplayBudget` bytes a newly attached viewer gets). The peer keeps
   them under `%LOCALAPPDATA%\MindAttic\Orchestrator\shadows\<machine>\<session>\`. At most the last shadow interval is
   missing at resume; the scrollback still shows it. Nothing goes into the shared database.
 - **Uncommitted work is shadowed too, but only the session's own.** Checkouts are shared by several agents, so the
@@ -767,7 +796,7 @@ authority and `PUT /sessions/{id}/tab` (M.ORCH-T2795) writes it; mirrors pick it
   session's id as the host's gateway lists it, the same on every node, so a mirror and its host share one key.
 - Any node renames or recolours by writing the key through its replica (optimistic, LWW); it does not need the host.
   The host's daemon applies the key's value to its `.pane` file whenever its replica changes, so a CLI running without
-  the mesh, and the TermHost's own title, keep the name.
+  the mesh, and the CliHost's own title, keep the name.
 - `PUT /sessions/{id}/tab` stays, with its access check (interact, else 403/404). On a host at schema 10 it writes the
   keys as well as the pane, so an old peer's write-through still reaches everyone. A peer that can't reach the store
   falls back to it: the host is then the writer.
@@ -816,6 +845,145 @@ apply, M.ORCH-T3024 offline replay and notices); M.ORCH-T2929 concurrent edits s
 fractional order index, M.ORCH-T3026 lost-edit notice); M.ORCH-T2930 machine-local state is declared (M.ORCH-T3027 UI key
 registry). The fields then move over one family per task, in the research note's section 9 order: sidebar expansion,
 sidebar panels, login locks, tabs, groups, banners and badges, settings, then the row stream, presence and acceptance.
+
+## k. CLIs opened across nodes (M.ORCH-T3484)
+
+Epic M.ORCH-T3484, "Code-tab CLIs across the mesh": twelve or more interactive CLIs across the nodes, worked from any
+window, each still a real `claude` CLI under CliHost so pacing and `/allocate` hold. This section is what SideBar runs now.
+
+**1. Where a CLI runs.** A CLI runs on the machine whose UI starts it (owner, 2026-12-12, M.ORCH-T4891). SideBar's New CLI
+(`cmd.cli.new`, Core's `NewCli`) starts on this machine only and refuses another machine; `cmd.tab.move` refuses a peer
+`toNode`. Each node bears its own UI's CLIs, and every node sees every other node's.
+
+**2. The start path to another machine.** A CLI starts from that machine's own UI: another machine's login "+ Add" in
+the sidebar is off and says so, and SideBar no longer sends `cmd.mesh.startOnPeer` (M.ORCH-T5010 removed the remote Add
+dialog; the command and Core's `PeerCommands.StartAsync`, M.ORCH-T4061, are still there). One caller still starts a CLI on
+a peer, on purpose and by name: `orchestrator mesh start <machine> <repo> --login <who> [--prompt]` (M.ORCH-T2715). It goes:
+1. `GatewayClient.StartOnPeerAsync(repo, login, prompt)` on this machine's peer key, pinned TLS, to the peer's gateway
+   (over the mesh link when the MindAttic transport is on);
+2. the peer's `POST /sessions { repo, login, prompt }`: a peer's start names its login (400 without one) and runs as
+   `TermLaunchPlan.Host`, as the machine owner's does; `TermHubPolicy.PlanLaunch` decides only a hub member's start. A
+   prompt past `GatewayOptions.MaxStartPromptChars` is 413;
+3. the peer's own `orchestrator start <repo> --account <login> --peer <machine>`, which runs the gates a local start naming
+   its login runs: the login signed in there as itself and the repo's pins (`PeerRefusal`), its login lock, RAM and disk,
+   its hooks, `/allocate` claims and ticket gates (M.ORCH-T3512, traced in M.ORCH-T3514), the trust prompt answered
+   (M.ORCH-T3534) and the subscription, not the API key, billed (M.ORCH-T3550). A start naming its login runs no pace
+   check (only the Auto login's pick weighs headroom) and a peer's skips the CLIs-per-login limit (M.ORCH-T3525): the pace
+   gate holds the CLI afterwards, listed `paced` (M.ORCH-T3515);
+4. the answer, `PeerStart`, names the session and agent started or the peer's refusal, masked before it is shown
+   (M.ORCH-T3536), and a mesh read follows so the CLI lists.
+Opening it here is `cmd.mesh.openPeerTab` (M.ORCH-T4077, the SideBar form of M.ORCH-T3488): a tab with id `gateway/session`
+in `TabsModel.Peers` while that gateway lists the CLI, attached over UiHost's /term and the peer stream
+(`GatewayClient.ConnectPeerAsync`, M.ORCH-T3882). `MeshMirrorPeerTabs` opens every peer CLI so unasked (M.ORCH-T4181).
+
+**3. What `GET /sessions` lists per CLI.** Only sessions the owner shares with the caller (a paired peer sees every one
+not unshared, M.ORCH-T3547), each as `GatewaySession`, never its command line, folder, config dir, pipe or host pid:
+`id`, `title` (masked), `login`, `repo`, `cols`, `rows`, `state`, `exitCode`, `startedUtc`, `protocol`, `access` (watch
+or interact), `paused`, `isMenu`; with the hub on, `owner` and `consent`; the badge, left out while unknown, paused, a
+menu or exited: `activity` (`busy`, `idle` or `asking`, M.ORCH-T2816), `subagents`, `agent`, `cliPid`, `model`, `ticket`
+(masked), `contextPercent` (M.ORCH-T2833); `tabName` (masked) and `tabColor` (M.ORCH-T2795); `provider`
+(M.ORCH-T3551); and, from this epic:
+- `askingText` (M.ORCH-T3496): only while `activity` is `asking`, what the CLI asks, from the hook's own data
+  (M.ORCH-T3495: the permission notification's message or the AskUserQuestion's first question, one line of at most 200
+  characters), masked by `ListedText` as the title is. Never read off the screen.
+- `paced` and `pacedUntil` (M.ORCH-T3515): while the pace gate holds it, `activity` is sent as `busy` with `paced: true`
+  and its login's reset (UTC), so an older peer reads busy. `TermActivity.Paced` is the fourth activity on the node
+  itself.
+An older gateway lists neither and nothing breaks: `GatewayClient` and `WallSession` read them as absent.
+
+**4. What uses them.** Core's `NoticesFeed` (M.ORCH-T4055) counts this machine's asking badges and every online peer's
+asking sessions (`gateway/id`) into the waiting slice, longest wait first (`WaitingClis`, M.ORCH-T3500), which drives
+SideBar's waiting notices and Ctrl+J. `TabsFeed` and `SidebarRules` turn `asking` into a tab's Waiting on you and read
+`paced` as busy. `WallSession` keeps `AskingText` and `PacedWord` ("Held by pace until <local time>"); no SideBar view
+draws those two yet.
+
+**5. What stays machine-local.** Which CLI a window shows, its open modal, and which peer tabs it opened or closed
+(`PeerTabSet`) are that window's own (section j). The CLI's process, CliHost, scrollback, hooks, session state file and
+pace gate stay on the machine that runs it; other nodes see only what `GET /sessions` lists and the frames of a stream
+they were granted. The asking text stays masked when it leaves the machine. Notices are raised per window from the
+shared waiting list, so two windows don't double a shared toast row.
+
+## l. Member-owned nodes (M.ORCH-T4993)
+
+Story M.ORCH-T4965 asks for "a member's own machine on their own Max/Ultra plan" to have a decided place in the mesh.
+Everything above assumes every node is the owner's: b admits a joiner only when Tailscale whois puts it under the owner's
+own Tailscale user, a peer token's subject is the owner, and the owner's own peers skip consent. A member's PC is none of
+those. This section admits it as a **kept node**: a full node (it claims through the shared database, pace d holds it,
+UI state j replicates to it) whose rights are narrowed by the person who keeps it. LFAM states it in
+5.7. Each choice below was settled by the
+Legion panel between named options (2026-12-14); the owner signs it off by approving the tasks at the end.
+
+**1. Joining: the mesh join code, with a keeper.**
+- The issuer runs `orchestrator mesh invite --member <who>` (or Add a PC with a member picked). `<who>` resolves as
+  `/org` resolves a member. The code is the transport's one-time code ([electron/mesh-transport.md](electron/mesh-transport.md)
+  section 4); the approval prompt names the member beside machine, Windows user and NodeId, and nothing is issued until
+  a person approves.
+- The signed roster entry (`RosterMember`) gains `Keeper`, the member's email; the node certificate carries the same.
+  No keeper means the owner's own machine, so every existing row reads as before.
+- No Tailscale is needed: the member has no account on the owner's tailnet and gets none. The Tailscale whois path in b
+  stays, owner-only; it never admits a kept node.
+- A kept node never takes the issuer or rendezvous role, so it cannot invite a further machine. `mesh remove` works from
+  any owner node or from the kept node itself (its keeper leaving).
+- *Rejected:* Tailscale node sharing with whois accepted for a listed member's Tailscale user. It ties membership to an
+  address-level product the mesh is moving off, and it makes the member hold a Tailscale account for the owner's sake.
+
+**2. Which work it takes: its org's repos, enforced by the database.**
+- The kept node's SQL login `mesh_<machine>` goes in role `mesh_member_node`, not the data-rights role of b. A new schema
+  version adds a row-level security predicate on the ticket tables and `mesh_claims` that filters and blocks every row
+  whose repo is not mapped to the keeper's org. The repo-to-org map (`RepoOrgs`, M.ORCH-T753, a Vault setting today)
+  moves into a shared `repo_orgs` table so the predicate can read it; the keeper's org is the `org_members` row of the
+  keeper's login.
+- The role denies the admin tables, other orgs' `mesh_ui_state` rows and writes to `organizations` and `org_members`.
+  Row ownership (M.ORCH-T2600) still applies to its own per-machine rows.
+- Dispatch still runs `OrgRouting.MayTake` on the node, so a refused row never reaches a CLI; the predicate is what holds
+  when the node's own code doesn't.
+- *Rejected:* the same data-rights login with the org scope only in dispatch code (it trusts the node it is meant to
+  bound); no SQL login, claiming through an owner node's peer RPC (an authority again: that node's loss stops the kept
+  node, the failover problem a avoids).
+
+**3. Whose pacing and cutoffs: the keeper's, and only while lent.**
+- The plan is the member's. Its login takes org tickets only while its keeper has turned lending on (`MemberLending`,
+  per login, off by default), and the switch is set only on the kept node itself, never from another node.
+- Cutoffs are the keeper's own, by default the same 98% of the 5-hour window and 90% of the week. The org limit
+  (`/org limit`) may lower them, never raise them.
+- While lent, the login publishes `mesh_burn` and is paced cluster-wide by d like any login. The keeper's own interactive
+  CLIs on it count first: the lent share is what is left under the cutoff after their burn, so lent work stops before the
+  member's own use is cut ("a person's own Claude use always wins").
+- Placement (e) treats a lent login as one more candidate pair on that machine; an unlent one is never a candidate. The
+  owner's Team seats and the Ultra login are never signed in on a kept node (decision 14 covers the owner's machines only).
+- *Rejected:* lending on by default with the owner's org limit as its cutoffs, as for a Team seat. The member pays for
+  the plan and uses it; the owner may not spend it unasked.
+
+**4. Who may watch or type.**
+- A link to or from a kept node mints scope `member-node` with the keeper as subject, never `peer`. The owner's subject
+  rules of b and c (no consent, the owner's keyboard never drops a key) therefore never reach it.
+- The keeper always watches and types into the kept node's CLIs, from the node or from any owner node they are signed in on.
+- Its CLIs working org tickets are listed to the org as any member's sessions are (`term_grants`, M.ORCH-T934: same-org
+  members may watch). Anyone else, the owner included, types only under the keeper's time-limited interact grant, and the
+  member-viewer keyboard gap of c applies.
+- CLIs on repos outside the org are the keeper's personal ones: never written to the shared store (`mesh_ui_state`,
+  presence, agents, term activity) and never sent on a peer link. Only lent logins appear in its `mesh_logins` rows.
+- On owner nodes a `member-node` caller gets what `term_grants` gives its keeper, and is refused start-CLI, deploy and
+  file transfer.
+- *Rejected:* the owner watching and typing into every CLI on it as on his own machines. It is someone else's computer.
+
+**5. Updates and remote control: by the keeper's consent.**
+- A kept node accepts no deploy push, no remote CLI start (`POST /sessions` from a peer) and no file transfer from any
+  node. Deploy fan-out skips it and reports it as waiting for its keeper.
+- It shows its keeper an update prompt, or applies the update under its own `MemberAutoUpdate` setting. Until it updates,
+  version skew (summary 11) leaves it watching but not claiming.
+- This narrows "CLI runs where its UI is" (M.ORCH-T4891) to the strict case: on a kept node nothing starts but what its
+  own window starts.
+
+**What this does not answer.** LFAM 7.1 calls the mesh's static per-scope policy proportionate only while every node is
+the owner's. Scope by keeper and a database-enforced org boundary answer part of that; policy is still not evaluated per
+request against the kept machine's state, and a compromised kept node can act on its org's tickets up to its role.
+
+**Tasks**, in build order (level:task under M.ORCH-T4965, each requiring the first): M.ORCH-T5002 keeper in roster and
+certificate, `mesh invite --member`, no-Tailscale join; M.ORCH-T5003 `mesh_member_node` role, shared `repo_orgs`,
+row-level security; M.ORCH-T5004 `member-node` peer scope on gateway and CliHost; M.ORCH-T5005 lending, the keeper's
+cutoffs, personal use first (also requires T5003); M.ORCH-T5006 publish org work only, keeper and lending in the
+Machines panel; M.ORCH-T5007 updates by consent, no deploy push or remote start.
 
 ## Build plan
 
@@ -1070,6 +1238,16 @@ and migration come first. There is no authority machine and no failover to build
   `mesh-backup-pull.ps1` collects them with `tailscale file get` when the source is a Windows node (`-SourceKind`), and
   `mesh-restore-test.ps1` compares against the host's counts file instead of the forced command. Runbook:
   MESH_OPERATIONS.md "When the shared databases are on a Windows node".
+- **CLIs opened across nodes (M.ORCH-T3484).** `GET /sessions` lists each CLI's `askingText` while it asks (M.ORCH-T3496,
+  from the hook's own data, M.ORCH-T3495) and `paced` with `pacedUntil` while the pace gate holds it (M.ORCH-T3515), both
+  masked or left out as section k says. A CLI started through a peer's gateway passes the gates a local start
+  naming its login does, its pace held afterwards rather than checked (M.ORCH-T3512, M.ORCH-T3514, M.ORCH-T3534,
+  M.ORCH-T3550), and its answer is masked (M.ORCH-T3536). SideBar opens a peer's
+  CLI as a tab (`cmd.mesh.openPeerTab`, M.ORCH-T4077; mirrored unasked, M.ORCH-T4181), leaves a peer's login "+ Add" off
+  (a CLI starts from its machine's own UI, M.ORCH-T5010), lists waiting CLIs here and on every peer longest first
+  (M.ORCH-T4055, M.ORCH-T3500) for its notices and Ctrl+J, and tiles every node's CLIs on the Team Wall (M.ORCH-T3738,
+  M.ORCH-T4072). New CLI starts on this machine only (M.ORCH-T4891). Not drawn in SideBar yet: the asking text and Held by
+  pace. The WPF status strip and WPF wall (M.ORCH-T3497, M.ORCH-T3503 to M.ORCH-T3510) were won't do.
 
 ## Owner decisions (2026-12-02)
 
