@@ -440,8 +440,8 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Dissertation.NestedHierarchyAbstraction/index.md"><span class="ma-hub-card-name">Dissertation.NestedHierarchyAbstraction</span></a>
 <a class="ma-hub-card" href="MindAttic.Cryptography/index.md"><span class="ma-hub-card-name">MindAttic.Cryptography</span></a>
 <a class="ma-hub-card" href="MindAttic.Docs/index.md"><span class="ma-hub-card-name">MindAttic.Docs</span></a>
-<a class="ma-hub-card" href="MindAttic.Helm/index.md"><span class="ma-hub-card-name">MindAttic.Helm</span></a>
 <a class="ma-hub-card" href="MindAttic.MessageBus/index.md"><span class="ma-hub-card-name">MindAttic.MessageBus</span></a>
+<a class="ma-hub-card" href="MindAttic.SideBar/index.md"><span class="ma-hub-card-name">MindAttic.SideBar</span></a>
 <a class="ma-hub-card" href="MindPuck.Unity/index.md"><span class="ma-hub-card-name">MindPuck.Unity</span></a>
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.Shared/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Shared</span></a>

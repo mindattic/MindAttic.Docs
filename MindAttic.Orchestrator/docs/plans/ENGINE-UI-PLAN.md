@@ -1,30 +1,30 @@
 # Engine and UI: the plan (M.ORCH-T5022, rewritten for choice B in M.ORCH-T5114)
 
 Agreed with the owner on 2026-12-14 and changed the same afternoon (story M.ORCH-T5110). This is the one place that says
-what Orchestrator and Helm are, and the order of the work that gets them there. Read it before any Orchestrator or Helm work.
+what Orchestrator and SideBar are, and the order of the work that gets them there. Read it before any Orchestrator or SideBar work.
 
 ## What the owner wants: choice B
 
-"A real CLI is better than a fake CLI." Every CLI is a real terminal, and Helm is the switcher beside it.
+"A real CLI is better than a fake CLI." Every CLI is a real terminal, and SideBar is the switcher beside it.
 
 - **Each CLI is its own Windows Terminal window**, attached to its own CliHost (today's TermHost) process. You type into the
-  real terminal, never into a copy Helm draws.
-- **Helm is a sidebar docked to the left edge of the screen.** It shows a tree of users, each with their CLIs under them. Each
+  real terminal, never into a copy SideBar draws.
+- **SideBar is a sidebar docked to the left edge of the screen.** It shows a tree of users, each with their CLIs under them. Each
   user's row shows their weekly and 5-hour use, with the percent and the time to each reset (week only on an Ultra login).
 - **Clicking a CLI in the tree brings its real window front and center**, opening it when none is open.
-- **CLIs can be tiled side by side** beside Helm (6 = 3x2, 18 = 6x3) and dragged away to detach. Each stays its own process
+- **CLIs can be tiled side by side** beside SideBar (6 = 3x2, 18 = 6x3) and dragged away to detach. Each stays its own process
   and window.
-- **Helm and the CLIs never share a process.** Closing, crashing or upgrading Helm never stops a CLI, and a CLI can't break
-  Helm's UI.
+- **SideBar and the CLIs never share a process.** Closing, crashing or upgrading SideBar never stops a CLI, and a CLI can't break
+  SideBar's UI.
 
 Why separate processes: a UI crash must never kill a CLI, the UI stays responsive, and other UIs or machines can see the
 same CLIs.
 
 Rejected the same day, and why:
-- **Helm draws each terminal (xterm.js over the CliHost pipe).** It is built and works, but typing into a drawn copy is worse
+- **SideBar draws each terminal (xterm.js over the CliHost pipe).** It is built and works, but typing into a drawn copy is worse
   than typing into Windows Terminal. It stays only as a read-only view of another machine's CLIs, where no local window
   exists.
-- **Reparenting a terminal window into Helm (SetParent).** Windows Terminal doesn't allow it, and a foreign window inside
+- **Reparenting a terminal window into SideBar (SetParent).** Windows Terminal doesn't allow it, and a foreign window inside
   Electron breaks focus, resizing, DPI scaling and switching.
 
 ## Two products, each with one job
@@ -32,9 +32,9 @@ Rejected the same day, and why:
 | Product | Job | Holds |
 |---|---|---|
 | **MindAttic.Orchestrator** | Coordinates. Has no screens. | Daemon, CliHost, Gateway, the `orchestrator` CLI, the Engine API |
-| **MindAttic.Helm** | The sidebar that shows and switches CLIs. | Helm Electron, and UiHost |
+| **MindAttic.SideBar** | The sidebar that shows and switches CLIs. | SideBar Electron, and UiHost |
 
-Each repo builds and deploys only its own parts, into its own install folder. Today Helm still holds the whole engine and
+Each repo builds and deploys only its own parts, into its own install folder. Today SideBar still holds the whole engine and
 deploys it into `R:\Apps\MindAttic.Orchestrator`; Stage A undoes that.
 
 ## Names
@@ -55,8 +55,8 @@ CliHost's `chat` mode.
 
 ## The owner's flow, end to end
 
-1. Helm lists the logins (`engine.logins.list`) as the tree's top rows, each with its usage.
-2. A login's Add picks one or many projects (`engine.projects.list`), and Helm asks the daemon to start each
+1. SideBar lists the logins (`engine.logins.list`) as the tree's top rows, each with its usage.
+2. A login's Add picks one or many projects (`engine.projects.list`), and SideBar asks the daemon to start each
    (`engine.cli.start`). The daemon starts one CliHost each, with that login's environment.
 3. Each CLI shows under its login. Clicking it runs `cmd.cli.focus`: its window opens if needed and comes to the front.
 4. Tile its CLIs, or Tile all CLIs, runs `cmd.cli.tile`. Closing a window leaves the CLI running; clicking it brings it back.
@@ -68,11 +68,11 @@ Each step is about one ticket. A step is checked by its build or a dry run; test
 ### Now: the switcher (story M.ORCH-T5110)
 - **T5111.** Each CLI is its own window; a click brings it front and center. Built, v82.
 - **T5112.** Each login row shows its weekly and 5-hour use and resets, readable at a glance. Built, v84.
-- **T5113.** Dashboard > Dock to the left edge. Built, v86. A true app bar, so that maximised windows stop at Helm's edge, can
+- **T5113.** Dashboard > Dock to the left edge. Built, v86. A true app bar, so that maximised windows stop at SideBar's edge, can
   follow.
 - **T5115.** Tile CLIs side by side. Built, v86.
 - **T5114.** This rewrite.
-- **T5050.** Crash check, after T5069 deploys from one commit: kill Helm while CLIs print, restart it, and nothing is lost.
+- **T5050.** Crash check, after T5069 deploys from one commit: kill SideBar while CLIs print, restart it, and nothing is lost.
   A pre-check on 2026-12-14 kept 26 of 26 CLIs alive.
 
 ### Stage 0: the engine stops stalling
@@ -84,18 +84,18 @@ minutes about every 12 minutes.
 - **0d.** Done: the local log database is capped (T5026).
 
 ### Stage A: one source per part, and a working daily setup
-- **A1.** Move every engine commit that landed only in Helm (T4980 onward) back into Orchestrator.
-- **A2.** Cut Helm down to Electron and UiHost. Make its run.ps1 stop installing into `R:\Apps\MindAttic.Orchestrator`.
-  Fix Helm's AGENTS.md, which still calls Helm the Orchestrator's successor.
+- **A1.** Move every engine commit that landed only in SideBar (T4980 onward) back into Orchestrator.
+- **A2.** Cut SideBar down to Electron and UiHost. Make its run.ps1 stop installing into `R:\Apps\MindAttic.Orchestrator`.
+  Fix SideBar's AGENTS.md, which still calls SideBar the Orchestrator's successor.
 - **A3.** Done: stale paths fixed, and Scheduler starts the daemon (T5051).
 - **A4.** Deploy both parts from one commit each (T5069). Then check:
   - `.publish.json` in each install folder names the right repo.
   - CLIs that were running before the deploy are still listed.
-  - Helm connects.
+  - SideBar connects.
 
 ### Stage B: put the old way away
 - Remove WPF, WpfShell, MAUI, Tauri, Blazor and Orchestrator's own Electron, from the source and from the installs.
-- Remove Helm's drawn terminal for this machine's CLIs once the switcher has proved itself.
+- Remove SideBar's drawn terminal for this machine's CLIs once the switcher has proved itself.
 
 ### Stage C: one owner per job
 - UiHost stops writing the pace and holding the dispatch lease.
@@ -110,4 +110,4 @@ minutes about every 12 minutes.
 
 ## Sources
 - The architecture map and the live health check from 2026-12-14 are summarised in M.ORCH-T5022.
-- Helm's `docs/SERVICES.md` says which part owns each fact, the CLI window's included. It stays the detailed map.
+- SideBar's `docs/SERVICES.md` says which part owns each fact, the CLI window's included. It stays the detailed map.

@@ -1,0 +1,151 @@
+# Services: who owns what
+
+Story M.ORCH-T4961 (one owner per fact), under M.ORCH-T4957 and epic M.ORCH-T4955. The engine is the Orchestrator and keeps
+its runtime names (`MindAttic.Orchestrator.*` exes, the `orchestrator` CLI, its pipes and data folders); SideBar is the UI
+(M.ORCH-T4955). This page lists every service that takes part, what it owns, the contract others reach it by, and who
+reads that contract. Then it names, for each fact, the one service that owns it, and lists the places where one
+service does several jobs or two services do the same job, each with the ticket that draws its boundary.
+
+The rule: a fact has one owner. Everyone else reads it through the owner's contract (the app bus, an `orchestrator`
+verb, a socket) and keeps no copy of their own. A copy kept for a machine without the engine is allowed only when the
+engine's contract is read first.
+
+Related: processes and sockets of the UI side are in [electron/architecture.md](electron/architecture.md), the bus kinds
+in [app-bus.md](app-bus.md), the mesh in [MESH_ARCHITECTURE.md](MESH_ARCHITECTURE.md), the pacing rules in
+[ORCHESTRATION.md](ORCHESTRATION.md).
+
+## 1. The services
+
+| Service | Process | Owns | Contract | Who subscribes |
+|---|---|---|---|---|
+| Daemon | `MindAttic.Orchestrator.Daemon.exe` (`Core/Setup/DaemonHost.cs`, loop in `Core/Daemon*.cs`); one per machine user, `Local\...Daemon` mutex; a client machine's daemon exits and its host's runs (M.ORCH-T1473) | pacing and limits (`StatusAggregator`, `AccountPacer`, `LimitWaker`, `AllocateWaker`, rebalance, login locks), the app bus hub, `/allocate` claims on this machine, mesh leases and the prompt queue pump, plus the chores listed in section 3 | the status pipe and its inbox (`mindattic-orchestrator-status-<user>`, `...-status-in-<user>`, [app-bus.md](app-bus.md)); the store's state rows (section 1b; `rl-status`, `claims`, `login-locks`, `account-moves`, `api-failovers`, `stop-latch`, `stop-resumes`, `claude-usage`); `~/.claude/rl-status.json`; the Engine API (section 1a) | the hooks (`pace-gate.py`, AgentGate) read `rl-status`; UiHost, the CLI and the statusline read the rows; Tickets Desktop and Media.Viewer read the bus; UiHost, the CLI and the Launcher call the Engine API |
+| Gateway | `MindAttic.Orchestrator.Gateway.exe` (`src/MindAttic.SideBar.Gateway`); one per machine user, started and restarted by the daemon's `GatewaySupervisor` | this machine's face to its peers and members: tokens, grants, ACLs, peer links | HTTPS on 7443: `/health`, `/auth/token`, `/sessions` (list, start, tab, restart, move), `/chats`, `/consents`, `/tickets`, `/branches`, `/mesh/*` (join, enrol, link, poke, ui-live, store, db-credential) | peer gateways, UiHost (`PeerTabStream`, remote chats), `orchestrator gateway` and `mesh` verbs |
+| TermHost | `MindAttic.Orchestrator.TermHost.exe` (`src/MindAttic.SideBar.TermHost`); one per running CLI, started detached by `TermLauncher.Start` in the daemon only (UiHost asks it through `engine.cli.start`, M.ORCH-T5045), never stopped by a redeploy (ORCH-LAW-8) | one CLI on a pseudo-terminal: its process, scrollback and viewers | its pipe `mindattic-term-<user>-<sessionId>` (`Term/TermProtocol.cs`); its registry files `terms\<id>.*` (`.pane`, `.relaunch`, `.log`); a `term-session` message to the daemon's inbox when it starts, changes or ends | UiHost's `/term` bridge, fallback viewers and TermViewer, the gateway's `TermBridge`, `orchestrator send` and the prompt queue (`TermSendKeys`) |
+| UiHost | `MindAttic.Orchestrator.UiHost.exe` (`src/MindAttic.SideBar.UiHost`); one per machine user, started or reused by a frontend | the `DashboardModel` and the state slices built from it, the mesh UI replica (`MeshUiReplica`), each window's selected CLI and open modal | `ws://127.0.0.1:<port>/ui` (`state.*`, `cmd.*`, `event.*`, `log.write`) and `/term`; discovery `uihost.json` and its token ([protocol.md](electron/protocol.md)). It starts no CLI: `cmd.cli.new` and a restored tab go to the daemon's `engine.cli.start` (M.ORCH-T5045); its tabs are the daemon's `engine.cli.list` (the registry when the daemon doesn't answer within `EngineCliListWaitSeconds`, 5 by default), so a restarted SideBar or UiHost reattaches to every running CLI and restarts none (M.ORCH-T5049) | SideBar Electron main (and the paused Tauri, WPF shell and MAUI frontends) |
+| ChatHost | `MindAttic.Orchestrator.ChatHost.exe` (Node, `src/MindAttic.SideBar.ChatHost`); one per machine user | Claude chats: one Agent SDK `query()` per chat, their transcripts `chats\<chatId>.jsonl` | `ws://127.0.0.1:<port>/chat` (`chat.*`, `chat.event`); discovery `chathost.json`; asks UiHost for `chat.launchEnv` | SideBar Electron main, the gateway's `/chats` for a peer |
+| Rendezvous | `MindAttic.Orchestrator.Rendezvous` (`src/MindAttic.SideBar.Rendezvous`); on mindattic-01 only, a Linux systemd unit `mindattic-rendezvous` under `/mnt/HC_Volume_107837455/rendezvous`, deployed by `scripts/deploy-rendezvous.ps1` (M.ORCH-T5157) | meeting and relaying mesh nodes that can't reach each other directly; the signed roster of revoked nodes | HTTPS on 7446: `/presence`, `/peers`, `/roster`, `/punch`, `/signals`; UDP echo on 7446; the relay, the join mailbox and the DB tunnel ([rendezvous-runbook.md](electron/rendezvous-runbook.md)) | every node's gateway |
+| `orchestrator` CLI | `orchestrator.exe` (`src/MindAttic.SideBar.Cli`; `sidebar` is the same CLI) | nothing of its own: it is the command contract over Core | verbs such as `accounts`, `login`, `members`, `org`, `start`, `next --claim`, `send`, `clis`, `move`, `billing`, `settings`, `mesh`, `gateway` | agents and skills, scripts, the Launcher, the owner |
+| SideBar Electron | `MindAttic.SideBar.Electron.exe` (`src/MindAttic.SideBar.Electron`); a redeploy that changes it stops every process (main and children, under this name or the older `MindAttic.Orchestrator.Electron`) whose exe is in `<Release folder>\MindAttic.SideBar\Electron` or `<Release folder>\MindAttic.Orchestrator\Electron`, closing its windows first and force-stopping after `-AppStopGraceSeconds` (5) for up to `-AppStopTimeoutSeconds` (20), retries a copy that finds a file in use `-CopyRetries` (3) times, then starts the new build (M.ORCH-T5208) | windows, tray, `sidebar://` links, the UiHost and ChatHost tokens; no business logic | none it serves; it is a client of UiHost and ChatHost | none |
+| Launcher | `MindAttic.Launcher.exe` (MindAttic.Launcher repo) | its console menu, commit-all and backup; on a machine without the engine, CLIs in Windows Terminal tabs through `host` | `MindAttic.Launcher.exe host`; pipes `mindattic-host-{provider}-{pid}` (input) and `mindattic-control-{provider}-{pid}` (restart-resume, [ORCHESTRATION.md](ORCHESTRATION.md)); its `settings.json` | the engine's `HostSessionScanner` and `AccountRebalancer` |
+| Tickets Desktop | `MindAttic.Tickets.Desktop.exe` (MindAttic.Tickets repo) | the ticket UI; tickets themselves are the Tickets library's (`Tickets.db`, SQL `MindAttic.Tickets`) | sends `open-ticket` and `show-worker` and reads `ticket`, `term-session` and `activity` on the app bus (source `tickets-desktop`) | SideBar (the `show-worker` request) |
+| Scheduler | MindAttic.Scheduler's scheduled tasks | starting jobs at logon and on a timer | the `Orchestrator.Daemon` job (at logon, kept running) and the `Orchestrator`-owned BranchQueue job; jobs are removed in Scheduler, never by the engine (M.ORCH-T475) | the daemon (it is started by it) |
+| Vault | MindAttic.Vault (library and Vault.Desktop) | settings and secrets | the settings AppId `Orchestrator` (`%LOCALAPPDATA%\MindAttic\Orchestrator\settings.json`, overlaid on the database's `settings` table); the keyring `%APPDATA%\MindAttic\LLM\providers.json`; login tokens `%APPDATA%\MindAttic\ClaudeLogins\tokens.json` (DPAPI) | the daemon (`store.WatchVault`, a change applies live), UiHost, the CLI, the gateway (`VaultSecrets`), ChatHost through `chat.launchEnv`, the Launcher's credentials rows |
+
+## 1a. The Engine API
+
+The one way into the engine (M.ORCH-T5041, Orchestrator's `docs/plans/ENGINE-UI-PLAN.md`). The daemon serves it, and only
+the daemon holding its mutex: JSON-RPC 2.0 on the shared `MindAttic.Components.Electron.Host` kit at
+`ws://127.0.0.1:<port>/engine`, loopback only. Its discovery file and user-only token are the kit's `uihost.json` and
+`uihost.token` under `%LOCALAPPDATA%\MindAttic\Orchestrator.Engine`; a caller says `session.hello` with that token, as a
+frontend does to UiHost's `/ui`. The contract is `src/MindAttic.SideBar.Contract/src/engine.ts`; `npm run build` there
+generates `Core/Engine/Contract/Engine.Contract.g.cs` and its `contract.schema.json`, and the daemon's
+`Contract/Engine.Methods.g.cs`. `EngineEndpoint.ApiVersion`, answered by `engine.ping`, goes up when a method's shape
+changes. In-process callers use `EngineDirect` (Core); from a shell, `orchestrator engine <method> [params-json]`.
+
+**Invariant: only the daemon starts or stops a CLI** (M.ORCH-T5047). Every CLI's TermHost has the daemon as its parent;
+UiHost and SideBar Electron ask through `engine.cli.start` and `engine.cli.stop`, and a SideBar or UiHost restart leaves every
+CLI running. Two checks hold it: `CliStarters.Check`, which `TermLauncher.Start` and `StartElevated` call first, refuses
+inside UiHost and the Gateway; and `tools/check-cli-starters.ps1`, which `run.ps1` runs before it builds, fails when a
+`TermLauncher` start, a `NewCli.StartHere` or `StartPane`, or a process start naming TermHost or claude sits outside its
+list of daemon-side files. The `orchestrator` CLI asks too (M.ORCH-T5105): `start` sends its tab request as
+`engine.cli.start`'s `pane`, `release-smoke` and `soak` start theirs undocked the same way and end them with `engine.cli.stop`,
+as `clis stop` does; with the daemon (`MindAttic.Orchestrator.Daemon.exe`) unreachable they fail saying so and start nothing.
+`claude auth` sign-ins (`AccountSwitch`, `LoginTokens`) stay outside on purpose: they open a login flow or read a token and
+end, never a working CLI session. Its exemptions still open: ChatHost's chats until CliHost's chat mode retires it, and the
+Launcher's own tabs (M.LNCH-T265 and M.LNCH-T266, which call `engine.cli.start`).
+
+| Method | Params | Result | Since |
+|---|---|---|---|
+| `engine.ping` | none | `apiVersion`, `version`, `pid`, `startedAt`, `machine` | M.ORCH-T5042 |
+| `engine.logins.list` | none | `logins`: each login's `email`, `alias`, `initials`, `tabColor`, `plan` as its sign-in names it, `planKind` (`ultra`, `team`, `other`, `none`), `signedIn` (as itself, not borrowed) and `locked`; read from `AccountDirs` and `LoginLook` (`EngineCatalog`) | M.ORCH-T5043 |
+| `engine.projects.list` | none | `projects`: each roster repo's `name`, `path`, `repoUrl` and whether it is `cloned` here (`ProjectRoster`) | M.ORCH-T5043 |
+| `engine.cli.start` | `login` (an email, empty for the global login), `project` (a roster name or a full path), `mode` (`terminal` or `chat`); optional `provider`, `model`, `prompt`, `elevated`, `commandLine` and `title` (a raw command line on no login), or `pane`, a whole tab request (`PaneBroker`'s JSON) started exactly as given | `ok`, `id` (the TermHost session id, pipe `mindattic-term-<user>-<id>`, or the chat's id) and `message`. The daemon checks it as the New CLI dialog did (roster, checkout, lock, sign-in, memory and disk guards; `NewCli.StartHere`) and starts the TermHost itself with that login's environment, so it is the TermHost's only parent (`EngineCliOwner`); `chat` opens through ChatHost | M.ORCH-T5044 |
+| `engine.cli.stop` | `id` | `ok`, `message`; the TermHost and its CLI end (`TermHostKill`) | M.ORCH-T5044 |
+| `engine.cli.list` | none | `clis`: every TermHost in the registry with its `id`, `pipe`, `hostPid`, `title`, `login`, `repo`, `cwd`, `state`, `startedUtc`, `isMenu` and its tab request `pane` | M.ORCH-T5044 |
+
+## 1b. The store
+
+With `%APPDATA%\MindAttic\MindAttic.Orchestrator\database.json` naming a SQL Server database (`orchestrator db migrate`;
+this machine's is `MindAttic.Orchestrator.<machine>` on localhost), that database is the orchestrator's only store, and
+nothing is synced to or from a SQLite file (M.ORCH-T5034):
+
+- The organization's data (`OrchestratorServer.Tables`): settings, assignments, the saved state, accounts, members, the pace
+  ledger and usage history, reminders, roles, agents, grants and the gateway audit. In a mesh the organization tables go to
+  the shared mesh database instead.
+- What only this machine's processes share (`OrchestratorServer.MachineTables`, schema 14, M.ORCH-T5094), each row under the
+  machine's name: `leases`, `gate_events`, `subagent_slots`, `subagent_wants`, `cli_marks`, `session_states`,
+  `machine_state` (the volatile state rows, `OrchestratorDb.Local`), `resources` and `agent_messages`. The daemon, UiHost,
+  the CLI and the hooks (through pyodbc and ODBC Driver 18, M.ORCH-T5096) all read and write them there.
+- `data/orchestrator.db` and `data/orchestrator.local.db` are retired (M.ORCH-T5097): at each start the daemon opens the
+  server (bringing its schema up to date), moves every row only the files still hold into it under this machine's key
+  (`OrchestratorMigration.RetireFiles`: the machine tables, the local state rows and `term_audit`; a row already on the
+  server is kept unless the file's is newer; re-runnable), logs the counts, and only then renames both files aside to
+  `*.retired-<stamp>`, never deleting them. It gives up for that start, changing nothing, past the `SqliteRetireSeconds`
+  setting, 120 by default. The settings, assignments and saved state in the file are the server's old copies and are not
+  moved back.
+- Nothing opens either file while SQL Server is configured but the owner-run `orchestrator db back` (the rollback, which
+  copies the server into a fresh file and turns SQL Server off) and `orchestrator db migrate`; `orchestrator db status`
+  counts a missing file as empty without making it. `data/orchestrator.sql`, the readable dump, is still written from the
+  server, but the daemon's git sync, which commits it beside the `.db`, stops once the `.db` is gone; the tracked
+  `data/orchestrator.db` then shows as deleted in the checkout until that deletion is committed.
+- The engine log (M.ORCH-T5036) is the `MindAttic_Log` table in the same database, written by MindAttic.Log's SQL Server
+  sink (`OrchestratorLog`). Each process queues entries in memory (at most `LogQueueMaxEvents`, 10,000 by default; past it
+  new entries are dropped) for a background thread, so a slow or down server never holds up a caller or the daemon. The
+  hourly prune deletes this application's rows older than `LogKeepDays` in `DELETE TOP (LogPruneBatchRows)` batches for at
+  most `LogPruneMaxSeconds`. The old `MindAttic.Log.db` is not copied whole: the same hourly run copies only its last
+  `LogMoveKeepDays` (14 by default) of rows into the table, resumable through `MindAttic.Log.db.moved`, then renames the
+  file aside to `*.retired-<stamp>`. `orchestrator health --week` reads the table.
+
+With no SQL Server configured (another machine, a test's scratch store), everything stays in the two SQLite files as before.
+
+## 2. One owner per fact
+
+| Fact | Owner | Where it is kept | Contract | Copies still kept elsewhere, and the ticket that removes each |
+|---|---|---|---|---|
+| Which logins exist, their email, name, alias, colour and initials | engine (`Sessions/AccountDirs.cs`) | `%USERPROFILE%\.claude-accounts\<email>\mindattic-account.json`, the `accounts` table | `orchestrator accounts --json`; the bus `logins` kind (M.ORCH-T4978) | Launcher's `ClaudeAccounts` and `LoginLook` scan (M.LNCH-T259); Tickets Desktop (M.TIX-T1042) |
+| Signed in, locked | engine (`AccountDirs.SignedIn`, `Budget/LoginLock.cs`) | each login folder's credentials and token, the `login-locks` row | the same as logins (M.ORCH-T4978) | Launcher (M.LNCH-T259) |
+| Members of the organization | engine (`Budget/MemberRoster.cs`) | the `members` table | `orchestrator members`, `org` | none |
+| Usage (5-hour and weekly percent, resets) | daemon (`StatusAggregator`, the meter) | the `claude-usage` row and the `accounts` table; the statusline's `~/.claude/claude-usage.json` is read as an input, the later of the two counting (M.ORCH-T528) | the bus `logins` kind (M.ORCH-T4978), `orchestrator accounts` | Launcher's hidden `ClaudeStatusService` (M.LNCH-T259) |
+| Pacing: the pace, the stop, the subagent allowance | daemon (`StatusAggregator`, `AccountPacer`) | the `rl-status` row and `rl-status.json`; the `stop-latch` row | the same row and file; the hooks enforce it. The pace gate also refuses a new subagent on its own, pacing on or off, once its login's own 5-hour or weekly reading (the week alone with no 5-hour window) is at or past the `NoNewSubagentsPastPercent` setting, "No new subagents past (% used)", 90 by default (M.ORCH-T5030). After a stop the daemon (`StopResumer`, under the limit-wake lease) records each hosted TermHost CLI that was busy or paced at its login's stop in the machine-local `stop-resumes` row beside `stop-latch`, due at that window's reset (the weekly one for a weekly stop or an Ultra login) plus `ResumeAfterStopDelaySeconds`, 60 by default; once due, with the login back under its cutoffs and the CLI idle, the record is dropped and saved, then `/do` is queued on the session's prompt queue, which types it once (M.ORCH-T5033). The daemon alone holds the dispatch (status) lease and writes all of this; UiHost's `DashboardModel` aggregator is a `Follower` that never takes or takes over the lease, never writes the pace or publishes a snapshot and never asks Claude's meter: it shows the daemon's published snapshot (M.ORCH-T5046) | none (the hooks and UiHost only read it) |
+| Billing mode | engine (`orchestrator billing`) | `~/.claude/session-context/billing.json` | the file; `ClaudeLaunchEnv` builds a CLI's environment from it | Launcher's `ProviderCredentials` and `ClaudeBillingMode` build their own (M.LNCH-T261) |
+| Running CLIs | daemon (`EngineCliOwner` over `TermLauncher`, the TermHosts' registry; `engine.cli.*`) | `terms\<id>.*` and each TermHost's pipe | the bus `term-session` and `clis` kinds (M.ORCH-T4979); `orchestrator clis --json` (M.ORCH-T4982) | Launcher's host tabs (M.LNCH-T260); Tickets Desktop's own reads (M.TIX-T1042) |
+| Open chats | ChatHost (`SessionManager`, `chats\chats.json`) | `chats\chats.json` (a chat with no `closedAt` is open) and `chats\<chatId>.jsonl` | `chat.list`, `chat.close`, `chat.reopen`; UiHost's `chats` slice (`ChatHostLink`, `ChatsModel`). A terminal tab is never kept without its CLI: the tabs slice is rebuilt from `engine.cli.list` on every pass, so a CLI that ended is gone from it on the next pass. A chat stays open with no claude.exe running (that is how chats idle), so what ends one is: `ArchiveIdleChatHours` (72 by default), and, after each `chat.list`, UiHost closing an idle chat that resumes the same Claude session as another open chat once it has stayed one for `StaleChatGraceSeconds`, "Stale chat clean-up (seconds)", 120 by default, zero never (`ChatSweep`, M.ORCH-T5146). That sweep is the safety net: a life raft's terminal turned back into a chat (`CliToChat`) reads `chat.list` afresh first and brings back the open chat already over its session (`chat.close` then `chat.reopen`) instead of making a twin, closes any other idle twin, leaves the terminal alone while a twin is running or asking, and touches nothing when the list can't be read (M.ORCH-T5151). The kept twin is a running or waiting one, else the one active last, else the newest; a closed twin is archived, not deleted (`chat.reopen` brings it back), each close is logged with why, and with ChatHost unreachable nothing is closed. The same pass closes a lone idle chat that does nothing: nothing sent or done in it (its newest event other than a query starting, seeded from each `chat.subscribe` answer) for `IdleChatCloseMinutes`, "Close an unused chat after (minutes)", 30 by default, zero never, counted from no earlier than UiHost first listed it, so a restarted UiHost waits a whole span and a chat a save-state restore or the crash fallback reopened and nobody used goes after it (`ChatSweep.Unused`, M.ORCH-T5215). So the sidebar lists an idle chat only while it is in use; running and waiting chats are never closed. Opening a chat's page without sending anything is not seen by UiHost and does not count as use; a closed chat comes back with `chat.reopen` | none |
+| A CLI's window (shown, its pid) | engine (`FallbackViewers`, `CliVisibility`, the viewer slot) | the TermHost's viewer slot | `orchestrator attach` and `clis show\|hide\|focus\|stop` (M.ORCH-T4980, T4981, T4982); `cmd.cli.focus` and the window state in UiHost's slices (M.ORCH-T4983). Each CLI is its own Windows Terminal window, `wt -w cli-<session>`; SideBar draws no copy of this machine's terminal CLIs (owner's choice B, M.ORCH-T5111). `cmd.cli.focus` brings a CLI's window forward, opening it when none is, and leaves its screen, place and size alone; a sidebar **+ Add** (`cmd.project.open`) opens the new CLI's window the same way once the daemon starts it. `cmd.cli.solo` (focus mode, M.ORCH-T5125) does the same and minimises every other CLI window; `cmd.cli.peek` (the hover preview, M.ORCH-T5127) reads a CLI's last screen lines once from its TermHost. `cmd.cli.answer` and `cmd.cli.reply` (M.ORCH-T5129) type into its TermHost: Enter or Escape to a question it's asking, or a line then Enter while it's asking or idle. `cmd.cli.tile` (the sidebar's Arrange strip, a login's Tile its CLIs, Dashboard > Tile all CLIs) lays chosen CLIs' windows out in a cols x rows grid over the work area of the screen the pointer is on, auto-sized when no grid is given (M.ORCH-T5115, M.ORCH-T5118); the sidebar's pins come with it (`pinned`) and those windows stay put while the grid fills the largest free part of the screen (M.ORCH-T5144). `cmd.cli.focus` takes the pins too: after an arrangement, a CLI not on screen takes a cell held by an unpinned window, which is minimised (M.ORCH-T5143); the engine remembers the last arrangement in memory. The pins stay the renderer's own (localStorage); the engine keeps none. SideBar itself is the slide-in sidebar (M.ORCH-T5117, T5119, T5120): off screen until a 0.5 s rest on the left edge or its hotkey, settings in `%LOCALAPPDATA%\MindAttic\SideBar\slide.json`; docs/electron/slide-sidebar.md has all of it | Launcher's `wt -w <alias>` login windows (M.LNCH-T260) |
+| Restarting a CLI (billing switch, account move, rebalance) | engine (`TermRelaunch`, `AccountMove`) | `terms\<id>.relaunch`, the `account-moves` row | `orchestrator move`; `cmd.*` from the UI | Launcher's `HostControlPipeServer` and `ClaudeRestartGate` (M.LNCH-T261) |
+| Ticket claims | the mesh authority (`Mesh/MeshClaims.cs`, `mesh_claims`) | `mesh_claims`; this machine's `claims` row; the ticket's `working` field | `orchestrator next --claim` | three records of one claim, joined into one authority by M.ORCH-T2547 |
+| Tickets | the Tickets library | `Tickets.db`, SQL `MindAttic.Tickets` | the `tickets` CLI and library; the bus `ticket` kind | none (the daemon only commits its dumps, section 3) |
+| The project roster: projects, tab colours, aliases, agent providers | engine (`Sessions/ProjectRoster.cs`) | `%LOCALAPPDATA%\MindAttic\MindAttic.Orchestrator\agent-settings.json` (seeded once from the Launcher's, M.ORCH-T3441) | read in-process by UiHost and the CLI | Launcher's own `settings.json` (M.LNCH-T262) |
+| Settings | Vault | the `Orchestrator` AppId's settings | Vault.Desktop, `orchestrator settings`; in SideBar, the sidebar's settings cog lists them through `cmd.settings.list` (every setting `cmd.settings.set` takes, with its section, kind, value, default, range, choices and help, M.ORCH-T5131) and saves through `cmd.settings.set` | none |
+| A window's selected CLI and open modal | that window (UiHost, per client) | in memory | none; never replicated (M.ORCH-T3756) | none |
+
+## 3. Responsibilities tangled inside the daemon
+
+The daemon is one 15-second loop (`Daemon.Run`) that does much more than pacing. Each group below shares that loop, so a
+slow step in one delays every other, and none of them has a contract of its own. Each has the ticket that draws its
+boundary.
+
+| Tangle | What runs in the loop today | Boundary | Ticket |
+|---|---|---|---|
+| Repo gates | mainline suite, branch builds and merges, feature gate, milestone checks, release gate, the audit | one gate runner with its own lease, status row and thread, off the pacing loop | M.ORCH-T4995 |
+| Machine care | RAM and pagefile watch, the SQL Server memory cap, disk watch and cleanup, temp and extraction pruning, the resource-ledger sweep, health probes and health rows | one machine-care service whose readings the daemon, UiHost and the mesh read | M.ORCH-T4996 |
+| Data and git sync | Tickets.db and orchestrator.db dumps and commits, the mirror, SQL freshness, the Vault settings overlay, GitHub push intake and peer repo pushes, roles sync | one data-sync service on the git-chores lease, one owner per store | M.ORCH-T4997 |
+| Messages to the owner | alerts, Needs-you, nags, reminders, Psst texts and mail, the owner inbox, each sent from its own place | one sender with one dedupe and quiet-hours rule | M.ORCH-T4998 |
+| Starting other processes | the gateway (`GatewaySupervisor`), fallback viewers (off since M.ORCH-T5116: under choice B a CLI's own Windows Terminal window, opened from the sidebar, replaces the life raft), hook repair (`EnsureHooks`), relaunches (`TermRelaunch`); meanwhile UiHost and the old dashboard exe also start the daemon | one starter and one restarter per process, written in section 1 | M.ORCH-T4999 |
+| Claims | `/allocate` claims in the `claims` row, the ticket's `working` field and `mesh_claims`, kept in step by the loop | one claim authority | M.ORCH-T2547 |
+| The app bus | the status pipe and its inbox live and die with the daemon process; logins and running CLIs are not on it yet | the bus carries logins and CLIs, so no other app scans for them | M.ORCH-T4978, M.ORCH-T4979 |
+
+## 4. Duplicated between the Launcher and the engine
+
+The Launcher came first and still does, for its own tabs, things the engine now owns. On a machine with the engine
+installed the Launcher reads the engine's contract; its own copy stays only for a machine without the engine.
+
+| What both do | Launcher | Engine | Ticket |
+|---|---|---|---|
+| List logins and their look | `ClaudeAccounts`, `AccountScope`, `LoginLook` scan `.claude-accounts` | `AccountDirs`, the `accounts` table | M.LNCH-T259 (reads M.ORCH-T4978) |
+| Start a CLI | `host` in a Windows Terminal tab | `TermLauncher` under its own TermHost; `orchestrator start --window` | M.LNCH-T260, M.ORCH-T4982, M.ORCH-T3318 |
+| A window per CLI (was one per login until M.ORCH-T5111), titled with the login's initials and coloured as the login | `wt -w <alias>` (M.ORCH-T616) | the CLI window opener, `wt -w cli-<session>` | M.ORCH-T4981, M.ORCH-T5111, M.LNCH-T260 |
+| List running CLIs | its own host tabs, found by the engine's `HostSessionScanner` | the TermHost registry | M.LNCH-T260 (reads M.ORCH-T4979) |
+| A Claude CLI's billing environment | `ProviderCredentials.Apply`, `ClaudeBillingMode`, `ClaudeAuthStatus` | `ClaudeLaunchEnv` | M.LNCH-T261 |
+| Restart-resume on a billing switch or account move | `HostControlPipeServer`, `ClaudeRestartGate` | `TermRelaunch` | M.LNCH-T261 |
+| The project roster and tab colours | its `settings.json` | `agent-settings.json` (`ProjectRoster`) | M.LNCH-T262 |
+| Usage and pace for a login | `ClaudeStatusService` (hidden) | the daemon's `rl-status` and the `logins` kind | M.LNCH-T259 |
