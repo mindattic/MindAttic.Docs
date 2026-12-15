@@ -82,8 +82,6 @@
     href: 'MindAttic.Psst/index.md'
   - name: 'MindAttic.Vault'
     href: 'MindAttic.Vault/index.md'
-  - name: 'MindAttic.Relay'
-    href: 'MindAttic.Relay/index.md'
 - name: 'Libraries'
   items:
   - name: 'MindAttic.Components'
@@ -168,6 +166,8 @@
     href: 'MindAttic.Cryptography/index.md'
   - name: 'MindAttic.Docs'
     href: 'MindAttic.Docs/index.md'
+  - name: 'MindAttic.MessageBus'
+    href: 'MindAttic.MessageBus/index.md'
   - name: 'MindPuck.Unity'
     href: 'MindPuck.Unity/index.md'
   - name: 'MindPuck.Unreal'

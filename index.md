@@ -197,7 +197,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category">
 
-## Workspace tooling <span class="ma-hub-count">9</span>
+## Workspace tooling <span class="ma-hub-count">8</span>
 
 <div class="ma-hub-grid">
 <a class="ma-hub-card" href="MindAttic.Orchestrator/index.md">
@@ -239,11 +239,6 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <span class="ma-hub-card-name">MindAttic.Vault</span>
 <span class="ma-hub-card-milestone">MS-26 MindAttic.Vault Desktop 1.0, local only</span>
 <span class="ma-hub-card-meta">2 epics &middot; 5 open tasks &middot; 0/3 checks</span>
-</a>
-<a class="ma-hub-card" href="MindAttic.Relay/index.md">
-<span class="ma-hub-card-name">MindAttic.Relay</span>
-<span class="ma-hub-card-milestone">MS-8 MindAttic.Relay 1.0 single-machine bus</span>
-<span class="ma-hub-card-meta">3 epics &middot; 16 open tasks &middot; 0/4 checks</span>
 </a>
 </div>
 </div>
@@ -434,7 +429,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">13</span>
+## Other repos <span class="ma-hub-count">14</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
@@ -445,6 +440,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Dissertation.NestedHierarchyAbstraction/index.md"><span class="ma-hub-card-name">Dissertation.NestedHierarchyAbstraction</span></a>
 <a class="ma-hub-card" href="MindAttic.Cryptography/index.md"><span class="ma-hub-card-name">MindAttic.Cryptography</span></a>
 <a class="ma-hub-card" href="MindAttic.Docs/index.md"><span class="ma-hub-card-name">MindAttic.Docs</span></a>
+<a class="ma-hub-card" href="MindAttic.MessageBus/index.md"><span class="ma-hub-card-name">MindAttic.MessageBus</span></a>
 <a class="ma-hub-card" href="MindPuck.Unity/index.md"><span class="ma-hub-card-name">MindPuck.Unity</span></a>
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.Shared/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Shared</span></a>

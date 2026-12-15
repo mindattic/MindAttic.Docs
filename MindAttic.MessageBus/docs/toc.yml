@@ -1,0 +1,10 @@
+- name: 'MindAttic.MessageBus — Project Bible'
+  href: 'BIBLE.md'
+- name: 'MindAttic.MessageBus — Release charter'
+  href: 'RELEASE.md'
+- name: 'MindAttic.MessageBus — Product specification'
+  href: 'SPEC.md'
+- name: 'design'
+  items:
+    - name: 'MindAttic.MessageBus: design'
+      href: 'design/messagebus.md'
