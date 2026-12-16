@@ -126,6 +126,8 @@
   items:
     - name: 'Ability usage — does the bar earn its place? (GG-T246, 2026-11-05)'
       href: 'research/AbilityUsage.md'
+    - name: 'Battle redesign study (GG-T3327, 2026-12-16)'
+      href: 'research/BattleRedesignStudy.md'
     - name: 'Endless stability: 300-encounter soak (GG-T589 / GG-T1191)'
       href: 'research/EndlessStability.md'
     - name: 'Phone game accessibility and UI placement: the guides, and a GridGame checklist'

@@ -11,9 +11,9 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 
 <ul class="ma-hub-stats">
 <li><span class="n">84</span><span class="l">repos</span></li>
-<li><span class="n">956</span><span class="l">pages</span></li>
+<li><span class="n">957</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
-<li><span class="n">16</span><span class="l">private, excluded</span></li>
+<li><span class="n">17</span><span class="l">private, excluded</span></li>
 </ul>
 </div>
 
