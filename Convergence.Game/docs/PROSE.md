@@ -167,6 +167,7 @@ recipe chips and buttons, camp tip captions), the Summon Circle tile `ui:camp/ti
 Journal buttons `ui:camp/group/craft|journal`; tile and button names stay in code, and the coach's Tap captions read
 the same keys as the tiles.
 The rest of the camp vendor screens (GG-T3170): shared vendor lines `ui:vendor/*` (`build`, `build-name`, `build-cost`, `spend`, `verb-what`, `need-ingredients|materials`, `coming-later`, `opens`, `needs-rank`, `requires-rank`, `needs-facility`, `have-line`, `missing`, `pick-recipe`), the Blacksmith's salvage and repair lines `ui:vendor/blacksmith/*`, the Enchantress screen `ui:vendor/enchantress/*`, the Manasmith's rate note `ui:vendor/aetherist/rate|rate-shards`, the shop `ui:shop/*`, and the shared vendor rows `ui:vendor/row/buy|sell|talk|exit` (also the Buy and Sell page titles and commits), looked up by row id; singular and plural lines are separate keys.
+The camp journal screens and tile labels (GG-T3173): the bounty board `ui:bounty/*`, the Crucible `ui:crucible/*`, the Bestiary `ui:bestiary/*`, the Caravan `ui:caravan/*`, the camp tiles `ui:camp/tile/*` (also the Bounties, Crucible, Bestiary and Caravan titles; the keeper tiles read `ui:vendor/<vendor>/name`) and their values `ui:camp/value/*`, read by Meta's CampMenu through `ContentDb.Ui`, and the vendor captions `ui:vendor/nothing-to-say|talk-to|exit-camp|exit-settlement`, filled by the App's VendorPage where Meta leaves them null; ids stay in code.
 The battle chrome (GG-T3164): the description panel `ui:panel/*` (Info tips `panel/tip/*`), commit verbs
 `ui:verb/use|cast|perform` (also inside `coach/tap`), aim nouns `ui:aim/*`, shared buttons and lines `ui:battle/*`
 (`close`, `back`, `cancel`, `move`, `ask`, `info`, `abilities`, `now`), unit cards and the skills panel `ui:hud/*`,
@@ -180,6 +181,9 @@ rules and hazards `ui:region/*`, wave banners and floats `ui:wave/*`, mana gain 
 Its second part (GG-T3172): pincer cards, callouts, feed and mana lines `ui:pincer/*` and `ui:pincer-mana/*`, foe
 action labels `ui:beat/*`, the intent line `ui:intent/*`, drag and turn banners `ui:input/*`, sheet, card and
 examine lines `ui:inspect/*`, outcome tags `ui:outcome/*` and the amplifier's lines `ui:amp/*`.
+Its third part (GG-T3174): bounty lines `ui:bounty/*`, support lines `ui:support/*`, shard lines `ui:shard/*`,
+ability slot states `ui:slot/*`, tap-move lines `ui:tap-move/*`, the guest tags `ui:guest/*`, and more `ui:combat/*`,
+`ui:callout/*`, `ui:orders/*`, `ui:aim/*`, `ui:abilities/*`, `ui:hud/*`, `ui:inspect/*` and `ui:timeline/*` lines.
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.
