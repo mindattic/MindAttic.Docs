@@ -166,12 +166,17 @@ vendor labels `ui:vendor/max|costs|needs`, the station verbs `ui:camp/verb/brew|
 recipe chips and buttons, camp tip captions), the Summon Circle tile `ui:camp/tile/summon-circle` and the Craft and
 Journal buttons `ui:camp/group/craft|journal`; tile and button names stay in code, and the coach's Tap captions read
 the same keys as the tiles.
+The rest of the camp vendor screens (GG-T3170): shared vendor lines `ui:vendor/*` (`build`, `build-name`, `build-cost`, `spend`, `verb-what`, `need-ingredients|materials`, `coming-later`, `opens`, `needs-rank`, `requires-rank`, `needs-facility`, `have-line`, `missing`, `pick-recipe`), the Blacksmith's salvage and repair lines `ui:vendor/blacksmith/*`, the Enchantress screen `ui:vendor/enchantress/*`, the Manasmith's rate note `ui:vendor/aetherist/rate|rate-shards`, the shop `ui:shop/*`, and the shared vendor rows `ui:vendor/row/buy|sell|talk|exit` (also the Buy and Sell page titles and commits), looked up by row id; singular and plural lines are separate keys.
 The battle chrome (GG-T3164): the description panel `ui:panel/*` (Info tips `panel/tip/*`), commit verbs
 `ui:verb/use|cast|perform` (also inside `coach/tap`), aim nouns `ui:aim/*`, shared buttons and lines `ui:battle/*`
 (`close`, `back`, `cancel`, `move`, `ask`, `info`, `abilities`, `now`), unit cards and the skills panel `ui:hud/*`,
 status names `ui:status/*`, Abilities sheet slot states `ui:abilities/ready*|none-left`, commander orders
 `ui:orders/*`, combat floats `ui:combat/*`, the tap move card `ui:tap-move/*`, the timeline `ui:timeline/*` and the
 pause menu `ui:pause/*`. Counts that read differently for one keep a `-one` twin (`panel/tap-move-one`).
+The battle callouts and floats (GG-T3168): board callouts `ui:callout/*`, the Choir `ui:choir/*`, combo rank
+`ui:combo/rank`, taming `ui:tame/*`, wanderers `ui:wanderer/*`, tempo `ui:tempo/*`, neutrals `ui:recruit/*`, region
+rules and hazards `ui:region/*`, wave banners and floats `ui:wave/*`, mana gain sources `ui:mint/*`, turn lines
+`ui:turn/*` and foe casts `ui:cast/*`.
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.
