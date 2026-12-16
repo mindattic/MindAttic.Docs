@@ -160,6 +160,18 @@ The battle tutorial's lessons are `ui:tutorial/<lesson>/title|short|text|example
 rows `ui:pause-dev/*` (GG-T3162). The camp coach is `ui:camp-coach/*` (station, graduation, Journey, road,
 Skill points, repair, potion, Codex, equip, Sunder and tome lessons, their captions and the camp station tips;
 `camp-coach/station/<id>/title|text`), with the default lesson kicker `ui:coach/lesson` (GG-T3163).
+The camp vendors (GG-T3165): each vendor page's name, service rows, captions and Talk line `ui:vendor/<vendor>/*`
+(`aetherist`, `alchemist`, `blacksmith`, `enchantress`, `merchant`; the Manasmith's Buy and Refine pages too), shared
+vendor labels `ui:vendor/max|costs|needs`, the station verbs `ui:camp/verb/brew|enchant|craft|learn` (row labels,
+recipe chips and buttons, camp tip captions), the Summon Circle tile `ui:camp/tile/summon-circle` and the Craft and
+Journal buttons `ui:camp/group/craft|journal`; tile and button names stay in code, and the coach's Tap captions read
+the same keys as the tiles.
+The battle chrome (GG-T3164): the description panel `ui:panel/*` (Info tips `panel/tip/*`), commit verbs
+`ui:verb/use|cast|perform` (also inside `coach/tap`), aim nouns `ui:aim/*`, shared buttons and lines `ui:battle/*`
+(`close`, `back`, `cancel`, `move`, `ask`, `info`, `abilities`, `now`), unit cards and the skills panel `ui:hud/*`,
+status names `ui:status/*`, Abilities sheet slot states `ui:abilities/ready*|none-left`, commander orders
+`ui:orders/*`, combat floats `ui:combat/*`, the tap move card `ui:tap-move/*`, the timeline `ui:timeline/*` and the
+pause menu `ui:pause/*`. Counts that read differently for one keep a `-one` twin (`panel/tap-move-one`).
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.
