@@ -94,6 +94,8 @@
       href: 'plans/ENGINE-UI-PLAN.md'
 - name: 'research'
   items:
+    - name: 'CliLite: memory against claude.exe, and API cost per ticket (M.ORCH-T5345)'
+      href: 'research/clilite.md'
     - name: 'Hub and spoke: org members on one central Orchestrator (M.ORCH-T1127)'
       href: 'research/hub-and-spoke.md'
     - name: 'MCP sharing spike (M.ORCH-T5152)'
