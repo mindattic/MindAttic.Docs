@@ -10,8 +10,8 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">84</span><span class="l">repos</span></li>
-<li><span class="n">957</span><span class="l">pages</span></li>
+<li><span class="n">85</span><span class="l">repos</span></li>
+<li><span class="n">958</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">18</span><span class="l">private, excluded</span></li>
 </ul>
@@ -429,7 +429,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">14</span>
+## Other repos <span class="ma-hub-count">15</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
@@ -446,6 +446,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Mods.BattletechUCU.Shared/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Shared</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.Weapons/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Weapons</span></a>
 <a class="ma-hub-card" href="RapidRead/index.md"><span class="ma-hub-card-name">RapidRead</span></a>
+<a class="ma-hub-card" href="Retro.StarGyre/index.md"><span class="ma-hub-card-name">Retro.StarGyre</span></a>
 <a class="ma-hub-card" href="SpaceGod.Game/index.md"><span class="ma-hub-card-name">SpaceGod.Game</span></a>
 <a class="ma-hub-card" href="Unity.Eve/index.md"><span class="ma-hub-card-name">Unity.Eve</span></a>
 </div>
@@ -453,14 +454,13 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Not in the hub yet <span class="ma-hub-count">5</span>
+## Not in the hub yet <span class="ma-hub-count">4</span>
 
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
 <ul>
 <li>QuickRead: no README.md and no docs/</li>
 <li>Retro.ServoBout: no README.md and no docs/</li>
-<li>Retro.StarGyre: no README.md and no docs/</li>
 <li>SendToYouTube: no README.md and no published docs/</li>
 <li>TabbyWasReal: no README.md and no docs/</li>
 </ul>
