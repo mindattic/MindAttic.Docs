@@ -18,6 +18,8 @@
   href: 'DEMO.md'
 - name: 'Convergence design system (GG-T2044)'
   href: 'DESIGN_SYSTEM.md'
+- name: 'Engine coupling: title literals in engine code'
+  href: 'ENGINE_COUPLING.md'
 - name: 'The Convergence engine and its titles'
   href: 'ENGINE.md'
 - name: 'Fresh-player run (GG-T494, 2026-11-20)'
