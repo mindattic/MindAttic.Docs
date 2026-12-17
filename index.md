@@ -453,7 +453,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Not in the hub yet <span class="ma-hub-count">4</span>
+## Not in the hub yet <span class="ma-hub-count">5</span>
 
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
@@ -462,6 +462,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <li>Retro.ServoBout: no README.md and no docs/</li>
 <li>Retro.StarGyre: no README.md and no docs/</li>
 <li>SendToYouTube: no README.md and no published docs/</li>
+<li>TabbyWasReal: no README.md and no docs/</li>
 </ul>
 </div>
 
