@@ -68,6 +68,8 @@
   href: 'STORYLINES.md'
 - name: 'Tap-tip audit (GG-T2766, for GG-T2708)'
   href: 'TAPTIP_AUDIT.md'
+- name: 'Test gaps'
+  href: 'TEST_GAPS.md'
 - name: 'Gameplay trailer plan (GG-T488)'
   href: 'TRAILER.md'
 - name: 'Turn modes: how they are compared'
