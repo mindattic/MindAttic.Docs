@@ -26,7 +26,7 @@ pointer to that page.
 
 ## Stats from the last build
 
-86 repos, 959 pages, 18 private repos excluded.
+87 repos, 964 pages, 17 private repos excluded.
 
 Not in the hub (3 public wip repo(s)): QuickRead (no README.md and no docs/), SendToYouTube (no README.md and no published docs/), TabbyWasReal (no README.md and no docs/).
 
