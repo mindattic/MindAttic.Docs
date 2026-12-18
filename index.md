@@ -10,8 +10,8 @@ single page any person or any LLM can read to answer a question about any app: i
 configuration, requirements, or how to set it up locally, on Azure, or on Hetzner.</p>
 
 <ul class="ma-hub-stats">
-<li><span class="n">87</span><span class="l">repos</span></li>
-<li><span class="n">968</span><span class="l">pages</span></li>
+<li><span class="n">88</span><span class="l">repos</span></li>
+<li><span class="n">971</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">19</span><span class="l">private, excluded</span></li>
 </ul>
@@ -429,7 +429,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Other repos <span class="ma-hub-count">17</span>
+## Other repos <span class="ma-hub-count">18</span>
 
 <p>Tracked (`wip`-tagged, public) but not yet in `docs/PORTFOLIO.md`'s milestone tables.</p>
 
@@ -450,20 +450,20 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Retro.ServoBout/index.md"><span class="ma-hub-card-name">Retro.ServoBout</span></a>
 <a class="ma-hub-card" href="Retro.StarGyre/index.md"><span class="ma-hub-card-name">Retro.StarGyre</span></a>
 <a class="ma-hub-card" href="SpaceGod.Game/index.md"><span class="ma-hub-card-name">SpaceGod.Game</span></a>
+<a class="ma-hub-card" href="TabbyWasReal/index.md"><span class="ma-hub-card-name">TabbyWasReal</span></a>
 <a class="ma-hub-card" href="Unity.Eve/index.md"><span class="ma-hub-card-name">Unity.Eve</span></a>
 </div>
 </div>
 
 <div class="ma-hub-category ma-hub-other">
 
-## Not in the hub yet <span class="ma-hub-count">3</span>
+## Not in the hub yet <span class="ma-hub-count">2</span>
 
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
 <ul>
 <li>QuickRead: no README.md and no docs/</li>
 <li>SendToYouTube: no README.md and no published docs/</li>
-<li>TabbyWasReal: no README.md and no docs/</li>
 </ul>
 </div>
 

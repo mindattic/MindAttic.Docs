@@ -1,0 +1,4 @@
+- name: 'Photo prompts'
+  href: 'PHOTO_PROMPTS.md'
+- name: 'TabbyWasReal — Release charter'
+  href: 'RELEASE.md'
