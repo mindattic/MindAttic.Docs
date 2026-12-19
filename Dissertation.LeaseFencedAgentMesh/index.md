@@ -1,5 +1,9 @@
 # Lease-Fenced Agent Mesh
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/dissertation-leasefencedagentmesh/)**
+<!-- /mindattic:showcase -->
+
 *Coordinating Autonomous AI Coding Agents Across Personal Machines with a Single Serialized Writer* (subtitle draft)
 
 **Author:** MindAttic.
