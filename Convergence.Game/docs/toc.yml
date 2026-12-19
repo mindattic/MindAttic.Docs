@@ -86,6 +86,8 @@
   href: 'UPKEEP.md'
 - name: 'design'
   items:
+    - name: 'Resource rework: plan and decision record (GG-T3626)'
+      href: 'design/RESOURCE_REWORK.md'
     - name: 'skill-hexagon'
       items:
         - name: 'skill-hex owner decisions, part 2 (GG-T1054)'
