@@ -98,7 +98,7 @@
           href: 'design/skill-hexagon/SIGNATURES.md'
     - name: 'ui-audit'
       items:
-        - name: 'iPhone baseline (GG-T2029)'
+        - name: 'iPhone retake (GG-T3573, 2026-12-19)'
           href: 'design/ui-audit/BASELINE.md'
     - name: 'ux-review'
       items:
