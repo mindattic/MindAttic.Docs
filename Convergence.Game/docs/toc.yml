@@ -80,6 +80,8 @@
   href: 'TRAILER.md'
 - name: 'Turn modes: how they are compared'
   href: 'TURN_MODES.md'
+- name: 'Nightly upkeep'
+  href: 'UPKEEP.md'
 - name: 'design'
   items:
     - name: 'skill-hexagon'
