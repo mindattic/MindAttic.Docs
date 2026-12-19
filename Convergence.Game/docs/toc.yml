@@ -88,16 +88,6 @@
   items:
     - name: 'Resource rework: plan and decision record (GG-T3626)'
       href: 'design/RESOURCE_REWORK.md'
-    - name: 'skill-hexagon'
-      items:
-        - name: 'skill-hex owner decisions, part 2 (GG-T1054)'
-          href: 'design/skill-hexagon/DECISIONS-2.md'
-        - name: 'skill-hex gaps: the Open slots as the future content and DLC list'
-          href: 'design/skill-hexagon/GAPS.md'
-        - name: 'skill-hex: the skill hexagon as the template for every hero'
-          href: 'design/skill-hexagon/PLAN.md'
-        - name: 'Signature review (GG-T1039)'
-          href: 'design/skill-hexagon/SIGNATURES.md'
     - name: 'ui-audit'
       items:
         - name: 'iPhone retake (GG-T3573, 2026-12-19)'
