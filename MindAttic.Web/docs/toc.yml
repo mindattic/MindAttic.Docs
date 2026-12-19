@@ -2,5 +2,7 @@
   href: 'CODE_LEDGER.md'
 - name: 'MindAttic.Web — Release charter'
   href: 'RELEASE.md'
+- name: 'Projects showcase pipeline'
+  href: 'SHOWCASE.md'
 - name: 'MindAttic.Web — Product specification'
   href: 'SPEC.md'
