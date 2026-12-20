@@ -122,6 +122,8 @@
               href: 'research/gapper-study-2026-11/journal/2026-11-19.md'
             - name: 'Runner journal 2026-11-20'
               href: 'research/gapper-study-2026-11/journal/2026-11-20.md'
+            - name: 'Runner journal 2026-12-07'
+              href: 'research/gapper-study-2026-11/journal/2026-12-07.md'
             - name: 'Daily runner journal (IP-T592)'
               href: 'research/gapper-study-2026-11/journal/README.md'
             - name: 'Runner journal review 01: 9 sessions, 2026-11-10 .. 2026-11-20 (IP-T632)'
@@ -148,6 +150,8 @@
                   href: 'research/gapper-study-2026-11/journal/data/2026-11-19.casestudy.md'
                 - name: '2026-11-20.casestudy'
                   href: 'research/gapper-study-2026-11/journal/data/2026-11-20.casestudy.md'
+                - name: '2026-12-07.casestudy'
+                  href: 'research/gapper-study-2026-11/journal/data/2026-12-07.casestudy.md'
         - name: 'runs'
           items:
             - name: 'case-studies-2026-09-10_2026-11-09.generated'
