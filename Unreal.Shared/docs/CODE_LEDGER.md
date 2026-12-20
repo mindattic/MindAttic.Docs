@@ -5,12 +5,13 @@ Every tracked source file and the ticket in this repo's tree that accounts for i
 `powershell -File MindAttic.Agency/shared/buildup/code-ledger.ps1 -Repo Unreal.Shared`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 9 of 9 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 21 of 21 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
 | Path | Ticket | How | Note |
 |---|---|---|---|
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/` | UNRE-T26 | assigned | hyperlinked glossary words: term data, matcher, registry, rich-text decorator, tooltip card and their specs |
 | `Plugins/MindAtticShared/Source/MindAtticHeadless/` | UNRE-T18 | assigned | the module: the switch, engine flags, OnReady and the ready line, and the test hooks (S UNRE-T2, T19, T20); R12: history credited UNRE-T2 alone |
 | `tests/` | UNRE-T23 | assigned | the host project and its launch harness |
 | `tools/Start-Headless.ps1` | UNRE-T22 | assigned | the launcher |
@@ -19,6 +20,18 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 
 | Path | Status | Ticket | From | Other tickets in its history |
 |---|---|---|---|---|
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/MindAtticGlossary.Build.cs` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Private/MindAtticGlossaryCard.cpp` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Private/MindAtticGlossaryDecorator.cpp` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Private/MindAtticGlossaryMatcher.cpp` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Private/MindAtticGlossaryModule.cpp` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Private/MindAtticGlossaryRegistry.cpp` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Private/Tests/MindAtticGlossaryMatcherSpec.cpp` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Public/MindAtticGlossaryCard.h` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Public/MindAtticGlossaryDecorator.h` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Public/MindAtticGlossaryMatcher.h` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Public/MindAtticGlossaryRegistry.h` | accounted | UNRE-T26 | assigned |  |
+| `Plugins/MindAtticShared/Source/MindAtticGlossary/Public/MindAtticGlossaryTypes.h` | accounted | UNRE-T26 | assigned |  |
 | `Plugins/MindAtticShared/Source/MindAtticHeadless/MindAtticHeadless.Build.cs` | accounted | UNRE-T18 | assigned |  |
 | `Plugins/MindAtticShared/Source/MindAtticHeadless/Private/MindAtticHeadless.cpp` | accounted | UNRE-T18 | assigned |  |
 | `Plugins/MindAtticShared/Source/MindAtticHeadless/Public/MindAtticHeadless.h` | accounted | UNRE-T18 | assigned |  |

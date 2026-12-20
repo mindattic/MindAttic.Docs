@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'Code ledger: Unreal.Shared'
   href: 'CODE_LEDGER.md'
+- name: 'MindAtticGlossary: hyperlinked words'
+  href: 'GLOSSARY.md'
 - name: 'Unreal.Shared — Release charter'
   href: 'RELEASE.md'
 - name: 'Unreal.Shared — Product specification'

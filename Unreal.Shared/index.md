@@ -35,6 +35,7 @@ v1.0.0 tag. It is the last milestone; a new shared module would be a new request
 - **The ready line**: exactly one log message `MINDATTIC_HEADLESS_READY <ProjectName>`, written right after `OnReady()`, once the engine loop has finished initialising (the first map is loaded).
 - **No window from the switch alone**: the module adds the engine's own headless flags early enough for the splash and the RHI to obey them (see [The flags](#the-flags)).
 - **`tools/Start-Headless.ps1`**: launches a built game exe or an editor `-game` run of a `.uproject` headless, prints the log path, and can wait for the ready line.
+- **Runtime module `MindAtticGlossary`**: hyperlinked glossary words in UMG rich text, a hover/tap tooltip card, and a term registry filled from a DataTable or DataAsset, with the same data shape as Unity.Shared's. See [GLOSSARY.md](docs/GLOSSARY.md).
 
 ## Quick start
 
