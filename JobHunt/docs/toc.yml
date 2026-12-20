@@ -1,5 +1,7 @@
 - name: 'JobHunt — Project Bible'
   href: 'BIBLE.md'
+- name: 'JobHunt: Electron port, callers and inventory'
+  href: 'ELECTRON-PORT.md'
 - name: 'JobHunt — Plan'
   href: 'PLAN.md'
 - name: 'JobHunt — Release charter'

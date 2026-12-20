@@ -1,5 +1,7 @@
 - name: 'KdpPublish — Project Bible'
   href: 'BIBLE.md'
+- name: 'KdpPublish: Electron port, callers and inventory'
+  href: 'ELECTRON-PORT.md'
 - name: 'KdpPublish — Release charter'
   href: 'RELEASE.md'
 - name: 'KdpPublish — Product specification'

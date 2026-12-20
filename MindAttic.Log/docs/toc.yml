@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'Code ledger: MindAttic.Log'
   href: 'CODE_LEDGER.md'
+- name: 'MindAttic.Log Reader: Electron port, callers and inventory'
+  href: 'ELECTRON-PORT.md'
 - name: 'MindAttic.Log — Migration tracker'
   href: 'MIGRATION.md'
 - name: 'MindAttic.Log — Release charter'

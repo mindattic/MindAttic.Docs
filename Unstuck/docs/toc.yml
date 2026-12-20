@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'Code ledger: Unstuck'
   href: 'CODE_LEDGER.md'
+- name: 'Electron port: callers and views'
+  href: 'ELECTRON-PORT.md'
 - name: 'How it works'
   href: 'how-it-works.md'
 - name: 'Unstuck — Release charter'
