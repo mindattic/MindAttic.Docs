@@ -1,3 +1,5 @@
+- name: 'Ability icon placeholders'
+  href: 'ABILITY_ICON_PLACEHOLDERS.md'
 - name: 'Ability roster: four unique actives per hero'
   href: 'ABILITY_ROSTER.md'
 - name: 'Midjourney batch (GG-T492)'
