@@ -265,6 +265,37 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
 - **Still over the cap: battle length.** Recharge is per second, so a stage that runs 6-15 minutes gives its busiest skill
   user 7-18 casts (BALANCE_TARGETS 4a). The median hero is inside the target, so raising every recharge would push the
   median under 2; the lever is those stages' length (GG-T3667 records it).
+- **Battle length diagnosed (GG-T3667): long on turns, not a bot artefact of the clock.** The battle clock is game time:
+  under HeroTimeline a hero's action never runs it, so clock seconds follow turns (`BalanceSim --casts` now writes
+  `turns` and `kills`). Seed 1: tough battles run a median 58-62 party turns at 2.5-2.8 clock s a turn and 2.9-3.1 turns
+  a kill; the long ones (cave-05 802 s, bloom-09 391 s, swamp-04 384 s) take 87-193 turns at 3.0-4.3 s a turn and 6-9
+  turns a kill, 9-19 modelled minutes (6 s a turn) against the 2-5 minute target. They are long for a player too, and
+  their heroes get more clock per turn as well (fewer heroes acting, pushbacks). One road Guardian (`gv-guardian-river-stone`)
+  ran 900 turns, 6402 s, for 7 kills: a stalled bot, a sim artefact.
+- **Decision (GG-T3667): a per-hero, per-battle cast ceiling**, `BattleConfig.HeroCastsPerBattle` 6 (Feel Lab
+  `core.hero-casts-max`, 0 = off), counting every skill and spell use (not an Echo's copy), heroes only. A spent hero's
+  ability slots read the existing `OutOfCharges` status, so the cell, refusal and Abilities sheet reuse
+  `refuse/none-left` and `abilities/none-left` ("0 left"): no new words. *Why:* it caps exactly the metric that is
+  missed (worst hero at most 6) and only in the long battles, leaving the median untouched; a recharge that slows over
+  the battle (b) is a hidden timer the player cannot read; shortening stages (c) is real but separate pacing work and
+  does not make casts bounded by design. This reverses the GG-T3670 rejection of a cast cap: the recharge alone cannot
+  cap a battle whose length varies 4x. Built in GG-T3672.
+- **Stalls after the ceiling diagnosed (GG-T3677).** A scratch BalanceSim with a dump at the action cap (who is alive,
+  HP, resistances, buffs, bar, `AbilityCasts`, and the last 60 actions' blows and heals), seed 1-4, steady, difficulty
+  10, on 006714e4: 13 stalls in 4 runs; the pre-93394dba copy (GG-T3674 `old.tsv`) has none but the ward_engine one.
+  Three kinds, none a healer foe or an unreachable foe:
+  1. **Lone hero, casts spent** (8 of 13: bloom-01/02/03/07/09, lanternroad-05, seeds 1-4; the GG-T3674 bloom and
+     lanternroad-05 rows match). The last hero standing (always the knight, `AbilityCasts` 6) cannot pincer, so its bar
+     was its only damage (BIBLE §22.10 "No endless stalemates", `EnemyPlanner.LoneHero`). With the ceiling it Shields
+     every turn while its hit-taken Life out-heals the foes' 2-4 damage blows: neither side can finish. The ceiling broke
+     GG-T123's rule. Fix direction: the ceiling does not bind a lone hero (a stall breaker, not a top-up loop).
+  2. **Cornered regenerating foe, casts spent** (3: cave-07 x2, cityruins-07, seed 3). A mountain troll or ceramic
+     knight on a corner tile cannot be flanked; it regenerates 4-7 a turn against Thorns chip, the damage-dealers are at
+     6 casts and the healer's bar holds no damage. A player steps back to lure it out; the bot does not (a bot gap
+     uncovered by the ceiling).
+  3. **Ward-Engine without Lightning** (2: gv-guardian-river-stone, gv-guardian-mana-drawn-wolves, seed 2; GG-T3676).
+     Physical, Fire, Ice, Poison, Holy, Dark and Arcane x0, only Lightning x1.5; the heroes had 0-3 casts, so not the
+     ceiling. It has no brute-force path, against prepare-or-brute-force. Fix direction: content, Physical x0.25.
 - **Foes and class skills:** foes use their kit only through charge abilities (all Spells) and the
   lob/bury/sabotage/burrow/rune plans, so foe skill casts tally 0. Whether foes should use class skills is the owner's
   call (GG-T3671, unapproved).
