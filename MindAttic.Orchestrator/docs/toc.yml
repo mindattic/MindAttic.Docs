@@ -4,6 +4,8 @@
   href: 'app-bus.md'
 - name: 'MindAttic.Orchestrator — Project Bible'
   href: 'BIBLE.md'
+- name: 'CliLite'
+  href: 'CLILITE.md'
 - name: 'Data stores: SQLite or SQL Server'
   href: 'DATA_STORES.md'
 - name: 'Databases on mindattic-01'
