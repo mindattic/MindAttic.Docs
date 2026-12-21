@@ -51,6 +51,12 @@ property in `chat.css`.
   `3. No, and tell Claude what to do differently`, answered with 1, 2, 3.
 - **Input.** A `>` prompt between two rules, with no buttons. While a turn runs, `✻ Working… (12s · esc to interrupt)` sits
   over it in Claude's orange.
+- **Highlighting.** Answers follow Claude Code's rules (M.ORCH-T5524): inline code lavender, `#` headings bold italic
+  underlined and the rest bold, quotes dim italic behind `▎`, links underlined, and fenced code coloured by cli-highlight's
+  default theme (keywords blue, strings red, numbers and comments green, functions yellow) in Windows Terminal's colours.
+- **The box.** The `>` and the text share one line box, centred exactly between the two rules (M.ORCH-T5522).
+- **One footer line** (M.ORCH-T5523): MODEL | MODE | REPO | CONTEXT [User]. The mode (default, plan, accept edits, bypass,
+  auto) is put in after the model's segment of the login's own line; nothing is shown under it.
 - **Status line.** Under the box, the login's own `statusLine` command's output with its colours, as Claude Code prints it
   (M.ORCH-T5514). ChatHost runs the command picked as Claude Code picks it (the project's `settings.local.json`, then its
   `settings.json`, then the login's `settings.json`), with Claude Code's status JSON on stdin (`session_id`,
@@ -74,6 +80,7 @@ property in `chat.css`.
 | Enter / Shift+Enter | send / new line (a message sent while a turn runs is queued) |
 | Esc | interrupt the running turn |
 | Esc Esc (empty box) | rewind: pick an earlier message (↑↓, Enter); the conversation goes back to just before it and its text returns to the box. The next message resumes the session up to there as a fork (Claude Code's `resumeSessionAt` + `forkSession`); the old session stays on disk (M.ORCH-T5519) |
+| Ctrl+O | detailed transcript: every tool's whole output, unfolded; Ctrl+O again folds them (M.ORCH-T5521) |
 | Ctrl+R | search earlier prompts: the newest containing the box's text; Ctrl+R again for older; Esc puts the text back (M.ORCH-T5518) |
 | Ctrl+C | clear a non-empty box (with text selected, copy) |
 | Up (empty box) | bring back the last message |
