@@ -4,8 +4,6 @@
   href: 'app-bus.md'
 - name: 'MindAttic.Orchestrator — Project Bible'
   href: 'BIBLE.md'
-- name: 'CliLite'
-  href: 'CLILITE.md'
 - name: 'Data stores: SQLite or SQL Server'
   href: 'DATA_STORES.md'
 - name: 'Databases on mindattic-01'
@@ -100,8 +98,6 @@
       href: 'plans/MESH-ELECTRON-LINK.md'
 - name: 'research'
   items:
-    - name: 'CliLite: memory against claude.exe, and API cost per ticket (M.ORCH-T5345)'
-      href: 'research/clilite.md'
     - name: 'Hub and spoke: org members on one central Orchestrator (M.ORCH-T1127)'
       href: 'research/hub-and-spoke.md'
     - name: 'MCP sharing spike (M.ORCH-T5152)'
