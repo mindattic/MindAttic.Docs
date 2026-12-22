@@ -3,13 +3,13 @@
 ## 1. What this is
 A creepypasta browser game: an archived-forum ARG, a collage visual novel, seven motel nights, nightmare runs and the
 bootleg shooter Rapture Raiders, all telling the story of a man whose sister was erased from the world. In June 1999 Andy, 24,
-waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk from 1986.
+waits at the Rainbow Motor Inn in Niagara Falls for the 1.0 gold master on a 3½" disk from 1986.
 
 ## 2. The milestone: TabbyWasReal 1.0 <a id="milestone"></a>
 - **Milestone:** "the full story, playable start to finish"
 - **Published means:** a static site (`index.html` and `assets/`), played locally or hosted at mindattic.com/tabbywasreal/
   through `/publish` when the owner chooses. `/release` skips it: there is nothing to build.
-- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the knockoff Orbiter cartridge 1987,
+- **The natural stopping point:** all seven pages, seven motel nights, three Rapture Raiders sections (the knockoff cartridge 1987,
   the 1992 arcade cabinet, the Kenoma), the finale and the post-ending forum state play through end to end.
 
 ## 3. Done when (acceptance checks)
@@ -21,7 +21,7 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk fr
 | Priority | Epic (ticket) | What it delivers |
 |---|---|---|
 | 100 | TWR-T2 Tabby Was Real game | forum hub, visual novel, runner, shmup, finale |
-| 90 | TWR-T31 The world in 3D | rooms, glass, drives and dream walks in Babylon.js, with a camera that does the looking |
+| 90 | TWR-T31 The world in 3D | rooms, glass, drives and dream walks in Babylon.js, a motel room and walkway you walk around in with the mouse |
 
 ## 5. Out of scope (not before this milestone)
 - Touch controls for phones: the shooter is keyboard or gamepad only for now.
@@ -32,9 +32,12 @@ waits at the Rainbow Motor Inn in Reno for the 1.0 gold master on a 3½" disk fr
 ## 6. Current verified state
 - 2026-12-16: every page, the runner and all three shooter sections were driven in headless Chrome with no page
   errors. Cling, cannon-only-while-clinging, crit flashing, explosion and jump-off were verified by state checks.
-- 2026-12-18: after the move to Reno (TWR-T16 to TWR-T18), night 1, night 2, page 1 and page 3 were driven in headless
+- 2026-12-18: after the setting changed (TWR-T16 to TWR-T18), night 1, night 2, page 1 and page 3 were driven in headless
   Chrome with no page errors. Nights 3 to 7, pages 2 and 4 to 7 and the finale were only syntax-checked.
 - 2026-12-18 (TWR-T28): the Silver Bells Chapel visits (nights 2, 4, 6) and the St. Amelia's bulletins thread.
 - 2026-12-22 (TWR-T31): every 3D set was opened in headless Chrome at 1280x720 (60 fps on the owner's machine) with no page
   errors. The 1987 sleep ending and a dream walk were run to completion, and the no-WebGL fallbacks were opened. Not played
   through by a person yet.
+- 2026-12-22 (TWR-T38 to TWR-T42): all seven rooms, the walkway, the milk carton, the 1987 game, the arcade and the dream were
+  opened in headless Chrome with no page errors. Night 1 was run from the drive to the first page, and mouse look, hold-to-walk,
+  levelling and right-click were driven with real mouse events. Touch and gamepad have not been tried on a device.
