@@ -102,6 +102,8 @@ rides can stall on a worn lane.
   propellant and tolls: cruise and gates, lanes and gates, or the hull's own FTL. A way that cannot be flown says why.
 - One autopilot flies it: up clear of the world (`trip.climb`), cruise to a ramp or gate, the ride, the gate, the FTL run, the
   cruise in and the docking approach. The estimate takes the cruise drive for systems nobody runs yet.
+- A trip lifts off or casts off first, and leaves any other port's line. At a port with every berth taken it holds in line and
+  docks as one frees (US-T1259).
 - A leg broken off is taken up again, 4 times at most (`trip.tries`). A fight, a flight key in cruise, Shift+J or TAKE THE HELM BACK
   ends the trip. A trip is not saved: a load gives the helm back where the hull is.
 - AI factions build new gates: 2 constructors, 30 days of planning, 2 years or more (U.SPC-T97).
@@ -183,6 +185,7 @@ Capital ships that break off a battle spool an escape jump; damage to the drive 
   past it. Closer than that the clamps do the work for nothing. From further out the approach uses the cruise drive, so it
   burns reaction mass and needs a working drive. A port with nothing in orbit takes a hull near its world at orbital speed.
 - `docking.approachPace` (2.5 s) and `docking.berthingSpeed` (0.4 km/s) set how fast the approach goes.
+- In co-op the whole party docks: the port screen opens for the player at the helm, and for the others on Shift+M (US-T1260).
 - A docked hull burns nothing. A save keeps it docked, in the same berth (US-T1213). A save made on the way in, or in line,
   takes the approach up again.
 - A station has four piers with a berth every 0.75 km. Lengths: habitat 9 km, gateway 10, shipyard 8, depot 6,
