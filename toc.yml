@@ -164,6 +164,8 @@
     href: 'Dissertation.LeaseFencedAgentMesh/index.md'
   - name: 'Dissertation.NestedHierarchyAbstraction'
     href: 'Dissertation.NestedHierarchyAbstraction/index.md'
+  - name: 'Hyperspace'
+    href: 'Hyperspace/index.md'
   - name: 'MindAttic.Cryptography'
     href: 'MindAttic.Cryptography/index.md'
   - name: 'MindAttic.Docs'
