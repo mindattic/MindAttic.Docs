@@ -158,6 +158,8 @@
     href: 'AssetForge/index.md'
   - name: 'Convergence.Game'
     href: 'Convergence.Game/index.md'
+  - name: 'Declutter'
+    href: 'Declutter/index.md'
   - name: 'Dissertation.LeaseFencedAgentMesh'
     href: 'Dissertation.LeaseFencedAgentMesh/index.md'
   - name: 'Dissertation.NestedHierarchyAbstraction'
