@@ -11,12 +11,10 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 
 | Path | Ticket | How | Note |
 |---|---|---|---|
-| `.agent/agent-session.json` | G.AWPN-T286 | assigned | session state, to untrack |
-| `.claude/commands/publish.md` | G.AWPN-T287 | assigned | drifted duplicate of the family publish |
 | `.github/` | G.AWPN-T271 | assigned | vendor: Agency brochure workflow |
 | `.gitmodules` | G.AWPN-T273 | assigned | the Shared submodule |
 | `build.ps1` | G.AWPN-T272 | assigned | builds the Thunderstore zip; sweep credits discounted |
-| `package/manifest.json` | G.AWPN-T272 | assigned | listing metadata; old URL fixed by G.AWPN-T290 |
+| `package/manifest.json` | G.AWPN-T272 | assigned | listing metadata |
 | `src/GTFO.EZ.AbsurdWeapons/BladeStretcher.cs` | G.AWPN-T252 | assigned | stretches the four melee blades; fix credit G.AWPN-T226 discounted |
 | `src/GTFO.EZ.AbsurdWeapons/ChainLightning.cs` | G.AWPN-T284 | assigned | debt: NearestLimb and Pulse serve guns and melee |
 | `src/GTFO.EZ.AbsurdWeapons/ConfigMigrations.cs` | G.AWPN-T279 | assigned | debt: a near-copy of Shared ConfigDefaults; the table is G.AWPN-T276 |
@@ -30,13 +28,13 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ.AbsurdWeapons/ImpactBursts.cs` | G.AWPN-T274 | assigned | the hammer bursts and the flash, on Shared's Blast |
 | `src/GTFO.EZ.AbsurdWeapons/InfiniteAmmo.cs` | G.AWPN-T176 | assigned | credit stood; G.AWPN-T176 now seated under Guns |
 | `src/GTFO.EZ.AbsurdWeapons/KatanaDash.cs` | G.AWPN-T253 | assigned | sweep credits discounted (R22) |
-| `src/GTFO.EZ.AbsurdWeapons/Knockback.cs` | G.AWPN-T285 | assigned | debt: Warhammer flings (G.AWPN-T255) plus the wire's player lookup |
+| `src/GTFO.EZ.AbsurdWeapons/Knockback.cs` | G.AWPN-T255 | assigned | pushes and flings, carried out on the host |
 | `src/GTFO.EZ.AbsurdWeapons/LaserGuns.cs` | G.AWPN-T284 | assigned | debt: shared gun helpers inside one weapon |
 | `src/GTFO.EZ.AbsurdWeapons/LoadoutFilter.cs` | G.AWPN-T236 | assigned | credit stood |
 | `src/GTFO.EZ.AbsurdWeapons/LockDamage.cs` | G.AWPN-T274 | assigned | direct hits on door locks; a blast's locks are Shared's Blast.Locks |
 | `src/GTFO.EZ.AbsurdWeapons/MeleeInjector.cs` | G.AWPN-T283 | assigned | debt: registration plumbing plus every melee recipe |
 | `src/GTFO.EZ.AbsurdWeapons/MjolnirThrow.cs` | G.AWPN-T254 | assigned | credit to G.AWPN-T235 (message fields only) discounted |
-| `src/GTFO.EZ.AbsurdWeapons/NetSync.cs` | G.AWPN-T285 | assigned | debt: the versioned wire (G.AWPN-T235) with a dead member |
+| `src/GTFO.EZ.AbsurdWeapons/NetSync.cs` | G.AWPN-T285 | assigned | the versioned wire (G.AWPN-T235) and its player lookups |
 | `src/GTFO.EZ.AbsurdWeapons/Plugin.cs` | G.AWPN-T278 | assigned | built membrane of E1; credit to G.AWPN-T235 discounted |
 | `src/GTFO.EZ.AbsurdWeapons/ProjectileHits.cs` | G.AWPN-T257 | assigned | one reason: what rockets, grenades and Barrel may hit, all under Guns |
 | `src/GTFO.EZ.AbsurdWeapons/Pure/Formulas.cs` | G.AWPN-T274 | assigned | the weapons' numbers (falloff is Shared's BlastFalloff); split by G.AWPN-T288 |
@@ -49,9 +47,9 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ.AbsurdWeapons/ShrinkBeam.cs` | G.AWPN-T266 | assigned |  |
 | `src/GTFO.EZ.AbsurdWeapons/Sounds.cs` | G.AWPN-T281 | assigned | debt: copies of Shared GameSounds and LoopSoundSet |
 | `src/GTFO.EZ.AbsurdWeapons/SwordTempo.cs` | G.AWPN-T252 | assigned | melee tempo for Katana and Dagger |
-| `src/GTFO.EZ.AbsurdWeapons/TentacleCannon.cs` | G.AWPN-T274 | assigned | fix G.AWPN-T289 and helper move G.AWPN-T284 follow |
+| `src/GTFO.EZ.AbsurdWeapons/TentacleCannon.cs` | G.AWPN-T274 | assigned | an idle lash passes over the dead (G.AWPN-T289); helper move G.AWPN-T284 follows |
 | `src/GTFO.EZ.AbsurdWeapons/TentaclePool.cs` | G.AWPN-T261 | assigned |  |
-| `src/GTFO.EZ.AbsurdWeapons/VictoryBanner.cs` | G.AWPN-T270 | assigned | stale key comments corrected by G.AWPN-T290 |
+| `src/GTFO.EZ.AbsurdWeapons/VictoryBanner.cs` | G.AWPN-T270 | assigned |  |
 | `src/GTFO.EZ.AbsurdWeapons/WarhammerSlam.cs` | G.AWPN-T255 | assigned | fix credit discounted |
 | `src/GTFO.EZ.AbsurdWeapons/WeaponSettings.cs` | G.AWPN-T252 | assigned | melee settings; credit to G.AWPN-T236 (Enabled text only) discounted |
 | `tests/GTFO.EZ.AbsurdWeapons.Tests/FormulasTests.cs` | G.AWPN-T274 | assigned |  |
@@ -76,7 +74,7 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ.AbsurdWeapons/ImpactBursts.cs` | accounted | G.AWPN-T274 | assigned |  |
 | `src/GTFO.EZ.AbsurdWeapons/InfiniteAmmo.cs` | accounted | G.AWPN-T176 | assigned |  |
 | `src/GTFO.EZ.AbsurdWeapons/KatanaDash.cs` | accounted | G.AWPN-T253 | assigned |  |
-| `src/GTFO.EZ.AbsurdWeapons/Knockback.cs` | accounted | G.AWPN-T285 | assigned |  |
+| `src/GTFO.EZ.AbsurdWeapons/Knockback.cs` | accounted | G.AWPN-T255 | assigned |  |
 | `src/GTFO.EZ.AbsurdWeapons/LaserGuns.cs` | accounted | G.AWPN-T284 | assigned |  |
 | `src/GTFO.EZ.AbsurdWeapons/LoadoutFilter.cs` | accounted | G.AWPN-T236 | assigned |  |
 | `src/GTFO.EZ.AbsurdWeapons/LockDamage.cs` | accounted | G.AWPN-T274 | assigned |  |

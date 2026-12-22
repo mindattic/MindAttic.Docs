@@ -20,7 +20,7 @@ small modal. The recovery itself is `unstuck.ps1`; it does not change in the por
 | MindAttic.Scheduler job `UnstuckTaskbar` | `MindAttic.Scheduler/jobs.json:150-158` | `"%MINDATTIC_RELEASE%Unstuck\UnstuckTaskbar.exe"` at logon, `keepRunning` | repointed: a proposed task in MindAttic.Scheduler (command `Unstuck.Electron.exe`), filed with the Release feature; until then the WPF exe still sits beside it during the parity window |
 | Run menu and deploy | `run.ps1:46-47` (`Exe`, `Plan` dotnet `UnstuckTaskbar.csproj`), `:48-55` (PreBuild finds the running `UnstuckTaskbar` process), `:60-64` (PostBuild runs it with `--write-settings-manifest` and restarts it) | the exe name and process name | repointed in this repo, Release feature: `Exe = 'Unstuck.Electron.exe'`, `.agent/publish.json` with `UnstuckTaskbar.csproj` in `beside`; the manifest switch moves to `Unstuck.UiHost.exe` |
 | MindAttic Apps folder shortcut | `R:\Apps\MindAttic Apps\Unstuck.lnk` (target `R:\Apps\Unstuck\UnstuckTaskbar.exe`), written by `mindattic-agent-standard/shared/refresh-shortcuts.ps1` from run.ps1's `Exe` | the exe | kept: follows run.ps1's `Exe` on the next refresh |
-| Start Menu shortcut `MindAttic\UnstuckTaskbar.lnk` | written by the app itself, `UnstuckTaskbar/Startup/StartupRegistrar.cs:19`, `:41-56`; on disk `%APPDATA%\Microsoft\Windows\Start Menu\Programs\MindAttic\UnstuckTaskbar.lnk` | targets the running exe | repointed in this repo, Desktop integration feature: the UiHost keeps `StartupRegistrar` and points the link at `Unstuck.Electron.exe` (the process path it gets from Main, not its own) |
+| Start Menu shortcut `MindAttic\UnstuckTaskbar.lnk` | written by the app itself, `UnstuckTaskbar/Startup/StartupRegistrar.cs:19`, `:41-56`; on disk `%APPDATA%\Microsoft\Windows\Start Menu\Programs\MindAttic\UnstuckTaskbar.lnk` | targets the running exe | repointed in this repo, Desktop integration feature: the UiHost keeps `StartupRegistrar` and points the link at `Unstuck.Electron.exe` (the process path Main passes in `UNSTUCK_APP_EXE`, not its own; unset in dev and ignored on a tour), once the page has connected, so `startupFailed` reaches it (UNS-T83) |
 | Legacy logon task `\MindAttic\UnstuckTaskbar\Logon` | `StartupRegistrar.cs:18`, `:27`, `:35-39`; `jobs.json:157` (`replaces`) | removed on every start | kept: the UiHost keeps the removal |
 | Recovery script's protected list | `unstuck.ps1:94` | process name `UnstuckTaskbar`, so a recovery never kills the tray app | repointed in this repo, Desktop integration feature: add `Unstuck.Electron` and `Unstuck.UiHost` (keep `UnstuckTaskbar` until WPF is deleted) |
 | Script path | `UnstuckTaskbar/Recovery/UnstuckRunner.cs:54` | `unstuck.ps1` beside the exe (`AppContext.BaseDirectory`) | kept: the UiHost finds it beside `Unstuck.Electron.exe` (the deploy stage puts the payload there, run.ps1 PostBuild) |
@@ -63,7 +63,7 @@ Tray (`Tray/TrayIconService.cs`), rebuilt on every open (`:115-153`):
 | Item | Line | Action | Enabled |
 |---|---|---|---|
 | `Hotkey: <chords>` (grey label) | `:118` | none | always |
-| **Run Unstuck Now** (bold, the double-click action) | `:125-127` | plain recovery | not while running |
+| **Run Unstuck Now** (bold in WPF, plain in Electron, whose menus have no bold; the double-click action) | `:125-127` | plain recovery | not while running |
 | Run With > Check Only (change nothing) | `:130` | `-Check` | not while running |
 | Run With > Restart Explorer | `:132` | `-Explorer` | |
 | Run With > Restart PowerToys (mouse hooks) | `:133` | `-Hooks` | |
@@ -134,10 +134,10 @@ accessible names; their kit `elementId`s are the texts in kebab case.
 
 | View | XAML lines | Notes |
 |---|---|---|
-| `UnstuckTaskbar/Hotkeys/HotkeyCaptureWindow.xaml` | 27 | the one window: "Set Alternate Hotkey" modal; one Screens task |
+| `UnstuckTaskbar/Hotkeys/HotkeyCaptureWindow.xaml` | 27 | the one window: "Set Alternate Hotkey" modal; done in UNS-T82: `src/Unstuck.Electron/src/renderer/pages/HotkeyCapturePage.tsx`, key names in `src/renderer/keys.ts`. Tab, Enter and Space without Ctrl, Alt or Win work the buttons instead of being captured |
 | `UnstuckTaskbar/App.xaml` | 11 | resources only; deleted with the WPF project |
 
 There is no MainWindow. The only window is the capture modal (`HotkeyCaptureWindow.xaml:4-6`): title
 `Set Alternate Hotkey`, `width: 380`, `height: 180`, not resizable (so `minWidth: 380`, `minHeight: 180`), centred on
 the screen, topmost, not in the taskbar. That is the `createApp({ window })` size; the window stays hidden until
-Set Alternate Hotkey... opens it.
+Set Alternate Hotkey... opens it, closing it hides it, and a second launch shows nothing (the kit's tray-app mode).

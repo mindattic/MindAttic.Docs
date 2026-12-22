@@ -2,7 +2,7 @@
 
 A single-page field guide to what a hyperdimensional object would look like passing through our world: interactive hypercube slices and projections, then a walkable 3D gallery of 159 higher-dimensional exhibits.
 
-![HTML](https://img.shields.io/badge/HTML-single%20file-E34F26) ![Three.js 0.160.0](https://img.shields.io/badge/Three.js-0.160.0-black) ![Shapes MindAttic.Components](https://img.shields.io/badge/shapes-MindAttic.Components-E84D3D) ![Status live](https://img.shields.io/badge/status-live-brightgreen)
+![HTML](https://img.shields.io/badge/HTML-single%20file-E34F26) ![Babylon.js 9.40.0](https://img.shields.io/badge/Babylon.js-9.40.0-BB464B) ![Shapes MindAttic.Components](https://img.shields.io/badge/shapes-MindAttic.Components-E84D3D) ![Status live](https://img.shields.io/badge/status-live-brightgreen)
 
 ![Hyperspace landing screen: What a Hyperdimensional object looks like passing through our world, with an Enter the Gallery button](docs/images/hero.png)
 
@@ -19,16 +19,17 @@ Try it: [mindattic.com/hyperspace](https://mindattic.com/hyperspace/)
 
 ## Features
 
-- Hero animation and a "ladder" that steps from 2D to Hyperdimensional.
-- Slice explorer: choose a tesseract (4D) or penteract (5D), turn rotation on or off, sweep the cube through our space, and drag sliders for the offset along the 4th and 5th axes. A readout shows the vertex and face count of the current cross-section and whether the object is present at all.
-- Projection explorer: cube, tesseract or penteract wireframes cast into 3D, with chips for each plane of rotation.
+- Hero animation and a "ladder" that steps from 2D to Hyperdimensional, each rung with an inset of what the flat creature sees.
+- Slice explorer: choose a tesseract (4D) or penteract (5D), turn rotation on or off, sweep the cube through our space, and drag sliders for the offset along the 4th and 5th axes. A readout shows the vertex and face count of the current cross-section and whether the object is present at all. Drag to turn it.
+- Projection explorer: cube, tesseract or penteract wireframes cast into 3D, with chips for each plane of rotation. Drag to turn it.
 - What you would actually witness: six short accounts (it blinks in from nowhere, morphs two ways at once, passes through itself, knots fall open, there is no inside, it never settles).
 - The Hyperspace Gallery: a hall of 159 exhibits, ten to a row, from the 5-cell, tesseract, 24-cell, 120-cell and 600-cell through the ten regular star polychora, every Wythoff truncation of the 5-cell, tesseract and 24-cell, the Gosset polytopes of E₆, E₇ and E₈, prisms, duoprisms, curved manifolds, knotted spheres, honeycombs, quasicrystals and sphere packings up to sixteen dimensions. Each exhibit has a plaque with notes and references.
+- Exhibits drawn as lit tubes, with glass faces wherever the frame's polygons are known to be the solid's true faces; a polished floor that reflects them. Resolution, then reflections, step down by themselves if the frame rate falls below 40.
 - Desktop controls with pointer lock, touch controls with two virtual sticks, a pause menu, and a boot progress bar while the gallery loads.
 
-![The slice explorer: Tesseract 4D and Penteract 5D toggles, Rotation On and Sweep Through buttons above a purple cross-section solid](docs/images/hypercube-slice.png)
+![The slice explorer: Tesseract 4D and Penteract 5D toggles, Rotation On and Sweep Through buttons above a pink glass cross-section solid on a grid](docs/images/hypercube-slice.png)
 
-![Inside the Hyperspace Gallery: rows of glass display cases holding coloured wireframe polytopes, with the hint Click a plaque to read, Esc for menu and controls](docs/images/hyperspace-gallery.png)
+![Inside the Hyperspace Gallery: glass cases on a reflective floor holding lit, glazed polytopes, with the Tesseract and its plaque in front](docs/images/hyperspace-gallery.png)
 
 ## Quick start
 
@@ -42,7 +43,7 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/index.htm`. You should see the landing screen above; scroll down for the explorers, or click Enter the Gallery.
 
-Opening `index.htm` straight from disk also works. The shapes load from the CDN; if that file cannot be fetched (offline, or the pinned tag is not published yet), the page loads them from `../MindAttic.Components/web/components/Hyperspace/hyperspace.js`, which a MindAttic.Components checkout next to this checkout provides.
+Opening `index.htm` straight from disk also works. The page needs a browser with WebGL 2 and a connection to load Babylon.js. The shapes load from the CDN; if that file cannot be fetched (offline, or the pinned tag is not published yet), the page loads them from `../MindAttic.Components/web/components/Hyperspace/hyperspace.js`, which a MindAttic.Components checkout next to this checkout provides.
 
 Gallery controls:
 
@@ -59,20 +60,23 @@ Gallery controls:
 
 ```text
 index.htm  (the whole page: HTML, CSS and JavaScript)
-  |-- Field guide: hero canvas, slice explorer, projection explorer, witness notes
-  |-- Gallery: Three.js scene, pointer-lock controls (inlined), touch sticks
+  |-- HX: the drawing kit every canvas shares (tubes, glass faces, sky, engine and effects setup)
+  |-- Field guide: hero, ladder, slice explorer, projection explorer, witness notes
+  |-- Gallery: Babylon.js scene, pointer-lock controls, touch sticks
   |-- hyperspace.js from MindAttic.Components@V<n>/web on jsDelivr (fallback: ../MindAttic.Components/web/...)
   |     `-- window.Hyperspace: the 159 exhibits as data (id, geometry generator, rotation planes,
   |         plaque facts, article, references) plus pure nD rotation and projection
-  `-- three.min.js 0.160.0 from jsDelivr; Google Fonts (Space Grotesk, Space Mono, Inter)
+  `-- babylon.js 9.40.0 from jsDelivr; Google Fonts (Space Grotesk, Space Mono, Inter)
 ```
 
-The page keeps the engine: the explorers' cross-section maths, the Three.js hall, the controls and the
+The page keeps the engine: the explorers' cross-section maths, the Babylon.js hall, the controls and the
 article modal. The shapes are the [Hyperspace component](https://github.com/mindattic/MindAttic.Components/blob/main/web/components/Hyperspace/Hyperspace.md)
 of MindAttic.Components. The gallery takes each exhibit from `Hyperspace.shapes` (in order, 10 per row), gets
-its wireframe from `Hyperspace.geometry(id)`, its cage-fitting scale from `Hyperspace.extent(id)` and each
-frame's pose from `Hyperspace.pose(id, t)`; the explorers take their n-cubes from `Hyperspace.gen.nCube`
-and project with `Hyperspace.projectDown`. To change a shape, its facts or its article, edit
+its wireframe from `Hyperspace.geometry(id)`, its cage-fitting scale from `Hyperspace.extent(id)` and its
+rotation planes from the record. `HX.NField` turns and projects the vertices with the same arithmetic as
+`Hyperspace.pose` and `Hyperspace.projectTo3D`, without allocating, and uploads them as one float texture that
+the shaders read; the explorers take their n-cubes from `Hyperspace.gen.nCube`. The `GLAZING` table lists which
+exhibits get glass faces and which polygons those are. To change a shape, its facts or its article, edit
 `hyperspace.js` in MindAttic.Components and run the linked deploy, which tags the release and repins it here.
 
 ## Deployment
