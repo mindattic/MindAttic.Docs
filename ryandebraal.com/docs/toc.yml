@@ -1,0 +1,6 @@
+- name: 'ryandebraal.com — Project Bible'
+  href: 'BIBLE.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Dependency-free in-browser smoke harness'
+      href: 'rfc/0001-in-browser-smoke-harness.md'

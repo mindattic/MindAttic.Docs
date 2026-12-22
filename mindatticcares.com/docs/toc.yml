@@ -1,0 +1,6 @@
+- name: 'MindAttic Cares — Project Bible'
+  href: 'BIBLE.md'
+- name: 'rfc'
+  items:
+    - name: 'RFC 0001 — Scaling beyond one event on one page'
+      href: 'rfc/0001-multi-event-playbooks.md'
