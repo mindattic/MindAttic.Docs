@@ -139,7 +139,7 @@ Every legacy Button/ToggleButton style becomes a pixel-perfect `MaButton` preset
   legacy button style in every state, light and dark, plus a comparison helper, so that I can prove each conversion
   is pixel-perfect.
 #### F5.2 Button presets — M.COMP-T248 — MS-10
-- **S5.2.1 Command button presets** — M.COMP-T256 — MS-10. `MaToolButton`, `MaTextButton`, the `MaButton` style and
+- **S5.2.1 Command button presets** — M.COMP-T256 — built. `MaToolButton`, `MaTextButton`, the `MaButton` style and
   `MaPrimaryButton` set `MaButton` properties and have no template of their own. Acceptance: each render matches its
   baseline.
 - **S5.2.2 Tile and stat presets** — M.COMP-T257 — MS-10.
@@ -149,13 +149,13 @@ Every legacy Button/ToggleButton style becomes a pixel-perfect `MaButton` preset
 
 ### E6. Consumer parity, no local styles — M.COMP-T245 — MS-10
 #### F6.1 Combo and chip — M.COMP-T249 — MS-10
-- **S6.1.1 MaCombo** — M.COMP-T120 — MS-10. As an app developer, I want a themed ComboBox, so that I stop keeping my
-  own combo style.
+- **S6.1.1 MaCombo** — M.COMP-T120 — built (`MaCombo`, `MaComboItem`). As an app developer, I want a themed ComboBox,
+  so that I stop keeping my own combo style.
 - **S6.1.2 Chip style** — M.COMP-T202 — MS-10. Tickets Desktop drops its last local styles.
 #### F6.2 Lists and grids — M.COMP-T250 — MS-10
 - **S6.2.1 Virtualizing list** — M.COMP-T55 — MS-10. Given a list of 761 rows, then only the visible rows are built.
 - **S6.2.2 Drag-reorder rows** — M.COMP-T200 — MS-10.
-- **S6.2.3 GridView styles** — M.COMP-T201 — MS-10.
+- **S6.2.3 GridView styles** — M.COMP-T201 — built (`MaGridHeader`, `MaGridRow`).
 #### F6.3 Menus — M.COMP-T251 — MS-10
 - **S6.3.1 Context menu control** — M.COMP-T59 — MS-10. A themed right-click menu that the Orchestrator's person tab
   (M.ORCH-T797) can switch to.

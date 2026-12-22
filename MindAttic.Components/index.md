@@ -119,13 +119,14 @@ Merge the theme once, in `App.xaml`:
 | `MaPillChoice` | A `ListBox` as a wrapping row of single-choice pills; the chosen one fills with `MaAccent` |
 | `MaPillToggle` | A `ToggleButton` pill, filled with `MaAccent` while on |
 | `MaStatCard`, `MaSmallStat` | Stat tiles on `MaTileButton` (value over caption); the small one has no size of its own and reads its tooltip as help text |
-| `MaToolButton` | 34x30 icon-font toolbar button |
-| `MaButton` | Bordered command button |
-| `MaPrimaryButton` | The one emphasized action; re-key `MaAccentHover` / set `Background` for a brand colour |
-| `MaTextButton` | Borderless dialog button; content is centred unless you set `HorizontalContentAlignment` / `VerticalContentAlignment` (e.g. `Left` for a fill-width link) |
+| `MaToolButton` | A `ctl:MaButton` preset: 34x30 icon-font toolbar button |
+| `MaButton` | A `ctl:MaButton` preset: bordered command button |
+| `MaPrimaryButton` | A `ctl:MaButton` preset: the one emphasized action; re-key `MaAccentHover` / set `Background` for a brand colour |
+| `MaTextButton` | A `ctl:MaButton` preset: borderless dialog button; content is centred unless you set `HorizontalContentAlignment` / `VerticalContentAlignment` (e.g. `Left` for a fill-width link) |
 | `MaTileButton` + `MaTileSubtitle` | Launcher tile; re-key `MaTileHover` for a brand colour |
 | `MaTextBox` | Dark single-line text box; `Controls.MaTextBox.Placeholder` shows muted text while it's empty |
 | `MaTextArea` | Multi-line `MaTextBox` (Enter adds a line, wraps, top-aligned) whose thin scroll bars show when the text overflows |
+| `MaCombo` (+ `MaComboItem`) | Themed `ComboBox`: `MaSurface` box with a chevron, `MaChrome` drop-down with a thin scroll bar, `MaFocus` outline on keyboard focus; `IsEditable` works too |
 | `MaScrollBar` (+ `MaScrollBarThumb`) | Thin dark `ScrollBar` on a clear track: `MaControlBorder` thumb, `MaMuted` on hover, `MaText` while dragged, no arrows (the text boxes use it) |
 | `MaProgressBar` | Thin rounded `ProgressBar`: `MaSurface` track, `MaControlBorder` outline, `Foreground` fill; determinate or indeterminate |
 | `MaSlider` (+ `MaSliderThumb`, `MaSliderPage`) | Thin rounded `Slider`, horizontal or vertical: `MaSurface` rail, `Foreground` fill below the value, `MaText` thumb with an `MaFocus` ring on keyboard focus |
@@ -155,6 +156,7 @@ Merge the theme once, in `App.xaml`:
 | `MaBodyScroll`, `MaPaneScroll` (+ `Controls.MaScrollArea.Gutter`) | A page body's / side pane's `ScrollViewer`: vertical only, not a tab stop, content padded by the gutter (24,0,24,16 / 20,16,20,20); while the bar shows it sits inside the right gutter instead of pushing the content in |
 | `MaList`, `MaRowList`, `MaTileList` (+ `Controls.MaList.*`) | `ItemsControl` lists, not tab stops: plain vertical, vertical rows 8px apart, and a wrap of tiles 10px apart (equal columns with `MaList.MinItemWidth`, else a flow); `MaList.Spacing` / `RowSpacing` / `UniformRows` / `Balanced` tune them |
 | `Controls.MaStackPanel`, `Controls.MaTileGrid` | The lists' panels: a stack with a `Spacing`, and equal-column / flowing tiles (`MinItemWidth`, `Spacing`, `RowSpacing`, `UniformRows`, `Balanced`); `MaTileGrid` also works on its own (a row of stat tiles) |
+| `MaGridHeader`, `MaGridRow` | A `ListView` with a `GridView`: `MaGridHeader` (its `ColumnHeaderContainerStyle`) is a muted SemiBold column header whose right edge drags to resize, and `MaGridRow` (the list's `ItemContainerStyle`) a row with hover, selected and `MaFocus` keyboard outlines. For a spoken row name, base a style on `MaGridRow` that binds `AutomationProperties.Name` |
 | `MaListCard`, `MaRowCard`, `MaAccentCard`, `MaInsetCard` | `Border` cards for list items: `MaCard` without its margin (the list owns the gaps), a dense 10,8 row, a padding-less card led by an `MaAccentBar`, and a sunk `MaChrome` panel inside a card |
 | `MaAccentBar`, `MaVeil`, `MaSidePane`, `MaStatusBar`, `MaDivider`, `MaCover` | `Border` parts: a 5px left colour bar, an 82% `MaSurface` veil over a locked card, a side pane with a left rule, a status bar with a top rule, a 1px rule, a full-window `MaChrome` cover (loader) |
 | `MaStatValue` | A stat tile's 24px SemiBold value with tabular figures |
@@ -163,6 +165,12 @@ Merge the theme once, in `App.xaml`:
 | `Controls.MaPicker` + `Controls.MaPickerItem` | A themed `ComboBox` for choosing a person or login: each option and the closed box show the name, an optional leading `MaStatusLight` and a muted trailing text, bound with `StatusMemberPath` / `StatusLabelMemberPath` / `TrailingMemberPath` (or set on direct `MaPickerItem`s); `Placeholder` while nothing is chosen; `SelectedStatus` / `SelectedTrailing` read the choice. Keyboard and automation come from `ComboBox` |
 | `Controls.MaPanel` (+ `MaPanelInset`, `MaPanelNestedInset`) | A titled content container: optional `Title` header (`TitleTemplate` for non-text), a light-gray rule under it (`ShowDivider`), content set in by `ContentInset`; nests, with opt-in `IsCollapsible` / `IsExpanded` (chevron, `Expanded` / `Collapsed`). See [Panels](#panels) |
 | `Controls.MaPanelGroup` (+ `MaPanelDropIndicator`) | A vertical stack of `MaPanel`s: `MaPanelGroup.FillsRemainingSpace` panels share the leftover height; `MaPanelGroup.IsDraggable` panels reorder by a header grip or Alt+Up/Down, `OrderChanged` reports it and `Order` / `ApplyOrder` save and restore it by `MaPanelGroup.PanelKey`. See [Panels](#panels) |
+
+The four command button styles (`MaToolButton`, `MaTextButton`, `MaButton`, `MaPrimaryButton`) go on a `ctl:MaButton`, not a stock `Button` (since 52.0.0; WPF throws on a `Button`). They only set its properties, so change a look by setting those: the outline is `StrokeThickness` (`BorderThickness` does nothing) and the corners `CornerRadius`. `IsCancel` presses the button on Esc but, unlike a stock `Button`, doesn't close a `ShowDialog` window by itself.
+
+```xml
+<ctl:MaButton Style="{StaticResource MaButton}" Content="Retry" Click="OnRetry" />
+```
 
 Every templated control restores a keyboard-focus outline (`MaFocus`). Every style refers to the palette as `DynamicResource`, so re-keying a brush in your own `Application.Resources` (which win over the merged theme) restyles every library control, live. `Controls.DropdownMenu` closes its own popup before invoking an action, so it is never on screen for a screenshot or the start of a recording; see its XML docs.
 
@@ -245,7 +253,7 @@ A dashboard page can be built from library pieces only (M.COMP-T52): a `MaBodySc
              Grid.RowSpan="3" Grid.ColumnSpan="2">
     <StackPanel>...</StackPanel>
     <ctl:MaModal.Footer>
-        <Button Style="{StaticResource MaPrimaryButton}" Content="Done" Command="{Binding ToggleSettingsCommand}" />
+        <ctl:MaButton Style="{StaticResource MaPrimaryButton}" Content="Done" Command="{Binding ToggleSettingsCommand}" />
     </ctl:MaModal.Footer>
 </ctl:MaModal>
 ```
@@ -315,6 +323,14 @@ It is 6px tall; set `Height` for a thicker bar.
 ```xml
 <Slider Style="{StaticResource MaSlider}" Maximum="{Binding Duration}" Value="{Binding Position}" />
 <Style TargetType="Slider" BasedOn="{StaticResource MaSlider}" />
+```
+
+`MaCombo` styles a stock `ComboBox`, so selection, keyboard and UI Automation are WPF's own: Up/Down change the choice, Alt+Down or F4 opens the list, Esc closes it. The options use `MaComboItem` (`MaHover` while highlighted; the chosen one is SemiBold with an `MaAccent` bar); base an app's own `ItemContainerStyle` on it. The list grows to `MaxDropDownHeight` (320) and then scrolls. `IsEditable="True"` shows a text box in place of the chosen option. The chevron is drawn in Segoe Fluent Icons, falling back to Segoe MDL2 Assets on Windows 10. It is keyed, not implicit; to choose a person or login with a status light, use `Controls.MaPicker`.
+
+```xml
+<ComboBox Style="{StaticResource MaCombo}" ItemsSource="{Binding StatusChoices}" SelectedItem="{Binding Status}"
+          AutomationProperties.Name="Status" />
+<Style TargetType="ComboBox" BasedOn="{StaticResource MaCombo}" />
 ```
 
 `Controls.MaBadge` is a small outlined pill for a state: set `Foreground` to the state colour and the glyph, the word and the outline all follow it (the outline unless `BorderBrush` is set), so the state reads as a word and a glyph as well as a colour (WCAG 1.4.1). `Glyph` is an icon-font character (Segoe MDL2 Assets by default, `GlyphFontFamily` to change it); leave it empty for a word only. The `MaTag` style is the plain variant: a squarer, neutral-outlined, normal-weight label for a type or category. The glyph is decoration and is left out of the UI Automation tree; the badge reads as text named by its content.
