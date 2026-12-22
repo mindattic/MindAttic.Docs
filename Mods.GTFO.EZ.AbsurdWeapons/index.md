@@ -4,12 +4,12 @@ A GTFO mod that adds eighteen over-the-top weapons, from a dashing katana and a 
 
 ![Language](https://img.shields.io/badge/language-C%23%20(.NET%206)-blue)
 ![Platform](https://img.shields.io/badge/platform-BepInEx%20IL2CPP-informational)
-![Status](https://img.shields.io/badge/status-in%20development%20(v20)-yellow)
+[![Thunderstore](https://img.shields.io/thunderstore/v/MindAttic/GtfoEZAbsurdWeapons?label=Thunderstore)](https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons/)
 
 ![Absurd Weapons cover art: GTFO prisoners firing a tentacle gun, a laser cannon and curving smart rounds, and swinging a giant spiked hammer](../logo.png)
 
-Not yet published on Thunderstore; the package name will be `GtfoEZAbsurdWeapons`. Until then, build
-it yourself (see Quick start) and share the zip from `dist/`.
+Install it from its [Thunderstore listing, GtfoEZAbsurdWeapons](https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons/), or build it
+yourself (see Quick start).
 
 ## Scope
 
@@ -92,7 +92,7 @@ build at it directly:
 dotnet build .\src\GTFO.EZ.AbsurdWeapons\GTFO.EZ.AbsurdWeapons.csproj -p:BepInEx="$env:AppData\r2modmanPlus-local\GTFO\profiles\Default\BepInEx"
 ```
 
-Launch the game. `BepInEx/LogOutput.log` should show `GTFO.EZ.AbsurdWeapons v20.0.0 loaded.`, one
+Launch the game. `BepInEx/LogOutput.log` should show `GTFO.EZ.AbsurdWeapons v21.0.0 loaded.`, one
 `GTFO.EZ.AbsurdWeapons added the <weapon> ...` line per weapon and, when a melee model is built, its
 blade length before and after. The new weapons appear in the loadout screen in their normal slots.
 
@@ -117,7 +117,8 @@ blade length before and after. The new weapons appear in the loadout screen in t
 - **Insert** toggles infinite health and **Delete** infinite ammo (for the whole team, whoever presses it).
 
 Everyone in a lobby needs the identical mod version, with the same weapons switched on: weapons sync
-by id.
+by id. In someone else's lobby with GTFO.EZ installed, the host's weapon settings are used while you're
+there (`HostLevelSettings`), held in memory only: your own `.cfg` isn't changed.
 
 ## How it works
 
@@ -248,7 +249,8 @@ Vanilla `ProjectileTargeting` homes onto and damages players only, so it can't b
   share of a magazine (`ClipSize / [Ammo] MagazineSeconds` rounds a second, default 10 s per
   magazine, fractions carried to the next frame).
 - **Stream guns** (lasers, Chain Lightning, Shrink Beam) never reach `Fire` and never reload: `Drain`
-  refills an empty magazine from the reserve, and the beam stops once both are empty.
+  refills an empty magazine from the reserve, and the beam stops once both are empty. In a bot's hands
+  they do fire (see Stream readiness): a round a shot, reloaded by the bot like any gun.
 - **Tentacle Cannon:** its shots are refunded (a `BeginFire` prefix saves the magazine and an
   `EndFire` finalizer puts it back); `TentacleAmmoDriver` drains it by time held instead, and it
   reloads like any gun.
@@ -262,6 +264,12 @@ Lasers, Chain Lightning and the Shrink Beam are trigger-driven, so `StreamReadin
 `LaserGuns.cs`) decides when they may run: 0.3 s after the gun is raised, never while it's lowered or
 hidden, and not while sprinting unless GTFO.EZ.AbsurdMoves' "Fire While Running Enabled" is on. A
 `FeedbackPlayer.DoPlay` prefix mutes their (and the Railgun's) vanilla tracers.
+
+A bot has no trigger to read (G.AWPN-T216). On the host, its stream gun's `Fire` runs like any gun's
+(`SeekerGuns.IsHostsBot`), so the game paces its shots, spends its rounds and reloads it, and the
+`CastWeaponRay` prefix turns each shot into one tick of the beam: `LaserGuns.Tick`, `ShrinkBeam.Tick` or
+`ChainLightning.Fire`. `Barrel.Ray` passes over the shooter's own colliders. Clients' copies of a bot
+stay still and draw the beam they're sent.
 
 ### Tentacle Cannon
 
@@ -319,7 +327,8 @@ hidden, and not while sprinting unless GTFO.EZ.AbsurdMoves' "Fire While Running 
 - **Burn:** where the beam lands, a flickering white-hot spot, an orange `EffectLight`, and every 0.06 s
   `Impact_Metal` sparks (a decal every 6th) and, on enemies, every third, `Impact_EnemyBody`.
 - **Multiplayer:** each tick is sent as `MindAttic.GTFO.EZ.AbsurdWeapons.LaserBeam` (start, end, hit
-  kind, surface normal); teammates draw the same beam and burn.
+  kind, surface normal); teammates draw the same beam and burn. A bot's goes as `BotLaserBeam`, which
+  also names the bot, so it isn't drawn as the host's own.
 
 ### Railgun
 
@@ -713,21 +722,22 @@ The GTFO.EZ family - GTFO.EZ, GTFO.EZ.AbsurdWeapons, GTFO.EZ.AbsurdMoves, GTFO.E
 GTFO.CrashTestDummies and GTFO.SkipDrop - shares one version number, so a matching set is easy to
 spot: the companions' first release was **v13**, in step with GTFO.EZ (not v1); GTFO.CrashTestDummies
 and GTFO.SkipDrop joined the shared scheme at **v17**; every release since bumps all six together.
-Current: v20 (`20.0.0` in `package/manifest.json` and `Plugin.VERSION`).
+Current: v21 (`21.0.0` in `package/manifest.json` and `Plugin.VERSION`).
 
 ## Sharing with friends
 
 - **Private:** import the zip from `dist/` as a local mod in your mod manager, then
   `Settings -> Profile -> Export profile as code` and send friends the code.
-- **Public:** not yet on Thunderstore.
+- **Public:** the [Thunderstore listing](https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons/).
 - Everyone in a lobby needs the identical mod version; weapons sync by id.
 
 ## Limitations
 
-- Not yet released: no Thunderstore package, and balance is tuned for fun first.
+- Balance is tuned for fun first.
 - Only the code in `Pure/` has automated tests; everything else is verified by playing.
 - Every weapon is confirmed in play: loadout slots, models in hand, blade reach and stretching,
-  each weapon's effects and sync as host and client, slot-key swapping and performance.
+  each weapon's effects and sync as host and client, slot-key swapping and performance. Not yet
+  confirmed: bots firing the held-trigger guns (G.AWPN-T216).
 
 ## Documentation
 
