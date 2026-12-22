@@ -4,7 +4,38 @@ AutoWebNav bumps its major version by one for every release, whether or not the 
 consumer (`Directory.Build.props`: "Whole-number versioning: major-only bumps"). NuGet caches a
 package by version, so a consumer only sees a change after it raises its own `PackageReference`
 version. This page lists, for each major version since the library was extracted from Automata,
-what changed and what a consumer must do about it. Current version: **5.0.0**.
+what changed and what a consumer must do about it. Current version: **6.0.0**.
+
+## Moving to 6.0.0
+
+**Added:** an app whose pages WebView2 does not host can be observed and recorded (AWN2-T60).
+`InstanceRegistry`, in `AutoWebNav`, is the Live Observation registration on its own; `LiveObservation`
+now delegates to it, with the same members, file and folder. `SessionRecording.AttachCdpAsync` records a
+page over its DevTools port and returns a `CdpAttachment`. `CdpBrowserSurface` is `IBrowserSurface` over
+such a port, so existing automation can drive an Electron view (AWN2-T58). See `docs/overview.md`, "Without WebView2".
+
+**Moved:** `BrowserActions.WaitForSettleAsync` is now `BrowserFormHelpers.WaitForSettleAsync`, beside
+the processing check it polls (AWN2-T47). Same parameters, same result.
+
+**Changed:** `OffscreenWebView2Factory`'s optional second parameter is an `ILaneObserver` named
+`observer`, not a `LiveObservation` named `observation` (AWN2-T48). `LiveObservation` implements it, so
+`new OffscreenWebView2Factory(root, observation)` compiles and behaves as before; only a call that
+names the argument changes.
+
+**Internal to the page toolkit:** harvest picking left `recorder.js` for its own `pick.js`
+(`ToolkitScripts.PickJs`), which `ToolkitScripts.RecorderJs` carries ahead of the recorder (AWN2-T45).
+`window.__automataRecorder.pick`, `.cancelPick` and `.isPicking` are unchanged. The two slots the
+scripts used between themselves, `window.__automataOnFrameEvent` and `window.__automataOnFrameCommand`,
+are replaced by the named registry `window.__automataFrameClients`; no consumer used them.
+`frames.js` is now only the transport (AWN2-T46): resolving through a frame lives in `resolver.js`,
+harvesting through one in `harvest.js`, and forwarded actions in the new `act.js`
+(`ToolkitScripts.ActJs`, part of `DocumentStartJs`). `window.__automataFrames` keeps `unreachable`,
+`childFrames` and `resolvedFrame`, and has `ask`, `askAll` and `toHost` in place of `askResolve`,
+`askCall` and `askAct`. Automata's `BeyondBoundaryTests` looks for `askCall` in `FramesJs`; it is in
+`HarvestJs` now.
+
+**What a consumer must change:** replace `BrowserActions.WaitForSettleAsync(` with
+`BrowserFormHelpers.WaitForSettleAsync(`. Automata's `ReplayEngine` is the only known caller.
 
 ## Moving to 5.0.0
 

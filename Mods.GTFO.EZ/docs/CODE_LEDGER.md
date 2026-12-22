@@ -5,7 +5,7 @@ Every tracked source file and the ticket in this repo's tree that accounts for i
 `tickets ledger Mods.GTFO.EZ`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 40 of 40 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 38 of 38 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
@@ -28,7 +28,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ/Patches/GameDataTweaks.cs` | G.EZ-T166 | assigned | Base tuning only: the game's numbers (G.EZ-T182 moved the host re-apply out, R68) |
 | `src/GTFO.EZ/Patches/LevelSettingsSync.cs` | G.EZ-T122 | assigned | Host-following settings: one concern serving the feature's stories |
 | `src/GTFO.EZ/Patches/LevelTweakReapply.cs` | G.EZ-T122 | assigned | Host-following settings: snapshots, re-apply and the kit-loot rerun (moved from GameDataTweaks by G.EZ-T182) |
-| `src/GTFO.EZ/Patches/LocalPlayerDamage.cs` | G.EZ-T165 | assigned | Local copy of Shared's OwnPlayer.IsMine (debt) |
 | `src/GTFO.EZ/Patches/PlayerSpawnPatch.cs` | G.EZ-T170 | assigned | Load confirmation as a warden message |
 | `src/GTFO.EZ/Patches/ReviveSpeedPatch.cs` | G.EZ-T175 | assigned | Faster revives |
 | `src/GTFO.EZ/Patches/RundownHeaderPatch.cs` | G.EZ-T170 | assigned | Load confirmation on the rundown screen |
@@ -38,8 +37,7 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ/Patches/TeamTurretNet.cs` | G.EZ-T120 | assigned | The pool's wire: state, requests, answers (split out by G.EZ-T181) |
 | `src/GTFO.EZ/Patches/TeamTurrets.cs` | G.EZ-T120 | assigned | Pool selection, placement and the E placement guard (G.EZ-T181 split the counts out) |
 | `src/GTFO.EZ/Patches/TerminalPingPatch.cs` | G.EZ-T159 | assigned | Cross-zone ping (T160) broadcast to teammates (T176): one feature |
-| `src/GTFO.EZ/Plugin.cs` | G.EZ-T179 | assigned | Composition root joining both epics (built membrane, R17); its migrations now run through Shared ConfigDefaults (G.EZ-T180); NonNegative goes with T165 |
-| `src/GTFO.EZ/Pure/GearJson.cs` | G.EZ-T165 | assigned | Dead copy of AbsurdWeapons' GearJson, deleted by T165 |
+| `src/GTFO.EZ/Plugin.cs` | G.EZ-T179 | assigned | Composition root joining both epics (built membrane, R17); its migrations now run through Shared ConfigDefaults (G.EZ-T180) |
 | `tests/GTFO.EZ.Core.Tests/ArtifactOddsTests.cs` | G.EZ-T171 | assigned | Proves even artifact colours (moved from FixRegressionTests by G.EZ-T183) |
 | `tests/GTFO.EZ.Core.Tests/BalanceMathTests.cs` | G.EZ-T167 | assigned | Proves rounding and lookup |
 | `tests/GTFO.EZ.Core.Tests/ConfigKeyValidationTests.cs` | G.EZ-T167 | assigned | Proves config keys are legal |
@@ -73,7 +71,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ/Patches/GameDataTweaks.cs` | accounted | G.EZ-T166 | assigned |  |
 | `src/GTFO.EZ/Patches/LevelSettingsSync.cs` | accounted | G.EZ-T122 | assigned |  |
 | `src/GTFO.EZ/Patches/LevelTweakReapply.cs` | accounted | G.EZ-T122 | assigned |  |
-| `src/GTFO.EZ/Patches/LocalPlayerDamage.cs` | accounted | G.EZ-T165 | assigned |  |
 | `src/GTFO.EZ/Patches/PlayerSpawnPatch.cs` | accounted | G.EZ-T170 | assigned |  |
 | `src/GTFO.EZ/Patches/ReviveSpeedPatch.cs` | accounted | G.EZ-T175 | assigned |  |
 | `src/GTFO.EZ/Patches/RundownHeaderPatch.cs` | accounted | G.EZ-T170 | assigned |  |
@@ -84,7 +81,6 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/GTFO.EZ/Patches/TeamTurrets.cs` | accounted | G.EZ-T120 | assigned |  |
 | `src/GTFO.EZ/Patches/TerminalPingPatch.cs` | accounted | G.EZ-T159 | assigned |  |
 | `src/GTFO.EZ/Plugin.cs` | accounted | G.EZ-T179 | assigned |  |
-| `src/GTFO.EZ/Pure/GearJson.cs` | accounted | G.EZ-T165 | assigned |  |
 | `tests/GTFO.EZ.Core.Tests/ArtifactOddsTests.cs` | accounted | G.EZ-T171 | assigned |  |
 | `tests/GTFO.EZ.Core.Tests/BalanceMathTests.cs` | accounted | G.EZ-T167 | assigned |  |
 | `tests/GTFO.EZ.Core.Tests/ConfigKeyValidationTests.cs` | accounted | G.EZ-T167 | assigned |  |

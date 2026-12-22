@@ -46,11 +46,11 @@ GTFO.EZ is written down, and the docs match v22. No new items are added.
 - **S1.2.5 Grenade sounds from Shared (debt)** — GAI-T70 — built
   Acceptance: Given a grenade throw, bounce or stick, then its sound plays through Mods.GTFO.EZ.Shared's `GameSounds`
   (GES-T32); the mod keeps its `[Sounds]` settings and the per-key rate limit.
-- **S1.2.6 Blast plumbing from Shared (debt)** — GAI-T71 — open
+- **S1.2.6 Blast plumbing from Shared (debt)** — GAI-T71 — built
   Acceptance: Given a grenade going off, then its damage, stagger, lock damage and effect come from one family copy in
-  Mods.GTFO.EZ.Shared (with AbsurdWeapons' ceiling fix); the mod keeps its `BurstFlash` and the grenade model.
-  Needs a pulled-forward Shared story first.
-- **T1.2.7 Remove the dead AreaFalloff (debt)** — GAI-T73 — open
+  Mods.GTFO.EZ.Shared (with AbsurdWeapons' ceiling fix); the mod keeps its `BurstFlash` and the grenade model
+  (`GrenadeBlast.cs`, `GrenadeModel.cs`; Shared's `Blast`, GES-T40).
+- **T1.2.7 Remove the dead AreaFalloff (debt)** — GAI-T73 — built
 
 #### F1.3 Items in multiplayer — GAI-T61 — built
 - **S1.3.1 Items registered on every machine** — GAI-T39 — built. Evidence: 819e2df.
@@ -77,9 +77,12 @@ GTFO.EZ is written down, and the docs match v22. No new items are added.
 - **Membrane: Absurd items works as one** — GAI-T67 — built. Evidence: 73ec87c (`Plugin.cs`).
   Plugin binds every feature's settings behind the master switch, runs the import and migrations after the binds,
   injects the item MonoBehaviours, patches, and starts the grenade upkeep and artifact glow.
-- **Small family helpers from Shared (debt)** — GAI-T72 — open
+- **Small family helpers from Shared (debt)** — GAI-T72 — built
   Acceptance: Given datablock cloning, the own-player check, setting ranges and the modded-item name mark, then each
-  is Mods.GTFO.EZ.Shared's one helper. Needs a pulled-forward Shared story first.
+  is Mods.GTFO.EZ.Shared's one helper (GES-T41); the mod keeps only its own `AtLeastOne` count range.
+- **Player names from Shared (debt)** — GAI-T75 — built
+  Acceptance: Given an artifact message, then its player names come from Mods.GTFO.EZ.Shared's `PlayerNames` (GES-T43)
+  with this mod's own fallback, "Someone".
 
 ### E2. AbsurdItems v22 release — GAI-T46 — built (MS-59)
 #### F2.1 Compatibility rule and docs match v22 — GAI-T47 — built (MS-59)

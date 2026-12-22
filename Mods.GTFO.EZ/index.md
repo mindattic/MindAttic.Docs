@@ -265,9 +265,12 @@ The files `GTFO.EZ.csproj` compiles in:
   messages through it.
 - `ConfigDefaults.cs` - `ConfigDefaults.Migrate(config, table, name)`, the family's one-time
   default-migration runner (see Configuration above).
+- `OwnPlayer.cs` - `OwnPlayer.IsMine(damage)`, whether a damage component is your own and not a host's bot's.
+- `PlayerNames.cs` - `PlayerNames.Of(player or lookup, fallback)`, a player's name for a message.
+- `NonNegative.cs` - the 0-or-more range every multiplier, distance and percentage setting is held to.
 
-The submodule holds more than this mod uses: `HostValues.cs` and `GameSounds.cs` are compiled in by
-other family mods, not by GTFO.EZ. Kits as consumables (`KitLoot.cs`) left GTFO.EZ.Shared for
+The submodule holds more than this mod uses: `HostValues.cs`, `GameSounds.cs`, `Blast.cs`,
+`BlastFalloff.cs`, `DataBlockCopy.cs` and `ModdedName.cs` are for other family mods, not for GTFO.EZ. Kits as consumables (`KitLoot.cs`) left GTFO.EZ.Shared for
 GTFO.EZ.AbsurdItems, its only user, so it is no longer in the submodule at all.
 
 To change any of them, commit and push to GTFO.EZ.Shared, then in each mod move the submodule to

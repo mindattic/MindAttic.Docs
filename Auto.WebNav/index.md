@@ -2,7 +2,7 @@
 
 Shared .NET 10 browser-automation layer for WebView2 apps: hard timeouts, trusted CDP input, dialog-free file upload and a self-healing element resolver that keeps finding controls after a site redesign.
 
-![C#](https://img.shields.io/badge/language-C%23-239120) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4) ![WebView2](https://img.shields.io/badge/host-WebView2-0078D4) ![Version 5.0.0](https://img.shields.io/badge/version-5.0.0-blue) ![License MIT](https://img.shields.io/badge/license-MIT-green)
+![C#](https://img.shields.io/badge/language-C%23-239120) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4) ![WebView2](https://img.shields.io/badge/host-WebView2-0078D4) ![Version 6.0.0](https://img.shields.io/badge/version-6.0.0-blue) ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
 ```text
   your app (Automata, KdpPublish, JobHunt ...)
@@ -12,8 +12,8 @@ Shared .NET 10 browser-automation layer for WebView2 apps: hard timeouts, truste
   |  IBrowserSurface / IBrowserSurfaceFactory / IBrowserSession                           |
   |  ElementFingerprint + FingerprintResolver   BrowserActions   BrowserFormHelpers       |
   |  RecordingBuilder + RecordingExport         PageDeclutter    KnownFolders             |
-  |  ToolkitScripts: stability, fingerprint, resolver, harvest, closed roots, frames,     |
-  |                  recorder (injected into every frame at document creation)           |
+  |  ToolkitScripts: stability, fingerprint, resolver, harvest, pick, closed roots,       |
+  |                  frames, act, recorder (injected into every frame at creation)       |
   +---------------------------------------------------------------------------------------+
         |
         v
@@ -24,6 +24,16 @@ Shared .NET 10 browser-automation layer for WebView2 apps: hard timeouts, truste
         v
   a live WebView2 page, driven over the Chrome DevTools Protocol
 ```
+
+## What changed in 6.0
+
+- `CdpBrowserSurface` drives an Electron view, or any Chromium page with a localhost DevTools port, through `IBrowserSurface`.
+- Apps without WebView2 can register with Live Observation (`InstanceRegistry`) and record a session over a DevTools port (`SessionRecording.AttachCdpAsync`).
+- `BrowserActions.WaitForSettleAsync` is `BrowserFormHelpers.WaitForSettleAsync`.
+- `OffscreenWebView2Factory` takes any `ILaneObserver`; `LiveObservation` is one.
+- The page toolkit's frame bridge carries messages only; picking and forwarded actions have their own scripts.
+
+[UPGRADING.md](docs/UPGRADING.md) has what a consumer must change.
 
 ## What changed in 5.0
 
@@ -37,16 +47,18 @@ window every time a consumer's tick opened one (AWN-T15). Interactive panes alre
 
 | Consumer | Version |
 |---|---|
+| Auto.GamePlay | 5.0.0 |
 | Automata | 5.0.0 |
 | JobHunt | 4.0.0 |
 | KdpPublish | 4.0.0 |
 | MindAttic.Browser | 4.0.0 |
+| PlayPublish | 4.0.0 |
 
-Automata has moved to 5.0.0; the other three are still on 4.0.0 and can move whenever their own repo
-schedules the work — nothing in 5.0 forces an immediate upgrade.
+Each moves whenever its own repo schedules the work; [UPGRADING.md](docs/UPGRADING.md) says what every major
+version asks of it.
 
-To check this table against the workspace, run `tools\consumers.ps1`. It scans every `*.csproj` under
-the workspace (the folder holding this repo, or `-Root <path>`) for `PackageReference`s to
+To check this table against the workspace, run [`tools\consumers.ps1`](../tools/consumers.ps1). It reads every tracked
+`*.csproj` in the workspace's repos (the folder holding this repo, or `-Root <path>`) for `PackageReference`s to
 `AutoWebNav` or `AutoWebNav.WebView2`, including central versions from `Directory.Packages.props`, and
 prints repo, project, package and version, flagging `OUTDATED` anything below the version in
 `Directory.Build.props`. `-OutdatedOnly` lists just those.
@@ -71,8 +83,8 @@ powershell -ExecutionPolicy Bypass -File tools\consumers.ps1 -OutdatedOnly
 
 | Package | Target | Contents |
 |---|---|---|
-| `AutoWebNav` | net10.0 | `IBrowserSurface`, `IBrowserSurfaceFactory` and `IBrowserSession`, `ElementFingerprint` and `FingerprintResolver`, `BrowserActions`, `BrowserFormHelpers`, `ToolkitScripts`, `WebNavJson`, `PageDeclutter`, `KnownFolders`, the `Recording` namespace |
-| `AutoWebNav.WebView2` | net10.0-windows | `WebView2BrowserSurface`, `DomFileInjector`, `OffscreenWebView2Factory`, `RecorderSession` |
+| `AutoWebNav` | net10.0 | `IBrowserSurface`, `IBrowserSurfaceFactory` and `IBrowserSession`, `ElementFingerprint` and `FingerprintResolver`, `BrowserActions`, `BrowserFormHelpers`, `ToolkitScripts`, `WebNavJson`, `PageDeclutter`, `KnownFolders`, `InstanceRegistry`, `CdpBrowserSurface`, `CdpConnection`, the `Recording` namespace |
+| `AutoWebNav.WebView2` | net10.0-windows | `WebView2BrowserSurface`, `DomFileInjector`, `OffscreenWebView2Factory`, `RecorderSession`, `LiveObservation`, `SessionRecording`, `CdpAttachment` |
 
 `AutoWebNav` has no WebView2 dependency, so anything built on `IBrowserSurface` can be tested against a fake.
 
@@ -98,7 +110,7 @@ The first strategy with exactly one visible match wins. When none is unique, can
 
 ### The page toolkit
 
-`ToolkitScripts.DocumentStartJs` runs at document creation in every frame. It carries a closed-shadow-root registry, stability detection (which ids and classes are worth trusting), fingerprinting, the resolver, a `postMessage` bridge into cross-origin frames, and list harvesting. `ToolkitScripts.RecorderJs` adds capture of user actions.
+`ToolkitScripts.DocumentStartJs` runs at document creation in every frame. It carries a closed-shadow-root registry, stability detection (which ids and classes are worth trusting), fingerprinting, the resolver, a `postMessage` bridge into cross-origin frames that carries each feature's own questions, forwarded actions, and list harvesting. `ToolkitScripts.RecorderJs` adds capture of user actions, and one-shot harvest picking (`PickJs`).
 
 ### Recording (Spectator Mode)
 
@@ -132,7 +144,7 @@ Every AutoWebNav host app is observable while it runs — by a person, a script,
 
 The ports are unauthenticated and bound to 127.0.0.1, open for as long as the app runs. `eval` runs whatever it is given; everything else only reads.
 
-Off-screen lanes (`OffscreenWebView2Factory`, for headless runs) opt into the same registry: pass the app's `LiveObservation` instance to its constructor and every lane it creates registers itself as a pane (named `browser-<n>`), with its own free CDP port, unregistering again when the lane closes. Omit it to keep a lane invisible to external observers, as before.
+Off-screen lanes (`OffscreenWebView2Factory`, for headless runs) opt into the same registry: pass the app's `LiveObservation` instance to its constructor (it takes any `ILaneObserver`) and every lane it creates registers itself as a pane (named `browser-<n>`), with its own free CDP port, unregistering again when the lane closes. Omit it to keep a lane invisible to external observers, as before.
 
 Adopting both in a host app:
 
@@ -150,6 +162,40 @@ await view.EnsureCoreWebView2Async(env);
 await sessionRecording.AttachAsync("board", view.CoreWebView2, installToolkit: false);
 ```
 
+### Without WebView2
+
+An app whose pages are hosted by something else, such as Electron, registers and records over the DevTools port its browser already has open. The port must be bound to 127.0.0.1.
+
+```csharp
+using AutoWebNav;            // InstanceRegistry: no WebView2 dependency
+using AutoWebNav.WebView2;   // SessionRecording: AttachCdpAsync needs the package, not the WebView2 Runtime
+
+var registry = new InstanceRegistry("PlayPublish");
+registry.Register("panel", 9373);   // panes may share a port: each page is its own target behind it
+registry.Register("board", 9373);
+
+var recording = new SessionRecording("PlayPublish");
+CdpAttachment board = await recording.AttachCdpAsync("board", 9373, "play.google.com", installToolkit: true);
+// Reloads and navigations keep the attachment. board.Completion completes when the page closes;
+// attach again if the app reopens it.
+
+recording.Dispose();   // final write; also detaches
+registry.Dispose();
+```
+
+`CdpBrowserSurface`, in `AutoWebNav`, drives such a page: it is `IBrowserSurface` with `WebView2BrowserSurface`'s timeouts, trusted input, upload and results, so `BrowserActions`, `FingerprintResolver` and an app's own automation run on it unchanged.
+
+```csharp
+using var browser = await CdpBrowserSurface.ConnectAsync(9367, targetId,   // or ConnectToPageAsync(port, "part of the URL")
+    setZoom: (factor, ct) => view.SetZoomFactorAsync(factor, ct),          // the app's own call to Electron; omit it and the surface can't zoom
+    observe: (registry, "board"));                                         // listed for awn-observe while attached
+await browser.NavigateAsync("https://example.com/form", ct);
+```
+
+Disposing it leaves the page open. When a surface and a recording share a page, let the surface install the toolkit and attach the recording with `installToolkit: false`.
+
+`AttachCdpAsync` throws when no page's URL contains the text given, rather than recording some other page. The toolkit goes into every frame, cross-site ones included. A frame that was already loaded when the recording attached is captured from its next load, as with WebView2.
+
 ## Quick start
 
 Prerequisites: Windows, the .NET 10 SDK, and the WebView2 Runtime for `AutoWebNav.WebView2`.
@@ -162,10 +208,10 @@ cd AutoWebNav
 powershell -ExecutionPolicy Bypass -File tools\pack.ps1
 ```
 
-The script runs the tests first and packs only if they pass, writing `AutoWebNav.5.0.0.nupkg` and `AutoWebNav.WebView2.5.0.0.nupkg` to `C:\LocalNuGet`. Then reference them from your app:
+The script runs the tests first and packs only if they pass, writing `AutoWebNav.6.0.0.nupkg` and `AutoWebNav.WebView2.6.0.0.nupkg` to `C:\LocalNuGet`. Then reference them from your app:
 
 ```xml
-<PackageReference Include="AutoWebNav.WebView2" Version="5.0.0" />
+<PackageReference Include="AutoWebNav.WebView2" Version="6.0.0" />
 ```
 
 ## Usage

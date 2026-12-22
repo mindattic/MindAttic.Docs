@@ -35,10 +35,10 @@ detection for an easier co-op run, with 530+ further config values underneath.
                         │
   GTFO.EZ.Core (pure, tested: BalanceMath, DecisionRules, LevelSettingsSync, ArtifactOdds)
                         │
-  external/GTFO.EZ.Shared (submodule: SharedOwner, InfiniteToggles, MessageHelper, RemoteEvents)
+  external/GTFO.EZ.Shared (submodule: SharedOwner, InfiniteToggles, MessageHelper, RemoteEvents, OwnPlayer, NonNegative, PlayerNames)
 ```
 ### 4.1 Projects
-- `src/GTFO.EZ` — the plugin (Plugin.cs, `Patches/*`, `Pure/GearJson.cs`).
+- `src/GTFO.EZ` — the plugin (Plugin.cs, `Patches/*`).
 - `src/GTFO.EZ.Core` — game-free logic, covered by `tests/GTFO.EZ.Core.Tests`.
 - `external/GTFO.EZ.Shared` — shared family source, compiled in.
 - `package/` — Thunderstore manifest, README, CHANGELOG, icon.

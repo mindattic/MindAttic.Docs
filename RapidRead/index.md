@@ -18,7 +18,8 @@ the same idea without a word cap, a subscription, or a narrower WPM range.
 
 ## How it works
 
-1. Paste text on the Home screen (file import - PDF, EPUB, DOCX, .txt - is ticketed, not yet built).
+1. On the Home screen, open a file (TXT, Markdown, PDF, EPUB, DOCX, ODT, RTF, HTML) or a web link, or paste text.
+   Other apps can also share text, links and files to RapidRead.
 2. Press Start reading. Each chunk is centered on its Optimal Recognition Point (ORP), the one letter the eye
    should land on, highlighted in the brand accent color.
 3. Adjust WPM (100-1000) and chunk size (1-5 words) live with the sliders; toggle Smart Pacing to add extra time
@@ -30,6 +31,10 @@ the same idea without a word cap, a subscription, or a narrower WPM range.
 - `engine/Chunker.kt` - pure Kotlin: tokenizing, chunking, per-chunk hold-time (plain RSVP formula, or Smart
   Pacing's length/punctuation-aware timing), and ORP index calculation. No Android dependency, fully unit-tested
   (`app/src/test/.../ChunkerTest.kt`).
+- `engine/Chapters.kt` - pure Kotlin: finds a document's chapters from its heading lines (numbered, bare roman
+  numerals in sequence, prologue/epilogue and the like; otherwise standalone article headings), skipping tables of
+  contents and page headers a PDF repeats. It runs each time a text is opened, so nothing extra is stored. With
+  chapters, the reader's slider and time left cover the current chapter; N and P on a keyboard move between them.
 - `data/ReaderSettings.kt` - WPM, chunk size, Smart Pacing and theme, persisted with Jetpack DataStore.
 - `ui/ReaderViewModel.kt` - owns the playback loop (a coroutine that delays by each chunk's hold time) and exposes
   a single `StateFlow<ReaderUiState>`.
@@ -39,5 +44,5 @@ the same idea without a word cap, a subscription, or a narrower WPM range.
 
 ## Status
 
-v0.1.0: core RSVP reading (paste text only) is built. See `docs/RELEASE.md` for the current milestone and
+v1.0.0: every feature of the current milestone is built; it is not on Google Play yet. See `docs/RELEASE.md` for the current milestone and
 `docs/SPEC.md` for the full planned product, including the features queued to go further than the apps above.

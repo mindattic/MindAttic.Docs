@@ -304,21 +304,21 @@ src/GTFO.EZ.AbsurdItems/
   HaloGrenade.cs         A thrown grenade flown with Halo 3's physics: bounce/stick, fuses, blast, team sync
   GrenadePanic.cs        Host: an enemy with a plasma stuck to it stops targeting players and runs
   StimPack.cs            Stim Pack consumable: I2-LP clone, overheal, damage boost
-  Blast.cs               The grenades' explosion, area damage, padlock damage, model and flash
+  GrenadeBlast.cs        A grenade going off: this mod's numbers and flash on Shared's one Blast
+  GrenadeModel.cs        The grenades' look: the lock melter's meshes, plus the plasma's glowing core
   Sounds.cs              The grenades' [Sounds] events, played through Shared's GameSounds
   HostLevelSettings.cs   The host's level settings in someone else's lobby (filled by GTFO.EZ; the
                          swap is Shared's HostValues)
   ConfigImport.cs        Carries moved settings over from GTFO.EZ's and GTFO.EZ.AbsurdWeapons' cfgs, once
   ConfigMigrations.cs    This mod's changed defaults, moved once by Shared's ConfigDefaults
-  DataBlocks.cs          Datablock cloning
   Pure/Formulas.cs       The items' numbers (no game types; unit tested)
   Pure/HaloGrenades.cs   Halo 3's grenade values converted to metres, with sources (unit tested)
-  LocalPlayerDamage.cs   Tells your own damage component from the host's bots'
-  NonNegative.cs         Holds percentage and weight settings at 0 or more
+  AtLeastOne.cs          Holds count settings (pickup size, carry cap) at 1 or more
   KitLoot.cs             The kit loot lottery Consumables Are Kits fills (here since GAI-T63; only this mod uses it)
-  Shared/                linked from external/GTFO.EZ.Shared (a git submodule, pinned at 3f4d61a; change it
+  Shared/                linked from external/GTFO.EZ.Shared (a git submodule, pinned at 9f6e1d1; change it
                          there): SharedOwner, the Insert/Delete toggles, MessageHelper, RemoteEvents,
-                         GameSounds, ConfigDefaults and HostValues
+                         GameSounds, ConfigDefaults, HostValues, Blast, BlastFalloff,
+                         DataBlockCopy, OwnPlayer, NonNegative, ModdedName and PlayerNames
 tests/GTFO.EZ.AbsurdItems.Tests/  NUnit tests for Pure/ - `dotnet test tests/GTFO.EZ.AbsurdItems.Tests`, no game needed
 package/                 Thunderstore manifest, icon (256x256, from logo.png), README and changelog
 logo.png                 Full-size logo

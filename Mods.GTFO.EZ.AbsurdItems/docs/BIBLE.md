@@ -23,11 +23,11 @@ Grenades, an overheal Stim Pack, and loot made of a few small kits.
 ```
  Plugin.cs ── DataBlocks (items 1203 Frag, 1204 Stim, 1205 Plasma, always registered)
    ├─ ArtifactBuffs / ArtifactGlow / Breadcrumbs
-   ├─ Grenades / HaloGrenade / GrenadePanic / Blast   (Pure/HaloGrenades.cs constants)
-   ├─ StimPack / LocalPlayerDamage
+   ├─ Grenades / HaloGrenade / GrenadePanic / GrenadeBlast   (Pure/HaloGrenades.cs constants)
+   ├─ StimPack
    ├─ ConsumablesAreKits (+ KitLoot)
    └─ HostLevelSettings (host's [Loot] values, handed over by GTFO.EZ)
- external/GTFO.EZ.Shared (SharedOwner, InfiniteToggles, MessageHelper, RemoteEvents)
+ external/GTFO.EZ.Shared (SharedOwner, InfiniteToggles, MessageHelper, RemoteEvents, Blast, OwnPlayer, DataBlockCopy)
 ```
 ### 4.1 Projects
 `src/GTFO.EZ.AbsurdItems` (plugin, `Pure/` formulas), `tests/GTFO.EZ.AbsurdItems.Tests`, `package/`.

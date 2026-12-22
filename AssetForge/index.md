@@ -37,6 +37,24 @@ command prints one line of JSON on success and `assetforge: <message>` on stderr
     words and tags kept in step by triggers. Typed upserts and reads, and `Search(words, filter)` with kind, maximum
     seconds, licence and quarantine filters, ranked by bm25 with the licence in force (the pack's, else the source's)
     joined. No migrations: a catalog of another schema version is recreated and `RecreatedReason` says so.
+  - Asset library (`Library/`, AF-T38): a SQLite catalog of the free game assets under `R:\Assets` (`LibraryDb`).
+    - Licence gate (`LicencePolicy`, `LicenceDetector`, AF-T41): CC0, public domain, CC-BY, OFL, MIT, Sonniss GDC and the
+      Unity Asset Store EULA are usable (the last two never redistributable); NC, ND, SA, GPL, personal-use and
+      all-rights-reserved are rejected; no licence text, or texts that disagree, is unknown and never used.
+    - Probes (`Library/Probes/`, AF-T42): kind from extension, path words and length; length, channels and sample rate from
+      WAV, AIFF, FLAC, Ogg and MP3 headers (no ffmpeg); image size without decoding; mesh triangle count (Assimp, up to
+      256 MB). What cannot be read stays empty. Images and meshes here are downloads, not owner-made art: only headers are
+      read, but Assimp and ImageSharp do parse them, so fetch only from the sources the licence gate accepts.
+    - Unity probe (`PrefabProbe`, `UnityPackageProbe`, AF-T43): lists a `.unitypackage` without extracting it and marks
+      prefabs holding a particle system or a VFX Graph effect as `vfx-prefab` (a binary prefab is unknown). `Extract`
+      writes only into a new folder, skips paths that would leave it and stops at a byte limit.
+    - Indexer (`LibraryIndexer`, `Tagger`, AF-T44): walks `<root>\<source>\<pack>\` (loose files of a source are its pack
+      `_root`), reads only files whose size or write time changed, tags them, links byte-for-byte duplicates and
+      quarantines every file without an accepted licence, with the reason. It writes only the catalog, never the store. A
+      file gone from disk leaves the catalog unless a game uses it.
+    - Usages (`LibraryDb.Use`, `Credits`, `Audit`, AF-T45): a game's use of a file is recorded per cue and refused for a
+      quarantined file; credits list every pack that needs attribution and thank the rest; the audit names used files that
+      are not allowed, not redistributable, gone from disk, or the same content under two cues.
 - `MindAttic.AssetForge.Cli` (`assetforge`): the command line over the library.
 
 ## Commands
@@ -99,6 +117,35 @@ about the vertical, then writes glTF 2.0. Prints `{"normalized":true,"outputPath
   purchased pack the right way is the per-pack `--yaw` (Kenney's packs commonly need 180).
 - **Skinned and animated glTF** is read and written natively (SharpGLTF): the transform is applied above the scene's
   root nodes, so skins and clips play unchanged. A skinned mesh node at the scene root follows its joints instead.
+
+### library
+
+The asset library (AF-T38): find a free game asset by what it is, use only what its licence allows, and credit it.
+
+- **Store**: `<root>\<source>\<pack>\...`, unzipped; the root is `R:\Assets` unless `--root` names another. Commands never
+  change it.
+- **Catalog**: `<root>\library.db` (`--db` for another file), SQLite: `licences`, `sources`, `packs`, `files` (kind,
+  format, size, hash, length, dimensions, triangles, tags, quarantine reason), `usages` (game, cue, file) and a
+  full-text index. A catalog of another schema version is recreated empty; a file that is not a catalog is refused.
+- **Licence gate**: a pack's licence is what its own licence, readme or credits files say, else its source's. Accepted: CC0,
+  public domain, CC-BY, OFL, MIT, Sonniss GDC, Unity Asset Store EULA. Everything else, and a CC-BY, OFL or MIT pack whose
+  author is not named, is quarantined: left out of searches and refused by `use`.
+
+```
+assetforge library index   [--pack <source>/<pack>]
+assetforge library search  "sword swing" --kind sfx --max-seconds 2 --licence cc0 --limit 20 [--include-quarantined]
+assetforge library show    1234
+assetforge library use     my-game Kenney/impact-sounds/Audio/hit.ogg sword-hit
+assetforge library credits my-game --out credits.md [--format md|txt]
+assetforge library audit
+```
+
+- `index` prints counts: `{"packs":1,"added":16,"updated":0,"unchanged":0,"removed":0,"missingInUse":0,"unreadable":0,"quarantined":0,"duplicates":0}`.
+- `search` finds files whose path words or tags start with every word given. `--kind` is one of `sfx`, `music`,
+  `vfx-prefab`, `vfx-texture`, `sprite`, `mesh`, `texture`, `material`, `font`, `icon`, `shader`, `anim`, `other`.
+- `show` and `use` take a file's id, its full path, or its path under the root. `use` replaces the file a cue had, and warns
+  when the file must stay in a private repo.
+- `credits` prints the text in its JSON, or writes it to `--out`. `audit` exits 1 when a game uses a file it may not.
 
 ## Consumers
 

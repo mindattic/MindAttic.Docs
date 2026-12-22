@@ -85,11 +85,11 @@ Also built and found by the comb: under F1.1, **Instant sentry placement** (G.EZ
 **Built membrane** — G.EZ-T179: `Plugin.Load` binds every feature's config, runs migrations, applies the patches and
 starts the host sync, joining E1 and E2 (R17).
 
-**Debt from the comb (MAT-T484)**, open stories under built containers, built with no behaviour change:
-G.EZ-T165 (consume Shared's four helpers; delete `GearJson.cs` whole), G.EZ-T180 (migrations through Shared's
+**Debt from the comb (MAT-T484)**, stories under built containers, built with no behaviour change:
+G.EZ-T165 (Shared's `OwnPlayer` and `NonNegative` replace the copies here; the dead `GearJson.cs` is gone; built), G.EZ-T180 (migrations through Shared's
 `ConfigDefaults`, requires T165), G.EZ-T181 (turret pool apart from turret counts), G.EZ-T182 (host re-apply out of
-`GameDataTweaks`), G.EZ-T183 (regression tests by feature, requires T180, T181), G.EZ-T184 (player names from a Shared
-helper the coordinator files, R35).
+`GameDataTweaks`), G.EZ-T183 (regression tests by feature, requires T180, T181), G.EZ-T184 (player names from Shared's
+`PlayerNames`, GES-T43; built).
 
 ### E2. Host-authoritative team play — G.EZ-T148 — built (MS-52)
 Every GTFO.EZ effect that touches other players follows the host and is announced, with accurate turret counts.
