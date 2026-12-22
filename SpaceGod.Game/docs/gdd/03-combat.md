@@ -339,5 +339,4 @@ out of fights, and a station's own guns cannot be taken over by hand as a defenc
 
 ## Gaps
 
-| Gap | What it should do | Where in the code | Size |
-|---|---|---|---|
+None.

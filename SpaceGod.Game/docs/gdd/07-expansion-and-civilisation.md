@@ -560,5 +560,4 @@ Status: built.
 
 ## Gaps
 
-| gap | what it should do (concrete enough to code from) | where in the code it would go | size |
-|---|---|---|---|
+None.
