@@ -172,15 +172,29 @@ Hull price is build points x 1,200 cr (`Economy::HullCost`, `HullPrice`).
 | Miner | 8.4 M | Courier | 1.8 M |
 | Ore tug, lane tender, corvette | 7.2 M | | |
 
-The player buys a Freighter, Miner, Courier or Destroyer at a lawful port with a shipyard. The price goes from the
-house account to the yard's owner. The hull appears at once (`Holdings::Buy`). AI yards build with shipyard build
+The player buys any class at a lawful port with a shipyard: the buy row in "Your fleet" steps through all 22
+(`Holdings::YardClasses`, US-T1195). A warship is sold only to a house in good standing with the yard's owner:
+`economy.warshipStanding` (5), and `economy.capitalStanding` (25) for a cruiser or anything bigger. The standing counted is
+the best of the player's pilot and the house's captains. The price goes from the house account to the yard's owner. The hull is then built (US-T1216): each day the order takes build
+points the yard has banked, up to `economy.slipRate` (1,000), until it has the hull's cost, and the ship is launched there.
+A courier takes 2 days at that pace, a freighter 9, a battleship 70, and longer at a yard that makes less or is building
+for its owner. "Your fleet" shows how far along each order is. Cancelling returns the price of the part not built. A yard
+that stops dealing with the house stops work, and one that falls loses the hull. AI yards build with shipyard build
 points. Warships and platforms cost 7.8% of hull price a year in upkeep.
+
+"Sell" on a hull's row in "Your fleet" offers both ways out of it (US-T1194). A yard pays 0.55 of the price less the hull's
+damage, and the hull flies the yard owner's flag from then on. The breakers pay 0.15 whatever its state. The hull has to
+lie at a shipyard that deals with the house, with nobody at its helm, not in a fight and not out on charter. Its cargo is
+sold with it, its captain is paid off and its insurance ends.
 
 ## 4.8 Fuel, ammunition and repair
 
 - Reaction mass is water or hydrocarbons, with He-3 at 0.0005 t per tonne. Refuel at a port's market or repair tab.
 - A tanker can be called: 40,000 cr plus 94.5 cr per tonne. AI tops up below 97%; lane rides burn none.
-- At the helm, flight and the cruise drive burn no reaction mass. FTL jumps and the autopilot's run out do.
+- At the helm the cruise drive, FTL jumps and the autopilot's run out burn reaction mass.
+- So does flying by hand (US-T1211): `cruise.handBurn` (10) times what each change of speed takes by the rocket equation, and
+  `cruise.boostBurn` (3) times that again on boost. Coasting burns nothing; flight assist's braking counts. A hull that
+  runs dry drifts. It warns at 15%; then refuel at a port or call a tanker. Fighter seats and AI crews are not charged.
 - Repair (`Combat/PortRepairs.cpp`, US-T266): hull costs 6,000 t of alloys and 400 t of electronics per km of hull;
   a mount 60 + 20 t per km (at least 0.5); shields 4 per km (at least 0.1); a missile 1.5 t of munitions, a round 0.05.
   Priced at the port's market, plus tax and yard labour.
@@ -202,17 +216,26 @@ Generated systems scale these. Income: port tax, wage tax, corporate tax, lane t
 (Sol). Sinks: warship upkeep, refits, hull building, losses.
 
 Lane toll is 5,000 cr + 0.5 cr per tonne of mass, paid to the lane keeper (the biggest lawful settlement owner at the
-ramp). Bulk freighters pay a share (`economy.freighterLaneToll`). Warships, patrols, pirates, tenders, tugs, haulers
-and the player's piloted hull pay nothing.
+ramp). Bulk freighters pay a share (`economy.freighterLaneToll`). Warships, patrols, pirates, tenders, tugs and haulers
+pay nothing. The player's hull pays as any other does, on every lane it joins (US-T1193).
+
+A jump gate charges the player's hull `economy.gateToll` (0.5, 0 to 5) of a lane toll for each light-year, plus the 3% per
+light-year on bulk cargo that traders pay. Half goes to the owner of each end. Warships cross free. A toll the purse
+cannot cover is owed: the purse goes below zero and the ship goes on.
 
 ### The player's money
 
-- At a port, purchases, repairs and fines spend the treasury of the flown hull's faction. The screen calls it
-  "Credits". Flying a navy hull spends the navy's treasury.
-- "Your fleet" (F10) has its own house account. "Deposit 10 M cr" and "Withdraw 10 M cr" move money between it and the
-  flown faction's treasury.
-- Each hull also has a running profit (`Ship::Credits`). Pirate kill pay, survey and derelict rewards, and harvest
-  contract pay add to it, not to a treasury.
+- The player has one account, the house's (US-T1205). Purchases, repairs, refits, fuel, tolls and fines spend it, and
+  every sale, contract, bounty and event pays into it, whatever hull they fly. Screens call it "Credits" or "account".
+- The account goes with the player from system to system. Ships and property left behind spend and earn in it too.
+- Flying another power's hull never touches that power's treasury, but for its service allowance: the power pays for the
+  hull's fuel, repairs and ammunition up to `economy.serviceAllowance` (5% of the hull's price) in 30 days. The player
+  pays the rest. New equipment is always the player's to pay for. The port screen shows what is left.
+- Prize money and plunder taken in battle still go to the flag the hull flies.
+- A player who takes a first helm with no money and no ships gets `economy.openingPurse` (250,000 cr), once.
+- Every reward goes into the purse the port takes payment from (`World::PayPlayer`, US-T1192): pirate kill pay, survey,
+  derelict and wreck pay, and harvest contracts. A trade over the comms is paid from it too. Each hull also keeps a
+  running profit (`Ship::Credits`), which is only its books.
 - A Freighter captain start (US-T247) gives a freighter under the house flag and 250,000 cr.
 
 ## 4.10 Player property
@@ -227,8 +250,8 @@ and the player's piloted hull pay nothing.
 | Claim | yield x base x 60; 300 cr/day; yield 4,000 x sqrt(40/base) t/day |
 | Plant (US-T265) | price 90 days of output at base; 100 cr per worker per day + 2,000; idle cost 25%; 10 days of stock; raid 5%/day at full danger takes 30%, plant down 3 days |
 
-Take into fleet (`Holdings::Enlist`) moves the flown hull and its cargo under the house flag at no cost. It refuses a
-pirate hull, an escort, a wreck, a hull in battle and one already owned.
+A flown hull that is not the house's can be bought from its owner or stolen (US-T1196, chapter 5). Its cargo comes with it.
+Neither works on a pirate hull, an escort, a wreck, a hull in battle or one already owned.
 
 ## 4.11 Trade desk
 
@@ -301,17 +324,12 @@ A freighter's grid is 6 cells wide with rows for each pod.
 - Sources: production, trade margins, contracts, bounties, salvage, mining, property income.
 - Sinks: port tax, wages, tolls, upkeep, repairs, fuel, insurance, fines, hull purchases, raids.
 - A freighter costs 43 times the Freighter captain's starting purse.
-- At the helm the cruise drive crosses a system in under a minute and burns nothing. AI haulers take days (chapter 6).
+- At the helm the cruise drive crosses a system in minutes and burns reaction mass (chapter 6). AI haulers take days.
 
 ## Gaps
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Player spends their hull's whole faction treasury, and can move it into the house account 10 M at a time | One player wallet. Market, repair, fines and refuel spend it. A navy or company hull uses a service allowance. Remove Deposit from a foreign purse, or gate it on ownership | `Economy.cpp`, `Economy/Holdings.cpp`, `Combat/PortRepairs.cpp`, `Combat/Outfitting.cpp`, `Law/Law.cpp` (`PayFine`), `UI/Hud.Boards.cpp` | L |
-| "Take into fleet" gives any lawful hull for free | Allow it only for bought hulls and lawful prizes. Otherwise charge `HullPrice`, or record theft as a crime with a bounty | `Holdings::Enlist`, `Law.cpp` | M |
-| Rewards paid to `Ship::Credits` cannot be spent | Pay pirate kill, survey, derelict and harvest rewards into the same wallet that ports spend | `Law.cpp` (`PayPirateKills`), `DeepSpaceLife.cpp`, `Economy/GasHarvest.cpp`, `Comms/Comms.cpp` | S |
-| The piloted hull pays no lane toll and no gate toll | Charge `Economy::LaneToll` on joining a lane and a mass-based toll on a gate crossing, paid to the keeper or gate owner; warships exempt | `World::PayToll`, `UnitySpaceApp.Lanes.cpp` (`BeginRide`), `UnitySpaceApp.Main2.cpp` (`UpdateGateActivation`) | S |
-| Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
-| The house cannot sell or scrap a hull | Sell at a yard for `HullPrice` x 0.55 less damage; scrap for 0.15; same for plants and warehouses | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
-| Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |
-| The player can buy only four hull classes | Offer each class the yard builds, gated by standing and licence (warships by polity standing) | `UI/Hud.Boards.cpp` buy list, `Holdings::CanBuyAt` | S |
+| Prize money goes to the flag the player flies | A prize court pays the player a share of a hull or cargo taken for another power | `Combat/War.cpp` | S |
+| The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
+

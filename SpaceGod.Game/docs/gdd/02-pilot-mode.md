@@ -7,6 +7,7 @@ a satellite. How the god takes a seat is chapter 01, 1.5. Weapons and damage are
 
 ## 2.1 Seats
 
+The helm's and cockpit's panels name roll, match speed, drift and flip as they are bound now (`KeyNames.h`, US-T1188).
 Every seat is an `IEmbodiable` (`SpaceGodCore/Embodiment/Embodiment.h`). Each shows its own keys in a role panel
 (`EmbodimentRoles.cpp`).
 
@@ -272,7 +273,7 @@ Source: `Combat/FlightDecks.cpp` (`Capturing`, `Guidance`), `SpaceGod/UnitySpace
 
 | Drive | Figures |
 |---|---|
-| Cruise (in system) | 300 to 3e8 km/s, rise 1 s, clearance 1.5 s; spool 2.5 s (fighter) to 8 s (carrier) |
+| Cruise (in system) | 300 km/s to the hull's top (50 to 400 c, US-T1210), rise 1 s, clearance 1.5 s; spool 2.5 s (fighter) to 8 s (carrier) |
 | Hyperlane | Strafe 750 km/s, response 0.3 s; keys `1`, `2`-`9`, `Y` back into lane |
 | FTL | Align within 3 deg, hold within 8; capital drive 1 ly/day, 7 ly a jump, 6 h spool, 12 h cool; survey drive 2 ly/day, 9 ly; jump ring 1 ly/day, 5 ly, up to 3000 t, 150,000 cr |
 
@@ -303,5 +304,3 @@ Self-destruct fuses: small craft 5 s, light hull 8 s, capital 15 s, station 20 s
 | Saved docked state | Berth survives save and load; undock places the ship at the berth | `Infrastructure::RequestBerth`, persistence registrations | M |
 | Planetary landing and takeoff | Approach a surface port, land, trade, lift off; view from outside only | `Combat/PilotFlight.*`, `ShipPhase::Landed`, port screen | L |
 | Satellite actions | Give the seat a job: sensor sweep that reveals contacts, relay, or jam | `Embodiment/SatelliteSeat.cpp`, `Sensors/` | M |
-| Stale role panel keys | Helm and cockpit panels must say roll is `Ctrl+A/D`, not `Z/X` | `Embodiment/EmbodimentRoles.cpp:69,107` | S |
-| Stale drift help | Say `Left Alt`, not `R` | `SpaceGod/Input/DriftKey.cpp:14` | S |

@@ -41,6 +41,7 @@ and per-group reset), Display (Apply, 10 s revert), Credits, Developer (not in S
 | Dev menu | Shift+F1 (Shift+F2 opens Spawn) | All, Spawn, Enemies, Travel, Helm, Combat, Embodiment, Presentation, Showcase, Developer |
 | Port | Shift+M | tabs Market (M), Outfitting (F2, yards), Repair and Rearm, Contracts (F7), Bounties (F4), Fleet and property (F10), Trade desk (\), Crew, Locals, News (X); number keys |
 | Trade desk | \ | tabs Runs, News, Charters, Insurance, Warehouses |
+| Missions | Shift+F7 | the pilot's callsign, rank, medals and tally, the missions on offer, the last debriefing |
 | Comms | Shift+H (envoy F12) | hail and replies; wing orders Shift+Z; radio tuner Shift+C |
 
 ## 11.3 The HUD
@@ -79,12 +80,21 @@ aimSensitivity, invertAim, invertMove, swapSticks, triggerDeadZone, vibration, p
 ### Joystick and HOTAS
 
 `Input/Joystick.h` (US-T825). Up to 8 axes mapped to Pitch, Yaw, Roll, StrafeX, StrafeY and Throttle, each with source,
-invert, inner and outer dead zones and exponent. **Joystick buttons cannot be bound.** Status: partly built.
+invert, inner and outer dead zones and exponent. Up to 128 buttons and 4 hats a stick can be bound in any slot with any
+trigger mode, like a key; a hat is four inputs, and a diagonal is two of them at once. Each binding belongs to the stick it
+was pressed on, so button 1 of the stick and button 1 of the throttle are different (`Input/JoystickButtons.h`, US-T1223).
+Two sticks of the same model count as one. Status: built.
 
 ### Rebinding
 
 Settings > Controls > Key bindings. Three slots per action; keys, mouse buttons and pad inputs; trigger modes Press,
 Hold, Double-tap, Long press. Status: built.
+
+### A controller unplugged
+
+The pad or joystick in use going away opens the pause menu, which says which one is gone. Plugging it back in closes the
+menu and play goes on; Resume goes on without it. In co-op a line says so and the session runs on. A spare that has not
+been used never stops the game. `gameplay.pauseOnControllerLoss`, on by default (`Input/ControllerWatch.*`, US-T1199).
 
 ## 11.5 Key table
 
@@ -143,6 +153,8 @@ ability slot, Alt for a fire group, Alt+Shift for its fire mode.
 | Screen: outfitting | F2 | `outfit` |
 | Screen: bounty board | F4 | `bounties` |
 | Screen: contracts | F7 | `contracts` |
+| Screen: missions | Shift+F7 | `missions` |
+| Screen: photo mode | Ctrl+Shift+P | `photoMode` |
 | Screen: fleet | F10 | `fleet` |
 | Screen: trade desk | Backslash | `trade` |
 | Screen: envoy (hail polity) | F12 | `hail` |
@@ -267,7 +279,7 @@ light, guns, law, missiles, flight).
 
 | Page | Main settings |
 |---|---|
-| Gameplay (`gameplay.`) | autosaveInterval (Off / 2 / 5 / 10 / 15 / 30 min), autosaveSlots (1 / 3 / 5 / 10), autosaveOnDock, autosaveBeforeJump, difficulty, freePossession, pauseOnFocusLoss, confirmQuit, clockFormat, dateOrder, distanceUnits, notices, cinematicLaunch |
+| Gameplay (`gameplay.`) | autosaveInterval (Off / 2 / 5 / 10 / 15 / 30 min), autosaveSlots (1 / 3 / 5 / 10), autosaveOnDock, autosaveBeforeJump, difficulty, freePossession, pauseOnFocusLoss, pauseOnControllerLoss, confirmQuit, clockFormat, dateOrder, distanceUnits, notices, cinematicLaunch |
 | Graphics (`graphics.`) | quality preset, anti-aliasing, resolution scale 50 to 100%, upscaler Spatial / TSR, FOV (flight 60, cockpit 70, free 60, person 70, turret 55), bloom, depth of field, motion blur, lens flares, AO, anisotropy, chromatic aberration, grain, sharpening, vignette, space dust, hardware ray tracing, frame-rate cap, `scale.trueScale`, sky brightness, default sky, nebula resolution |
 | Display (`display.`) | background and menu frame caps, brightness, HDR and peak nits, low latency |
 | Interface | `comms.maxVoices` 1 to 3; `interface.`: crosshair colour and style, hit markers, off-screen indicators, safe zone, show FPS, target labels, velocity marker angle, wing comms menu time; `radio.`: chatterDensity, minPriority, subtitles |
@@ -275,18 +287,22 @@ light, guns, law, missiles, flight).
 | Audio | chapter 12 |
 | Developer | chapter 14 |
 
-## 11.8 Not present
+## 11.8 Photo mode
 
-No photo mode. No localisation: all text is English literals in code. No in-game handling of a gamepad or joystick
-being unplugged. No loading screen.
+Ctrl+Shift+P stops the world, takes the HUD away and frees the camera (`UnitySpaceApp.Photo.cpp`, US-T1224). W A S D, Q
+and E move, the mouse turns, the wheel or Up / Down zooms the lens (5 to 110 degrees), Left / Right tilts, and B steps the
+blur of what is out of focus (off, light, medium, strong), focused on what the middle of the picture meets. A click or
+Enter takes a picture into `Saved/Photos`, without the strip of keys; O opens the folder. On a pad: the sticks, the d-pad,
+A to take, X blur, Y the strip, B back. Esc or the key again puts the camera back and time runs on. It is refused in co-op
+(time is everyone's) and between the stars.
+
+## 11.9 Not present
+
+No localisation: all text is English literals in code. No loading screen.
 
 ## Gaps
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Joystick buttons and hats | Read buttons and hats; let them be bound in any slot with trigger modes | `Input/Joystick.h`, `JoystickDevice`, `Input/KeyBindings.cpp` | M |
 | Loading screen and title screen | A screen over start-up, New Game, load and shader warm-up, so no hitch or black frame shows (US-T993) | `Game/`, `Config/DefaultEngine.ini` | M |
-| Controller disconnect | Detect a lost pad or stick, pause and say so, resume on reconnect | `Input/Gamepad.h`, `Input/Joystick.h` | S |
 | Localisation | Move UI and help strings to string tables; a language setting | `UI/`, `SpaceGodCore/GameManual.cpp` | L |
-| Photo mode | Free camera with the HUD off, time frozen, FOV, roll, depth of field, a screenshot key that needs no `-capture` | new `UI/PhotoMode`, `Camera/` | M |
-| Stale HUD-mode description | Say Z is match speed, not roll left | `Input/KeyBindings.cpp:240` | S |

@@ -44,6 +44,7 @@ All built.
 |---|---|
 | Combat (`CombatSounds`, US-T241) | autocannon, vulcan, railgun, laser, point defence, phaser, plasma, tachyon lance, homing missile, rocket, hive, torpedo, flak, EMP, mine laid, shield hit, hull hit, round shot down, section lost, mine or EMP burst, hull explosion; voice caps, distance falloff, far sounds low-passed; played reversed under a hold rewind (US-T427) |
 | Flight (`FlightSounds`, US-T242) | engine loop by role and mass, afterburner and ignition, drift murmur, RCS puffs, flip, launch catapult, cruise spool / engage / drop / cancel, lane entry and exit, gate crossing, FTL spool / jump / arrival and loops, passing engines, hull thud (at most every 0.12 s) |
+| Seats (`SeatSounds`, US-T1226) | a mech's footfalls, landing and jump jets (another's mech placed on its hull, out of hearing past 90 of its heights), the repair torch while it works, a possession's energy going into the hull and coming back out |
 | Alerts (Interface bus) | missile lock, inbound, shields collapse, hull critical, propellant low and dry, self-destruct, Bio Mass contact |
 | Interface (`InterfaceSounds`, US-T244) | button hover and press, panel open and close, toast, news, incoming hail, comms line, contract taken / completed / failed, credits, save done, hit cues (Shield, Hull, WeakPoint, Kill, Disabled), pip change, focus sweep |
 
@@ -67,8 +68,10 @@ built, except docking traffic. Design and costs: [COMMS_RADIO.md](../COMMS_RADIO
 - **Tuner** (Shift+C): dial, activity, tune, monitor or mute each channel, presets 1 to 8, scan.
 - **Situations** (8 lines each): Idle, DockingRequest, Clearance, Departure, PatrolCheckIn, ContactReport, TradeQuote,
   ConvoyCall, Distress, BattleCallout, BattleOver, PirateTaunt, BountyNotice, RelayBulletin.
-- The world raises no arrival or departure at a settlement, so docking and undocking traffic never plays
-  (`ChatterEvents.h`, TODO US-T577).
+- Docking and undocking is heard on the port's Traffic channel (`ChatterEvents.h`, US-T1225): a ship coming in asks for a
+  berth, the port clears it by name (a few seconds later, or when its turn at the ring comes), and a ship leaving calls its
+  departure. Escorts, raiders and the hull in the player's hands make no such calls. At most 3 a frame; none past about
+  900x warp.
 - Settings: `radio.chatterDensity`, `radio.minPriority`, `radio.subtitles`, `radio.effect`, `radio.squelch`.
   Console `sg.Radio`; stats `stat SpaceGodRadio`.
 
@@ -99,6 +102,3 @@ kept (`Captions.h`). Size and background are settings. Radio lines are not capti
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Docking and undocking radio traffic | Raise arrival and departure events at settlements and play DockingRequest, Clearance, Departure | `SpaceGodCore/Radio/ChatterEvents.h`, Fleet events | M |
-| No sound for mech, repair robot or possession | Mech footsteps and jump jets, repair torch, the possession energy crossing | `Audio/FlightSounds.cpp` (or new `SeatSounds`), from `Views/MechView`, `EvaWorkerView`, `PossessionFx` | M |
-| Stale Piper log message | Say "falling back to Windows SAPI" instead of "it stays silent" | `Voice/PiperTts.cpp:60` | S |

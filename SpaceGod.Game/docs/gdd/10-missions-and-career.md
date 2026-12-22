@@ -17,7 +17,8 @@ the code; where a doc differs, the code wins. Core paths are under `Cpp/Source/S
 
 **For the player.** Short combat jobs that drop them straight into a fight. Ticket US-T812. Status: built.
 
-**Sees and does.** The Missions drawer lists offers with Brief, Accept and Launch. Accept drops the player into the
+**Sees and does.** `Shift+F7` opens the Missions board, and a MISSIONS badge at the screen's edge says how many offers
+came in since it was last open, in the quiet HUD too (US-T1189). The board lists offers with Brief, Accept and Launch. Accept drops the player into the
 fight through Fly this. Only one mission is accepted at a time. A result banner ("MISSION COMPLETE" or "FAILED") shows
 for 8 s (US-T903), and the debrief is on the board.
 
@@ -53,10 +54,10 @@ ship's helm, and sets warp 0. Losing the player craft returns to command (US-T90
 
 ## 10.3 Pilot career
 
-**For the player.** A record that says who they are and how they did. Status: built, except naming.
+**For the player.** A record that says who they are and how they did. Status: built.
 
-- **Callsign.** Default "Alpha One". The board shows it. It changes only by `sg.Missions callsign <name>`: no screen
-  edits it.
+- **Callsign.** Default "Alpha One". The field on the board's pilot line sets it (24 letters at most; Enter or SET keeps
+  it, Esc leaves it), as does `sg.Missions callsign <name>`. In co-op it is everyone's (US-T1190).
 - **Rank** by merit. Merit also grows from `BattleContribution` standing for any fight, so an unflown fight that earns
   something still gets a "Sortie:" debrief.
 
@@ -99,7 +100,7 @@ treasury, capped by it.
 | Escape pods | 8,000 per person rescued; pirates 20,000 per head | 5 (pirates 3) | at the pod | 1000 |
 | Anomalies | Ghost transponder 120,000; venting ice 60,000 + 1 He-3 crate; lensing 220,000; silent pod 40,000 + platinum; old probe 150,000 + electronics | - | 3 d | 1000 |
 
-The `pay` difficulty factor is not applied to these payments (see Gaps).
+Credits are scaled by the `pay` difficulty factor, as contract pay is (US-T1191). The patron still pays what it offered.
 
 ## 10.5 Contracts (F7 board)
 
@@ -215,7 +216,7 @@ boarding.
 **First-session prompts** (US-T901, first Quick Start of a profile): Find a fight, Fly this, Let go, Switch scale.
 Each completes after 20 s at most.
 
-Tutorial step text names keys literally, so rebinding does not change it. The first-session prompts do follow it.
+The tutorial's steps and the first-session prompts name the keys as they are bound now, so rebinding changes them.
 
 ## 10.12 What keeps a player going
 
@@ -227,6 +228,11 @@ Tutorial step text names keys literally, so rebinding does not change it. The fi
 | Hour 5 to 20 | ships and fleet, charters, trade, Influence, wars and objectives | economy, US-T105 |
 | Hour 20 to 50 | the frontier past 50 ly, relics, society, galaxy-scale war | US-T1017 |
 
+Achievements (US-T1227, `SpaceGod/Achievements.h`): 20 of them, fed by the career's tally, medals, rank and missions,
+the god's contracts, discoveries and Influence level, and the ships owned. Each is toasted when earned and kept on the
+profile with its date, not in a save; Main menu > Extras > Achievements lists them. An older save earns at once what it
+already holds. Scripted runs earn none.
+
 No campaign, story chain or end condition ties these together. Ranks top out at 800 merit, Influence at level 10.
 
 ## Gaps
@@ -235,8 +241,3 @@ No campaign, story chain or end condition ties these together. Ranks top out at 
 |---|---|---|---|
 | No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
 | Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
-| Director pay ignores difficulty | Apply `Difficulty::PayFor` to `EventDirector` payments, as contracts do | `Events/EventDirector` pay | S |
-| No way to set the callsign in game | A text field on the pilot line of the board and on New Game | `UI/Hud.Missions.cpp`, New Game page in `UI/MainMenu.cpp` | S |
-| Missions hard to find | A key action that opens the Missions board and a badge when an offer arrives in the quiet HUD | `Input/KeyBindings.cpp`, `UI/Hud.Missions.cpp` | S |
-| Tutorial text is stale and fixed | Build step text from the live bindings; fix "Z and X roll" (roll is Ctrl+A / Ctrl+D) here and in the manual | `Tutorial.cpp`, `GameManual.cpp`, `UnitySpaceApp.Tutorial.cpp` | S |
-| No achievements | A per-profile list fed by the tally, medals, discoveries and contracts, shown under Extras | new `Persistence/Achievements`; `UI/MainMenu.cpp` | M |

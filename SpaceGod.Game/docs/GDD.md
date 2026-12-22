@@ -107,51 +107,51 @@ person, M a few days, L a week or more. The order is by what a player would miss
 
 | Ticket | What | Chapter | Size | When it is done |
 |---|---|---|---|---|
-| US-T1188 | Key names in the help match the bindings | [11](gdd/11-interface-and-controls.md) | S | The role panels, tutorial, manual, drift help and HUD-mode text name roll, match speed and drift as they are bound now, read from the live bindings where they can be |
-| US-T1189 | A key and a badge for the Missions board | [10](gdd/10-missions-and-career.md) | S | One key opens the Missions board, and the quiet HUD shows a badge when an offer arrives |
-| US-T1190 | Set the callsign in the game | [10](gdd/10-missions-and-career.md) | S | A text field on the Missions board's pilot line sets the callsign |
-| US-T1191 | Opportunity pay follows the difficulty | [10](gdd/10-missions-and-career.md) | S | Event director payments go through Difficulty::PayFor, as contracts do |
-| US-T1192 | Every reward is money the player can spend | [4](gdd/04-economy.md) | S | Pirate kill, survey, derelict and harvest pay reaches the purse a port takes payment from |
-| US-T1193 | The player pays lane and gate tolls | [4](gdd/04-economy.md) | S | Joining a lane and crossing a gate charge the hull the toll the AI pays, and a crossing takes its days on the clock |
-| US-T1194 | Sell or scrap a hull the house owns | [4](gdd/04-economy.md) | S | The fleet panel sells a hull at a yard for part of its price less damage, or scraps it |
-| US-T1195 | Buy every hull a yard builds | [4](gdd/04-economy.md) | S | The buy list offers each class the yard builds, warships gated by standing |
-| US-T1196 | Taking another power's hull or money is theft | [5](gdd/05-piracy-and-law.md) | S | Enlisting a hull or draining a purse the house does not own needs payment or records a crime with its bounty |
-| US-T1197 | Powers ban goods | [5](gdd/05-piracy-and-law.md) | S | Each power has a banned list that patrols seize, back doors pay for and the market panel shows |
-| US-T1198 | Mines can be shot | [3](gdd/03-combat.md) | S | Mines have hit points and point defence and guns clear them |
-| US-T1199 | Losing a controller pauses the game | [11](gdd/11-interface-and-controls.md) | S | A pad or stick unplugged in play pauses and says so, and play goes on when it returns |
+| US-T1188 | Key names in the help match the bindings (built) | [11](gdd/11-interface-and-controls.md) | S | The role panels, tutorial, manual, drift help and HUD-mode text name roll, match speed and drift as they are bound now, read from the live bindings where they can be |
+| US-T1189 | A key and a badge for the Missions board (built) | [10](gdd/10-missions-and-career.md) | S | One key opens the Missions board, and the quiet HUD shows a badge when an offer arrives |
+| US-T1190 | Set the callsign in the game (built) | [10](gdd/10-missions-and-career.md) | S | A text field on the Missions board's pilot line sets the callsign |
+| US-T1191 | Opportunity pay follows the difficulty (built) | [10](gdd/10-missions-and-career.md) | S | Event director payments go through Difficulty::PayFor, as contracts do |
+| US-T1192 | Every reward is money the player can spend (built) | [4](gdd/04-economy.md) | S | Pirate kill, survey, derelict and harvest pay reaches the purse a port takes payment from |
+| US-T1193 | The player pays lane and gate tolls (built) | [4](gdd/04-economy.md) | S | Joining a lane and crossing a gate charge the hull the toll the AI pays, and a crossing takes its days on the clock |
+| US-T1194 | Sell or scrap a hull the house owns (built) | [4](gdd/04-economy.md) | S | The fleet panel sells a hull at a yard for part of its price less damage, or scraps it |
+| US-T1195 | Buy every hull a yard builds (built) | [4](gdd/04-economy.md) | S | The buy list offers each class the yard builds, warships gated by standing |
+| US-T1196 | Taking another power's hull or money is theft (built) | [5](gdd/05-piracy-and-law.md) | S | Enlisting a hull or draining a purse the house does not own needs payment or records a crime with its bounty |
+| US-T1197 | Powers ban goods (built) | [5](gdd/05-piracy-and-law.md) | S | Each power has a banned list that patrols seize, back doors pay for and the market panel shows |
+| US-T1198 | Mines can be shot (built) | [3](gdd/03-combat.md) | S | Mines have hit points and point defence and guns clear them |
+| US-T1199 | Losing a controller pauses the game (built) | [11](gdd/11-interface-and-controls.md) | S | A pad or stick unplugged in play pauses and says so, and play goes on when it returns |
 | US-T1200 | Cruise and FTL effects on every ship | [13](gdd/13-art-and-effects.md) | S | AI hulls show the cruise and FTL flashes the helm's hull shows |
-| US-T1201 | Vents follow the halves of a split wreck | [13](gdd/13-art-and-effects.md) | S | Fire and gas come from the drifting bow and stern, not from where the hull was |
-| US-T1202 | Stations are drawn from inside | [1](gdd/01-god-mode.md) | S | The god's inside view shows a station's decks as it does a hull's |
-| US-T1203 | A crash leaves a report | [14](gdd/14-session-and-technology.md) | S | The next start after a crash says so and names the folder with the log and dump |
-| US-T1204 | The Piper message says what happens | [12](gdd/12-audio-and-radio.md) | S | The log says Windows speech takes over when Piper is missing |
+| US-T1201 | Vents follow the halves of a split wreck (built) | [13](gdd/13-art-and-effects.md) | S | Fire and gas come from the drifting bow and stern, not from where the hull was |
+| US-T1202 | Stations are drawn from inside (built) | [1](gdd/01-god-mode.md) | S | The god's inside view shows a station's decks as it does a hull's |
+| US-T1203 | A crash leaves a report (built) | [14](gdd/14-session-and-technology.md) | S | The next start after a crash says so and names the folder with the log and dump |
+| US-T1204 | The Piper message says what happens (built) | [12](gdd/12-audio-and-radio.md) | S | The log says Windows speech takes over when Piper is missing |
 
 ### Second: systems that make the hours worth it
 
 | Ticket | What | Chapter | Size | When it is done |
 |---|---|---|---|---|
-| US-T1205 | One wallet for the player | [4](gdd/04-economy.md) | L | The player has one purse that ports, fines, repair and fuel spend, and a navy hull no longer hands over its navy's treasury |
+| US-T1205 | One wallet for the player (built) | [4](gdd/04-economy.md) | L | The player has one purse that ports, fines, repair and fuel spend, and a navy hull no longer hands over its navy's treasury |
 | US-T1206 | More kinds of mission, paid | [10](gdd/10-missions-and-career.md) | M | Recon, salvage, ferry and strike missions, paid in credits by difficulty, with the pay on the board |
 | US-T1207 | A campaign to finish | [10](gdd/10-missions-and-career.md) | L | A chain of objectives over war, frontier and relics with a visible end and a reward |
 | US-T1208 | A pirate career | [5](gdd/05-piracy-and-law.md) | L | Join a clan at a haven, take its jobs, rise in it, share its plunder and be hunted for betraying it |
-| US-T1209 | Surrender to the law | [5](gdd/05-piracy-and-law.md) | M | A wanted player can give up cargo and money or serve time, or pay a fine in parts |
-| US-T1210 | The cruise drive has a cost and a limit | [6](gdd/06-travel.md) | M | Crossing a system burns reaction mass by mass and distance, at a speed set by the hull |
-| US-T1211 | Flying by hand burns reaction mass | [4](gdd/04-economy.md) | M | Thrust and boost use propellant, so refuelling matters away from FTL |
+| US-T1209 | Surrender to the law (built) | [5](gdd/05-piracy-and-law.md) | M | A wanted player can give up cargo and money or serve time, or pay a fine in parts |
+| US-T1210 | The cruise drive has a cost and a limit (built) | [6](gdd/06-travel.md) | M | Crossing a system burns reaction mass by mass and distance, at a speed set by the hull |
+| US-T1211 | Flying by hand burns reaction mass (built) | [4](gdd/04-economy.md) | M | Thrust and boost use propellant, so refuelling matters away from FTL |
 | US-T1212 | Dock by flying there | [6](gdd/06-travel.md) | M | Docking needs the hull close and slow, with an automatic approach on the same key |
 | US-T1213 | The berth survives a save | [2](gdd/02-pilot-mode.md) | M | A docked hull loads docked and leaves from its berth |
 | US-T1214 | Tow a hull | [6](gdd/06-travel.md) | M | The tractor takes a derelict or crippled hull to a yard for salvage or rescue pay |
 | US-T1215 | Plan a whole trip | [6](gdd/06-travel.md) | M | One route to any port over lanes, gates and FTL with its time, fuel and toll, flown by one autopilot |
-| US-T1216 | A bought hull is built | [4](gdd/04-economy.md) | M | A hull ordered at a yard takes its build points and is delivered when done |
-| US-T1217 | Orders from the god view | [1](gdd/01-god-mode.md) | L | Select ships and order them to move, attack, defend, follow or hold, limited by Influence |
-| US-T1218 | Select several ships | [1](gdd/01-god-mode.md) | M | Shift click or a box picks several ships and orders go to all of them |
+| US-T1216 | A bought hull is built (built) | [4](gdd/04-economy.md) | M | A hull ordered at a yard takes its build points and is delivered when done |
+| US-T1217 | Orders from the god view (built) | [1](gdd/01-god-mode.md) | L | Select ships and order them to move, attack, defend, follow or hold, limited by Influence |
+| US-T1218 | Select several ships (built) | [1](gdd/01-god-mode.md) | M | Shift click or a box picks several ships and orders go to all of them |
 | US-T1219 | Stage a battle | [1](gdd/01-god-mode.md) | M | Pick hulls, sides and a place, start the fight and replay it |
 | US-T1220 | Powers on a thing | [1](gdd/01-god-mode.md) | L | Influence buys the god a mend, a shield, a silence or a strike on what is selected |
 | US-T1221 | The satellite seat has a job | [2](gdd/02-pilot-mode.md) | M | A satellite can sweep for contacts, relay or jam |
 | US-T1222 | A pilot sees only what the seat senses | [1](gdd/01-god-mode.md) | M | Weapon fire, wrecks, craft and mechs outside the seat's contacts are not drawn |
-| US-T1223 | Joystick buttons and hats | [11](gdd/11-interface-and-controls.md) | M | Buttons and hats can be bound in any slot |
-| US-T1224 | Photo mode | [11](gdd/11-interface-and-controls.md) | M | A free camera with time stopped, the HUD off, lens and roll, and a picture key |
-| US-T1225 | Docking talk on the radio | [12](gdd/12-audio-and-radio.md) | M | Arrivals and departures are heard asking for and getting clearance |
-| US-T1226 | Sound for the mech, the repair robot and possession | [12](gdd/12-audio-and-radio.md) | M | Footfalls, jump jets, the torch and the crossing are heard |
-| US-T1227 | Achievements | [10](gdd/10-missions-and-career.md) | M | A list on the profile fed by the tally, medals, discoveries and contracts |
+| US-T1223 | Joystick buttons and hats (built) | [11](gdd/11-interface-and-controls.md) | M | Buttons and hats can be bound in any slot |
+| US-T1224 | Photo mode (built) | [11](gdd/11-interface-and-controls.md) | M | A free camera with time stopped, the HUD off, lens and roll, and a picture key |
+| US-T1225 | Docking talk on the radio (built) | [12](gdd/12-audio-and-radio.md) | M | Arrivals and departures are heard asking for and getting clearance |
+| US-T1226 | Sound for the mech, the repair robot and possession (built) | [12](gdd/12-audio-and-radio.md) | M | Footfalls, jump jets, the torch and the crossing are heard |
+| US-T1227 | Achievements (built) | [10](gdd/10-missions-and-career.md) | M | A list on the profile fed by the tally, medals, discoveries and contracts |
 
 ### Third: depth
 

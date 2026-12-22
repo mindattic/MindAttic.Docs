@@ -17,6 +17,7 @@ Code: `Cpp/Source/SpaceGodCore/Law/`, `Systems/PirateClans.cpp`, `Combat/` (raid
 | Sell plunder | "Sell ... to fences" at a haven or lawless station |
 | Sell goods a port will not take | the back door on the trade desk (`\`) |
 | Pay a fine when a patrol hails | 1 |
+| Give up cargo and money, or serve time, when a patrol hails | 2, 3 |
 | Pay a bounty | "Pay bounty" on the port's market panel, even when docking is refused |
 | Take a bounty, deliver or ransom prisoners | F7, F4 |
 | Answer a pirate's demand | 1 hand over, 2 refuse |
@@ -40,6 +41,7 @@ warships 2 million.
 | Smuggling | 5 | 8 | 20,000 |
 | Trespass | 3 | 5 | 10,000 |
 | Claim jumping | 4 | 6 | 15,000 |
+| Stealing a ship | 20 | 30 | 100,000 and the price of the hull |
 | Fleeing a scan | 6 | 10 | 30,000 |
 
 | Rule | Value (`Law.cpp`) |
@@ -53,6 +55,14 @@ warships 2 million.
 
 A record belongs to the hull's captain (US-T148). Changing hulls leaves the bounty behind. That is by design.
 
+### Taking a hull (US-T1196)
+
+A hull the player flies but does not own belongs to its power or company. "Your fleet" offers two ways to make it the
+house's. "Buy" pays its owner the yard price less damage, and a warship needs the same standing as at a yard (chapter 4).
+"Steal it" costs nothing. Seen by anyone else, it is a crime, and the bounty holds the price of the hull. Unseen, nobody
+posts anything, as with every crime. Pirate hulls cannot be taken this way. Prizes and a new game's own ship are free. A
+power's treasury can no longer be moved into the house account.
+
 ### Patrols
 
 Patrols are non-escort military ships of a military, non-pirate faction that is not already hostile.
@@ -61,7 +71,7 @@ Patrols are non-escort military ships of a military, non-pirate faction that is 
 - Routine scans happen only in the patrol's own jurisdiction. A navy does not stop its own warships. The same patrol
   waits 0.5 days before scanning again; trespass is recorded at most once a day.
 - A scan seizes contraband from the personal hold and records Smuggling.
-- A wanted hull is interdicted. Pay (1) before the timer ends or the patrol attacks.
+- A wanted hull is interdicted. Pay (1), surrender (2) or serve time (3) before the timer ends, or the patrol attacks.
 - Leaving range or dropping off its sensors (silent running, a body in the way) counts as fleeing.
 
 ### Paying
@@ -69,13 +79,32 @@ Patrols are non-escort military ships of a military, non-pirate faction that is 
 Paying clears the bounty and lifts standing to at least -25. The money goes to the faction. A fine to your own faction
 is lost as court costs (U.SPC-T389).
 
+### Surrender (US-T1209)
+
+A wanted captain a patrol hails has two more ways out, and both settle the bounty as paying does.
+
+- 2 gives up all the cargo aboard, at base price, and the money the fine still asks. The patrol accepts if that covers
+  `law.surrenderShare` (0.5) of the fine.
+- 3 serves time: one day for each `law.dayInCells` (5,000 cr), with contraband seized. The clock moves on by those days.
+  A fine worth more than `law.longestTerm` (180 days) cannot be served.
+
+At a port, "Pay part" on the market panel takes `law.instalment` (a quarter of what is left, 10,000 cr at least). The rest
+stays posted, but that power's patrols leave the captain be for 15 days.
+
 ### Rewards for hunting pirates (US-T958)
 
-`law.pirateKillPay`: 0.01 (0 to 0.1) of the hull's price. `law.pirateKillStanding`: 2.
+`law.pirateKillPay`: 0.01 (0 to 0.1) of the hull's price, into the player's purse (US-T1192).
+`law.pirateKillStanding`: 2.
 
 ### Contraband and smuggling
 
-- Stolen cargo is always contraband. No faction bans any good today.
+- Stolen cargo is always contraband.
+- Each military power bans outsiders from trading or carrying munitions (US-T1197). At war it bans every good at or above
+  `law.warBanWeight` (0.5): munitions and electronics. The list follows its wars, day by day.
+- The ban spares the power's own ships, a captain at standing `law.armsLicence` (25) or better, and a freight contract
+  bound for one of its ports. The port's market marks a banned good and will not buy or sell it; the back door will.
+- A patrol scan seizes banned goods from the personal hold, as it does stolen ones. Independent and corporate powers ban
+  nothing. The rule does not touch computer traders, nor the house's own captains.
 - The back door works at lawful ports only. The local price is the higher of the market price and half the base price.
   With `trade.backDoorPremium` p (1.5):
 
@@ -188,7 +217,4 @@ Raids cut stock and move prices (chapter 4). Lane danger changes AI routes and i
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| No faction bans any good (`Faction::Contraband` is never filled) | Each polity gets a banned list by law and war (for example Munitions to outsiders). Show it on the market panel. Scans and the back door already read it | `World.cpp` polity setup, `Law/Law.cpp`, `UI/Hud.Boards.cpp` | S |
 | No pirate career beyond robbing | Join a clan at a haven; haven board with jobs (raid a route, run smuggled goods, ambush, escort); clan standing, ranks, a share of plunder, expulsion and a price on a traitor | `Contracts.cpp` (excludes havens), `Systems/PirateClans.cpp`, `Comms/Pilots.cpp`, port screen | L |
-| A wanted player can only pay in full or fight | Surrender: the patrol seizes cargo and what money there is, or the captain serves time (days skipped); installments at a port | `Law::AnswerHail`, `Law::PayFine`, `UnitySpaceApp::UpdateLawHail` | M |
-| Taking another faction's hull into your fleet, or its money, is no crime | Record a theft crime with witnesses, bounty and standing loss | `Holdings::Enlist`, `Holdings::Deposit`, `Law::Commit` | S |
