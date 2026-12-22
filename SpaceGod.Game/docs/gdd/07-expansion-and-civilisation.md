@@ -232,7 +232,8 @@ may take war objectives in the drawer's OBJECTIVES tab or with `sg.Objectives` (
 How a war starts (`Systems/InterstellarWars.h` and `.cpp`, U.SPC-T92, T93, T474):
 
 - By the player or a pact-breaking declaration.
-- On its own: checked every 30 days, only while no war is running anywhere, between neighbours across a gate link, with a
+- On its own: checked every 30 days, while fewer than `war.mostWars` (default 2, 1 to 8, US-T1233) wars are running
+  anywhere, between neighbours across a gate link neither of which is at war already, with a
   12% chance (`DeclareChancePerMonth`) and a force ratio of 3 (`DeclareRatio`). Pacts, truces and opinion above 40 stop it.
 
 How it is fought. Missions are invade, second front, relieve and raid. Campaign stages are Marching, Invading, Holding,
@@ -274,12 +275,40 @@ Rules (`Systems/StrategicCommand.h` and `.cpp`):
 | Industry | 2500 | 5 | +0.005 (`IndustryPerLevel`) |
 
 Level n costs base x (n + 1). Points per day are `strategy.researchPace` (default 1, 0 to 10) x 10 x
-sqrt(people / 1e6). Changing track drops the points banked. Only the player chooses a track: no AI code calls
-`SetResearch`. An intelligence agency can steal research and gains a third of a level's cost (`Civilization/Strife.cpp`).
+sqrt(people / 1e6). Changing track drops the points banked. An intelligence agency can steal research and gains a third of a level's cost (`Civilization/Strife.cpp`).
 
-There is no technology tree.
+The powers nobody commands choose for themselves (US-T1232, `StrategicCommand::Review`, setting `strategy.aiPlans`, on).
+Every 90 days (`ReviewDays`) each military state looks at its wars and its treasury. Poor is under 150 million credits
+(`PoorAt`), rich over 1.5 billion (`RichAt`).
 
-Status: partly built.
+| State | Research | Build plan | Production |
+|---|---|---|---|
+| At war, rich | Shipyards | Mobilise | War |
+| At war | Shipyards | Battle line if its index opens battleships, else Strike flotillas | War |
+| At war, poor | Shipyards | Screens | War |
+| At peace, poor | Industry | Screens | Extraction |
+| At peace | Marine training | Balanced fleet | Balanced |
+
+It takes the track of the table to level 2, then whatever is open and costs least, and so works up the technology tree.
+It finishes a level that is a fifth done before it changes. A change of plan is news in its home system.
+
+The technology tree (US-T1237, `ResearchTrack::Needs`). A technology is learned once. It opens when what it needs is
+known. COMMAND shows all ten behind its Technology button with what each does, its cost or what it waits for, and a click starts it.
+
+| Technology | Needs | Points | What it changes |
+|---|---|---|---|
+| Automated works | Industry 2 | 24000 | +0.005 growth for every industry |
+| Deep-field arrays | Industry 1 | 12000 | Sensor reach x 1.15 (`Faction::SensorReach`) |
+| Coherent sensing | Deep-field arrays, Marine training 2 | 36000 | Sensor reach x 1.2 |
+| Fast charge | Shipyards 1 | 18000 | FTL spool x 0.75 (`Faction::FtlSpool`) |
+| Standing charge | Fast charge, Automated works | 48000 | FTL spool x 0.67 |
+| Prefabricated gates | Industry 2 | 30000 | New gate build time x 0.75 (`Faction::GatePace`) |
+| Ring foundries | Prefabricated gates, Fast charge | 72000 | New gate build time x 0.75 |
+| Composite keels | Shipyards 2 | 24000 | Warship classes open 0.03 sooner (`Faction::YardEdge`) |
+| Self-building yards | Composite keels, Automated works | 60000 | Warship classes open 0.05 sooner |
+| Planetary ecology | Industry 3 | 36000 | Terraforming x 1.5 (`Faction::TerraformPace`) |
+
+Status: built.
 
 ## 7.11 Kardashev tiers
 
@@ -306,10 +335,16 @@ Rules (`Systems/Kardashev.h` and `.cpp`, US-T815, T879):
 | 0.65 | Heavy carriers |
 | 0.75 | Heavy battleships |
 
-What the tiers gate today: only the `sg.Assemble kardashev=` command (`SpaceGod/AssembleCommand.cpp`). The simulation's
-shipyards do not check them. The index is also shown in command reports and the HUD.
+What the tiers gate: what a navy's yards lay down (US-T1231, `StrategicCommand::NavyClass`, called from
+`War::ChooseWarship`). A class whose index is not reached is swapped for the heaviest open class of the build plan, or a
+frigate. A command cruiser needs a cruiser's index and a gate breaker a carrier's. This holds for every power, the player's
+too. COMMAND lists the classes of the build plan still locked. Hulls already built are kept. The setting is
+`strategy.navyTiers` (on). The `sg.Assemble kardashev=` command checks the tiers too.
 
-Status: partly built.
+The Bench does not run this rule or the others that change what powers do (US-T1231 to T1236): each needs
+`StrategicCommand::PowersAct`, which only the game turns on.
+
+Status: built.
 
 ## 7.12 Society: the god's circle of families and houses
 
@@ -373,7 +408,20 @@ Rules (`LightSociety/`, `Systems/Civilization/Populace*.cpp`):
 Feedback: approval and unrest shift; a monthly poll is published; band events OpinionShift, Panic, TrustCrisis and Revival
 (enter 0.5, leave 0.3); TradeTrust books 0.004 x mood and trip dropping uses -0.5 x mood.
 
-Nothing currently pushes WarHawk. GodFaith drives the Revival event and nothing else.
+War news also moves WarHawk, the appetite for war, but only on the worlds of the powers in it (US-T1234, setting
+`civ.warMoods`, on):
+
+| News | WarHawk |
+|---|---|
+| War declared, on both sides | +0.5 |
+| Battle fought, on both sides | -(0.1 + 0.05 a hull lost), at most -0.6 |
+| A world taken: the loser's people / the taker's | +0.5 / +0.3 |
+| A world devastated, everywhere it is heard | -0.6 |
+| Peace, on both sides | -0.3 |
+
+A state's own chance of starting a war is multiplied by 1 + 0.8 (`light.hawkPull`) x its people's mean WarHawk
+(`Populace::WarZeal`), and its daily recruiting moves half as far. GodFaith drives the Revival event
+and what a world gives or refuses the god (US-T1235, setting `civ.faithCounts`, on; 7.15).
 
 | Setting (`tune.light.*`) | Default |
 |---|---|
@@ -382,7 +430,7 @@ Nothing currently pushes WarHawk. GodFaith drives the Revival event and nothing 
 | `light.distillDays` | 30 |
 | `light.feedbackGain` / `light.feedbackCap` | 0.02 / 0.01 |
 
-Status: partly built (WarHawk).
+Status: built.
 
 ## 7.15 What the god can do to a civilisation
 
@@ -401,9 +449,15 @@ Views: feuds, regimes, trials, admirals, crime, money, chronicle, exiles, opinio
 
 The god can also command a polity (7.8, 7.10), spawn things (7.6) and take over craft.
 
+Faith (US-T1235, `Populace::FaithXpOf`, `Populace::Defies`). A world with GodFaith above 0.2 is devoted: each month it gives
+5 (`light.faithXp`) x its faith in Influence XP. A world below -0.2 doubts: on 75% (`light.doubtGuard`) x its doubt of days
+it shakes off riot, arm, racket, crackdown, landmark, festival, plague, cure, disaster and aid. The roll is made once a day
+for each world, so asking again the same day gets the same answer. Sway always works, so faith can be won back. The
+galaxy map's Opinion view shows both figures for each world.
+
 Influence (`Embodiment/Influence.h`, US-T140) limits what the god can embody. Levels 1 to 10, XP for level L is
 50 x L x (L - 1), titles Whisper, Murmur, Voice, Presence, Hand, Will, Dominion, Sovereign, Ascendant, Godhead. XP comes
-from interventions, missions, career, discovery and dev grants. Required level: gunship and corvette 2, frigate and
+from interventions, missions, career, discovery, faith and dev grants. Required level: gunship and corvette 2, frigate and
 destroyer 3, cruiser 4, carrier and battleship 5, command cruiser 6, gate breaker 7, gate fort 5, platform 3,
 satellite 1, others 1. Turret and repair seats are 2 lower; epic-named hulls are 2 or 3 higher.
 
@@ -441,11 +495,35 @@ Rules (`Combat/BioMass.h`, US-T125, T192):
 Defence: stars carry 6 guns, planets 4, moons 2 and gates 3; body guns reach 40000 km plus 2 radii at 180 DPS; gate guns
 reach 30000 km; ships engage at 5000 km.
 
-Earth's Exclusion zone is a view only (US-T461, `sg.EarthBiomass`).
+Earth's Exclusion (US-T461 for the view, US-T1236 for the rules, `Combat/Exclusion.h`). Whoever holds most of Earth's
+people keeps the burn line. The setting is `biomass.exclusion` (on). The Earth panel shows the line's strength and keeper.
 
-Terraforming: Not built. No code changes a world's environment.
+| Burn line | Value |
+|---|---|
+| Upkeep (`biomass.burnLineUpkeep`) | 200000 cr a day |
+| Paid: mends / unpaid: fails | 0.02 / 0.01 a day |
+| Chance of a breach each month | 1%, plus 60% x what is missing of the line |
+| A breach throws up | 3 globules of 1.2e6 t and 6 blooms, off Earth |
+| Pay for a globule burned by another power's hull | 250000 cr |
+| Unrest on Earth | +0.08 |
 
-Status: built (Biomass); not built (terraforming).
+News tells when the line falls under 75, 50 and 25%, when a breach starts and when it is over.
+
+Terraforming (US-T1238, `Economy/Terraforming.h`). For the player: pick a system on the galaxy map, and COMMAND lists the
+worlds your power holds there that can be changed. Start, stop and resume it from there. In co-op it is a session command.
+
+- A world must have solid ground, a bare-rock temperature of 180 to 320 K, 0.3 to 2 g and a settlement of 100000 people.
+  Earth is left out. The power needs 1 billion credits to begin. In Sol that leaves Mars.
+- Three stages, each a third of `economy.terraformYears` (default 12): air, water, life.
+- It costs 400000 cr a day from whoever holds the world, and 40 t a day of nitrogen, then water, then machinery from the
+  world's biggest port, never more than a tenth of its stock. Without the goods it runs at a quarter of the pace. Without
+  the money it stops.
+- Each stage done multiplies the people its settlements can house by 1.5 and their farms by 1.25.
+- The globe changes with it: a blue rim of air, then haze and a bluer ground, then green (`BodyView::SetTerraformed`).
+- Powers with over 1.5 billion credits and no war begin one of their own (`economy.aiTerraforms`, on), one at a time. If a
+  world changes hands, the new holder goes on with it.
+
+Status: built.
 
 ## 7.17 Threats from the sky and the dark
 
@@ -484,11 +562,3 @@ Status: built.
 
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
-| Kardashev tiers do not gate simulated shipbuilding | A power launches a warship class only when `Kardashev::Unlocked` allows it from its current index; build plans fall back to the largest unlocked class | `Combat/War.cpp` (warship launch), `Systems/StrategicCommand.cpp` (build plans), `Systems/Kardashev.cpp` | M |
-| AI powers never research or set a build plan | Each strategy review, an AI state with no track picks one (Shipyards at war, Industry when poor, else Marine training) and a build plan to match | `Systems/StrategicCommand.cpp` | S |
-| Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
-| Only one war can start on its own at a time | Allow a second AI war between powers not already fighting, with a cap setting, so distant fronts are possible | `Systems/InterstellarWars.cpp` (`wars.Count() > 0` return) | S |
-| WarHawk opinion has no cause and no effect | Push it from war news, occupations and losses; let it raise or lower the AI declare-war chance and recruiting | `Systems/Civilization/Populace.Perceive.cpp`, `Populace.Feedback.cpp` | S |
-| GodFaith changes nothing the god feels | Devoted worlds grant influence XP over time and doubting worlds resist hands; show it on the Opinion map | `Systems/Civilization/Populace.Feedback.cpp`, `Embodiment/Influence.cpp` | M |
-| No terraforming | A long project on a world (stages, goods, cost, years) that raises habitability, population ceiling and farm output, with a changed globe | new module beside `Economy/Colonisation.h`; planet view in `Shared/Plugins/SpaceGodRender` | L |
-| Exclusion on Earth has no gameplay | Burn-line upkeep cost and news; a breach event the god or navy can fight | `Combat/BioMass.h`, `World.cpp` | S |

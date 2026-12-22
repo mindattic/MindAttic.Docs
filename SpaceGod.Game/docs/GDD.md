@@ -160,22 +160,22 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1228 | Stations fight and fall | [3](gdd/03-combat.md) | L | Yards, factories, habitats and depots join a battle, can be disabled or taken, and lose output when hurt |
 | US-T1229 | Fly a ship into its berth | [2](gdd/02-pilot-mode.md) | L | A helm hull is flown into a berth or a bay with guidance, and the port opens on arrival |
 | US-T1230 | Land on a planet | [2](gdd/02-pilot-mode.md) | L | Approach a surface port, land, trade and lift off, seen from outside |
-| US-T1231 | Kardashev tiers gate the navies | [7](gdd/07-expansion-and-civilisation.md) | M | A power builds a class of warship only once its index unlocks it |
-| US-T1232 | AI powers choose research and build plans | [7](gdd/07-expansion-and-civilisation.md) | S | A strategy review picks a research track and a build plan that fit the war and the purse |
-| US-T1233 | More than one war at a time | [7](gdd/07-expansion-and-civilisation.md) | S | Powers not already fighting can go to war while another war runs, up to a set number |
-| US-T1234 | War opinion moves the war | [7](gdd/07-expansion-and-civilisation.md) | S | War news moves WarHawk, and WarHawk moves the odds of war and recruiting |
-| US-T1235 | Faith in the god counts | [7](gdd/07-expansion-and-civilisation.md) | M | Devoted worlds grow Influence and doubting worlds resist the god's hand |
-| US-T1236 | The Earth Exclusion has upkeep and breaches | [7](gdd/07-expansion-and-civilisation.md) | S | The burn line costs its keepers, and a breach is an event to fight |
-| US-T1237 | A technology tree | [7](gdd/07-expansion-and-civilisation.md) | L | Named technologies with prerequisites, each changing a real number |
-| US-T1238 | Terraforming | [7](gdd/07-expansion-and-civilisation.md) | L | A long project that makes a world more livable, and shows it |
-| US-T1239 | Moons beyond Sol | [9](gdd/09-galaxy-and-frontier.md) | M | Planets of other systems have moons with real orbits |
-| US-T1240 | Known planets round real stars | [9](gdd/09-galaxy-and-frontier.md) | M | Catalogue stars carry their confirmed planets |
-| US-T1241 | Colonies beyond the gates | [9](gdd/09-galaxy-and-frontier.md) | L | Powers settle discovered systems by colony ship, so the frontier fills |
-| US-T1242 | Relic chains | [9](gdd/09-galaxy-and-frontier.md) | M | Pieces from several sites make a story and a reward |
-| US-T1243 | Radio lines can come from the lore library | [8](gdd/08-lore.md) | S | Chatter reads a bark pool by situation and faction, falling back to the built-in lines |
-| US-T1244 | Canon for the powers beyond Sol | [8](gdd/08-lore.md) | M | History, founding and seat for the Centauri powers and the nearby societies |
-| US-T1245 | Famous people and ships | [8](gdd/08-lore.md) | M | Figures and ships of each era with an article, and a wreck or museum where one survives |
-| US-T1246 | History by era in the Encyclopedia | [8](gdd/08-lore.md) | M | Articles per era and event, opened by visiting their place |
+| US-T1231 | Kardashev tiers gate the navies (built) | [7](gdd/07-expansion-and-civilisation.md) | M | A power builds a class of warship only once its index unlocks it |
+| US-T1232 | AI powers choose research and build plans (built) | [7](gdd/07-expansion-and-civilisation.md) | S | A strategy review picks a research track and a build plan that fit the war and the purse |
+| US-T1233 | More than one war at a time (built) | [7](gdd/07-expansion-and-civilisation.md) | S | Powers not already fighting can go to war while another war runs, up to a set number |
+| US-T1234 | War opinion moves the war (built) | [7](gdd/07-expansion-and-civilisation.md) | S | War news moves WarHawk, and WarHawk moves the odds of war and recruiting |
+| US-T1235 | Faith in the god counts (built) | [7](gdd/07-expansion-and-civilisation.md) | M | Devoted worlds grow Influence and doubting worlds resist the god's hand |
+| US-T1236 | The Earth Exclusion has upkeep and breaches (built) | [7](gdd/07-expansion-and-civilisation.md) | S | The burn line costs its keepers, and a breach is an event to fight |
+| US-T1237 | A technology tree (built) | [7](gdd/07-expansion-and-civilisation.md) | L | Named technologies with prerequisites, each changing a real number |
+| US-T1238 | Terraforming (built) | [7](gdd/07-expansion-and-civilisation.md) | L | A long project that makes a world more livable, and shows it |
+| US-T1239 | Moons beyond Sol (built) | [9](gdd/09-galaxy-and-frontier.md) | M | Planets of other systems have moons with real orbits |
+| US-T1240 | Known planets round real stars (built) | [9](gdd/09-galaxy-and-frontier.md) | M | Catalogue stars carry their confirmed planets |
+| US-T1241 | Colonies beyond the gates (built) | [9](gdd/09-galaxy-and-frontier.md) | L | Powers settle discovered systems by colony ship, so the frontier fills |
+| US-T1242 | Relic chains (built) | [9](gdd/09-galaxy-and-frontier.md) | M | Pieces from several sites make a story and a reward |
+| US-T1243 | Radio lines can come from the lore library (built) | [8](gdd/08-lore.md) | S | Chatter reads a bark pool by situation and faction, falling back to the built-in lines |
+| US-T1244 | Canon for the powers beyond Sol (built) | [8](gdd/08-lore.md) | M | History, founding and seat for the Centauri powers and the nearby societies |
+| US-T1245 | Famous people and ships (built) | [8](gdd/08-lore.md) | M | Figures and ships of each era with an article, and a wreck or museum where one survives |
+| US-T1246 | History by era in the Encyclopedia (built) | [8](gdd/08-lore.md) | M | Articles per era and event, opened by visiting their place |
 | US-T1247 | Approved lore ships with the game | [8](gdd/08-lore.md) | L | The Prose drafts the owner approves are pulled in for every faction, place, hull and book |
 | US-T1248 | Other languages | [11](gdd/11-interface-and-controls.md) | L | UI and help text in string tables with a language setting |
 | US-T1249 | Hangar doors and spinal guns from the kit | [13](gdd/13-art-and-effects.md) | S | Both use kit parts when the pack is present |

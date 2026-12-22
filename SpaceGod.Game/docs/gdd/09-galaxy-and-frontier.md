@@ -68,13 +68,17 @@ Status: built.
 
 For the player: the real neighbourhood out to 100 ly, charted or waiting to be discovered.
 
-- About 100 catalogue stars are compiled in (`Systems/CatalogueStars.cpp`, `ChartedToLy` 100, U.SPC-T454). Each claims 20
-  ly (`RadiusLy`), with 3 ly clear. Each is built as a star and a habitat. Their known planets are not modelled.
+- About 100 catalogue stars are compiled in (`Systems/CatalogueStars.cpp`, `ChartedToLy` 100, U.SPC-T454). The sphere
+  within 20 ly (`RadiusLy`) and 3 ly round each star are kept clear of invented ones. Each is built as a star, its confirmed
+  planets and a habitat.
+- 77 confirmed planets round 33 of those stars (US-T1240, `Systems/CataloguePlanets.cpp`), with the NASA Exoplanet Archive's
+  orbits, masses and radii as read on 22 December 2026. Planets the archive calls controversial are left out, and so are
+  those of Gliese 667 C, whose star is not modelled. Their moons are made up (9.5): none has been seen.
 - Stars within 21 ly are known from the start (`StarDiscovery::KnownToLy`). Farther ones are discovered when a lookout
   comes within `simulation.discoveryRangeLy` (7 ly, 1 to 20). The first find by the player's hull is survey data.
 - Void stations join real stars by legs of at most 7 ly with 1 ly clear (`VoidStations`).
 
-Status: partly built.
+Status: built.
 
 ## 9.5 Procedural systems
 
@@ -97,7 +101,22 @@ Star classes: M 73%, K 12%, G 7%, F 3%, A 0.6%, B 0.13%, white dwarf 5%, L 1.27%
 
 Planets: Poisson mean 2.6 (0.6 around white dwarfs, 0.5 below 0.08 solar masses, 1.5 above 2). Orbits are spaced 1.4 to 3
 times apart, inside 200 AU. 60% are 0.1 to 5 Earth masses, 25% are 5 to 50, 15% are 50 to 3000. A belt has a 15% chance.
-There are no moons and no settlements, and no gate.
+There are no settlements and no gate.
+
+Moons (US-T1239, `ProceduralSystems::AddMoons`, numbers in `MoonTune`). Each planet draws its moons from a stream of its own,
+so the stars and planets are what they were:
+
+| Planet | Mean | Most | A moon's share of its planet's mass |
+|---|---|---|---|
+| Rocky, under 8 Earth masses | 0.55 | 2 | 0.0002 to 0.015 |
+| Ice giant, 8 to 50 | 2 | 5 | 1e-6 to 8e-5 |
+| Gas giant, over 50 | 4.5 | 8 | 1e-6 to 8e-5 |
+
+A moon orbits past 4 planet radii and inside 0.3 of the planet's Hill sphere and 90 radii, so a planet close to its star keeps
+none. Its period follows from the two masses, and it shows its planet one face. Where sunlight is under 0.15 of Earth's it
+is icy. Each is named after its planet with a Roman numeral, and can be scanned, surveyed and orbited like any body. A
+system saved before moons were modelled keeps none. The hand-built systems of 9.2 have none either: no moon of a real planet
+there has been confirmed.
 
 Streaming:
 
@@ -155,6 +174,13 @@ For the player: find an old structure, cut pieces from it, sell them (US-T1017, 
 - Plate 40000 cr, shard 70000, archive core 150000, drive fragment 220000.
 - Sell at a settlement of 20000 or more people; a fence pays 50% at a haven and 80% at a black-market station. Selling
   adds 2 trade standing.
+- Relic chains (US-T1242, `Lore/RelicChains.cpp`). The first piece cut from each new relic is also a reading. Three
+  readings make a chain, and there are three chains, read in order: The Long Road, The Listening Rings, The Closed Gate.
+  Each reading names the nearest uncut relic within 60 ly and puts it on the charts. The text is kept in the Encyclopedia
+  under Lore.
+- The last reading of a chain fits a part to the hull: a relic drive (4 ly a day, 15 ly a jump, on any hull), a relic ear
+  (sensors reach 50% farther), a relic lance coil (the hull's weapons do 25% more). A part is lost with its hull. Any
+  shipyard copies the known parts onto the next hull the player flies there.
 
 Status: built.
 
@@ -239,11 +265,27 @@ For the player: see what is known, not what is true. News arrives late.
 
 Status: built.
 
+## 9.12 Colonies beyond the gates
+
+For the player: the frontier fills. Powers with people to spare settle discovered stars that no gate leads to, and their
+colony ships can be met, robbed and lost out there (US-T1241, `Systems/InterstellarColonisation.h`).
+
+- Every 90 days the nearest charted star to a crowded port is looked over. A star with nowhere to live is passed over for
+  good. An undiscovered star is never picked.
+- The colony ship is a freighter fitted with a capital drive for 100 million cr on top of the founding cost. It flies out,
+  crosses open space and lands as any other colony ship does. If the site is taken, it flies home the same way.
+- A settled system runs for good, so there is a limit. A gate can be built to it later as to any system.
+
+| Setting | Default | Range |
+|---|---|---|
+| `strategy.driveColonies` | on | |
+| `strategy.driveColonyReach` | 20 ly | 5 to 100 |
+| `strategy.driveColoniesMost` | 8 systems | 0 to 60 |
+
+The Bench has none (`StrategicCommand::PowersAct`).
+
+Status: built.
+
 ## Gaps
 
-| gap | what it should do (concrete enough to code from) | where in the code it would go | size |
-|---|---|---|---|
-| Procedural and catalogue systems have no moons | Seed moons per planet by mass (none to a few for rocky, many for giants) with real orbits and views | `Systems/ProceduralSystems.cpp` | M |
-| Catalogue stars lack their known planets | A compiled table of confirmed exoplanets per catalogue star, built instead of a bare star and habitat | `Systems/CatalogueStars.cpp` | M |
-| Far systems can never be settled | Let powers found colonies in discovered systems without a gate, by FTL colony ship, so the frontier fills over time | `Systems/GalaxyStreaming`, `Economy/Colonisation.h` | L |
-| Relics end at a sale | A set of relic chains: pieces from several sites combine into a story and a reward (drive, sensor or weapon part) | `Systems/Relics.h`, `DiscoveryLog` | M |
+None from the build list. US-T1241 closed the last.
