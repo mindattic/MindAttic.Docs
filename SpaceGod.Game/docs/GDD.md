@@ -143,9 +143,9 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1216 | A bought hull is built (built) | [4](gdd/04-economy.md) | M | A hull ordered at a yard takes its build points and is delivered when done |
 | US-T1217 | Orders from the god view (built) | [1](gdd/01-god-mode.md) | L | Select ships and order them to move, attack, defend, follow or hold, limited by Influence |
 | US-T1218 | Select several ships (built) | [1](gdd/01-god-mode.md) | M | Shift click or a box picks several ships and orders go to all of them |
-| US-T1219 | Stage a battle | [1](gdd/01-god-mode.md) | M | Pick hulls, sides and a place, start the fight and replay it |
-| US-T1220 | Powers on a thing | [1](gdd/01-god-mode.md) | L | Influence buys the god a mend, a shield, a silence or a strike on what is selected |
-| US-T1221 | The satellite seat has a job | [2](gdd/02-pilot-mode.md) | M | A satellite can sweep for contacts, relay or jam |
+| US-T1219 | Stage a battle (built) | [1](gdd/01-god-mode.md) | M | Pick hulls, sides and a place, start the fight and replay it |
+| US-T1220 | Powers on a thing (built) | [1](gdd/01-god-mode.md) | L | Influence buys the god a mend, a shield, a silence or a strike on what is selected |
+| US-T1221 | The satellite seat has a job (built) | [2](gdd/02-pilot-mode.md) | M | A satellite can sweep for contacts, relay or jam |
 | US-T1222 | A pilot sees only what the seat senses (built) | [1](gdd/01-god-mode.md) | M | Weapon fire, wrecks, craft and mechs outside the seat's contacts are not drawn |
 | US-T1223 | Joystick buttons and hats (built) | [11](gdd/11-interface-and-controls.md) | M | Buttons and hats can be bound in any slot |
 | US-T1224 | Photo mode (built) | [11](gdd/11-interface-and-controls.md) | M | A free camera with time stopped, the HUD off, lens and roll, and a picture key |
@@ -157,7 +157,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 
 | Ticket | What | Chapter | Size | When it is done |
 |---|---|---|---|---|
-| US-T1228 | Stations fight and fall | [3](gdd/03-combat.md) | L | Yards, factories, habitats and depots join a battle, can be disabled or taken, and lose output when hurt |
+| US-T1228 | Stations fight and fall (built) | [3](gdd/03-combat.md) | L | Yards, factories, habitats and depots join a battle, can be disabled or taken, and lose output when hurt |
 | US-T1229 | Fly a ship into its berth | [2](gdd/02-pilot-mode.md) | L | A helm hull is flown into a berth or a bay with guidance, and the port opens on arrival |
 | US-T1230 | Land on a planet | [2](gdd/02-pilot-mode.md) | L | Approach a surface port, land, trade and lift off, seen from outside |
 | US-T1231 | Kardashev tiers gate the navies (built) | [7](gdd/07-expansion-and-civilisation.md) | M | A power builds a class of warship only once its index unlocks it |
@@ -177,8 +177,8 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1245 | Famous people and ships (built) | [8](gdd/08-lore.md) | M | Figures and ships of each era with an article, and a wreck or museum where one survives |
 | US-T1246 | History by era in the Encyclopedia (built) | [8](gdd/08-lore.md) | M | Articles per era and event, opened by visiting their place |
 | US-T1247 | Approved lore ships with the game | [8](gdd/08-lore.md) | L | The Prose drafts the owner approves are pulled in for every faction, place, hull and book |
-| US-T1248 | Other languages | [11](gdd/11-interface-and-controls.md) | L | UI and help text in string tables with a language setting |
-| US-T1249 | Hangar doors and spinal guns from the kit | [13](gdd/13-art-and-effects.md) | S | Both use kit parts when the pack is present |
+| US-T1248 | Other languages (built) | [11](gdd/11-interface-and-controls.md) | L | UI and help text in string tables with a language setting |
+| US-T1249 | Hangar doors and spinal guns from the kit (built) | [13](gdd/13-art-and-effects.md) | S | Both use kit parts when the pack is present |
 
 Also open, from before this document: loading screen, shader cache and a clean first start (US-T993), and the frame rate
 of the five-carrier fight (US-T896).

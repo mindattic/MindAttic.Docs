@@ -204,9 +204,25 @@ page, US-T371). The verbs are in `SpaceGod/CivHandCommands.cpp`.
 Read-only views: feuds, regimes, trials, admirals, crime, money, chronicle, exiles, opinion. In co-op a verb goes
 through the `civ` entry so every peer applies it.
 
-The god has no direct power over matter. No verb moves, destroys, creates or repairs a selected thing.
+Direct powers (US-T1220, `SpaceGodCore/Embodiment/GodActs.h`): the selection card has four acts for the ships selected.
 
-Status: built for societies. Direct powers: Not built.
+| Act | Effect | Power, for each step of the hull's size |
+|---|---|---|
+| Mend | Half the hull and hardpoints back | 8 |
+| Shield | Every field up at three times its strength; in a fight the extra bleeds away | 6 |
+| Silence | In a fight, drives and guns out for 20 seconds. In orbit, the ship and its escorts stay 12 more hours | 10 |
+| Strike | A blow worth 40% of the hull; shields soak what they can | 15 |
+
+- The Influence level holds 20 power a level, all of it back in 2 days. The level itself is never spent. A hull's size
+  step is the Influence it asks for (1.6), and somebody else's hull also needs that level.
+- Every number is a setting (`godActs.*`). The power spent is saved. In co-op the players share it, and an act goes
+  through the session command `godact`.
+- Refused, with the reason: a hulk, a hull with nothing to mend or no working emitter, silence on a ship under way
+  outside a fight, a strike on a ship down at a port, and silence or a strike on the player's own helm outside a fight.
+- Nobody is blamed for an act: a strike is no crime and moves no relations.
+- The acts are on ships only. Stations, ports and worlds have none. Outside a fight an act has no light of its own.
+
+Status: built.
 
 ## 1.8 Commanding from above
 
@@ -249,9 +265,16 @@ Developer flags: `Invulnerable`, `OneHitKills`, `NoWeaponCooldown`, `NoHeat`, `U
 
 Rules: cheat menu entries are refused in co-op ("single-player only") and between stars.
 
-A player-facing staging tool (choose hulls, sides and positions, then start the fight): Not built.
+Staging a battle (US-T1219, `SpaceGodCore/Combat/StagedFight.h`, `SpaceGod/UI/Hud.Stage.cpp`): the spawn screen has a
+second page, "Stage a battle". Hulls clicked in the grid join one of two sides, each under any flag in the system, at
+most 12 a side. The place is ahead of the camera, by the world selected or at the nearest gate. The two lines open 14 km
+apart, facing each other, and the camera watches. Both numbers are settings. "Run it again" clears the last fight away
+and puts the same hulls back whole at the same spot; the shots fall differently each time. To see the same fight again,
+hold the rewind. "Clear it away" ends the fight and takes its ships and wrecks out of the world. A hull the player is
+flying or owns stays. A staged fight is a real one: other powers hear of it, and ships nearby may join it. It goes
+through the session command `stagefight`, so it works in co-op.
 
-Status: partly built.
+Status: built.
 
 ## 1.10 God-only panels
 
@@ -268,5 +291,3 @@ Status: built.
 
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
-| Player-facing battle staging | Pick hulls, sides and places, start and replay a fight, not only spawn beside the camera | New screen over `UnitySpaceApp.Spawn.cpp`; `War` battle start | M |
-| Direct god powers on a selection | A small set of Influence-gated acts on matter (mend, disable, shield, strike), as session commands | `SpaceGod/CivHandCommands.cpp` pattern; `Influence.h` for cost | L |
