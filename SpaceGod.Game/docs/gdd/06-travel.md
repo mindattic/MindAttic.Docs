@@ -97,6 +97,13 @@ rides can stall on a worn lane.
   days. A gate below 50% integrity does not work. Gates have two forts.
 - The game autosaves before the crossing. Arrival is inset 150 km at the far gate.
 - The galaxy map plots a course gate by gate (U.SPC-T516). Fly it or hand it to the crew.
+- **The trip planner (US-T1215, `Systems/TripPlan`)** covers the whole way to a port. The system map lists it for a port here, the
+  galaxy map for a port in another system (or the nearest open one, where the ports are not known). Each way has its time,
+  propellant and tolls: cruise and gates, lanes and gates, or the hull's own FTL. A way that cannot be flown says why.
+- One autopilot flies it: up clear of the world (`trip.climb`), cruise to a ramp or gate, the ride, the gate, the FTL run, the
+  cruise in and the docking approach. The estimate takes the cruise drive for systems nobody runs yet.
+- A leg broken off is taken up again, 4 times at most (`trip.tries`). A fight, a flight key in cruise, Shift+J or TAKE THE HELM BACK
+  ends the trip. A trip is not saved: a load gives the helm back where the hull is.
 - AI factions build new gates: 2 constructors, 30 days of planning, 2 years or more (U.SPC-T97).
 
 ## 6.7 FTL
@@ -169,7 +176,15 @@ Capital ships that break off a battle spool an escape jump; damage to the drive 
 
 ## 6.10 Docking and berths (US-T266, US-T435)
 
-- Shift+M near a port asks for a berth. No approach is flown: the hull is moored at the berth.
+- Shift+M near a port asks for a berth and starts the docking approach (US-T1212). The port flies the hull round the world
+  to its station, turns it nose-in and brings it into the berth, where the port screen opens. It takes about 20 s from the
+  far side of a world, at either scale. Shift+M again, the stick or a fight calls it off and gives the berth up.
+- Close and slow is within `docking.range` (5 km) of the station's plating as drawn, at under `docking.speed` (0.25 km/s)
+  past it. Closer than that the clamps do the work for nothing. From further out the approach uses the cruise drive, so it
+  burns reaction mass and needs a working drive. A port with nothing in orbit takes a hull near its world at orbital speed.
+- `docking.approachPace` (2.5 s) and `docking.berthingSpeed` (0.4 km/s) set how fast the approach goes.
+- A docked hull burns nothing. A save keeps it docked, in the same berth (US-T1213). A save made on the way in, or in line,
+  takes the approach up again.
 - A station has four piers with a berth every 0.75 km. Lengths: habitat 9 km, gateway 10, shipyard 8, depot 6,
   factory 4.5. Full piers mean a holding line.
 - Flying off undocks.
@@ -178,7 +193,7 @@ Capital ships that break off a battle spool an escape jump; damage to the drive 
 
 ## 6.11 Tractor beam (US-T95)
 
-Shift+T locks the nearest cargo pod and hauls it in. It moves cargo pods only.
+Shift+T locks the nearest cargo pod and hauls it in, or takes a disabled hull in tow.
 
 | Hulls | Reach km | Rated load t |
 |---|---|---|
@@ -190,6 +205,19 @@ Shift+T locks the nearest cargo pod and hauls it in. It moves cargo pods only.
 | Tugs | 15 | 3,000 |
 
 The beam snaps at 1.5 times its reach.
+
+**Towing a hull (US-T1214, `Combat/Towing`).** Shift+T takes a derelict, or a friendly hull that is out of propellant or
+disabled: the locked one, else the nearest in reach, unless a pod is nearer. It will not take an escort, a derelict raiders
+still hold, or a hull heavier than 50 times the beam's rated load (`tow.rating`). The hull trails astern, off its own schedule,
+and stays in tow through a save.
+
+- Speed and thrust are 1 / (1 + hull mass / limit): half at the limit. Hand and cruise burns cost propellant for both masses.
+- Lanes, gates, FTL, powering down, the clamps, a fight and leaving the helm let it go. A derelict drifts; a crew goes back to
+  its schedule, or waits for its tanker.
+- Within 25 km (`tow.handover`) of a port with a shipyard that will trade with you, the yard's tugs take it. A derelict goes to
+  the breakers: the yard's owner pays 20% of its price new by the hull left (`tow.salvageShare`). A crippled ship is repaired,
+  refuelled and sent on: its flag pays 5% (`tow.rescueShare`). Neither pays more than it has, and nobody pays you for your own.
+- What was in a derelict's hold goes with it. Salvage it first.
 
 The Ascension Tether on Earth (US-T459) is scenery. Nothing rides it.
 
@@ -218,6 +246,3 @@ seconds, with spool, from the drive's speed law.
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Docking is a key press from anywhere near the body | Require the hull within a few km of the station, under a speed limit, with an auto-dock approach | `UnitySpaceApp.Port.cpp` (`PortAlongside`, `MoorAtBerth`) | M |
-| The tractor cannot tow a disabled hull | Lock a derelict or crippled friendly, tow it to a yard at reduced speed by rated load, deliver for salvage or rescue pay | `Combat/CargoPods` (`TractorBeam`), `UnitySpaceApp.Tractor.cpp`, `Combat/Salvage` | M |
-| No travel planner across the whole trip | One route from here to any port over lanes, gates and FTL, with time, fuel and toll, flown by one autopilot | `Systems/TravelCourse`, `UnitySpaceApp.Course.cpp`, `UnitySpaceApp.SystemMap.cpp` | M |
