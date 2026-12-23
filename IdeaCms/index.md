@@ -552,7 +552,7 @@ This README is a practical tour. The canonical source of truth is the Codex cano
 |---|---|
 | [docs/BIBLE.md](docs/BIBLE.md) | Source of truth: what the project is and is not, the architecture, the laws. |
 | [docs/AMENDMENTS.md](https://github.com/mindattic/IdeaCms/blob/main/docs/AMENDMENTS.md) | Pending decisions not yet folded into the bible (normally empty). |
-| [`docs/USER_STORIES.md`](docs/USER_STORIES.md) | Test-cited stories; every done story names the test that proves it. |
+| [`docs/USER_STORIES.md`](https://github.com/mindattic/IdeaCms/blob/main/docs/USER_STORIES.md) | Test-cited stories; every done story names the test that proves it. |
 | [docs/AUTHORING.md](docs/AUTHORING.md) | The full authoring walkthrough: pages, packages, asset bundles, build, pack, upload. |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deploying locally with the run menu, what the app needs, troubleshooting, and what Azure left behind. |
 | [`docs/DEV_LOGIN.md`](docs/DEV_LOGIN.md) | How to sign in to Admin on localhost safely. |
