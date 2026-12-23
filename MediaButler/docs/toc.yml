@@ -1,9 +1,15 @@
 - name: 'MediaButler — Project Bible'
   href: 'BIBLE.md'
+- name: 'Electron port: caller inventory'
+  href: 'ELECTRON-PORT.md'
 - name: 'MediaButler — Release charter'
   href: 'RELEASE.md'
 - name: 'MediaButler — Product specification'
   href: 'SPEC.md'
+- name: 'electron'
+  items:
+    - name: 'UiHost contract'
+      href: 'electron/contract.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Test strategy for the LLM fallback parser'

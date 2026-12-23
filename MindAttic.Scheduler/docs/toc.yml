@@ -14,3 +14,7 @@
   href: 'SERVER_BACKUP.md'
 - name: 'MindAttic.Scheduler — Product specification'
   href: 'SPEC.md'
+- name: 'electron'
+  items:
+    - name: 'UiHost contract'
+      href: 'electron/CONTRACT.md'

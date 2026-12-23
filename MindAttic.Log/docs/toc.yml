@@ -10,3 +10,9 @@
   href: 'RELEASE.md'
 - name: 'MindAttic.Log — Product specification'
   href: 'SPEC.md'
+- name: 'electron'
+  items:
+    - name: 'MindAttic.Log Reader: UiHost contract'
+      href: 'electron/CONTRACT.md'
+    - name: 'MindAttic.Log Reader: WPF to Electron parity'
+      href: 'electron/PARITY.md'
