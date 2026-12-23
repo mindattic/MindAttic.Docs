@@ -2,7 +2,7 @@
 
 The shared design system behind every MindAttic site, desktop app and game: plain CSS/JS web components and themes served from jsDelivr, a WPF theme and controls package for the .NET apps, and a Unity UI package for the games.
 
-[![Stack](https://img.shields.io/badge/stack-HTML%20CSS%20JS%2C%20WPF%20and%20Unity-blue)](#project-layout) [![.NET](https://img.shields.io/badge/.NET-net10.0--windows-512BD4)](#mindatticcomponentswpf) [![Package](https://img.shields.io/badge/MindAttic.Components.Wpf-19.0.0-brightgreen)](#building-and-consuming-the-net-package) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](#license) [![Status](https://img.shields.io/badge/status-in%20use-success)](#current-state)
+[![Stack](https://img.shields.io/badge/stack-HTML%20CSS%20JS%2C%20WPF%20and%20Unity-blue)](#project-layout) [![.NET](https://img.shields.io/badge/.NET-net10.0--windows-512BD4)](#mindatticcomponentswpf) [![Package](https://img.shields.io/badge/MindAttic.Components.Wpf-52.0.0-brightgreen)](#building-and-consuming-the-net-package) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](#license) [![Status](https://img.shields.io/badge/status-in%20use-success)](#current-state)
 
 ![The Cyberspace backdrop component as it renders on mindattic.com: dim circuit-board panels, terminal readouts and a file browser over a dark grid](docs/web/images/cyberspace-backdrop.png)
 
@@ -40,7 +40,7 @@ node web/build/build-sites.mjs mindattic.com                       # rewrite ../
 powershell -File dotnet/tools/publish-wpf.ps1                     # only after the version bump has landed on main
 ```
 
-The first command fills the page's `MINDATTIC.COMPONENTS` marker blocks from `web/components/`; the second packs main's `MindAttic.Components.Wpf.19.0.0.nupkg` into the local NuGet feed (and refuses if that version is already there; see [Building and consuming the .NET package](#building-and-consuming-the-net-package)).
+The first command fills the page's `MINDATTIC.COMPONENTS` marker blocks from `web/components/`; the second packs main's `MindAttic.Components.Wpf` package (at the version in its csproj) into the local NuGet feed (and refuses if that version is already there; see [Building and consuming the .NET package](#building-and-consuming-the-net-package)).
 
 ## Web components and the four sites
 
@@ -118,12 +118,12 @@ Merge the theme once, in `App.xaml`:
 | `MaChip` | A small outlined pill `Border` around any content (a word, a glyph and a word, a link button): `MaControlBorder` outline unless you set `BorderBrush` to a state colour. Base a style on it for state triggers; for a plain glyph and word use `Controls.MaBadge` |
 | `MaPillChoice` | A `ListBox` as a wrapping row of single-choice pills; the chosen one fills with `MaAccent` |
 | `MaPillToggle` | A `ToggleButton` pill, filled with `MaAccent` while on |
-| `MaStatCard`, `MaSmallStat` | Stat tiles on `MaTileButton` (value over caption); the small one has no size of its own and reads its tooltip as help text |
+| `MaStatCard`, `MaSmallStat` | `Controls.MaButton` presets: stat tiles on `MaTileButton` (value over caption); the small one has no size of its own and reads its tooltip as help text |
 | `MaToolButton` | A `ctl:MaButton` preset: 34x30 icon-font toolbar button |
 | `MaButton` | A `ctl:MaButton` preset: bordered command button |
 | `MaPrimaryButton` | A `ctl:MaButton` preset: the one emphasized action; re-key `MaAccentHover` / set `Background` for a brand colour |
 | `MaTextButton` | A `ctl:MaButton` preset: borderless dialog button; content is centred unless you set `HorizontalContentAlignment` / `VerticalContentAlignment` (e.g. `Left` for a fill-width link) |
-| `MaTileButton` + `MaTileSubtitle` | Launcher tile; re-key `MaTileHover` for a brand colour |
+| `MaTileButton` + `MaTileSubtitle` | Launcher tile, a `Controls.MaButton` preset (`<ctl:MaButton Style=...>`, not `<Button>`); re-key `MaTileHover` for a brand colour |
 | `MaTextBox` | Dark single-line text box; `Controls.MaTextBox.Placeholder` shows muted text while it's empty |
 | `MaTextArea` | Multi-line `MaTextBox` (Enter adds a line, wraps, top-aligned) whose thin scroll bars show when the text overflows |
 | `MaCombo` (+ `MaComboItem`) | Themed `ComboBox`: `MaSurface` box with a chevron, `MaChrome` drop-down with a thin scroll bar, `MaFocus` outline on keyboard focus; `IsEditable` works too |
@@ -135,6 +135,7 @@ Merge the theme once, in `App.xaml`:
 | *(implicit)* `ScrollBar`, `ScrollViewer` | Every other scroll bar is `MaScrollBar` on a `MaChrome` track; the corner where two bars meet is `MaChrome` |
 | `Controls.AddressBar` | Back/Forward/Reload(/Home) + URL textbox for a WebView2 pane |
 | `Controls.DropdownMenu` | Pinnable action menu driven by a trigger button |
+| `Controls.MaContextMenu` | Right-click menu with the `DropdownMenu` look: set it as an element's `ContextMenu` and fill it with plain `MenuItem`s (a string `Icon` is an icon-font glyph) and `Separator`s, themed at every depth |
 | `Controls.MaBadge` (+ `MaTag`) | Outlined state pill: optional icon-font glyph and a word in a state colour; `MaTag` is the plain type/category tag |
 | `Controls.MaLineChart` | Percent-over-time line chart: time and percent axes, reference lines, per-point segment colours, a dotted projection; `Compact="True"` draws a thumbnail with no axis text, only the projection label (for a tooltip) |
 | `Controls.MaModal` (+ `MaBackdrop`) | In-window modal dialog: dimmed backdrop, themed card, heading, close button, footer |
@@ -155,13 +156,15 @@ Merge the theme once, in `App.xaml`:
 | `MaHoverStrong`, `MaDisabledText`, `MaAccentBorder`, `MaAccentDisabled`, `MaOnAccentDisabled` | The last hand-set colours in the styles, now palette keys so they follow the theme |
 | `MaBodyScroll`, `MaPaneScroll` (+ `Controls.MaScrollArea.Gutter`) | A page body's / side pane's `ScrollViewer`: vertical only, not a tab stop, content padded by the gutter (24,0,24,16 / 20,16,20,20); while the bar shows it sits inside the right gutter instead of pushing the content in |
 | `MaList`, `MaRowList`, `MaTileList` (+ `Controls.MaList.*`) | `ItemsControl` lists, not tab stops: plain vertical, vertical rows 8px apart, and a wrap of tiles 10px apart (equal columns with `MaList.MinItemWidth`, else a flow); `MaList.Spacing` / `RowSpacing` / `UniformRows` / `Balanced` tune them |
+| `Controls.MaVirtualList` | `MaRowList` for a long list: scrolls itself in an `MaBodyScroll` (`MaScrollArea.Gutter`) and builds only the rows near the viewport, recycling them; `MaList.Spacing` (8) and `MaList.MaxItemWidth` tune it. Give it a bounded height (a `*` row, not a `StackPanel` or another scroll view), or it builds every row |
+| `Controls.MaRowList.AllowReorder` / `Reordered` | On a `MaRowList` (or any vertical `ItemsControl`): rows reorder by drag or Alt+Up/Down. `MaRowList.MoveItem` makes the same move from code, e.g. a move-up button |
 | `Controls.MaStackPanel`, `Controls.MaTileGrid` | The lists' panels: a stack with a `Spacing`, and equal-column / flowing tiles (`MinItemWidth`, `Spacing`, `RowSpacing`, `UniformRows`, `Balanced`); `MaTileGrid` also works on its own (a row of stat tiles) |
 | `MaGridHeader`, `MaGridRow` | A `ListView` with a `GridView`: `MaGridHeader` (its `ColumnHeaderContainerStyle`) is a muted SemiBold column header whose right edge drags to resize, and `MaGridRow` (the list's `ItemContainerStyle`) a row with hover, selected and `MaFocus` keyboard outlines. For a spoken row name, base a style on `MaGridRow` that binds `AutomationProperties.Name` |
 | `MaListCard`, `MaRowCard`, `MaAccentCard`, `MaInsetCard` | `Border` cards for list items: `MaCard` without its margin (the list owns the gaps), a dense 10,8 row, a padding-less card led by an `MaAccentBar`, and a sunk `MaChrome` panel inside a card |
 | `MaAccentBar`, `MaVeil`, `MaSidePane`, `MaStatusBar`, `MaDivider`, `MaCover` | `Border` parts: a 5px left colour bar, an 82% `MaSurface` veil over a locked card, a side pane with a left rule, a status bar with a top rule, a 1px rule, a full-window `MaChrome` cover (loader) |
 | `MaStatValue` | A stat tile's 24px SemiBold value with tabular figures |
-| `Controls.MaTile.IsSelected` / `SelectedBrush` | On any `MaTileButton`-based tile (`MaStatCard`, `MaSmallStat`, `MaAccentTile`): a 2px outline in `SelectedBrush` (`MaFocus` by default) and "Selected" as its UI Automation item status |
-| `Controls.MaAccentTile` | An `MaTileButton` tile with a 4px bar down its left edge in its own `Accent` (`AccentWidth`); free content padded inside the bar |
+| `Controls.MaTile.IsSelected` / `SelectedBrush` | On any tile (`MaTileButton`, `MaStatCard`, `MaSmallStat`, `MaAccentTile`): a 2px outline in `SelectedBrush` (`MaFocus` by default) and "Selected" as its UI Automation item status |
+| `Controls.MaAccentTile` | A `Button` with `MaTileButton`'s look and a 4px bar down its left edge in its own `Accent` (`AccentWidth`); free content padded inside the bar |
 | `Controls.MaPicker` + `Controls.MaPickerItem` | A themed `ComboBox` for choosing a person or login: each option and the closed box show the name, an optional leading `MaStatusLight` and a muted trailing text, bound with `StatusMemberPath` / `StatusLabelMemberPath` / `TrailingMemberPath` (or set on direct `MaPickerItem`s); `Placeholder` while nothing is chosen; `SelectedStatus` / `SelectedTrailing` read the choice. Keyboard and automation come from `ComboBox` |
 | `Controls.MaPanel` (+ `MaPanelInset`, `MaPanelNestedInset`) | A titled content container: optional `Title` header (`TitleTemplate` for non-text), a light-gray rule under it (`ShowDivider`), content set in by `ContentInset`; nests, with opt-in `IsCollapsible` / `IsExpanded` (chevron, `Expanded` / `Collapsed`). See [Panels](#panels) |
 | `Controls.MaPanelGroup` (+ `MaPanelDropIndicator`) | A vertical stack of `MaPanel`s: `MaPanelGroup.FillsRemainingSpace` panels share the leftover height; `MaPanelGroup.IsDraggable` panels reorder by a header grip or Alt+Up/Down, `OrderChanged` reports it and `Order` / `ApplyOrder` save and restore it by `MaPanelGroup.PanelKey`. See [Panels](#panels) |
@@ -190,6 +193,15 @@ settings.Theme = MaTheme.Current.ToString();  // to save, e.g. from MaToggleIcon
 ```
 
 A theme toggle switches the nearest dictionary that carries the theme (`MaTheme.ScopeOf`): usually the Application's. Set `ctl:MaWindow.ThemedTitleBar="True"` instead of `DarkTitleBar` so the caption follows too.
+
+`ctl:MaRowList.AllowReorder="True"` lets the user reorder a vertical list (M.COMP-T200). Drag a row past the system threshold and a ghost follows the pointer, with an `MaPanelDropIndicator` line at the slot it would take; the list scrolls while the pointer is near the edge of its scroll area, and Esc cancels. A press on a control inside the row (a button, text box, slider) stays with that control, while a row that is itself one button both clicks and drags. Alt+Up / Alt+Down moves the row that has the focus and announces its new position; a row with nothing focusable in it becomes a tab stop. Name each row with `AutomationProperties.Name` on the root of its template.
+
+The list moves the item in its `Items` or in a writable `IList` source such as an `ObservableCollection`, then raises `Reordered` (`Item`, `OldIndex`, `NewIndex`). For a read-only or fixed-size source, or a sorted, filtered or grouped view, `IsApplied` is false and the host makes the move itself. For people who can't drag (WCAG 2.5.7), give rows move buttons that call `MaRowList.MoveItem(list, from, to)`.
+
+```xml
+<ItemsControl Style="{StaticResource MaRowList}" ItemsSource="{Binding Queue}"
+              ctl:MaRowList.AllowReorder="True" ctl:MaRowList.Reordered="OnQueueReordered" />
+```
 
 A dashboard page can be built from library pieces only (M.COMP-T52): a `MaBodyScroll` body, `MaRowList` / `MaTileList` lists of `MaListCard` / `MaRowCard` / `MaAccentCard` items, `MaAccentTile` tiles and `MaStatValue` stats. The lists own the gaps, so their items carry no margin; a list is never a tab stop (its items are). Set a scroll area's `ctl:MaScrollArea.Gutter`, not its `Padding`, which the style computes from it.
 
@@ -226,12 +238,12 @@ A dashboard page can be built from library pieces only (M.COMP-T52): a `MaBodySc
     </DockPanel>
 </Border>
 <!-- a stat that filters the page while chosen -->
-<Button Style="{StaticResource MaSmallStat}" ctl:MaTile.IsSelected="{Binding IsWaitingFocus}" ctl:MaTile.SelectedBrush="{DynamicResource MaWarn}">
+<ctl:MaButton Style="{StaticResource MaSmallStat}" ctl:MaTile.IsSelected="{Binding IsWaitingFocus}" ctl:MaTile.SelectedBrush="{DynamicResource MaWarn}">
     <StackPanel>
         <TextBlock Text="{Binding WaitingCount}" Style="{StaticResource MaStatValue}" Foreground="{DynamicResource MaWarn}" />
         <TextBlock Text="Need you" Style="{StaticResource MaTileSubtitle}" />
     </StackPanel>
-</Button>
+</ctl:MaButton>
 ```
 
 `Controls.MaPicker` chooses one of several people or logins, e.g. who a ticket is assigned to. Each option, and the chosen one in the closed box, shows its name (`DisplayMemberPath`), an optional `MaStatusLight` (`StatusMemberPath`: an `MaStatus` or its word, with `StatusLabelMemberPath` for the light's words) and a muted trailing text (`TrailingMemberPath`, e.g. "23% left", "week 97%"); a view model's changes show live. List `MaPickerItem`s (`Status`, `StatusLabel`, `Trailing`, `TrailingForeground`) instead for fixed options. It is a `ComboBox`: Tab stops on it once, Up/Down/Home/End change the choice while it's closed, Alt+Down or F4 opens it, typing a name jumps to it, Enter takes and Esc cancels. A screen reader sees a combo box (expand/collapse, selection) whose options are named by their display member, with "status, trailing" (e.g. "Good, 23% left") as each option's item status and the chosen option's as the picker's own. The chosen option is SemiBold with an `MaAccent` bar, the highlighted one `MaHover`, the focused one outlined in `MaFocus`.
@@ -438,11 +450,13 @@ powershell -File dotnet/tools/publish-wpf.ps1 -Package MindAttic.Components.Elec
 
 `MindAttic.Components.Electron.Host.Testing` (1.0.0) is the Electron host's test kit, what the kit's own replay suite uses and what an app's `<App>.UiHost` tests reference. `await using var host = await ElectronTestHost.StartAsync(configure, build, map, token)` starts `AddElectronHost` on an in-memory TestServer; its defaults are the protocol fixtures' (`Gallery`, `Gallery.UiHost`, `FixtureToken`, a 500 ms hello timeout), and `configure` runs after them. `host.HelloAsync(role: "test")` connects and completes `session.hello` under that client role, so `RequireRole` and `IHostCallContextAccessor` see it; `ElectronTestHost.SendAsync` and `ReceiveAsync` exchange frames, and `JsonPatch.Apply` applies `state.patch` ops so a test can compare patches by what they do. Only this package depends on `Microsoft.AspNetCore.TestHost`.
 
-The script fetches origin and refuses unless the commit (`-Ref`, default `HEAD`) is on `origin/main`. It takes the version from that commit's csproj, not from the working tree, and refuses if `MindAttic.Components.Wpf.<version>.nupkg` is already in the feed (`-Feed`, default `C:\LocalNuGet`). It packs a clean export of the commit (`git archive`), so uncommitted edits never get in, and copies the package into the feed without overwriting. This exists because parallel tickets used to pack from their own branch before rebasing: on 2026-10-20 M.COMP-T31 packed 8.0.0 over M.COMP-T36's package and M.COMP-T30 packed 10.0.0 over M.COMP-T31's, and both originals had to be rebuilt from their commits. If the script refuses an existing version, don't delete the package to get past it. Rebase, bump to the next free major, land that, and publish again.
+The script fetches origin and refuses unless the commit (`-Ref`, default `HEAD`) is on `origin/main`. It also refuses unless the newest CI run for that commit succeeded (it asks GitHub with `gh`, so `gh` must be installed and signed in): a failed run, one still going or no run at all stops the publish. CI runs on the last commit of each push, so publish that one. It takes the version from that commit's csproj, not from the working tree, and refuses if `MindAttic.Components.Wpf.<version>.nupkg` is already in the feed (`-Feed`, default `C:\LocalNuGet`). It packs a clean export of the commit (`git archive`), so uncommitted edits never get in, and copies the package into the feed without overwriting. This exists because parallel tickets used to pack from their own branch before rebasing: on 2026-10-20 M.COMP-T31 packed 8.0.0 over M.COMP-T36's package and M.COMP-T30 packed 10.0.0 over M.COMP-T31's, and both originals had to be rebuilt from their commits. If the script refuses an existing version, don't delete the package to get past it. Rebase, bump to the next free major, land that, and publish again.
 
-Consumers add `C:\LocalNuGet` as a NuGet source (see any consumer's `nuget.config`) and reference the package normally. Versions are whole numbers only (HOUSE-LAW-1): a release bumps the major. `MindAttic.Components.slnx` holds the package and its tests.
+Consumers add `C:\LocalNuGet` as a NuGet source (see any consumer's `nuget.config`) and reference the package normally. Versions are whole numbers only (HOUSE-LAW-1): a release bumps the major. `MindAttic.Components.slnx` holds the .NET projects, their samples and tests.
 
 ## Testing
+
+Every .NET test project is NUnit. `dotnet test MindAttic.Components.slnx -c Release` runs them all: the WPF kit, the design tokens, the Electron host and the Unity package's engine-free Core. [CI](#ci) runs that, the web package suite and the parity checks on every push to `main`; the Electron npm tests, the Unity EditMode and PlayMode suites and the Pester tests are run by hand.
 
 The web package and the sites:
 
@@ -454,7 +468,7 @@ Invoke-Pester -Path web/tests/package/pester    # tools/vendor.ps1 (from the rep
 
 `web/tests/package/README.md` describes what each group guards, live mode and the CDN checks.
 
-The WPF package (NUnit, covering the Mvvm helpers, `ZoomLevel`, `MaToolTips`, `MaHighContrast`, the palette's contrast, `MaBadge`, `MaHyperlink`, `MaModal`, `MaProgressBar`, `MaTextBox` / `MaTextArea`, the scroll bars, `DropdownMenu`, `MaTextButton`, `MaLineChart`, `MaToast` / `MaToastHost`, `MaMessageBox`, `MaSpinner` and the building-block styles):
+The WPF package:
 
 ```powershell
 dotnet test dotnet/tests/MindAttic.Components.Wpf.Tests
@@ -474,11 +488,22 @@ powershell -File unity/tests/run-editmode.ps1
 powershell -File unity/tests/run-playmode.ps1
 ```
 
+The Electron kit's packages (`node --test`, Node 24 or later):
+
+```powershell
+cd electron; npm ci; npm run build
+npm test --workspaces --if-present
+```
+
 The publish script (Pester, against a throwaway git repo and a temp feed folder; it never touches `C:\LocalNuGet`):
 
 ```powershell
 Invoke-Pester -Path dotnet/tests/publish        # from the repo root; Pester 5+
 ```
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` (Windows): `dotnet test` on `MindAttic.Components.slnx`, the web package suite (`npm run test:local`), and the parity check once per site, comparing the site's committed page with the same page rebuilt by `build-sites.mjs` (`--refactor`). A component change that alters how a page looks fails parity until that site is redeployed. The runner has no `C:\LocalNuGet`, so the workflow packs `MindAttic.Log` from a pinned commit into it; move that ref when `Electron.Host`'s `MindAttic.Log` reference changes, and add a step for any other package that isn't on nuget.org.
 
 ## Proving parity
 
@@ -532,8 +557,10 @@ docs/unity/                              The Unity package's guide and screensho
 ## Current state
 
 - The web package is live: the four sites, MindAttic.Psst and Tutor are built from it.
-- `com.mindattic.components.unity` 1.0.0 is new (M.COMP-T43); Unity.Multiplayer's drop-in front end (UM-T48) and Unity.Cursory's HUD and pause menu (UC-T11) are its first consumers.
-- `MindAttic.Components.Wpf` is at 19.0.0 (every `Mc`-prefixed style key and control class renamed to `Ma`, for MindAttic, e.g. `McButton` -> `MaButton`, `McModal` -> `MaModal`; a breaking rename, so a consumer moves to it on its own schedule by bumping its `PackageReference` and updating its XAML/code, not automatically; 18.0.0 added the shared `Mvvm` helpers and `ZoomLevel`, `MaToolTips.KeepOpen`, `MaHighContrast`, a WCAG AA palette (`MaRec` 4.5:1, `MaFieldBorder` 3:1, `MaOnAccent`) and dynamic palette references throughout; 17.0.0 added `MaSpinner`, a busy ring in `MaAccent` that turns on its own thread so it keeps turning while the UI thread is blocked; 16.0.0 themed every scroll bar: an implicit dark `ScrollBar` based on `MaScrollBar` and a `ScrollViewer` with a `MaChrome` corner; 15.0.0 added `MaMessageBox`, a themed `MessageBox.Show` for prompts with no app window; 14.0.0 added `MaTextBox.Placeholder`, the multi-line `MaTextArea` and `MaScrollBar`; 13.0.0 added the `MaHyperlink` link style, the Orchestrator's ticket-id links; 12.0.0 added `MaToast` / `MaToastHost`, the Orchestrator ToastRow's card and row; 11.0.0 moved in the Orchestrator's own building blocks and its utilization chart, `MaLineChart`) and used by six desktop apps.
+- `com.mindattic.components.unity` is at 1.0.0; Unity.Multiplayer's drop-in front end (UM-T48) and Unity.Cursory's HUD and pause menu (UC-T11) were its first consumers.
+- `MindAttic.Components.Wpf` is at 52.0.0 and is used by the MindAttic desktop apps. A release bumps the major, and a consumer moves to it on its own schedule by bumping its `PackageReference`.
+- `Controls.MaButton` is the one button: a new look is property values or a `Style` that sets them, never a new template. `MaToolButton`, `MaTextButton`, `MaButton` and `MaPrimaryButton` are `ctl:MaButton` presets (since 52.0.0). `MaTileButton`, `MaStatCard` and `MaSmallStat` are presets of it too. `Controls.MaAccentTile` is still a `Button` with its own template, and `MaPillChoice`, `MaPillToggle` and `MaPinToggle` are not converted: that work (M.COMP-T258) is on hold for an owner decision.
+- Tests are NUnit, and CI runs on every push to `main` (see [Testing](#testing) and [CI](#ci)). `dotnet/tools/publish-wpf.ps1` refuses a commit whose CI run is not green (see [Building and consuming the .NET package](#building-and-consuming-the-net-package)).
 
 ## Roadmap
 
