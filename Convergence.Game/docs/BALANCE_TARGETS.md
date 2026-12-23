@@ -151,6 +151,30 @@ No tough battle has a hero over 6, and the per hero median moved to the middle o
 battles against 150 of 151: the ceiling diverges the seeded run, so party skills and seconds shift too. Road battles are
 under a 6 ceiling, not their 2 target; the six over 2 are the long ones, as before.
 
+**The three long stages shortened** (GG-T3675, 2026-12-22). Measured alone, not in a campaign run: the same 12 seeds a stage
+before and after, on rules that include the tiring lone hero (75f3b228f), HeroBot, difficulty 10, a party built at the level the
+campaign runs above brought (17, 25 and 37; four heroes in bloom-09, six in the others), best armor set for the level. Battles
+stop at 450 turns. Minutes are modelled at 6 s a party turn, not timed with players.
+
+The bot sometimes shuffles: heroes swap tiles and never set up a pincer, which a player would not do. So turns are counted twice.
+A turn is **shuffling** when the foes' HP and plate have reached no new low for more than three turns.
+
+| Stage | All turns, median | Without shuffling, median | Minutes without shuffling | Share spent shuffling | Wins of 12 |
+|---|---|---|---|---|---|
+| `bloom-09` | 67 -> 50.5 | 65.5 -> 50 | 6.6 -> 5.0 | 23% -> 9% | 12 -> 12 |
+| `swamp-04` | 109.5 -> 51.5 | 102.5 -> 49.5 | 10.3 -> 5.0 | 16% -> 4% | 12 -> 12 |
+| `cave-05` | 124 -> 50 | 111.5 -> 49 | 11.2 -> 4.9 | 38% -> 11% | 9 -> 12 |
+
+- **What made them long.** swamp-04: two Nagas, whose coils and eggs took over half its turns. cave-05: the Skelepede's six
+  segments with four escorts around it. bloom-09: five Rooted Templars, walled on three sides. The bot's shuffling made the worst
+  seeds (250 turns and up) but not the medians: all three were over 5 minutes without it.
+- **What changed.** Fewer foes (16 to 14, 18 to 14, 22 to 14): the Nagas are gone (six other Arkgrave stages field them), two
+  Templars give way to Onis, and cave-05 ends on the Chain Warden and the Skelepede alone, the coil cut from 6 segments to 3 (no
+  other stage fields it). With 6 segments the new roster still ran 72.5 turns without shuffling. A lighter Skelepede was tried
+  and dropped: it helped only the seeds that shuffled. Stage `XpMultiplier` and wave `ClearCoins` pay what the cut foes paid.
+- **Still open.** All three sit at the top edge of section 4's 2 to 5 minutes, and a median here moves by about 4 turns from
+  sample to sample. Trimming bloom-09 or swamp-04 more takes them under `region_waves.py`'s 90% rise floor.
+
 ## 5. Replays to keep level
 
 | Metric | Target | Why |

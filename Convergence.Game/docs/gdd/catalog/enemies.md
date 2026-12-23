@@ -348,13 +348,13 @@ A white-armoured soldier with a rounded helm and orange visor, a massive pack on
 
 ### Bulwark Siphoner `heavytrooper03`
 
-> Charges Aether Siphon at one hero, and when it lands it takes a tenth of that hero's max Life into itself: spend it on spells first, or Stagger it.
+> Charges Aura Siphon at one hero, and when it lands it takes a tenth of that hero's max Life into itself: spend it on spells first, or Stagger it.
 
 A soldier in white power armour with a bulky open pack on its back, an orange-marked shoulder plate, a sealed helm and a long rifle.
 
 - **Acts:** brain kiter, targets caster
-- **Abilities:** Aether Siphon `charge_aether_siphon`
-- **Charged move:** Aether Siphon `charge_aether_siphon`, single
+- **Abilities:** Aura Siphon `charge_aether_siphon`
+- **Charged move:** Aura Siphon `charge_aether_siphon`, single
 - **Resistances:** Lightning x1.5 (weak), Poison x0.5 (resists)
 - **Support:** Vent Steam: haste, magnitude 1, target attacker, range 2
 - **Tags:** Humanoid, Sentient
@@ -1898,7 +1898,7 @@ A bull-man with goggles pushed down over his eyes, a white jacket with a grey ho
 
 ### Hoarfrost Skelepede `hoarfrostpede`
 
-> Coiler with 6 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows Poison: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.
+> Coiler with 3 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows Poison: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.
 
 A frozen bone-centipede, its segments locked in ice, coiling through the cave as a moving wall.
 
@@ -1910,7 +1910,7 @@ A frozen bone-centipede, its segments locked in ice, coiling through the cave as
 - **Tags:** Insect, Undead, Boss, IceAffinity
 - **Drops:** [`skelepede`](items.md#drop-tables)
 - **Leaves:** Bone Pile `bonepile`
-- **Other rules:** snake segments 6
+- **Other rules:** snake segments 3
 
 | Phase | From Life at or under | On entering | Prefers its charged move | Says |
 |---|---|---|---|---|

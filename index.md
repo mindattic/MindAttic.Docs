@@ -11,7 +11,7 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 
 <ul class="ma-hub-stats">
 <li><span class="n">93</span><span class="l">repos</span></li>
-<li><span class="n">1039</span><span class="l">pages</span></li>
+<li><span class="n">1041</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">21</span><span class="l">private, excluded</span></li>
 </ul>
@@ -449,9 +449,9 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="MindPuck.Unreal/index.md"><span class="ma-hub-card-name">MindPuck.Unreal</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.Shared/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Shared</span></a>
 <a class="ma-hub-card" href="Mods.BattletechUCU.Weapons/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Weapons</span></a>
+<a class="ma-hub-card" href="Pugiloid/index.md"><span class="ma-hub-card-name">Pugiloid</span></a>
 <a class="ma-hub-card" href="RapidRead/index.md"><span class="ma-hub-card-name">RapidRead</span></a>
 <a class="ma-hub-card" href="Retro.Sectoroid/index.md"><span class="ma-hub-card-name">Retro.Sectoroid</span></a>
-<a class="ma-hub-card" href="Retro.ServoBout/index.md"><span class="ma-hub-card-name">Retro.ServoBout</span></a>
 <a class="ma-hub-card" href="Retro.StarGyre/index.md"><span class="ma-hub-card-name">Retro.StarGyre</span></a>
 <a class="ma-hub-card" href="ryandebraal.com/index.md"><span class="ma-hub-card-name">ryandebraal.com</span></a>
 <a class="ma-hub-card" href="SpaceGod.Game/index.md"><span class="ma-hub-card-name">SpaceGod.Game</span></a>

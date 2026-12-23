@@ -740,6 +740,8 @@ by the owner through setup-node like every version) adds:
   indexed for catch-up, `set_at` is the database's time for display and latency metrics only.
 - `mesh_ui_ops_seen (op_id, rev, at)`: recent op ids, so a retried write that has since been superseded is still
   recognised; pruned after `MeshUiOpsSeenDays` (default 7).
+- Each machine's kept copy of these rows (the `mesh-ui` state row) is written only when its content differs, and leaves
+  out `banner/` tombstones older than `MeshUiTombstoneDays` (default 7); what peers are compared against is unchanged.
 - A trigger that stamps `set_by` with `ORIGINAL_LOGIN()` so it can't be forged. No owner trigger: like `mesh_pins`, any
   machine may set any shared field.
 - The procedure `mesh_ui_set(@scope, @k, @v, @deleted, @op_id, @base_rev, @mode)`, below.
@@ -907,8 +909,11 @@ machine's `POST /mesh/peers/{machine}/cli/{call}` (loopback, the owner's own tok
 `cli.answer` and `cli.reply` (`GatewayPeerCli`). The peer answers only for a session it shares, masked, paused and fenced after a pause as its stream
 is. An answer names the question it is for (`askingId` in `GET /sessions`, sent back as `promptId`) and a reply the state it was
 written for (`state`: idle or asking); the peer reads the CLI's state, its screen and what a person has typed again right before
-typing and refuses when any of them changed, shows unsent text or can't be told (`CliAnswer`, M.ORCH-T5571). Each question takes one
-answer. `withinMs` carries the one time limit: past it nothing is typed, and an outcome that isn't known is said to be. Either side
+typing and refuses when any of them changed, shows unsent text or can't be told (`CliAnswer`, M.ORCH-T5571). A question also
+takes no keys once a person has typed in the CLI since it was marked, or when its screen shows another prompt (another of a known
+tool's dialogs, or a question it wasn't asked with; `ShownPrompt`, M.ORCH-T5573). Each question takes one
+answer, kept just before its keys are written and for `AnsweredQuestionKeepDays` days; an AskUserQuestion with several takes one
+for each question its screen shows, then one for the submit (M.ORCH-T5574). `withinMs` carries the one time limit: past it nothing is typed, and an outcome that isn't known is said to be. Either side
 being older means no answer is typed, and the sidebar says so.
 
 **3. What `GET /sessions` lists per CLI.** Only sessions the owner shares with the caller (a paired peer sees every one

@@ -1,6 +1,6 @@
 # Tray app
 
-`UnstuckTaskbar.exe` is a small app that runs in the notification area. It runs the recovery when you press a
+`Unstuck.Electron.exe` is a small app that runs in the notification area. It runs the recovery when you press a
 global hotkey or double-click its icon, so you don't need a working mouse or an open terminal. It has no window of
 its own.
 
@@ -10,6 +10,11 @@ Download **`Unstuck-Setup-v<N>.exe`** from the [latest release](https://github.c
 and run it. It installs per user into `%LOCALAPPDATA%\Programs\Unstuck` (no admin rights, no .NET needed), adds
 *Unstuck*, *Unstuck (check only)* and *Unstuck Tray* to the Start menu and an *Unstuck* desktop shortcut, makes the
 tray app start when you sign in, and starts it. Run a newer installer over the old one to update.
+
+An update stops the running tray app first and waits until Windows has removed it, which can take a few minutes on a
+busy disk; the hotkeys are off meanwhile. If it's still there after 4 minutes, the installer says so and replaces no files.
+It also removes the `UnstuckTaskbar.exe` that older versions installed. If another copy of Unstuck has started by the end
+(MindAttic.Scheduler's, for example), the installer leaves that one running, says so, and doesn't start its own.
 
 **From source** (developers): run `install.bat` in the repo root. It needs the .NET 10 SDK, Node.js and the
 MindAttic packages, and builds both tray apps, `Unstuck.Electron.exe` and `UnstuckTaskbar.exe`, flat into
@@ -23,8 +28,9 @@ the app at sign-in, and the installer doesn't add its own sign-in entry. Older v
 
 **Two builds, one at a time.** While the tray app moves to Electron ([ELECTRON-PORT.md](ELECTRON-PORT.md)), don't run
 `UnstuckTaskbar.exe` and `Unstuck.Electron.exe` (or its `Unstuck.UiHost.exe`) together: both take the same hotkeys, so the
-second one to start reports them unavailable and waits until the first one exits. `UnstuckTaskbar.exe` stays the one
-in daily use until the Electron app is signed off: *Run*, the shortcuts and the sign-in job all start it.
+second one to start reports them unavailable and waits until the first one exits. `Unstuck.Electron.exe` is
+the one in daily use: *Run*, the shortcuts and the sign-in job all start it. To go back, exit it from its menu and start
+`UnstuckTaskbar.exe` from the same folder.
 
 ## The hotkeys: Ctrl+Alt+Break and Ctrl+Alt+U
 

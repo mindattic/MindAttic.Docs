@@ -70,6 +70,13 @@ carry from wave to wave. A cleared wave pays its clear coins and the next one sp
 **Limits.** A hero has at most 6 skill and spell casts a battle (`HeroCastsPerBattle`). A hero who is the last one
 standing is not bound by it, because a lone hero cannot pincer.
 
+A lone hero that goes 240 seconds of battle time (`LoneHeroTireSeconds`, about 45 turns against one foe) without harming
+any foe tires. The game warns 60 seconds before. Then each turn costs 5% of max HP (`LoneHeroTireShare`), then 10%, then
+15%, until the hero harms a foe or falls. Any damage to a foe, any armor pip knocked off, a foe's ward spent, a new wave
+or a second hero on the board starts the count again. Harm that a foe keeps healing back holds it off only so long: after
+720 seconds (`LoneHeroFutileSeconds`) in which no foe fell, lost armor or reached a new lowest HP, the hero tires too. A fight neither side can win therefore always ends. Drills and
+scripted withdrawal stages are exempt.
+
 The pause menu also offers Resume, auto battle, the battle log and Settings.
 
 ## One stage
@@ -174,7 +181,8 @@ A first playthrough ends near level 40 (target 38 to 42).
 
 **The Prologue** is six chapters played in order. Each starts from its own preset party, shows a card, plays one stage
 and opens only the systems that chapter lists (`storylines/cdos-demo.json`). Then the closing card and the buy page. A
-chapter can be replayed from there. The save records the running chapter.
+chapter can be replayed from there. The save records the running chapter. After a win the results' main button always goes
+on to the next chapter or the ending, and no chapter launches a campaign stage but its own.
 
 ## Failure and recovery
 

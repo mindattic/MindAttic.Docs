@@ -139,7 +139,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 1 | Slime `slime00` Lv 1; Slime `slime02` Lv 1 |  |
 | 2 | Wolf `wolf00` Lv 1; Bat `bat00` Lv 1 |  |
 | 3 | Frog `frog00` Lv 1; Frog `frog01` Lv 1; Frog `frog02` Lv 1 (delay ticks 240) |  |
-| 4 | Goblin Thug `goblinthug00` Lv 1; Ganger `ganger00` Lv 1; Ganger `ganger01` Lv 1; Soldier `soldier00` Lv 1 (delay ticks 240) | reinforcements announced by Captain `captain`: "Imperial scum! Exterminate every last one of them!" |
+| 4 | Goblin Thug `goblinthug00` Lv 1; Ganger `ganger00` Lv 1; Ganger `ganger01` Lv 1; Soldier `soldier00` Lv 1 (delay ticks 240) | reinforcements announced by Captain `captain`: "Tithe runaways! Take them, and take back that wagon!" |
 | 5 | Captain `captain` Lv 1; Soldier `soldier02` Lv 1 (delay ticks 240); Soldier `soldier03` Lv 1 (delay ticks 480); Wolf `wolf01` Lv 1 |  |
 
 ### The Tithe Moors II `greenvalley-02`
@@ -375,14 +375,15 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 
 - **Level:** 10
 - **Region:** The Reddenwood
+- **Other rules:** xp multiplier 1.05
 
 | Wave | Foes | Notes |
 |---|---|---|
-| 1 | Tree Golem `treegolem02` Lv 10; Templar `templar03` Lv 10 |  |
-| 2 | Oni `oni00` Lv 10; Tree Golem `treegolem00` Lv 10; Flying Monkey `flyingmonkey` Lv 10 |  |
-| 3 | Flying Monkey `flyingmonkey` Lv 10; Phantom `phantom` Lv 10; Templar `templar05` Lv 10 |  |
-| 4 | Oni `oni00` Lv 10; Tree Golem `treegolem01` Lv 10; Templar `templar01` Lv 10; Flying Monkey `flyingmonkey` Lv 10 |  |
-| 5 | Templar `templar01` Lv 10; Flying Monkey `flyingmonkey` Lv 10; Tree Golem `treegolem03` Lv 10; Templar `templar03` Lv 10 |  |
+| 1 | Oni `oni00` Lv 10; Tree Golem `treegolem02` Lv 10 |  |
+| 2 | Templar `templar03` Lv 10; Flying Monkey `flyingmonkey` Lv 10 |  |
+| 3 | Oni `oni00` Lv 11; Phantom `phantom` Lv 11; Templar `templar05` Lv 11 |  |
+| 4 | 2 x Oni `oni00` Lv 12; Tree Golem `treegolem00` Lv 12 |  |
+| 5 | Templar `templar01` Lv 12; 2 x Oni `oni00` Lv 12; Flying Monkey `flyingmonkey` Lv 12 |  |
 
 ### The Reddenwood X `bloom-10`
 
@@ -630,14 +631,15 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 - **Level:** 19
 - **Region:** The Arkgrave
 - **Stage rules:** The Rising Tide `rising-tide`
+- **Other rules:** xp multiplier 1.8
 
 | Wave | Foes | Notes |
 |---|---|---|
-| 1 | Hag `hag01` Lv 19; Hag `hag02` Lv 19; Naga `naga00` Lv 19 |  |
-| 2 | Lurker `lurker02` Lv 19; 2 x Tidestrider `tidestrider` Lv 19 |  |
-| 3 | Frog `frog03` Lv 19; Ghost `ghost` Lv 19; Stormcaller `stormcaller` Lv 19 |  |
-| 4 | 2 x Marsh Shambler `marshshambler03` Lv 19; Naga `naga00` Lv 19; Stormcaller `stormcaller` Lv 19 |  |
-| 5 | Marsh Shambler `marshshambler03` Lv 21; Hag `hag03` Lv 21; Lurker `lurker02` Lv 21; 2 x Stormcaller `stormcaller` Lv 21 |  |
+| 1 | Hag `hag01` Lv 20; Frog `frog03` Lv 20 |  |
+| 2 | Lurker `lurker02` Lv 20; Tidestrider `tidestrider` Lv 20 |  |
+| 3 | Hag `hag02` Lv 20; Ghost `ghost` Lv 20; Frog `frog03` Lv 20 |  |
+| 4 | Marsh Shambler `marshshambler03` Lv 20; Frog `frog03` Lv 20; Stormcaller `stormcaller` Lv 20 |  |
+| 5 | Marsh Shambler `marshshambler03` Lv 21; Hag `hag03` Lv 21; Frog `frog03` Lv 21; Stormcaller `stormcaller` Lv 21 |  |
 
 ### The Arkgrave IX `swamp-10`
 
@@ -764,7 +766,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 
 - **Level:** 24
 - **Region:** The Ember Reach
-- **Stage rules:** Shardfall `shardfall-strikes`
+- **Stage rules:** Falling Shards `shardfall-strikes`
 
 | Wave | Foes | Notes |
 |---|---|---|
@@ -791,7 +793,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 
 - **Level:** 25
 - **Region:** The Ember Reach
-- **Stage rules:** Shardfall `shardfall-strikes`
+- **Stage rules:** Falling Shards `shardfall-strikes`
 
 | Wave | Foes | Notes |
 |---|---|---|
@@ -1080,14 +1082,15 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 - **Level:** 35
 - **Region:** The Hoarfrost
 - **Stage rules:** The Anchor's Heave `anchor-pull`
+- **Other rules:** xp multiplier 1.5
 
 | Wave | Foes | Notes |
 |---|---|---|
-| 1 | 2 x Cyclops `cyclops04` Lv 35; Cyclops `cyclops06` Lv 35; Hookthrower `hookthrower` Lv 35 |  |
-| 2 | Ironbark Golem `ironbarkgolem` Lv 35; Tech Gremlin `techgremlin00` Lv 35; Tech Gremlin `techgremlin01` Lv 35; Cyclops `cyclops04` Lv 35 |  |
-| 3 | Ceramic Knight `ceramicknight02` Lv 35; 3 x Ice Mauler `icemauler` Lv 35 |  |
-| 4 | Chain Warden `chainwarden` Lv 35; 2 x Tech Gremlin `techgremlin02` Lv 35; Werewolf `werewolf00` Lv 35; Yeti `yeti` Lv 35 |  |
-| 5 | Chain Warden `chainwarden` Lv 35 (rule break gravity stamp); Hoarfrost Skelepede `hoarfrostpede` Lv 35; Anchor Hulk `anchorhulk` Lv 35; Hookthrower `hookthrower` Lv 35; Chain Warden `chainwarden` Lv 35 |  |
+| 1 | Cyclops `cyclops04` Lv 35; Cyclops `cyclops06` Lv 35; Hookthrower `hookthrower` Lv 35 |  |
+| 2 | Anchor Hulk `anchorhulk` Lv 35; Tech Gremlin `techgremlin00` Lv 35; Tech Gremlin `techgremlin01` Lv 35 |  |
+| 3 | 2 x Ice Mauler `icemauler` Lv 35; Yeti `yeti` Lv 35 |  |
+| 4 | Chain Warden `chainwarden` Lv 35; Tech Gremlin `techgremlin02` Lv 35; Werewolf `werewolf00` Lv 35 |  |
+| 5 | Chain Warden `chainwarden` Lv 37 (rule break gravity stamp); Hoarfrost Skelepede `hoarfrostpede` Lv 36 |  |
 
 ## Halcyon
 
@@ -1665,12 +1668,12 @@ Ready-made waves that stages name and the Crucible draws from.
 | Slime Phalanx `slime-phalanx-5` | Phalanx | 4 | `slime00` (0,1); `slime01` (1,1); `slime02` (2,1); `slime03` (3,1); `slime00` (4,1) |
 | Slime Wedge `slime-wedge-3` | Wedge | 2 | `slime02` (2,3); `slime03` (1,2); `slime00` (3,2) |
 | Slime Chevron `slime-chevron-5` | Chevron | 4 | `slime02` (0,0); `slime03` (1,1); `slime00` (2,2); `slime01` (3,1); `slime02` (4,0) |
-| Imperial Column `soldier-column-2` | Column | 1 | `captain` (2,0); `soldier00` (2,2) |
-| Imperial Wedge `soldier-wedge-3` | Wedge | 2 | `captain` (2,3); `soldier00` (1,2); `soldier01` (3,2) |
-| Imperial Diamond `soldier-diamond-4` | Diamond | 3 | `captain` (2,0); `soldier00` (1,2); `soldier01` (3,2); `soldier02` (2,4) |
-| Imperial Chevron `soldier-chevron-5` | Chevron | 4 | `captain` (0,0); `soldier00` (1,1); `soldier01` (2,2); `soldier02` (3,1); `soldier03` (4,0) |
-| Imperial Pincer `soldier-pincer-3` | Pincer | 2 | `soldier01` (0,3); `soldier02` (5,3); `soldier03` (2,0) |
-| Imperial Pincer `soldier-pincer-5` | Pincer | 4 | `soldier01` (0,1); `soldier02` (0,3); `soldier03` (5,1); `captain` (5,3); `soldier00` (2,0) |
+| Captain's Column `soldier-column-2` | Column | 1 | `captain` (2,0); `soldier00` (2,2) |
+| Captain's Wedge `soldier-wedge-3` | Wedge | 2 | `captain` (2,3); `soldier00` (1,2); `soldier01` (3,2) |
+| Captain's Diamond `soldier-diamond-4` | Diamond | 3 | `captain` (2,0); `soldier00` (1,2); `soldier01` (3,2); `soldier02` (2,4) |
+| Captain's Chevron `soldier-chevron-5` | Chevron | 4 | `captain` (0,0); `soldier00` (1,1); `soldier01` (2,2); `soldier02` (3,1); `soldier03` (4,0) |
+| Captain's Pincer `soldier-pincer-3` | Pincer | 2 | `soldier01` (0,3); `soldier02` (5,3); `soldier03` (2,0) |
+| Captain's Pincer `soldier-pincer-5` | Pincer | 4 | `soldier01` (0,1); `soldier02` (0,3); `soldier03` (5,1); `captain` (5,3); `soldier00` (2,0) |
 | Steppin Razor Vanguard `steppinrazor-vanguard-2` | Vanguard | 5 | `steppinrazor00` (1,4); `steppinrazor01` (4,4) |
 | Steppin Razor Pincer `steppinrazor-pincer-3` | Pincer | 6 | `steppinrazor00` (0,3); `steppinrazor01` (5,3); `steppinrazor02` (2,0) |
 | Steppin Razor Pincer `steppinrazor-pincer-4` | Pincer | 7 | `steppinrazor00` (0,1); `steppinrazor01` (0,3); `steppinrazor02` (5,1); `steppinrazor04` (5,3) |

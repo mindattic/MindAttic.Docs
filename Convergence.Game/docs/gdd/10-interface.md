@@ -114,6 +114,7 @@ Equip when new gear would upgrade someone, else on Status.
 | Tab (id) | One job | On it | Leaves by |
 |---|---|---|---|
 | Status (`status`) | Read a hero | Level, XP, HP, stats, equipment, bonds, lore | Tabs, Back |
+| Rename hero (`hero-name`) | Status, the Rename row (switched off, `Features.HeroRename`) | Give a hero your own name and, once it knows 3 Tome abilities, your own class title | Two text boxes, the title locked with its progress; Save, Reset to default | Save, Reset or Back |
 | Equip (`equip`) | Change gear | The 4 slots, stat comparison, Auto-equip best | Tabs, Back |
 | Abilities (`abilities`) | Fill the 4 loadout slots | The bar, then sub-tabs Known, Items, Passives, Locked (locked entries say where they come from); the guided first skill heads the tab during its lesson; a sheet editor arranges the battle tree | Tabs, Back |
 | Party (`party`) | Choose who fights | Active party, reserve, cohesion pairs; tap to select, tap again to swap | Tabs, Back |
@@ -313,7 +314,7 @@ Settings are per profile (`Profiles/<name>/settings.json`, `SettingsSave`) and a
 | | Thumb margin (phones) | **off**, 24, 48, 72, 96 px |
 | | UI scale | 80, 90, **100%** |
 | Data | Transfer save, Import save, Delete all data (two confirmations) | Spending limit is hidden while real money is off |
-| About | Privacy, Terms, Support, Share crash reports (**off**; nothing sends yet), Credits, version | |
+| About | Privacy, Terms, Support, Share crash reports (**hidden** until there is somewhere to send them, GG-T3771), Credits, version | |
 | How to play | The rules text, Replay tutorials, Play a drill | |
 
 Seven taps on the version line unlock a Developer section.

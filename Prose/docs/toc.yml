@@ -12,6 +12,8 @@
   href: 'CRAFT_SCIENCES.md'
 - name: 'Prose deploy layout: joining the shared run menu (PRS-T1132)'
   href: 'DEPLOY_LAYOUT.md'
+- name: 'Prose Electron port: caller inventory'
+  href: 'ELECTRON-PORT.md'
 - name: 'Export retention'
   href: 'EXPORTS.md'
 - name: 'FINDING CODES & SUPPRESSION {#SS-FINDCODE}'
