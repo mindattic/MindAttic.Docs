@@ -1,2 +1,4 @@
+- name: 'Building a boss from the kit'
+  href: 'BOSS_KIT.md'
 - name: 'The obstacle kit'
   href: 'OBSTACLE_KIT.md'
