@@ -4,6 +4,8 @@
   href: 'build-up.md'
 - name: 'Claude-only abilities: precise verdicts (MAT-T103)'
   href: 'claude-only-abilities.md'
+- name: 'The Electron standard: how a MindAttic WPF app becomes an Electron app'
+  href: 'ELECTRON-STANDARD.md'
 - name: 'Hook contract matrix'
   href: 'hook-contract-matrix.md'
 - name: 'Working from Claude Code while the Orchestrator is down'
