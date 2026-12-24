@@ -10,6 +10,8 @@
   items:
     - name: 'UiHost contract'
       href: 'electron/contract.md'
+    - name: 'Desktop front doors and how they ship'
+      href: 'electron/desktop.md'
 - name: 'rfc'
   items:
     - name: 'RFC 0001 — Test strategy for the LLM fallback parser'
