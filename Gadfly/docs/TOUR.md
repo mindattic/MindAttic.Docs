@@ -32,7 +32,8 @@ It prints `Tour: N passed, 0 failed, M skipped (not built yet).` when everything
 
 | Option | Meaning |
 |---|---|
-| `--fresh` | Drop and re-create the LocalDB database `GadflyTour` first (the server migrates it on start). Refuses any database whose name doesn't contain "Tour". |
+| `--fresh` | Drop and re-create the tour database first (the server migrates it on start). Refused when the login may not create databases (it needs `dbcreator`). Refuses any database whose name doesn't contain "Tour". |
+| `--db <connection string>` | The tour database. Default: `ConnectionStrings__GadflyTour`, else the `Databases` entry `GadflyTour` in MindAttic.Vault (host, app login and sealed password); the default must name a database with "Tour" in its name. |
 | `--live` | Run on the real LLM providers instead of the mock panel (slower, costs provider credit; the mock-label checks invert: nothing may be labelled mock). |
 | `--port 7375` | Port of the server the tour starts (https on localhost, development certificate). |
 | `--server <exe>` | The `Gadfly.Server.exe` to start (default `Gadfly.Server\bin\Debug\net10.0\Gadfly.Server.exe`). It is copied to `gadfly-tour-host.exe` beside it and started under that name, so tools that stop `Gadfly.Server` processes never kill the tour's server. |

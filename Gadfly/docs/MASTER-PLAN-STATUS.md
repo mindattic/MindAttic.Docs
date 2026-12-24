@@ -15,7 +15,7 @@ human grading accountability; functional correctness; maintainability; performan
 | Concern | Choice |
 |---|---|
 | Frontend | Blazor Server (one deployable with the API), MindAttic look |
-| Backend | ASP.NET Core 10, EF Core 10, SQL Server (LocalDB in development, Azure SQL in production) |
+| Backend | ASP.NET Core 10, EF Core 10, SQL Server (Vault's `GadflyDev` in development, `ConnectionStrings:Gadfly` in production) |
 | Auth | MindAttic.Authentication (Argon2id, TOTP MFA, lockout, audit) with organization roles |
 | AI | MindAttic.Legion multi-provider panel behind `ISocraticVotingClient`; schema-validated outputs; mock mode when no key works |
 | Background work | SQL-table job queue |

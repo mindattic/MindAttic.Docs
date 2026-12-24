@@ -72,7 +72,7 @@ A live spoken cross-examination is far harder to fake:
 ## Stack
 
 - **.NET 10**, ASP.NET Core, **Blazor Server** (interactive server rendering), the same stack as Tutor.
-- **EF Core** on **SQL Server**: LocalDB in development, **Azure SQL** + **Azure App Service** later.
+- **EF Core** on **SQL Server**: Vault's `GadflyDev` entry in development, `ConnectionStrings:Gadfly` in production.
   Migrations from day one, so the Azure move is a connection-string change.
 - **SignalR** for the live session: audio up, transcripts, avatar speech and integrity events.
 - **MindAttic.Authentication** (Argon2id, TOTP MFA, audit) extended with organizations.

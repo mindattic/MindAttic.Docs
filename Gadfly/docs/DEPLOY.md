@@ -12,8 +12,9 @@ were removed in GAD-T804; the resource names, slots, Key Vault and Blob key-ring
   survive restarts; without it the library's default key location is used. It must be an **absolute path** that the
   web app and `Gadfly.Worker` both point at, so they share one key ring (startup throws otherwise).
 - **Secrets**: every credential comes from MindAttic.Vault (never a literal).
-- **Database**: `ConnectionStrings:Gadfly`, a SQL Server database. Development migrates on start; elsewhere run the
-  server once with `--migrate` before the new code serves (GAD-T63).
+- **Database**: `ConnectionStrings:Gadfly`, a SQL Server database. Unset, the server opens the development database, Vault's
+  `Databases` entry `GadflyDev` (GAD-T1029), and stops with a message naming it when there is none; a live host always sets
+  `ConnectionStrings__Gadfly`. Development migrates on start; elsewhere run the server once with `--migrate` before the new code serves (GAD-T63).
 - **Versions** (GAD-T291, GAD-T336): a release build passes `/p:GadflyVersion=N` (the next whole number after the
   highest `vN` tag) and `/p:GadflyCommit=<sha>`, and the deploy tags that commit `vN`; the app shows `V<N>` and
   `/healthz/version` answers `V<N> <sha>`. A local build shows the highest tag plus " dev". Every browser tab title
@@ -100,7 +101,7 @@ To turn it off again remove step 2's line and restart: attempts already on the t
 the Release Gadfly.Server, Gadfly.Worker and CLI (`gadfly.exe`) and deploys them, flat, to `<Release folder>\Gadfly\`
 (what `/release` does), `2` Run Debug builds Debug and starts the server from its bin folder in this console, `3` Run
 Release starts the deployed copy on its own, and `13` redeploys
-then runs Release. Both runs are Development against LocalDB (database `Gadfly`, migrated on start). Run Debug binds
+then runs Release. Both runs are Development against `ConnectionStrings__Gadfly`, else Vault's `GadflyDev` entry (migrated on start). Run Debug binds
 `localhost` only (`https://localhost:7311`) and passes `--Gadfly:AiMode=mock`, so no provider is called and nothing
 is billed. **Run Release is the pilot host (GAD-T831)**: it binds every interface (`--urls
 https://+:7311;http://+:5311`), not just `localhost`, so it is reachable from another machine, and passes

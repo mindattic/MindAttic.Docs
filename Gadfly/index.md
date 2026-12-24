@@ -215,7 +215,8 @@ Gadfly Exams, the web platform (`Gadfly.Server`):
 
 ## Quick start
 
-Prerequisites: the .NET 10 SDK and SQL Server Express LocalDB. Sign-in also needs the MindAttic.Vault
+Prerequisites: the .NET 10 SDK and a SQL Server database: set `ConnectionStrings__Gadfly`, or add the
+`Databases` entry `GadflyDev` in MindAttic.Vault. Sign-in also needs the MindAttic.Vault
 `Security` bucket (the sign-in library's pepper and `bootstrap-token`); it fails closed without it.
 
 ```powershell
@@ -227,8 +228,8 @@ dotnet run --project Gadfly.Server
 `<Release folder>\Gadfly\` (one flat copy), `2` Run Debug serves the Debug build from the repo in mock mode, `3` Run
 Release starts the deployed copy, `13` redeploys then runs it. Details in [docs/DEPLOY.md](docs/DEPLOY.md#running-it-locally).
 
-Open `https://localhost:7311` (HTTP on 5311). In Development the database `Gadfly` on
-`(localdb)\MSSQLLocalDB` is created and migrated on start, and the AI panel is the mock: every page shows
+Open `https://localhost:7311` (HTTP on 5311). In Development that database is
+created (if the login may) and migrated on start, and the AI panel is the mock: every page shows
 a MOCK MODE banner and nothing calls a provider. Seed a ready-made institution to click through (see
 the seeders below), or sign in as the SuperAdmin.
 
@@ -289,7 +290,7 @@ the matching seeder (`Gadfly:Demo:Password` chooses the account password). The t
 
 | Setting | What it does |
 |---|---|
-| `ConnectionStrings__Gadfly` | SQL Server connection. Default `(localdb)\MSSQLLocalDB`, database `Gadfly`. Outside Development, run once with `--migrate`. |
+| `ConnectionStrings__Gadfly` | SQL Server connection. Unset, the server opens `ConnectionStrings:GadflyDev`: Vault's `Databases` entry `GadflyDev`, which `dotnet ef` always uses. Outside Development, run once with `--migrate`. |
 | `Gadfly:AiMode` | `live`, `mock` or `auto`, as above. |
 | `Gadfly:RequireMfaInDevelopment` | Staff are not asked for MFA in Development unless this is `true`. |
 | `Gadfly:Voice:Mode` | `off`, `mock` or `live`; the other voice settings are in docs/VOICE.md. |

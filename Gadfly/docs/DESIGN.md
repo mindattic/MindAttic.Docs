@@ -108,7 +108,7 @@ flowchart LR
     end
     Panel[MindAttic.Legion panel<br/>OpenAI, Gemini, DeepSeek, Claude]
     Mock[MockVotingClient<br/>Gadfly:AiMode=mock]
-    SQL[(SQL Server<br/>LocalDB / Azure SQL)]
+    SQL[(SQL Server<br/>configuration or Vault)]
     Hooks[Customer webhooks]
 
     UI <--> Pages
@@ -158,8 +158,8 @@ flowchart LR
   `GradingSweeper` when a session ends). The worker and its sweepers also run in `Gadfly.Worker`, a separate
   process beside the site; `Gadfly:Jobs:RunInWeb=false` leaves them
   to it and the web app only enqueues (GAD-T700, [DEPLOY.md](DEPLOY.md) "The worker").
-- **SQL Server.** EF Core 10, schema `gadfly` (application) and `auth` (MindAttic.Authentication). LocalDB in
-  development, Azure SQL in production; migrations in `Gadfly.Server/Data/Migrations`.
+- **SQL Server.** EF Core 10, schema `gadfly` (application) and `auth` (MindAttic.Authentication). The connection is
+  `ConnectionStrings:Gadfly`, else Vault's `GadflyDev` entry (development); `dotnet ef` always uses `GadflyDev`. Migrations in `Gadfly.Server/Data/Migrations`.
 - **Legion panel.** Every model call goes through `ISocraticVotingClient`. Structured work fans out to
   every active provider and Gadfly aggregates the schema-validated replies itself (majority, median,
   dissent), so one provider's error or bias does not decide an outcome. Usage is metered per call into
@@ -626,4 +626,4 @@ The table records how it was hosted; [DEPLOY.md](DEPLOY.md) has the configuratio
 | Health | `/healthz` (database), `/healthz/providers` (panel provider health) |
 | AI mode | `Gadfly:AiMode` (`live` by default outside Development, `mock` in Development; production sets it explicitly): a deployment without working provider keys runs clearly labelled mock mode rather than failing or pretending |
 
-Development runs on LocalDB with MindAttic.Vault secrets; MFA is not enforced in Development.
+Development runs on Vault's `GadflyDev` database (or `ConnectionStrings__Gadfly`) with MindAttic.Vault secrets; MFA is not enforced in Development.
