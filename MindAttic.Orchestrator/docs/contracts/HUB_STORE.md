@@ -40,7 +40,7 @@ answer, and a spoke refuses a hub whose major version differs from its own.
 4. **Request ids.** Every write operation takes a `requestId` (a GUID the caller makes once and reuses on retry). The hub
    keeps `mesh_hub_requests(request_id PK, node_id, op, answer, at)`. A repeated id from the same NodeId gets the stored
    answer back and does no work. The same id from a different NodeId, or for another op, is refused with `conflict`.
-   The Gateway keeps every answer in memory, and those of a durable operation (tickets `new`, `note` and `close`) in the
+   The Gateway keeps every answer in memory, and those of a durable operation (tickets `new`, `note` and `close`, and `store.org.write`) in the
    table too, so they outlive its restart. Rows older than
    `MeshHubRequestKeepMinutes` are pruned. Claims also pass the id as today's `request_id`. Mail uses it as the message
    id, so a retried insert lands once. Tickets `new` and `close` use the table. Upserts that are already idempotent (the
@@ -181,8 +181,14 @@ It serves the logins, agents, resources and stats rows too (M.ORCH-T5605). `rost
 login its dashboard published usage for within it stays as a signed-out roster row. The agents keeper makes one call a pass: it
 deletes the sessions of the last answer that no CLI runs any more, so the first pass after a daemon start deletes none.
 
+The members' gateway columns and nonces, `store.now` and `store.peers.read` are served by `GatewayHubMembers` (M.ORCH-T5606).
+`spendNonce` is the one write whose `machine` may be another node's: the owner trigger lets it clear that row's nonce and nothing
+else. A repeated `nonce` request id gets the first nonce, kept in the hub Gateway's memory only. The hub builds the
+`store.peers.read` snapshot with the caller as `self`, by the hub's own `MeshPeerStaleSeconds` and `ClaimOrphanGraceMinutes`, since
+it is the hub that frees a claim.
+
 `MeshMembers.Remove` is not served to spokes. Removing a member is the owner's act on the hub (`orchestrator mesh remove`
-there). This closes the gap where any login could delete any member row.
+there); on a spoke the command says so and changes nothing. This closes the gap where any login could delete any member row.
 
 ### Mail, pins, pushes (M.ORCH-T5170)
 
@@ -207,9 +213,33 @@ dedup run on the hub unchanged, and the `set_by` trigger stamps the caller throu
 | `store.ui.flush` | `{ rows[] }`, each `{ key, value, mode: lww \| ifUnchanged, rev?, opId }` | `Result` per row | any member; `set_by` = caller | `MeshUiState.Set`, `Delete`, `SetIfUnchanged`, `SqlReplicaSync.Flush` |
 | `store.ui.since` | `{ epoch, rev }` | changes, `epoch`, `snapshot?` | any member | `Epoch`, `Snapshot`, `Since`, `SqlReplicaSync.CatchUp` |
 | `store.org.snapshot` | `{}` | `{ schema, members, organizations, org_members, agents, mesh_members }`, each table its rows as the database has them, columns by name. `agents` is null under schema 11; `mesh_members` has the dump's columns only. Over `MeshHubMaxRequestKb` it is `too-large`, never cut short. | any member | the reads behind `MeshOrgTables.Open`, and the dump's. The read seeds nothing. On a spoke `MemberRoster.Load`, `OrgStore.LoadOrgs`, `AgentBook.Find` and `All` and `OrchestratorDb.WriteSharedDump` read it (`OrchestratorDb.SharedSnapshot`, M.ORCH-T5667); with `agents` null the agents are the machine's own store's. |
-| `store.org.write` | `{ requestId, verb, row }`, verb one of `member.add`, `member.set`, `member.remove`, `orgMember.set`, `orgMember.remove`, `agent.set` | `{ ok }` | the owner's own nodes only; kept and rented nodes are refused | the org writes under `MeshOrgTables.Lock`, which the hub takes |
+| `store.org.write` | `{ requestId, verb, row }`, the verbs below | `{ ok, changed, row }`: whether anything changed, and the row as it is now, null once removed | the owner's own nodes only; a kept node is refused | the org writes under `MeshOrgTables.Lock`, which the hub takes (`MeshOrgWrites`, M.ORCH-T5651) |
 | `store.databases.read` | `{ requireSchema }` | rows | any member | `MeshDatabases.List` |
 | `store.databases.upsert` | `{ requestId, name, db, kind, host }` | `{}` | own host, or a paired node's `remote` row, as the trigger says | `MeshDatabases.Upsert` |
+
+`store.org.write`'s verbs, each one transaction under the lock with its checks made there, by the code the hub's own commands use:
+
+| verb | `row` | refused when | replaces |
+|---|---|---|---|
+| `member.add` | `{ email, name?, alias?, role, tier, status? }` | already a member, or its name, initials, email or alias is another's | `MemberRoster.Add` |
+| `member.set` | `{ email, name?, alias?, role?, tier?, status?, seat?, unique? }`; one left out stays, an empty `name` or `alias` is cleared | not a member, or with `unique` a new name or alias that is another's | `MemberRoster.Set`, `Sync`, `MigrateDisabled` |
+| `member.remove` | `{ email }` | | `MemberRoster.Remove` |
+| `org.set` | `{ id, name, position }`, added or replaced | no id or name | `OrgStore.SaveOrg` |
+| `org.remove` | `{ id }`; its logins go back to the default org | the default org | `OrgStore.RemoveOrg` |
+| `orgMember.set` | `{ orgId, person, login, provider? }` | no such org, or no person | `OrgStore.SetMember` |
+| `orgMember.remove` | `{ provider?, login }` | | `OrgStore.RemoveMember` |
+| `agent.set` | `{ role, owner, runtime?, unit?, id? }` adds one; `{ id, state }` moves one | the id is taken; no such agent, or its state can't move there | `AgentBook.New`, `SetState` |
+
+- On a spoke `MemberRoster`, `OrgStore` and `AgentBook` send these through `OrchestratorDb.HubWrite` (M.ORCH-T5652), each once: what the
+  hub refuses or can't answer is said, never retried, and `WriteShared` and `WriteAgentsIf` are refused there before any SQL. `Sync` asks
+  only for a change the snapshot shows is due. The spoke then rewrites its own dump from the snapshot.
+- `refused` carries the words the same command says on the hub. A column the verb doesn't take is `refused`, before any SQL. The
+  times in a row are the hub's. Removing what isn't there is `changed: false`.
+- Its answers are kept in `mesh_hub_requests`, since a retried `agent.set` with no `id` would add a second agent.
+- `busy` when the lock stays taken past its timeout; `schema` for `agent.set` under schema 11, where each machine keeps its own agents,
+  and for a `seat` of false under schema 18.
+- A kept node is told by its roster entry's `Keeper`. While the hub can't read its roster the write is `unavailable`, never taken as the
+  owner's. A **rented** node has no mark on the roster yet, so it isn't told from the owner's own and is not refused: M.ORCH-T5673.
 
 ### Tickets (M.ORCH-T5173, Tickets side M.TIX-T1045)
 

@@ -92,7 +92,7 @@
       href: 'electron/terminal-keys.md'
 - name: 'plans'
   items:
-    - name: 'Engine and UI: the plan (M.ORCH-T5022, rewritten for choice B in M.ORCH-T5114)'
+    - name: 'Engine and UI: the plan (M.ORCH-T5022, rewritten for choice B in M.ORCH-T5114, corrected in M.ORCH-T5040)'
       href: 'plans/ENGINE-UI-PLAN.md'
     - name: 'SnowCrash and its nodes after the Electron move: the link, rented servers and CliLite'
       href: 'plans/MESH-ELECTRON-LINK.md'

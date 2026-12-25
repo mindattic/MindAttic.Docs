@@ -1,5 +1,7 @@
 - name: 'MindAttic.Vault — Project Bible'
   href: 'BIBLE.md'
+- name: 'MindAttic.Vault: Electron port, callers and inventory'
+  href: 'ELECTRON-PORT.md'
 - name: 'LAMP app migration playbook'
   href: 'lamp-migration.md'
 - name: 'Meshy.Ai credential'
