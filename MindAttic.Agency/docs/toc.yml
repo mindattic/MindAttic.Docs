@@ -30,6 +30,10 @@
       items:
         - name: 'Azure database keep-or-drop inventory (MAT-T243)'
           href: 'ops/azure-migration/DB-INVENTORY.md'
+    - name: 'hetzner-to-local'
+      items:
+        - name: 'Hetzner to local: what still connects to mindattic-01'
+          href: 'ops/hetzner-to-local/README.md'
 - name: 'research'
   items:
     - name: 'Hetzner Inference API: ways MindAttic could use it (MAT-T569)'

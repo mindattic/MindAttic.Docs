@@ -1156,7 +1156,7 @@ and migration come first. There is no authority machine and no failover to build
   When `mesh.transport` includes the MindAttic transport, live members with no gateway URL (under `mindattic`, every live
   member) are kept by their roster NodeId instead, with no `/mesh/join` call (M.ORCH-T5188, mesh-transport.md 12.1).
 - **Row ownership and single-use nonces (M.ORCH-T2600).** `Mesh/MeshOwners.cs` adds `dbo.mesh_caller()`
-  (`ORIGINAL_LOGIN()`), `dbo.mesh_caller_is_admin()` (sysadmin or database owner) and the triggers `mesh_members_owner`,
+  (`ORIGINAL_LOGIN()`, or since schema version 19 the node a hub's Gateway runs a call for, M.ORCH-T5166), `dbo.mesh_caller_is_admin()` (sysadmin or database owner) and the triggers `mesh_members_owner`,
   `mesh_burn_owner` and `mesh_logins_owner`, each made only when missing and run with every schema check. Another login
   may only set `join_nonce` and `join_nonce_at` to null on a row. `MeshMembers.SpendNonce` checks the nonce in constant time
   and clears it with a conditional update; `MeshJoin.Admit` spends it last, after every other check, and may then replace
@@ -1294,8 +1294,9 @@ and migration come first. There is no authority machine and no failover to build
   unless `database.json` points at this node; there it keeps FULL recovery, backs the logs up every
   `meshLogBackupMinutes` and takes a nightly `COPY_ONLY` full, with Windows authentication, bounded command timeouts and
   `MeshBackupKeepDays` retention, into the Vault setting `MeshHostBackupFolder` (warned when on the data files' disk),
-  writes per-table row counts after each log backup, and sends every new file to the other mesh members through Taildrop.
-  `mesh-backup-pull.ps1` collects them with `tailscale file get` when the source is a Windows node (`-SourceKind`), and
+  writes per-table row counts after each log backup, and sends every new file to the other mesh members with
+  `orchestrator mesh send` over the mesh link (M.ORCH-T5189; Taildrop only while `mesh.transport` is `tailscale`).
+  `mesh-backup-pull.ps1` collects them with `orchestrator mesh collect` (or `tailscale file get`) when the source is a Windows node (`-SourceKind`), and
   `mesh-restore-test.ps1` compares against the host's counts file instead of the forced command. Runbook:
   MESH_OPERATIONS.md "When the shared databases are on a Windows node".
 - **CLIs opened across nodes (M.ORCH-T3484).** `GET /sessions` lists each CLI's `askingText` while it asks (M.ORCH-T3496,
