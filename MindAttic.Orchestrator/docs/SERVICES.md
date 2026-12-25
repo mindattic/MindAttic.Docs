@@ -29,7 +29,7 @@ in [app-bus.md](app-bus.md), the mesh in [MESH_ARCHITECTURE.md](MESH_ARCHITECTUR
 | SideBar Electron | `MindAttic.SideBar.Electron.exe` (`src/MindAttic.SideBar.Electron`); a redeploy that changes it stops every process (main and children, under this name or the older `MindAttic.Orchestrator.Electron`) whose exe is in `<Release folder>\MindAttic.SideBar\Electron` or `<Release folder>\MindAttic.Orchestrator\Electron`, closing its windows first and force-stopping after `-AppStopGraceSeconds` (5) for up to `-AppStopTimeoutSeconds` (20), retries a copy that finds a file in use `-CopyRetries` (3) times, then starts the new build (M.ORCH-T5208) | windows, tray, `sidebar://` links, the UiHost and ChatHost tokens; no business logic but what section 2a still lists | none it serves; it is a client of UiHost and ChatHost | none |
 | Launcher | `MindAttic.Launcher.exe` (MindAttic.Launcher repo) | its console menu, commit-all and backup; on a machine without the engine, CLIs in Windows Terminal tabs through `host` | `MindAttic.Launcher.exe host`; pipes `mindattic-host-{provider}-{pid}` (input) and `mindattic-control-{provider}-{pid}` (restart-resume, [ORCHESTRATION.md](ORCHESTRATION.md)); its `settings.json` | the engine's `HostSessionScanner` and `AccountRebalancer` |
 | Tickets Desktop | `MindAttic.Tickets.Desktop.exe` (MindAttic.Tickets repo) | the ticket UI; tickets themselves are the Tickets library's (`Tickets.db`, SQL `MindAttic.Tickets`) | sends `open-ticket` and `show-worker` and reads `ticket`, `term-session` and `activity` on the app bus (source `tickets-desktop`) | SideBar (the `show-worker` request) |
-| Scheduler | MindAttic.Scheduler's scheduled tasks | starting jobs at logon and on a timer | the `Orchestrator.Daemon` job (at logon, kept running) and the `Orchestrator`-owned BranchQueue job; jobs are removed in Scheduler, never by the engine (M.ORCH-T475) | the daemon (it is started by it) |
+| Scheduler | MindAttic.Scheduler's scheduled tasks | starting jobs at logon and on a timer | the `Orchestrator.Daemon` job (at logon, kept running) and the `Orchestrator`-owned BranchQueue job; jobs are removed in Scheduler, never by the engine (M.ORCH-T475); the engine only asks the daemon job to run (section 1b) | the daemon (it is started by it) |
 | Vault | MindAttic.Vault (library and Vault.Desktop) | settings and secrets | the settings AppId `Orchestrator` (`%LOCALAPPDATA%\MindAttic\Orchestrator\settings.json`, overlaid on the database's `settings` table); the keyring `%APPDATA%\MindAttic\LLM\providers.json`; login tokens `%APPDATA%\MindAttic\ClaudeLogins\tokens.json` (DPAPI) | the daemon (`store.WatchVault`, a change applies live), UiHost, the CLI, the gateway (`VaultSecrets`), ChatHost through `chat.launchEnv`, the Launcher's credentials rows |
 
 ## 1a. The Engine API
@@ -120,6 +120,42 @@ sign-in (`CODEX_HOME`, else `~/.codex`), which Codex owns.
 | Which vendor automatic dispatch starts on | daemon (`Scheduling/ProviderChoice.cs`) | the `ProviderSpillover` setting (`orchestrator settings --spillover off\|codex`, off by default): Claude while any login that may take the ticket has room, else Codex under its cap; a ticket assigned to a person is always Claude's |
 | Asking Codex from a Claude chat | ChatHost (`engines/askCodex.ts`) | the `mcp__orchestrator__ask_codex` tool |
 
+## 1b. Who starts each process
+
+One starter and one restarter per process (M.ORCH-T4999). Anything else that finds a process missing asks its owner, and
+starts the exe itself only when the owner can't. Every process also has a single-instance guard, so two starts at the same
+moment still leave one running.
+
+| Process | Owner | At logon | After a crash | During a `run.ps1` deploy | SideBar's window opens first | Guard |
+|---|---|---|---|---|---|---|
+| Daemon | Scheduler's `\MindAttic\Scheduler\Orchestrator.Daemon` job | the job | `DaemonWatch`, in UiHost and in the gateway, asks the job once two checks in a row find no daemon (`DaemonWatchSeconds`, 30) | `--install` stops it, copies the exe, then asks the job | UiHost's `DaemonWatch` asks the job as UiHost starts | `Local\MindAttic.Orchestrator.Daemon` |
+| Gateway | the daemon's `GatewaySupervisor` | the daemon's first tick | the daemon's next tick, then after `GatewayFirstRetryMinutes`, doubling to `GatewayMaxRetryMinutes` | the daemon stops it and starts the newer build | nothing: it comes with the daemon | `Local\mindattic-orchestrator-gateway` |
+| UiHost | SideBar Electron (the kit's backend supervisor) | nothing: it comes with the window | Electron restarts it with backoff (it stops after 5 crashes in a minute, until SideBar opens again); with no window open it stays down, since only a window needs it | `Restart-UiHost` moves a running one to the new build | Electron starts it, or reuses the running one | the kit's mutex |
+| ChatHost | UiHost's `ChatHostStarter` | nothing: it comes with UiHost | `ChatHostStarter`, after `ChatHostRestartSeconds`, doubling to `ChatHostRestartMaxSeconds` | `Restart-ChatHost` drains the old one, then starts the new build | UiHost starts it. Electron starts one too if none is live when a chat connects | ChatHost's own lock |
+| CliHost | `TermLauncher` in the daemon | nothing: only a request starts a CLI | nothing: its CLI ended with it; `TermRelaunch` starts one again only for a move or a billing switch it began itself | nothing: a running one is never stopped (ORCH-LAW-8) | nothing | one per session id; `CliStarters.Check` and `tools/check-cli-starters.ps1` say who may start one |
+
+**Asking for the daemon.** Every path goes through `Installer.EnsureDaemon`: UiHost, the gateway, an install, `orchestrator
+daemon`, `orchestrator db cutover`, `orchestrator machine` and the tray's Restart Daemon. It does nothing when a daemon runs.
+Otherwise it runs the job, which ignores a second request, and waits up to `DaemonAskWaitSeconds` (30) for a daemon to be up.
+It starts the exe directly only when there is no job, the job refuses (it is disabled), or no daemon came up in time. The
+caller never waits longer than that, and a late start by the job exits on the mutex. A deploy over SSH asks the job too
+(`Start-DaemonByOwner` in `interactive-session.ps1`), so the daemon runs in the desktop session.
+
+**Keeping it down on purpose.** An install and `db cutover` hold `Global\MindAttic.Orchestrator.DaemonHold` while they work, and
+`EnsureDaemon` asks for nothing while it exists. Windows drops it if its holder dies.
+
+**With no owner to ask.** A PC without MindAttic.Scheduler has only the per-user Run value, which nothing can run on request:
+the Run value starts the daemon at logon, and `EnsureDaemon` starts the exe directly at any other time. On Linux and macOS the
+owner is the daemon's own systemd unit or launchd agent. A headless node (`orchestrator node run`) is its own supervisor: it
+starts and restarts both the daemon and the gateway, so neither `GatewaySupervisor` nor `DaemonWatch` acts there.
+
+**What nothing covers.** If the daemon and the gateway both die with no SideBar window open, the daemon comes back only if the
+job's own "restart on failure" acts, else at the next logon or when SideBar opens. Whether Task Scheduler counts a killed
+daemon as a failure hasn't been checked here.
+
+The job runs at Task Scheduler's below-normal priority, which every CLI would inherit, so the daemon first puts itself back at
+normal (`NormalPriority`).
+
 ## 2. One owner per fact
 
 | Fact | Owner | Where it is kept | Contract | Copies still kept elsewhere, and the ticket that removes each |
@@ -139,8 +175,9 @@ sign-in (`CODEX_HOME`, else `~/.codex`), which Codex owns.
 | Which hosted CLIs sit idle, why, and what each would get next | daemon (`Foreman/ForemanLoop.cs`, a thread and a lease of its own; nothing runs while the `ForemanMode` setting is `off`) | the `foreman` state row, this machine's own | `orchestrator foreman [--json]` (M.ORCH-T5553); with the mode `on` it also turns `/allocate` on in an idle CLI and queues it one prompt as `foreman` (`Foreman/ForemanHands.cs`, M.ORCH-T5554), and `AllocateWaker` stands down | none |
 | Each repo's last story review: when, what it closed, ordered and proposed | the same daemon thread (`Foreman/ForemanReview.cs`, M.ORCH-T5559), which runs `tickets ticket review` for repos with an open CLI; in a mesh one machine at a time, under the `FOREMAN_REVIEW:<repo>` lease in `mesh_claims` | `Reviews` in the `foreman` state row; the closes, priorities and proposals themselves are MindAttic.Tickets' | `orchestrator foreman [--json]` | none |
 | Which CLIs are parked, and what resumes each | the same daemon thread parks them and wakes them for new work (`Foreman/ForemanParking.cs`, M.ORCH-T5558; only with the mode `on` and `ForemanParkAfterMinutes` above 0, its default); UiHost resumes one on a click | `terms\<id>.parked` beside the session registry (`Sessions/ParkedClis.cs`), this machine's own; what woke one in the `foreman-parking` state row | the sidebar row, `orchestrator foreman` | none |
-| Tickets | the Tickets library | `Tickets.db`, SQL `MindAttic.Tickets` | the `tickets` CLI and library; the bus `ticket` kind | none (the daemon only commits its dumps, section 3) |
+| Tickets | the Tickets library | `Tickets.db`, SQL `MindAttic.Tickets` | the `tickets` CLI and library; the bus `ticket` kind | none (the daemon only commits its dumps, section 3a) |
 | The project roster: projects, tab colours, aliases, agent providers | engine (`Sessions/ProjectRoster.cs`) | `%LOCALAPPDATA%\MindAttic\MindAttic.Orchestrator\agent-settings.json` (seeded once from the Launcher's, M.ORCH-T3441) | read in-process by UiHost and the CLI | Launcher's own `settings.json` (M.LNCH-T262) |
+| Messages to the owner: alerts, Needs-you, nags, reminders, Psst texts, what's new in the owner inbox | engine (`Reminders/OwnerMessages.cs`, M.ORCH-T4998); `Notifier`, `PsstClient` and `PsstAlerts` are its transports, and nothing else sends through them | the `owner-messages` state row, this machine's own: what went out within the repeat window, and what quiet hours hold | in process: the daemon's `Alert` and `Owner.Text`, `ReminderSender`, and the CLI's `disk-cleanup` and `settings --notify` test. UiHost sends none; one it ever needs goes through the same class. One rule: an urgent message always goes at once; any other isn't repeated within `OwnerDedupeMinutes` (0, off, by default) and is held during `OwnerQuietHours` (none by default), then sent as one message by the daemon's tick. A reminder set for a time goes at that time | gateway token renewal reminders, which `psst remind` schedules and sends itself (`Sessions/GatewayTokenReminders.cs`, M.ORCH-T5694) |
 | Settings | Vault | the `Orchestrator` AppId's settings | Vault.Desktop, `orchestrator settings`; in SideBar, the sidebar's settings cog lists them through `cmd.settings.list` (every setting `cmd.settings.set` takes, with its section, kind, value, default, range, choices and help, M.ORCH-T5131) and saves through `cmd.settings.set` | none |
 | A window's selected CLI and open modal | that window (UiHost, per client) | in memory | none; never replicated (M.ORCH-T3756) | none |
 
@@ -175,13 +212,48 @@ boundary.
 
 | Tangle | What runs in the loop today | Boundary | Ticket |
 |---|---|---|---|
-| Repo gates | mainline suite, branch builds and merges, feature gate, milestone checks, release gate, the audit | one gate runner with its own lease, status row and thread, off the pacing loop | M.ORCH-T4995 |
+| Repo gates | nothing since M.ORCH-T4995: the mainline suite, branch builds and merges, feature gate, milestone checks, release gate and audit run in `GateRunner` | one gate runner with its own lease, status row and thread, off the pacing loop (section 3b) | M.ORCH-T4995, done |
 | Machine care | RAM and pagefile watch, the SQL Server memory cap, disk watch and cleanup, temp and extraction pruning, the resource-ledger sweep, health probes and health rows | one machine-care service whose readings the daemon, UiHost and the mesh read | M.ORCH-T4996 |
-| Data and git sync | Tickets.db and orchestrator.db dumps and commits, the mirror, SQL freshness, the Vault settings overlay, GitHub push intake and peer repo pushes, roles sync | one data-sync service on the git-chores lease, one owner per store | M.ORCH-T4997 |
-| Messages to the owner | alerts, Needs-you, nags, reminders, Psst texts and mail, the owner inbox, each sent from its own place | one sender with one dedupe and quiet-hours rule | M.ORCH-T4998 |
-| Starting other processes | the gateway (`GatewaySupervisor`), fallback viewers (off since M.ORCH-T5116: under choice B a CLI's own Windows Terminal window, opened from the sidebar, replaces the life raft), hook repair (`EnsureHooks`), relaunches (`TermRelaunch`); meanwhile UiHost and the old dashboard exe also start the daemon | one starter and one restarter per process, written in section 1 | M.ORCH-T4999 |
+| Starting other processes | the gateway (`GatewaySupervisor`), fallback viewers (off since M.ORCH-T5116: under choice B a CLI's own Windows Terminal window, opened from the sidebar, replaces the life raft), hook repair (`EnsureHooks`), relaunches (`TermRelaunch`) | one starter and one restarter per process, in section 1b; anything else asks the owner | M.ORCH-T4999 |
 | Claims | `/allocate` claims in the `claims` row, the ticket's `working` field and `mesh_claims`, kept in step by the loop | one claim authority | M.ORCH-T2547 |
 | The app bus | the status pipe and its inbox live and die with the daemon process; logins and running CLIs are not on it yet | the bus carries logins and CLIs, so no other app scans for them | M.ORCH-T4978, M.ORCH-T4979 |
+
+## 3a. Data sync: one owner per store
+
+The database and git chores run in `DataSync` (`Core/DataSync*.cs`, M.ORCH-T4997), inside the daemon process on a thread of
+its own, so none of them is a step of the pacing tick. Only the holder of the `git-chores` lease runs them. A pass comes
+at the daemon's own refresh interval and runs the chores one after another, so no two overlap; each keeps its own interval, and one run is stopped past `SyncTimeoutSeconds`, all
+Vault settings. A chore that fails is said in the daemon's log and the next one still runs.
+
+| Store | The one writer | When |
+|---|---|---|
+| The settings row, from Vault's `Orchestrator` settings | `DataSync.SyncVaultSettings`, without the lease | when the Vault file changes, and every pass |
+| `data/orchestrator.db`, the mirror of SQL Server | `DataSync.MirrorIfDue`, making good what a write's own copy missed | `MirrorSeconds` |
+| `data/orchestrator.db` and `.sql` in git | `DataSync.SyncOrchestratorDbIfDue`; in a mesh, the machine with the `dump_commit` lease | `OrchestratorDbSyncMinutes`, and as the daemon stops |
+| `Tickets.db` and its dump in git | the `tickets db sync` command, started by `DataSync.SyncTicketsDbIfDue` | `TicketsDbSyncMinutes`, never while a `tickets db reconcile` (Scheduler's nightly job) runs here |
+| The `roles` table, from the role files | `DataSync.SyncRolesIfChanged` | when a role file changes |
+| `mesh_repo_pushes`, and this machine's checkouts after a peer's push | `DataSync.TakeGitHubPush`, `TakePeerRepoPush` and `KeepRepoPushes` | as a push arrives, and a catch-up every pass |
+| `setup-host.ps1`'s SQL Server versions | `DataSync.RunSqlFreshnessIfDue`, on its own task (winget takes minutes) | daily at `SqlFreshnessCheckAt` |
+| Tickets filed from GitHub issues | `DataSync.RunGitHubIntakeIfDue` | `GitHubIntakeMinutes` while `GitHubIntake` is on |
+
+A reconcile that starts while a sync already runs isn't held back from here: that takes a lock in the `tickets` CLI.
+
+## 3b. The repo gates: one runner
+
+The gates run in `GateRunner` (`Core/GateRunner*.cs`, M.ORCH-T4995), inside the daemon process on a thread of its own, so a slow
+gate never delays pacing, wakes or the bus. The daemon's tick only hands it the latest snapshot.
+
+- **Lease:** `mainline-tests`, one for all of them (the name the suites' lease always had). Only its holder starts a suite, build,
+  merge, check or audit, and it's asked again as each suite, build or merge starts. A daemon that stops with one still running keeps the
+  lease until that ends. `DataSync`'s `git-chores` lease is separate, and neither service asks for the other's.
+- **Status:** the machine-local `gate-runner` state row (`GateRunnerStatus`): which daemon runs the gates and when it last did,
+  and each gate's last step, what it has running and why it last failed. Nothing reads it yet.
+- **A pass** comes at the daemon's refresh interval and gives each gate one step, in order; the milestone checks and the audit run
+  beside the rest. A gate still in its last step gets no other. A gate that takes longer than `GateStepWaitSeconds` is left to
+  finish while the others go on; past `GateHungMinutes` it counts as hung and the lease is let go for a while. A gate that
+  throws is said in the daemon's log and the others still run.
+- **What may start** is as before: `MainTestsEnabled` (suites, bisects and the feature gate), `RemoteBranchBuilds` and
+  `AuditEveryHours`, read afresh each pass; no suite or build starts while memory is short or the disk is under its floor.
 
 ## 4. Duplicated between the Launcher and the engine
 

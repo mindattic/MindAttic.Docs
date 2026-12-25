@@ -12,3 +12,7 @@
       href: 'design/engine-host.md'
     - name: 'Design: show the owner anything an agent captures, immediately (Capture -> Preview set -> MindAttic.Media.Viewer)'
       href: 'design/preview-sets.md'
+- name: 'electron'
+  items:
+    - name: 'MindAttic Capture: UiHost contract'
+      href: 'electron/contract.md'
