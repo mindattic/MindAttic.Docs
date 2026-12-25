@@ -36,7 +36,13 @@
           href: 'ops/hetzner-to-local/README.md'
 - name: 'research'
   items:
+    - name: 'Codex CLI headless: running it in the fleet beside Claude (MAT-T868)'
+      href: 'research/codex-headless.md'
     - name: 'Hetzner Inference API: ways MindAttic could use it (MAT-T569)'
       href: 'research/hetzner-inference-api.md'
+    - name: 'iPhone and iPad apps without a Mac (MAT-T866)'
+      href: 'research/ios-without-a-mac.md'
     - name: 'SQL Server 2025 Express fit for Prose and IdiotProof_History (MAT-T229)'
       href: 'research/sql-express-2025-fit.md'
+    - name: 'How much of a Steam release can be automated (MAT-T867)'
+      href: 'research/steam-publish-automation.md'

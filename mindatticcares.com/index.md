@@ -121,25 +121,18 @@ MindAttic.Components/web/
 
 ## Tooling
 
-`tools/` holds two independent PowerShell scripts with no npm or build dependency. Both run with Windows PowerShell 5.1 or PowerShell 7+.
+The documentation tool in `tools/` is a PowerShell script with no npm or build dependency. It runs with Windows PowerShell 5.1 or PowerShell 7+.
 
 | Script | Purpose |
 |---|---|
 | `tools/codex.ps1` | Codex documentation CLI. `doctor` validates `docs/` (front-matter, stable IDs, cross-references, cited tests and paths, digest freshness) and exits non-zero on any hard error. `digest` regenerates `docs/BIBLE.digest.md` from BIBLE §1, §3, §5 and §9 plus a user-story status index and any pending decisions |
-| `tools/build-readme.ps1` | Thin wrapper that regenerates `README.htm` from `README.md` through the shared `../codex-standard/build-readme.ps1` engine (workspace root). Edit the shared engine to change output, not this wrapper |
-
 ```powershell
 # Validate the Codex docs (exit 0 required before committing doc changes)
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\codex.ps1 doctor
 
 # Regenerate docs/BIBLE.digest.md after editing BIBLE §1/§3/§5/§9
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\codex.ps1 digest
-
-# Regenerate README.htm from README.md
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-readme.ps1
 ```
-
-`README.htm` and `index.htm` are unrelated: `index.htm` is the deployed site; `README.htm` is a local, generated rendering of this README and is not deployed.
 
 ## Deployment
 

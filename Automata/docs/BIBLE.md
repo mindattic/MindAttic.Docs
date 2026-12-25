@@ -23,7 +23,7 @@ resolver that keeps finding elements after a site redesign.
 ## 4. Architecture canon <a id="AUT-§4"></a>
 ```text
 Automata.App (WPF, net10.0-windows)      Automata.Runner (automata-runner.exe)
-  sidebar panel (wwwroot ES modules)        run / status / schedule / tick / install
+  sidebar panel (wwwroot ES modules)        run / status / schedule / tick / uninstall
   target pane (WebView2) <-- AutoWebNav.WebView2 -->  off-screen lanes
             \                                  /
              Automata.Core (net10.0): model, stores, engines, scheduling, authoring
