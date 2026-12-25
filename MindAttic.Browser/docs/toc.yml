@@ -2,7 +2,13 @@
   href: 'BIBLE.md'
 - name: 'Code ledger: MindAttic.Browser'
   href: 'CODE_LEDGER.md'
+- name: 'Electron port: callers, windows and ids'
+  href: 'ELECTRON-PORT.md'
 - name: 'MindAttic.Browser — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Browser — Product specification'
   href: 'SPEC.md'
+- name: 'electron'
+  items:
+    - name: 'MindAttic.Browser.UiHost: methods and state'
+      href: 'electron/CONTRACT.md'

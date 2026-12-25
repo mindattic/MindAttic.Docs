@@ -32,13 +32,14 @@ MindAttic.Orchestrator (this repo, the successor of the archived MindAttic.Orche
 
 - Reads Claude Code's own 5-hour and weekly percent every 15 seconds (sooner when a turn ends) and works out the sustainable rate to the reset.
 - A subagent allowance (up to 16 at once, across every CLI) grows while the draw fits and shrinks when it runs ahead.
-- A hold on every tool call in every Claude CLI (and Codex, Gemini and Kimi through their own hooks) slows a draw that runs ahead, and drops to 0 the moment it fits.
+- A hold on every tool call in every Claude CLI (and Gemini and Kimi through their own hooks; Codex is held on its own limits alone) slows a draw that runs ahead, and drops to 0 the moment it fits.
 - A stop at the target that refuses tool calls and answers typed prompts unsent, with a fallback that still refuses at 99% if the daemon is down.
 - A pace ledger that grades every finished 5-hour window `ok`, `under`, `blind` or `over`, and files a fix ticket the moment a limit is hit.
 
 **Working tickets**
 
 - `/allocate` in a CLI works its own repo's tickets (at the workspace root, every child repo's; or `-repo=A,B`, wildcards like `-repo=GTFO.*`, or `all`) through its own subagents.
+- An `/allocate` CLI whose repo has nothing left it can take works another repo's approved tickets instead of going idle (M.ORCH-T5611).
 - One queue of every open ticket across the workspace, with cost estimates learned from past tickets, blocking, token reservations and quiet hours.
 - Only fixes are worked without asking; features, chores and docs wait for your approval in MindAttic.Tickets (`tickets ticket approve`, or Tickets Desktop).
 - The Orchestrator runs work; MindAttic.Tickets owns the tickets (M.ORCH-T762). Approving, prioritizing, assigning, reserving, blocking, intake, hygiene and showing a ticket are `tickets ticket ...` and Tickets Desktop; every ticket id and title the dashboard shows opens the ticket there.
@@ -150,6 +151,17 @@ The goal is to keep agents working all day and night, spending the target (98% b
 
 The hooks are written into your global `~/.claude/settings.json` by the daemon and dashboard, and rewritten if they go missing (a failed write, say while Claude Code has the file open, is retried on the next refresh). Both gates take the workspace from `MINDATTIC_WORKSPACE` (default `D:/Projects/MindAttic`) and treat `<workspace>.worktrees\<Repo>\...` as belonging to that repo (its old ticket worktrees from before M.ORCH-T1122, and the tools' own `main-tests`, `deploy` and `verify-main` worktrees).
 
+## Claude and Codex
+
+OpenAI Codex works beside Claude, on the machine's own Codex sign-in (`CODEX_HOME`, else `~/.codex`; a Vault OpenAI key is handed to it when there is one). Who owns each part is in [SERVICES.md](docs/SERVICES.md) section 1c.
+
+- **Chats and models.** A Codex chat runs one `codex exec --json` turn per message. The model pickers list the models Codex itself offers, and the chat's sidebar row and header name its engine.
+- **Its own meter.** The daemon reads Codex's 5-hour and weekly percentages from its session logs. Codex's pre-tool-call hook holds, then refuses, a tool call only while either window is at `ProviderCapPercent` (90 by default, `0` never; "Other providers hold at (%)" in the Vault) and hasn't reset. Claude's limits never hold Codex, and missing or old figures hold nothing.
+- **Pacing pane.** SideBar shows a Codex line with its 5-hour and weekly bars and resets.
+- **Dispatch.** `orchestrator dispatch <ID> --provider Codex` starts a Codex chat on the ticket, and the claim is Codex's.
+- **Spillover.** `orchestrator settings --spillover codex` (off by default): while every Claude login that may take a ticket is at its cutoff and Codex is under its cap, automatic dispatch starts it on Codex, and on Claude again once a login has room. A ticket assigned to a person is always Claude's.
+- **Checking each other.** `orchestrator review <ticket|commit> --by codex|claude` has one vendor review the other's commits, read-only, and files each finding under the ticket as a proposed fix. `orchestrator settings --cross-review true` (off by default) does it as each ticket closes.
+- **Asking each other.** A Claude chat has an `ask_codex` tool: a read-only Codex run in the chat's folder, ended after 10 minutes, three at once, its answer cut at 40,000 characters. A Codex chat is told to run `orchestrator ask claude "<question>"` (its sandbox can block the network that needs). Any shell can run `orchestrator ask <codex|claude>` (see [Commands](#commands)).
 ## Per-CLI logins
 
 Several CLIs can run at once, each on a different Claude account's token pool (M.ORCH-T559). Sign an account in once with `orchestrator login --account <email>`, which makes its own config folder (`%USERPROFILE%\.claude-accounts\<email>`) and runs `claude auth login --email <email>` with `CLAUDE_CONFIG_DIR` pointing there. Then `orchestrator start <repo> --account <email>`, or the account's pill under *Start a session* in the dashboard, opens a Launcher tab whose CLI runs under that folder. A CLI started without it uses the global login (`~/.claude`) exactly as before.
@@ -206,6 +218,8 @@ brings that tab up instead of opening a second.
 Type `/allocate` in a CLI. That CLI works its own repo's tickets (at the workspace root, every child repo's; or `-repo=A,B`, a wildcard such as `-repo=GTFO.*` for every repo whose name starts `GTFO.`, or `all`) through its own subagents, and no other CLI is affected.
 
 It runs `orchestrator next --repos ... --claim`, which hands it the next workable tickets (fixes, and tickets you approved, in queue order: manual priority, then fixes and the active milestone's tickets, then build wave (the waterfall's order: a ticket with no open prerequisite is wave 0, otherwise one past its deepest open prerequisite's, so lower waves go first; the `WaveOrder` setting, "Build waves first" in the Scheduler settings, on by default, turns it off, M.ORCH-T2695), then graph weight, then newest first, with each ticket's open prerequisites pulled in just before it), as many as the subagent allowance has room for, each with a full prompt. Every ticket is worked in its repo's own checkout on `main`: no worktree and no `orch/<id>` branch is made (M.ORCH-T1122). It starts one subagent per ticket; parallel subagents in one repo share that checkout, so each touches only the files its ticket needs, stages them by explicit path (never `git add -A`), commits one ticket per commit, runs `git fetch` + `git merge --no-edit origin/main` (never a stash) before pushing to `origin main`, and closes its ticket with `--ref`. When they return it asks for the next ones, and stops when `next` hands out nothing and says why (none left, waiting for your approval, or the pace). When a repo's queue has run dry it asks whether to run `/bughunt` there and hunts only on an explicit yes; each bug the hunt finds becomes a fix ticket that `/allocate` then works.
+
+**When its repo runs dry** (M.ORCH-T5611): an `/allocate` CLI on one repo (not a list, a wildcard or `all`) that has nothing it can take there is handed another repo's approved tickets. `orchestrator next` says so on a `switched:` line. The CLI's own repo is asked first every time; the other is kept until it runs dry too, and a new one is picked only once the CLI holds no claim: a repo no CLI is in first, then one with more free approved tickets than CLIs. The CLI's folder doesn't move, and its subagents may edit and close tickets in that one repo. `/crossrepo` still bounds which repos it may be handed, and a hold on the login or the machine (pace, RAM, disk, quiet hours) never makes it switch. `--allocate-switch-repos false` keeps every CLI to its own repos.
 
 While it's on, the repos named are that CLI's cross-repo exception, so its subagents may edit and close tickets there. The daemon no longer starts headless agents of its own; it still reaps ones started before, and its hourly sweep still removes old ticket worktrees (made before M.ORCH-T1122) once landed, deleting their `orch/<id>` branch when it's fully merged. A story whose agent was stopped at the window's stop is given back to start again after the reset (its work stays where it was). `/allocate off` ends it in that CLI.
 
@@ -293,6 +307,7 @@ The same core drives a CLI, deployed as `orchestrator.exe` in `<Release folder>\
 | `audit [--latest] [--top 15]` | convention drift and cross-repo duplication; `--latest` shows the last saved report |
 | `dryrun` / `next [--repos "A,B"] [--count n] [--claim]` | which CLIs have `/allocate` on and what each would hand its subagents next; `--repos` (also `--repo`) takes comma-separated names or wildcards (`GTFO.*`, `*`), by default the current folder's repo; `next --claim` claims them (assignment and prompt; worked in the repo's own checkout on main) and prints each one's `model:`, which `/allocate` starts that subagent on: Sonnet 5.5 for fixes, failed tests and tightly specified chores and docs; Opus 5.5 for features, design work, changes across many files and anything that must be right the first time (migrations, security). A `settings --model` override for the ticket, else its repo, wins |
 | `review <ID> [--dry-run] [--force]` | run from a Sonnet ticket's repo checkout after its commit, before it lands (its prompt says to): when its diff (its commits past `origin/main` that name the ticket) changes more than `--review-lines` lines or touches a `--risky-files` file (the gates, pacing, git landing), one headless Opus 5.5 run with no tools reviews the diff alone, never the repo, and is recorded on the claim so it isn't run twice. Its cost is charged to the ticket; `--dry-run` only says whether it gets one; `--force` reviews it whatever its size |
+| `review <ID\|COMMIT> [--by codex\|claude] [--model <id>] [--dry-run]` | with `--by`, or a commit instead of a ticket, the other vendor reviews the commits, landed or not: headless, able to read the repo and change nothing. The reviewer is `--by`, else the vendor that didn't write them (by their `Co-Authored-By` lines). The result is printed and noted on the ticket (for a commit, the one its subject ends in), and each finding is filed under it as a fix labelled `source:auto` and `cross-review` that waits for your approval (M.ORCH-T5636) |
 | `show <ID>` | the sessions dispatched on a ticket; the ticket itself (row, links, history, commits) is `tickets ticket show <ID>` |
 | `mockup [dashboard\|queue\|settings]` | a Braille-dot wireframe of one of the orchestrator's own screens, drawn with MindAttic.Helpers.Ascii.AsciiMockup; no screen, or one it doesn't know, lists the names |
 | `ledger [--days 7] [--csv FILE]` | the pace ledger: every 5-hour window graded ok/under/blind/over, the running one, and the record ("26 windows since Sep 16: 23 over, ..."); windows before the usage samples began are known only from their limit hits. Exits 1 if a window went over in `--days` |
@@ -346,11 +361,13 @@ Sessions, `/allocate` and queue:
 | `--max-subagents <N>` | 16 | most subagents running at once across every CLI; `0` holds every new one |
 | `--allocate <true\|false>` | true | `false` pauses every CLI where `/allocate` is on; `true` lets them go again |
 | `--provider <name>` | Claude | default provider (Claude, Codex, Gemini or Kimi) |
+| `--spillover <off\|codex>` | off | while every Claude login that may take a ticket is at its cutoff, start it on Codex if Codex is under its cap (M.ORCH-T5632) |
 | `--repo-cap <Repo=pct>` | none | most of the 5-hour limit one repo may spend per block (`0` clears); repeatable |
 | `--repo-sessions <Repo=N>` | 2 for a repo with none set | sessions one repo may run at once (`0` clears); repeatable |
 | `--allocate-skip <A,B>` | none | repos `/allocate` never starts agents in (`none` clears) |
 | `--quiet <windows>` | none | local times `/allocate` pauses, like `"22:00-07:00,12:00-13:00"` (`none` clears) |
 | `--keep-going <true\|false>` | true | a CLI that typed `/allocate` and ends its turn while its repos have workable tickets is told to carry on |
+| `--allocate-switch-repos <true\|false>` | true | an `/allocate` CLI whose own repo has nothing for it is handed another repo's approved tickets (see [Allocate](#allocate)); `false` keeps it to its own (M.ORCH-T5653) |
 | `--resume-after-reset <true\|false>` | true | once the window a CLI stopped for resets, a resume nudge is left for its hook; `false` only alerts you |
 | `--stale-hours <N>` | 12 | hours without activity before a dispatched ticket goes back in the queue (`0` never) |
 | `--groom-days <N>` | 30 | days old and untouched before `queue --groom` lists a ticket (at least 1) |
@@ -363,6 +380,7 @@ Sessions, `/allocate` and queue:
 | `--model <Repo=model>` | none | model `/allocate` starts a repo's or one ticket's subagents on (`Prose=opus`, `M.ORCH-T12=sonnet`, `=auto` clears); a ticket's wins; repeatable |
 | `--review-lines <N>` | 300 | lines changed past which a Sonnet ticket's diff gets one Opus review (`0` every one, `-1` none for size) |
 | `--risky-files <globs>` | the gates, pacing and git landing | files whose change by a Sonnet ticket always gets that review (`none` clears, `default` restores) |
+| `--cross-review <true\|false>` | false | as each ticket closes, the vendor that didn't write its commits reviews them as `review --by` does, one at a time, while that vendor has room; it spends that vendor's usage, and the fixes it files aren't reviewed in turn (M.ORCH-T5636) |
 | `--github-intake <true\|false>` | false | hourly, file GitHub issues labelled `orchestrator` and CI failures on main as tickets |
 | `--notify <URL>` | none | where alerts go off the desktop (an ntfy.sh topic or any webhook; `none` stops them) |
 | `--alert-to <contact>` | `global` (follows Vault Global, else ryan) | who an urgent owner alert is texted to through Psst (a contact or US number; `none` stops it) |
@@ -487,7 +505,7 @@ Near a reset with budget left, the sustainable rate climbs and the cap opens bac
 
 **Holding running agents.** M.ORCH-T706 hard-coded this off; M.ORCH-T1750 restored it (2026-11-17) after a lone CLI with no subagents to cap ran a window from ~20% to 91.6% while its pace line sat at 34%. `--throttle-agents` is on by default again: while the forecast says the burn won't last until the reset, the pace gate holds each tool call (up to `--max-delay`, 300s by default; none while the login's 5-hour window is on course under `DragCeilingPercent`, 100% by default, at its reset, and from there just enough to land it on the ceiling, M.ORCH-T5422) so running agents slow down instead of coasting straight through the curve to the hard cutoff, which still refuses calls outright once reached. The front-loaded curve, weekly-aware pacing and automatic API-key failover stay retired: only the per-call hold came back, and API billing is still only ever switched on by the owner.
 
-The same `pace-gate.py` is wired into Codex's, Gemini's and Kimi's own pre-tool-call hook too (Codex's `PreToolUse` in `~/.codex/hooks.json`, Gemini's `BeforeTool` in `~/.gemini/settings.json`, Kimi's `PreToolUse` in `~/.kimi-code/config.toml`), so a Launcher tab on any of the four providers slows down the same way. Codex shows its own one-time "hooks need review" prompt in its TUI before a freshly added hook runs there; nothing types through that for you.
+The same `pace-gate.py` is wired into Codex's, Gemini's and Kimi's own pre-tool-call hook too (Codex's `PreToolUse` in `~/.codex/hooks.json`, Gemini's `BeforeTool` in `~/.gemini/settings.json`, Kimi's `PreToolUse` in `~/.kimi-code/config.toml`), so a Gemini or Kimi tab slows down the same way. Codex is the exception (M.ORCH-T5624): its hook holds it on its own limits alone, at `ProviderCapPercent` (see [Claude and Codex](#claude-and-codex)). Codex shows its own one-time "hooks need review" prompt in its TUI before a freshly added hook runs there; nothing types through that for you.
 
 **Context.** The statusline saves each session's context fill to `~/.claude/session-context/<session>.json`, and `context-gate.py` records whether its turn is running; that's all. Nothing types into a session and no turn is told to stop for its context: a full one is left to Claude's own compaction.
 
@@ -596,7 +614,7 @@ Don't run `dotnet test` by hand or from a subagent. Under the workspace's agent 
 
 ## Limitations
 
-- Budgets and pacing are Claude's (from Claude Code's own count, else learned from its limit hits). Codex (`~/.codex/sessions`) and Gemini CLI (`~/.gemini/tmp/*/chats`) usage counts toward repo activity and per-repo totals and is shown per provider, with Codex's own 5-hour and weekly percentages; Kimi writes no local session log, so its sessions show as Launcher tabs but aren't counted.
+- Budgets and the pace forecast are Claude's (from Claude Code's own count, else learned from its limit hits). Codex (`~/.codex/sessions`) and Gemini CLI (`~/.gemini/tmp/*/chats`) usage counts toward repo activity and per-repo totals and is shown per provider, with Codex's own 5-hour and weekly percentages, which alone hold Codex's tool calls; Kimi writes no local session log, so its sessions show as Launcher tabs but aren't counted.
 - A session started outside the Launcher is tracked, counted and held, but `send` and the dashboard's reply box only reach Launcher tabs.
 - The owner's rules are still hard-coded for weekly-aware pacing, the pace profile and automatic failover to the Vault API key (M.ORCH-T706): `--weekly-aware`, `--failover` and `--pace-profile` are refused, and each login's week runs to its cutoff and stops. `--throttle-agents` is a real setting again (M.ORCH-T1750): on by default, it holds each tool call (`--max-delay`) once the burn won't last until the reset; the 5-hour and weekly cutoffs still refuse calls outright once reached either way.
 - Claude Code prunes transcripts after about 30 days; the budget history window is 7 days, which always covers the current week.

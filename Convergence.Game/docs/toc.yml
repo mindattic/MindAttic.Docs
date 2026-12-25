@@ -64,6 +64,8 @@
   href: 'research-skill-map-topology.md'
 - name: 'Sequel Features'
   href: 'SEQUEL_FEATURES.md'
+- name: 'Sonniss picks to listen through (GG-T2909)'
+  href: 'SFX_SONNISS_PICKS.md'
 - name: 'Sound effects: coverage audit (GG-T465)'
   href: 'SFX.md'
 - name: 'Somnolith visual spec (shared: Convergence.Unity and SpaceGod)'

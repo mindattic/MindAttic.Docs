@@ -11,9 +11,9 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 
 <ul class="ma-hub-stats">
 <li><span class="n">93</span><span class="l">repos</span></li>
-<li><span class="n">1072</span><span class="l">pages</span></li>
+<li><span class="n">1075</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
-<li><span class="n">23</span><span class="l">private, excluded</span></li>
+<li><span class="n">24</span><span class="l">private, excluded</span></li>
 </ul>
 </div>
 
@@ -451,10 +451,10 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Mods.BattletechUCU.Weapons/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Weapons</span></a>
 <a class="ma-hub-card" href="RapidRead/index.md"><span class="ma-hub-card-name">RapidRead</span></a>
 <a class="ma-hub-card" href="Retro.Sectoroid/index.md"><span class="ma-hub-card-name">Retro.Sectoroid</span></a>
-<a class="ma-hub-card" href="Retro.StarGyre/index.md"><span class="ma-hub-card-name">Retro.StarGyre</span></a>
 <a class="ma-hub-card" href="ryandebraal.com/index.md"><span class="ma-hub-card-name">ryandebraal.com</span></a>
-<a class="ma-hub-card" href="ScrapFighter/index.md"><span class="ma-hub-card-name">ScrapFighter</span></a>
+<a class="ma-hub-card" href="ScrapJockey.Game/index.md"><span class="ma-hub-card-name">ScrapJockey.Game</span></a>
 <a class="ma-hub-card" href="SpaceGod.Game/index.md"><span class="ma-hub-card-name">SpaceGod.Game</span></a>
+<a class="ma-hub-card" href="StarGyre.Game/index.md"><span class="ma-hub-card-name">StarGyre.Game</span></a>
 <a class="ma-hub-card" href="TabbyWasReal/index.md"><span class="ma-hub-card-name">TabbyWasReal</span></a>
 <a class="ma-hub-card" href="Unity.Eve/index.md"><span class="ma-hub-card-name">Unity.Eve</span></a>
 </div>
