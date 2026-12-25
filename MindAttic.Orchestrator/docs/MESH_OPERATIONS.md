@@ -706,10 +706,12 @@ when anything about the mesh looks wrong, and after a VPN or network change.
 | `members` | (shown only when not ok) | no other PC in `mesh_members` | `mesh_members` can't be read |
 | `ping <pc>` | `tailscale ping -c 1` answered directly (ms shown) | answered through a DERP relay: works but slower | no pong |
 | `health <pc>` | the PC's gateway `/health` answered over its pinned certificate | no gateway or no pin recorded | no answer, or the certificate is not the pinned one |
+| `rendezvous` (with `MeshRendezvous` set) | registered; shows the round trip, this PC's public address and the roster version | only the relay works: the echo gave no public address, or every open link is relayed | not registered, or the gateway reports no registration |
 | `db mesh`, `db tickets` | the connection opened within `MeshDoctorSlowConnectMilliseconds` | slower than that, or no Tickets `database.json` | it didn't open (`MeshConnectTimeoutSeconds` bounds the wait) |
 | `same instance` | Mesh and Tickets name the same SQL instance (compared as Tickets' fence compares them) | | they differ: fenced close is off |
 | `dns <pc>` | the OS resolver agrees with `tailscale ip -4 <pc>` | it disagrees or can't resolve the name: a VPN's DNS overrides MagicDNS | |
 | `firewall` (Windows) | `MindAttic-SQL-Tailnet` admits 1433 on the `Tailscale` adapter only, or no local SQL on 1433 | local SQL on 1433 with no rule, or the rule disabled | the rule scoped to another adapter, the adapter missing, or another enabled inbound allow rule with an explicit TCP port covering 1433 on any interface |
+| `exposure` | lists every socket the Orchestrator's processes and SQL Server listen on beyond loopback, the mesh's UDP ports with their firewall scope ([mesh-transport.md](electron/mesh-transport.md) 11.1) | under `mesh.transport` = `mindattic`, the `MindAttic-SQL-Tailnet` rule is still there; under any, another Orchestrator process listens on TCP, a transport rule admits Public networks, or the firewall can't be read | under `mindattic`, the gateway or SQL Server listens on TCP beyond loopback |
 | `clock` | within `MeshClockOffsetAlertSeconds` of the database clock | further off | |
 
 The firewall check reads the active policy (`Get-NetFirewallRule -PolicyStore ActiveStore`) and counts only rules that

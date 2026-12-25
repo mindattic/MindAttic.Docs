@@ -38,7 +38,7 @@ The pad has two ways to punch. Pick one with **PAD PUNCHES** on the title or pau
 Enter confirms and Esc / P (Options on a pad) pauses. Other keys: M sound, C scanlines,
 V full-resolution view, F fullscreen. The pad rumbles with the hits.
 
-New to it? **GYM** on the title teaches each punch, balance, combinations and defence in eleven short lessons.
+New to it? **GYM** on the title teaches each punch, balance, combinations and defence in twelve short lessons.
 
 ### The dance: defend, read the gap, answer
 
@@ -63,6 +63,27 @@ Land the punch that fits and the robot moves, which opens the next gap:
 So one blocked jab can become cross, uppercut, uppercut, body, and the last punch of a full chain **breaks** it.
 A punch into a gap squares your feet up, so it never costs balance. The wrong punch, or waiting, lets it cover up, and then
 it swings back. Raising your guard just before the punch lands is a **perfect block**: no damage, and a longer gap.
+
+**The markers fade.** Rivet, Auroch and Furnace come with the key to press. Kestrel to Cyclone show the marks without the keys. Bulwark, Vesper
+and Sovereign show nothing: read how the robot stands. Head thrown back is the chin, arms apart is the face, a hand dropped on one side is
+that temple, an elbow flung up is the ribs under it. An all-in gap still glints. A punch into a gap you read yourself hits harder: 12% with the marks, 25% with nothing, and it charges
+the Rush meter faster. **GAP MARKERS** on the pause menu (or left / right on the controls screen) keeps the keys on for everyone, without the extra.
+
+**Safe or all in.** The second gap of every chain, and some later ones, comes with another beside it, marked with a diamond:
+
+- The **safe** punch goes in the brackets as usual, and the chain goes on to the break.
+- The **all-in** punch does about as much as most of what was left of the chain, and ends it. Its gap closes in about half the time. Come
+  late and the robot is already swinging.
+
+Follow the chain when you're fresh and reading it well. Go all in when you're low on charge, nearly out of round, or one big hit from a knockdown.
+
+**Late fighters fight back.** From Cadence up, following the gaps isn't enough:
+
+- **It swings back.** In the middle of a chain it throws a punch instead of leaving the next gap. You can't counter that one, but block or slip it and
+  the chain goes on from where it was.
+- **Bait.** Cyclone, Vesper and Sovereign sometimes let their hands hang halfway, shimmering, before the gap is real. Hit it then and you're hit back. Wait
+  for the hands to drop.
+- **It remembers.** Start two chains running with the same two punches and Vesper and Sovereign swing back every time.
 
 Two other things open it: a **counter** (one punch timed into its wind-up; mashing doesn't count), and landing a whole
 named combination of three or more punches.
@@ -190,6 +211,8 @@ A blocked punch still does a little damage to you (12%).
 - Three knockdowns end the bout as a T.K.O. If both fighters are standing at the last bell,
   the judges score damage dealt plus 20 points per knockdown.
 
+- Lose, and the result names the punch that did you the most damage and what stops it. **Tab** (Select on a pad) goes straight into a rematch.
+
 ### Specials and quirks
 
 Every fighter boxes its own way: the punches it strings together, its rhythm, its range, and what it does when it's hit, blocked or
@@ -234,11 +257,20 @@ There are ten opponents, and each one teaches something the next one relies on:
 Progress (who you've beaten), your win-loss record and your best winning time against each
 opponent are saved between sessions.
 
+### Title defences
+
+Beat all ten and **DEFEND THE TITLE** opens on the title screen. Challengers come one after another, each built from the ten fighters' parts, moves,
+specials and quirks, and each a little harder than the last. The run ends with your first loss, and your longest is kept. A defence wins no parts and
+stays off your win-loss record.
+
 ## The story
 
-**STORY** is first on the title. Scrap Fighter's story is one season aboard the *Long Patience*, six years short of Tau Ceti, where quarrels
-are settled by scrap fighters in a drained water tank called the Well. You are the new Hand of Arc Nine. People call you Nine.
+**STORY** is first on the title. Scrap Fighter's story is one season aboard the *Long Patience*, a fleet of twelve ships in the fourth year of a ten-year
+crossing to Tau Ceti. Its drive makes ten times the speed of light, but can only be lit 20 hours a week, so 11.9 light years take ten years. Quarrels are
+settled by scrap fighters in a drained water tank called the Well. You are the new Hand of Arc Nine, the salvage ship. People call you Nine.
 
+- **It opens with your gloves on.** Bettany talks you through a jab, a one-two, a block and the first gap in a practice frame, then the story starts. Tab
+  (Select) skips a step.
 - **Ten matters, ten bouts**, against the same ten fighters. The Clerk reads both claims before the bell, and says how it was settled after.
 - **Losing never ends it.** The matter goes against you for now, the Clerk enters an appeal, and you fight it again.
 - **Between rounds** you see your corner, which has something to say about the fighter in front of you. The people you beat come and stand there.
@@ -310,7 +342,8 @@ then change what you like. Every fighter's parts are there from the start: only 
 
 - **Moves, special and quirk** can each come from a different fighter. Each says what it is in a line, and a special says what answers it.
 - **Toughness, speed, aggression and special rate** go two steps either way from the fighter you started from.
-- **Parts** change its looks and its numbers, by the same stats as yours, measured against the fighter you started from.
+- **Parts** change its looks and its numbers, by the same stats as yours, measured against the fighter you started from. Any part can
+  be left off (NONE).
 - **Difficulty** runs from 1 (about Rivet) to 10 (about Sovereign). However you set it, its armour, damage, speed and pauses stop at
   fixed limits.
 
@@ -321,11 +354,18 @@ then change what you like. Every fighter's parts are there from the start: only 
 | My robot / opponents | 1 / 2, click the tab | L2 / R2 |
 | Choose an opponent, or a row | up / down, W / S, click, wheel | D-pad or left stick |
 | Fight, edit, copy or delete | left / right then Enter, click | left / right then X (Cross) |
+| Undo / redo a change | Z / Y | Triangle / L3 |
 | Back | Esc | Circle |
 
 They're saved as you change them, one file each, in the folder Robot Studio uses, so robots made in either show up in both.
-Studio leaves how an opponent fights as it was. A shared file goes in the same folder; one that's damaged is listed but can't be
-fought.
+A shared file goes in the same folder; one that's damaged is listed but can't be fought.
+
+**Robot Studio** (`Studio/run.bat`) does the same job in a window of its own, with the robot in 3D to turn, explode and take apart. Its
+**Fighting** tab has the moves, special, quirk and temper. Point at a part or a choice to see what it would do to the stats and the
+difficulty before you fit it. Studio saves when you tell it to; the workshop saves as you go.
+
+Both run on the same code, `Assets/Scripts/Editing`: `EditSession` makes, undoes and saves every change, and the slots, stats, difficulty,
+names and files are all decided beside it. Studio compiles those files where they are, and its build stops if one is left out or copied.
 
 ## Online
 
@@ -341,10 +381,13 @@ Choose **ONLINE VS** on the title: open a room or join one, pick a robot, and bo
 - `ScrapFighter.exe -autoplay` lets the built-in pilot bot fight the circuit. Its bouts win no parts and stay off the record.
 - `ScrapFighter.exe -robot <file.json>` fights a robot saved in the workshop or Robot Studio: one bout, off the record.
 - `ScrapFighter.exe -fight <name>` is one bout against that fighter (`-fight vesper`), off the record. Add `-autoplay` to watch the bot.
+- `ScrapFighter.exe -trial 20 -fight vesper -batchmode -nographics` has the bot box that fighter 20 times, faster than real time and off the record, and logs
+  each bout and the average. `-skill 0.7` and `-greed 0.5` (how often it goes all in) set the bot.
+- `ScrapFighter.exe -defend` opens on the first title defence, whoever you've beaten. Add `-press` or `-autoplay` and nothing is saved.
 - `ScrapFighter.exe -gym` opens straight in the gym (`-gym 9` at lesson 9), `-controls` on the controls screen.
 - `ScrapFighter.exe -workshop` opens the workshop with every part unlocked, and `-workshop opponents` on the opponents, with three
   random ones to look at if you have none. Nothing done in that session is saved.
-- `ScrapFighter.exe -story <n>` starts the story at settlement n (0 the opening, 11 the ending). `-scene <name>` plays one scene, such as
+- `ScrapFighter.exe -story <n>` starts the story at settlement n (0 the practice and the opening, 11 the ending). `-scene <name>` plays one scene, such as
   `opening`, `3-well`, `9-truth`, `10-lost`, `end-kept` or `last`; a wrong name lists them all in the log. `-scene season` is the season page and
   `-scene corner` the corner between rounds; add `-story <n>` to say how far in. `-story-auto` turns the pages itself and lets the bot box,
   `-story-auto scenes` goes past the bouts as won, and `-story-auto kept` does that and leaves the file shut. None of these save anything.
@@ -364,14 +407,15 @@ Choose **ONLINE VS** on the title: open a room or join one, pick a robot, and bo
 | `Assets/Shaders/ServoShade.shader` | The arena's shader: vertex-colour shade snapped to the four reds |
 | `Assets/Shaders/ServoMetal.shader` | The armour's shader: lit flat facets, highlight, rim light, glow and a black outline round every plate |
 | `Assets/Scripts/Core` | Palette, mesh builder (flat-shaded solids plus edge lines), `MetalBuilder` (lofted bodies, bevelled plates, rods) and `MetalPart`, input, hit-stop and shake |
-| `Assets/Scripts/Fight` | Roster (the ten fighters), Movesets (what each one throws, its special and its quirk, as data), Chassis (the shape of every body part), Rigging (joints and posing), Workshop (robots made of other robots' parts), Garage (your robot and the parts you've won), Designs (opponents people design), the opponent's rig and AI, the pilot's fists, feet and combinations, the bot, the match referee, the gym |
+| `Assets/Scripts/Fight` | Roster (the ten fighters), Movesets (what each one throws, its special and its quirk, as data), Chassis (the shape of every body part), Rigging (joints and posing), Garage (your robot and the parts you've won), the opponent's rig and AI, the pilot's fists, feet and combinations, the bot, the match referee, the gym |
+| `Assets/Scripts/Editing` | What the workshop and Robot Studio share, with nothing of Unity's but its maths: EditSession (a robot being changed, undo, saving), RobotStore and PlanJson (the robots folder and its files), Slots, Traits, Designs, Readout (stats and difficulty), Workshop (robots made of other robots' parts) |
 | `Assets/Scripts/Rules` | What the game and the online server share, with no Unity in it (its own assembly): parts and what they're worth, robot files, punches, openings, combinations, feet, charge, and a whole bout between two pilots |
 | `Assets/Scripts/Net` | The game's line to that server, and where the server is |
 | `Assets/Scripts/Online` | ONLINE VS: OnlineMode (the lobby, the room and what comes next), OnlinePages and OnlineTyping (how they look, names and passwords), RobotPair (both robots on their stands), OnlineBout (a refereed bout on this screen; the rigs' side of it is Fight/PlayerRigNet and Fight/OpponentNet) |
 | `Server` | The room server and its test bots |
 | `Assets/Scripts/World` | The wireframe ring and crowd, sparks and steam |
 | `Assets/Scripts/UI` | The HUD and menus, the workshop screen, the low-resolution pixel view |
-| `Assets/Scripts/Flow` | Game (title, ladder, bouts, saves, the `-shots` self-test and the `-gallery` pictures), RobotFiles (the opponents' files) |
+| `Assets/Scripts/Flow` | Game (title, ladder, bouts, saves, the `-shots` self-test and the `-gallery` pictures), RobotFiles (the game's hold on the robots folder) |
 | `Assets/Scripts/Story` | The story: StoryScript and StorySeason (every word), Cast (the people), Sets (the places), Tableau (who stands where and what the camera does), StoryStage (puts it on screen), StoryMode and StoryPages (what comes next, and the words over it), StoryAudio, StorySave |
 | `Assets/Boxers` | The boxer sheets (`tools/boxer-sheets.ps1`) |
 | `Assets/Editor/BuildScript.cs` | URP asset, material, scene, player settings, and the batch build |
@@ -381,4 +425,4 @@ Choose **ONLINE VS** on the title: open a room or join one, pick a robot, and bo
 Every robot is built from the same slots, and any of them can come off another robot: head, neck, upper torso,
 lower torso, pelvis, and on each side a shoulder, biceps, triceps, forearm, fist, thigh, knee, shin, ankle and foot,
 plus Bulwark's face plate. A part brings its proportions with it: the upper torso sets where the shoulders and neck sit,
-the pelvis how wide the hips are, and the legs how tall the robot stands. It still fights like its base fighter, unless it was given other moves in the workshop.
+the pelvis how wide the hips are, and the legs how tall the robot stands. It still fights like its base fighter, unless it was given other moves in the workshop or Robot Studio.
