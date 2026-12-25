@@ -1,3 +1,5 @@
+- name: 'Capture architecture'
+  href: 'ARCHITECTURE-CAPTURE.md'
 - name: 'RusNet — Project Bible'
   href: 'BIBLE.md'
 - name: 'Code ledger: RusNet'
