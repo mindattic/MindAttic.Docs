@@ -102,6 +102,21 @@ nothing is synced to or from a SQLite file (M.ORCH-T5034):
 
 With no SQL Server configured (another machine, a test's scratch store), everything stays in the two SQLite files as before.
 
+## 1c. Claude and Codex
+
+Epic M.ORCH-T5595 (SPEC.md E28). Codex is not a service of its own: it runs inside the services above, on the machine's Codex
+sign-in (`CODEX_HOME`, else `~/.codex`), which Codex owns.
+
+| Fact or job | Owner | Contract |
+|---|---|---|
+| Codex's models | Codex (`models_cache.json` in its home) | read by ChatHost's Codex engine (the chat's picker) and by Core's `CodexModels` (New CLI, Settings) |
+| Codex chats | ChatHost (`engines/codex.ts`), one `codex exec --json` turn per message | `chat.create` with `provider` `Codex` ([electron/chathost.md](electron/chathost.md)) |
+| Codex's OpenAI key | Vault; UiHost hands it to a Codex chat only | `chat.launchEnv` with the chat's provider |
+| Codex's use (its 5-hour and weekly meter) | daemon: `ProviderLogReader` reads Codex's session logs, and whichever process keeps the pace status publishes the limits and the cap | the machine-local `provider-limits` state row (`Budget/ProviderLimitsState.cs`), read by `pace-gate.py codex`, Codex's `PreToolUse` hook: it holds, then refuses, a tool call while either window is at `ProviderCapPercent` (90) and hasn't reset, and a missing or old row holds nothing. UiHost's `providerUsage` slice draws the same use in SideBar's Pacing pane |
+| Dispatch to Codex | Core's `Dispatcher` | `orchestrator dispatch <ID> --provider Codex`; the claim and assignment say Codex, and a live Codex session or open Codex chat counts as working the ticket |
+| Which vendor automatic dispatch starts on | daemon (`Scheduling/ProviderChoice.cs`) | the `ProviderSpillover` setting (`orchestrator settings --spillover off\|codex`, off by default): Claude while any login that may take the ticket has room, else Codex under its cap; a ticket assigned to a person is always Claude's |
+| Asking Codex from a Claude chat | ChatHost (`engines/askCodex.ts`) | the `mcp__orchestrator__ask_codex` tool |
+
 ## 2. One owner per fact
 
 | Fact | Owner | Where it is kept | Contract | Copies still kept elsewhere, and the ticket that removes each |
@@ -119,6 +134,7 @@ With no SQL Server configured (another machine, a test's scratch store), everyth
 | Splitting a CLI's off-repo work to new CLIs | engine (`orchestrator split`, `SplitCommand`; `Sessions/CliMarks.cs`) | the new CLI's prompt queue; the old CLI's `cli_marks` rows (kind `split`, repo -> new session; kind `forward`, subagent -> new session); a note on each handed-over ticket | `orchestrator split <repo> --account <email> --brief <file> [--ticket ID]... [--from <session>] [--forward-from <agent>\|all]` (M.ORCH-T5331, T5333) and `orchestrator clis queue move <FROM> --to <TARGET> [--repo R] [--id I]` (M.ORCH-T5330); the prompt-submit gate reads the `split` mark and sends a prompt naming a split-off repo to the new CLI (M.ORCH-T5332), and its SubagentStop sends a `forward` subagent's report there. The `/split` ability (MindAttic.Agency `shared/abilities/split.md`, M.ORCH-T5334) is the one caller that gathers the session's off-repo tickets, quotes, queued prompts and subagents, asks the login per repo and writes the brief | none |
 | Ticket claims | the mesh authority (`Mesh/MeshClaims.cs`, `mesh_claims`) | `mesh_claims`; this machine's `claims` row; the ticket's `working` field | `orchestrator next --claim` | three records of one claim, joined into one authority by M.ORCH-T2547 |
 | Which hosted CLIs sit idle, why, and what each would get next | daemon (`Foreman/ForemanLoop.cs`, a thread and a lease of its own; nothing runs while the `ForemanMode` setting is `off`) | the `foreman` state row, this machine's own | `orchestrator foreman [--json]` (M.ORCH-T5553); with the mode `on` it also turns `/allocate` on in an idle CLI and queues it one prompt as `foreman` (`Foreman/ForemanHands.cs`, M.ORCH-T5554), and `AllocateWaker` stands down | none |
+| Each repo's last story review: when, what it closed, ordered and proposed | the same daemon thread (`Foreman/ForemanReview.cs`, M.ORCH-T5559), which runs `tickets ticket review` for repos with an open CLI; in a mesh one machine at a time, under the `FOREMAN_REVIEW:<repo>` lease in `mesh_claims` | `Reviews` in the `foreman` state row; the closes, priorities and proposals themselves are MindAttic.Tickets' | `orchestrator foreman [--json]` | none |
 | Tickets | the Tickets library | `Tickets.db`, SQL `MindAttic.Tickets` | the `tickets` CLI and library; the bus `ticket` kind | none (the daemon only commits its dumps, section 3) |
 | The project roster: projects, tab colours, aliases, agent providers | engine (`Sessions/ProjectRoster.cs`) | `%LOCALAPPDATA%\MindAttic\MindAttic.Orchestrator\agent-settings.json` (seeded once from the Launcher's, M.ORCH-T3441) | read in-process by UiHost and the CLI | Launcher's own `settings.json` (M.LNCH-T262) |
 | Settings | Vault | the `Orchestrator` AppId's settings | Vault.Desktop, `orchestrator settings`; in SideBar, the sidebar's settings cog lists them through `cmd.settings.list` (every setting `cmd.settings.set` takes, with its section, kind, value, default, range, choices and help, M.ORCH-T5131) and saves through `cmd.settings.set` | none |

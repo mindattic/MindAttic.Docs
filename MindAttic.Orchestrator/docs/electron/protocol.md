@@ -244,6 +244,8 @@ every `HubConsentPollSeconds` (5), since one lapses after 30 seconds.
 | `dashboard` | Core: the shared UI replica's offline state | - |
 | `unattended`, `guard` | Core: `UnattendedModel` and `GuardModel` read as `BackgroundPoll`s while UiHost listens | - |
 | `foreman` | Core: `ForemanFeed` reads the daemon's `foreman` state row (`Foreman/ForemanLoop.cs`), the `ForemanMode` setting and whether the daemon runs as a `BackgroundPoll`, and again at once when `cmd.settings.set` saves `ForemanMode` | M.ORCH-T5555 |
+| `stories` | Core: `StoriesFeed` reads the ticket database as a `BackgroundPoll`, only when its change version moved: stories done of all, open tickets, and each unfinished repo's milestone | M.ORCH-T5591 |
+| `providerUsage` | Core: `ProviderUsageFeed` after each `LoginsFeed` pass: the 5-hour and weekly limits every provider but Claude (Codex) reported of itself, from its snapshot's `ProviderUsage`, with the `ProviderCapPercent` setting | M.ORCH-T5626 |
 | `logins`, `charts` | Core: `DashboardModel.LoginsFeed` (`LoginCardsFeed`) every `SideBarPollSeconds` (or `DashboardPollSeconds` when longer), with the status stream's pushed meter readings (`LiveReadings`, followed by `DashboardModel.FollowStatusAsync`) laid over the cards as they land; WPF no longer feeds them | - |
 | `sidebar` | Core: `SidebarFeed` builds this machine's section from the cards and tabs, and every other machine's from `DashboardModel.MeshFeed`'s mesh read every `MeshDashboardReadSeconds` (none outside a mesh); the same read gives `LoginsFeed` the other nodes' roster readings, and while WPF isn't running (`DashboardPresence`) it publishes this machine's logins' usage from the cards, as WPF's mesh read does when it is. A remote start's or stop's answer stays under its login (`MeshFeed.Said`, set by `cmd.mesh.startOnPeer`, `cmd.mesh.stopOnPeer` and a peer `cmd.cli.new`) | M.ORCH-T4061 |
 | `assigned`, `agents`, `repos` | Core: `DashboardModel.WorkFeed` after each `LoginsFeed` pass, from its snapshot and logins plus the plan, the agents, the closed tickets and the names; WPF still sets its own model | M.ORCH-T4024 |
@@ -279,7 +281,7 @@ every `HubConsentPollSeconds` (5), since one lapses after 30 seconds.
   |---|---|---|---|---|
   | `cmd.tickets.open` | `OpenTicketCommand { id }` | `HostInstruction openTicket` | any ticket link (OpenInTicketsCommand) | Core |
   | `cmd.tickets.app` | none | `HostInstruction openTicketsApp` | the Tickets button (OpenTicketsAppCommand) | Core |
-  | `cmd.roadmap.show` | none | `HostInstruction openRoadmap` | Dashboard menu > Roadmap (ShowRoadmapCommand) | Core |
+  | `cmd.roadmap.show` | `repo?` | `HostInstruction openRoadmap` | Dashboard menu > Roadmap (ShowRoadmapCommand); the sidebar's Stories strip, at a repo | Core |
   | `cmd.tickets.expand` | `ExpandTicketCommand { id, login? }` (a repo or a ticket; no login: the global login) | bool (newly expanded) | the ticket tree's chevron (Electron) | Core |
   | `cmd.tickets.collapse` | `CollapseTicketCommand { id, login? }` | bool (was expanded) | the ticket tree's chevron (Electron) | Core |
   | `cmd.tickets.reveal` | `RevealTicketCommand { id, login? }` | `TicketReveal { repo, ancestors }` or null (no such ticket) | tickets/{id} and find by ID for a ticket the slice hasn't loaded (Electron) | Core (TicketTreeModel.Reveal, M.ORCH-T4062): its repo and every ancestor expanded for the login, so the slice loads it |
@@ -371,12 +373,13 @@ every `HubConsentPollSeconds` (5), since one lapses after 30 seconds.
   answers them with error 2000 (NotAvailableHere) until each is handled without a window. A tab is named by its
   tabs-slice id and a login by its email (the global login's own). A `cmd.inbox.act` result's `release` and `start` are left to the host: it releases that claim, or
   starts that ticket once its refreshed plan says it is workable; Electron's Inbox sends `cmd.queue.release` or `cmd.queue.start` for them.
-- `chat.launchEnv { login?, cwd, billing? }` (ChatHost only; any other role is refused with 1006): `ChatLaunch
+- `chat.launchEnv { login?, cwd, billing?, provider? }` (ChatHost only; any other role is refused with 1006): `ChatLaunch
   { claudeExe, cwd, env, billing, settingSources }`, what Core's `ClaudeLaunchEnv.For` builds for that login (none: the
   global login) as for a dashboard Claude pane. `env` is the variables to set on top of ChatHost's own (null removes
   one) and holds the login's token or the Vault key in plain text, so neither side logs it; `billing` in the params is
   `api` only when the person chose the API key for that chat, and in the result is `token`, `login` or `api`
-  (M.ORCH-T3767).
+  (M.ORCH-T3767). `provider` is the chat's (none: Claude); a Codex chat's `env` also holds the Vault's OpenAI key as
+  `OPENAI_API_KEY` when there is one (`ProviderCredentials.EnvironmentFor`, M.ORCH-T5618).
 - `log.write { component, records: [{ at, level, message, props }] }`.
 - `event.*` notifications from UiHost: `event.toast`, `event.notify`, `event.focusTab`, `event.sound`, a commit run's `event.commitResult` and `event.commitLine` (M.ORCH-T4102), and the workspace build's `event.welcome.build` (`WelcomeBuildEvent { kind: line, cloned, askApps, appsDone or error, text?, cloned, alreadyThere, failed?, retries?, apps?, message? }`, M.ORCH-T4199).
 
@@ -449,6 +452,8 @@ Built (registered in `main.ts`):
   started in another mode to it ends that query, and the next message starts one that resumes the session in
   `bypassPermissions`; while a turn runs that switch is refused with 1004 (interrupt first or let it end).
   `bypassPermissions` is never a default: a chat is in it only when the person picks it, at `chat.create` or here.
+  The one exception is a ticket dispatched to Codex (M.ORCH-T5629), whose chat the dispatcher creates in it: Codex's sandbox
+  would stop it pushing and closing the ticket.
 - `chat.setModel { chatId, model }` answers `{}` once the running query takes the model (the SDK's `setModel`); a chat
   with no query running starts its next one with it. Sends `model.changed`.
 - `chat.models { chatId }` answers `[{ value, displayName, description }]`, the SDK's `supportedModels()`; `value` is

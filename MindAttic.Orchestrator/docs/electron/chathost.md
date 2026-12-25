@@ -5,7 +5,7 @@ obeys the same rules as a dashboard Claude pane on the same login (story M.ORCH-
 
 ## Credentials
 
-ChatHost never works out credentials itself. Before a chat's query starts it calls UiHost's `chat.launchEnv { login, cwd }`
+ChatHost never works out credentials itself. Before a chat's query starts it calls UiHost's `chat.launchEnv { login, cwd, provider }`
 (ChatHost only, protocol.md section 5), which answers what Core's `ClaudeLaunchEnv.For` (M.ORCH-T3652) builds for a WPF pane:
 
 - `CLAUDE_CONFIG_DIR`: the login's folder under `~/.claude-accounts`.
@@ -13,6 +13,9 @@ ChatHost never works out credentials itself. Before a chat's query starts it cal
   variable that outranks a Claude login (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`) removed.
 - The Vault's Claude key only when that billing was chosen or the login is the API key's person, never otherwise.
 - `MINDATTIC_CLAUDE_BILLING`: `token`, `login` or `api`, what it started on.
+- On a Codex chat, the Vault's OpenAI key as `OPENAI_API_KEY` when there is one (`ProviderCredentials.EnvironmentFor`, the
+  same as a Codex pane; M.ORCH-T5618). A Claude chat never gets it. Codex 0.153.4's `codex exec` doesn't sign in with that
+  variable (it reads `CODEX_API_KEY`, which is never set here), so a Codex signed in to a ChatGPT plan keeps billing the plan.
 
 ChatHost puts those on top of its own environment (a null value removes one) and holds them in memory for that query only; it
 never writes or logs them.
@@ -101,6 +104,30 @@ quoted lines, and `turn.completed`'s tokens as the turn's usage (cost 0: Codex b
 are `@path` mentions in the text. Codex asks nothing in exec mode, so the permission mode picks its sandbox: plan is read-only,
 bypassPermissions runs unsandboxed, the rest write inside the workspace. A Claude login's credentials from `chat.launchEnv` are
 removed from its environment. `MINDATTIC_CODEX_EXE` names the exe, else `codex` on PATH.
+
+The model picker lists Codex's own models, read from `models_cache.json` under `CODEX_HOME`, else `~/.codex`, so it offers
+what this sign-in can use; New CLI and Settings read the same file (M.ORCH-T5614, T5615). The header shows the picked model, else
+the one Codex's `config.toml` runs. With no model picked no `-m` is passed, and the placeholder `codex` is never saved as a
+model. A turn's input tokens leave out the cached ones, which OpenAI counts inside input (M.ORCH-T5617). The sidebar row and
+the chat header name the engine (M.ORCH-T5620).
+
+A ticket dispatched to Codex opens as a Codex chat (M.ORCH-T5629), unsandboxed, with its brief and already claimed as Codex's,
+since Codex's CLI has no claim hooks. It runs under a login here that isn't locked and is in the ticket's org, and a ticket
+assigned to a person, or sent to a sandboxed Codex chat, is refused. The chat answers to Codex's 5-hour and weekly limits
+alone ([SERVICES.md](../SERVICES.md) section 1c).
+
+## Asking Codex from a Claude chat
+
+Every Claude chat has a tool that puts a question to Codex (M.ORCH-T5641): `mcp__orchestrator__ask_codex`, input
+`{ question }`, on an in-process MCP server named `orchestrator` that `ChatSession` sets as the query's `mcpServers`
+(`src/engines/askCodex.ts`). Codex, Antigravity and Kimi chats don't get it. Each call runs `codex exec -s read-only
+--skip-git-repo-check -C <the chat's folder> --output-last-message <temp file> -` with the question on stdin, and the tool's result
+is the text of that file: Codex's last message. The run is read-only, so Codex reads and searches the folder but changes nothing,
+and it has no thread, so it knows only the question; the tool's description tells Claude to put the context in it. A question
+gets 10 minutes (`askCodexTimeoutMs`), after which Codex's process tree is ended; a timeout, a non-zero exit (with the tail of
+Codex's stderr) or an empty answer comes back as the tool's error result. The Claude login's credentials are removed from Codex's
+environment and `MINDATTIC_CODEX_EXE` names the exe, as for a Codex chat. The tool is asked for like any other: `canUseTool`
+sends it to the chat's permission prompt, and a chat in bypassPermissions runs it unasked.
 
 ## Antigravity and Kimi chats
 
