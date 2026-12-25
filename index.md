@@ -451,7 +451,7 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 <a class="ma-hub-card" href="Mods.BattletechUCU.Weapons/index.md"><span class="ma-hub-card-name">Mods.BattletechUCU.Weapons</span></a>
 <a class="ma-hub-card" href="RapidRead/index.md"><span class="ma-hub-card-name">RapidRead</span></a>
 <a class="ma-hub-card" href="Retro.Sectoroid/index.md"><span class="ma-hub-card-name">Retro.Sectoroid</span></a>
-<a class="ma-hub-card" href="Retro.StarGyre/index.md"><span class="ma-hub-card-name">Retro.StarGyre</span></a>
+<a class="ma-hub-card" href="StarGyre.Game/index.md"><span class="ma-hub-card-name">StarGyre.Game</span></a>
 <a class="ma-hub-card" href="ryandebraal.com/index.md"><span class="ma-hub-card-name">ryandebraal.com</span></a>
 <a class="ma-hub-card" href="ScrapFighter/index.md"><span class="ma-hub-card-name">ScrapFighter</span></a>
 <a class="ma-hub-card" href="SpaceGod.Game/index.md"><span class="ma-hub-card-name">SpaceGod.Game</span></a>
