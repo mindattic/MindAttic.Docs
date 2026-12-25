@@ -216,13 +216,30 @@ Install the CLI. You should see meshtastic-python 2.5.x or newer.
 pip install --upgrade meshtastic
 ```
 
+Put the channel key in the MindAttic Vault once, before the first node. Every node must get the same key. This makes a random one and copies it to the clipboard without showing it:
+
+```powershell
+$b = New-Object byte[] 32
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+Set-Clipboard ([Convert]::ToBase64String($b)); Remove-Variable b
+```
+
+In the Vault app, open Credentials, then Tokens, choose Add token, name it `chimeshPsk`, paste the value and save. Then copy something else, and clear Windows clipboard history (Win+V) if you have it on. The full Vault name is `MindAttic:Vault:Tokens:chimeshPsk`, stored as `chimeshPsk` in `%APPDATA%\MindAttic\Tokens\tokens.json`.
+
 Provision the node with the bundled script, which walks one USB-connected node through the standard ChiMesh config and reads it back:
 
 ```powershell
 scripts\cli\provision-node.ps1 -NodeName chimesh-001
 ```
 
-Or set each field by hand:
+About the key:
+
+- With no usable key in the Vault, the script stops before it writes anything. `-Insecure` provisions a throwaway test node without one and says so; a freshly flashed node then stays on Meshtastic's public default key.
+- The `meshtastic` command only accepts a key as an argument, which other programs on the PC can read while it runs. The script writes the key through Meshtastic's Python API instead, then reads it back and compares, without printing it. Don't use `meshtastic --ch-set psk <key>`.
+- `meshtastic --info` and `meshtastic --qr` show the key (as `psk` and inside the channel URL). Don't paste their output anywhere. `healthcheck -Verbose` hides it.
+- The Vault file is plain text, so any program running under your Windows account can read it.
+
+Or set each field by hand (this leaves the channel on the public default key):
 
 ```bash
 meshtastic --set lora.region US
@@ -230,6 +247,24 @@ meshtastic --set device.role ROUTER_CLIENT
 meshtastic --ch-set name "ChiMeshTest" --ch-index 0
 meshtastic --set-owner chimesh-001
 ```
+
+### Fallback: copy the channel from the first node
+
+Use this only when the script cannot put the key on a later node, for example on a PC without the Vault token. The channel URL (and its QR code) carries the node's channel settings, including the key, plus the LoRa settings ([Meshtastic `ChannelSet` definition](https://raw.githubusercontent.com/meshtastic/protobufs/master/meshtastic/apponly.proto)). **Treat it like a password:** never paste it into a chat, email, ticket or document, don't screenshot it, and clear your clipboard and clipboard history if you copy it. These steps follow the [Meshtastic Android app guide](https://meshtastic.org/docs/software/android/user/messages-and-channels/) and have not been tried on a ChiMesh node.
+
+1. Provision the first node (A) with the script.
+2. With the app connected to A, open **Channels**, tap **Share Channels** and pick **Replace**.
+3. With the app connected to the new node, use the import button on **Channels**: **Scan Shared Channels QR Code**, or **Input Shared Channels URL**. Tap **Replace channels**. This overwrites the new node's channels and applies A's LoRa settings.
+4. Set the new node's role and owner name, which the URL does not carry:
+
+   ```bash
+   meshtastic --set device.role ROUTER_CLIENT
+   meshtastic --set-owner chimesh-002
+   ```
+
+5. Nothing here compares the new node's key with the Vault, so send a message between the two nodes to check that they match.
+
+Don't import with `meshtastic --seturl <url>`: that puts the key on a command line.
 
 Notes for non-default choices:
 
@@ -345,7 +380,7 @@ Launch the interactive menu from the repo root with `ChiMesh.Console.bat`, or di
 | Command | What it does |
 | --- | --- |
 | `help` | List the commands (also shown with no arguments, as a looping menu). |
-| `provision <node-name>` | Run `provision-node.ps1`: set region, role, channel 0 and owner on the USB-connected node and read back to confirm. Options: `-Region`, `-Role`, `-Channel`, `-Port`. |
+| `provision <node-name>` | Run `provision-node.ps1`: set region, role, channel 0 (name, and key from the Vault) and owner on the USB-connected node and read back to confirm. Options: `-Region`, `-Role`, `-Channel`, `-Port`, `-Insecure`. |
 | `healthcheck` | Run `healthcheck-mesh.ps1`, the six-check smoke test. Options: `-Port`, `-Verbose`. |
 | `list-parts` | List the parts catalog by category, with price and any chosen purchase URL. |
 | `find-deals` | Open search, official, Amazon and reputable-seller tabs per part (`core`, `consumable` or `--all`), then save the URL you paste back to the part's `chosen` field. |
@@ -366,14 +401,14 @@ Parts, prices and version facts are data. Edit these files rather than restating
 | File | Purpose |
 | --- | --- |
 | [config/parts.json](../config/parts.json) | The parts catalog: categories (core, consumable, tools), the four build-option axes, per-part price, specs and purchase tiers (official, Amazon, reputable), and `chosen` URLs saved by `find-deals`. Registered as canon data through [docs/data/parts.json](https://github.com/mindattic/Hardware.ChiMesh/blob/main/docs/data/parts.json) and validated by `tools/codex.ps1 doctor` against the schema in [docs/data](https://github.com/mindattic/Hardware.ChiMesh/tree/main/docs/data). |
-| [config/versions.json](../config/versions.json) | Pinned upstream versions: Meshtastic firmware 2.5.x, CLI label, board labels, default region and channel, flasher and app URLs. Keep it in sync with this README when upstream ships a new major. |
+| [config/versions.json](../config/versions.json) | Pinned upstream versions: Meshtastic firmware 2.5.x, CLI label, board labels, default region and channel, flasher and app URLs. Keep it in sync with this guide when upstream ships a new major. |
 | [config/images](../config/images) | Ten per-part photos. |
 
 ## Project layout
 
 ```text
 ChiMesh/
-  README.md                    project page and build guide (this file)
+  README.md                    pointer to the documentation
   ChiMesh.Console.bat          root shortcut to scripts/cli/ChiMesh.Console.bat
   config/
     parts.json                 parts catalog, build options, prices
@@ -383,12 +418,13 @@ ChiMesh/
     ChiMesh.Console.ps1        dispatch-table console
     ChiMesh.Console.bat        Windows launcher
     provision-node.ps1         set region, role, channel 0, owner on a USB node
+    channel_psk.py             its helper: Vault channel key to the node, and back to compare
     healthcheck-mesh.ps1       six-check smoke test
     pull-latest-finisher.ps1   finishes pull-latest after the console exits
   tools/
     codex.ps1                  doctor (validate docs) and digest
-    build-readme.ps1           regenerates README.htm from README.md
   docs/
+    overview.md                build guide (this file)
     BIBLE.md                   architecture, laws, verified state
     BIBLE.digest.md            generated by codex.ps1 digest
     AMENDMENTS.md              pending decisions (normally empty)
@@ -411,17 +447,11 @@ Regenerate `docs/BIBLE.digest.md` after changing the bible:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\codex.ps1 digest
 ```
 
-Regenerate README.htm after editing this file:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-readme.ps1
-```
-
 ## Limitations
 
 - The physical proof of mesh (A reaches C via B) has not yet been demonstrated in this repo.
 - `provision-node.ps1` and `healthcheck-mesh.ps1` need real RAK4631 hardware and the `meshtastic` CLI, so they are not exercised in CI.
-- Channel 0 keeps the Meshtastic default PSK; a real PSK is deferred to deployment (see [RFC 0001](docs/rfc/0001-secured-channel-psk.md)).
+- Setting the channel key from the Vault (see [RFC 0001](docs/rfc/0001-secured-channel-psk.md)) has not yet been tried on a real node.
 - December power is marginal: harvest barely clears draw on the worst weeks.
 
 ## Scope

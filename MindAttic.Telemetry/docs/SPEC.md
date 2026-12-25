@@ -11,7 +11,7 @@ In `docs/ECOSYSTEM.md` MindAttic.Telemetry owns the **telemetry** concern: game 
 MindAttic.Telemetry records raw, replayable turn and event telemetry for MindAttic games as one crash-safe,
 append-only NDJSON file per session, from .NET or Unity, and reads it back as flat rows for balance analysis. The
 finished product is version 1.0 with the Unity package running the same hardened core as the .NET build, proven by
-a GridGame session that reads back.
+a Convergence session that reads back.
 
 ## 2. Scope boundary
 ### 2.1 In the product
@@ -25,7 +25,7 @@ a GridGame session that reads back.
 - **Generic cleanups, bughunts and repo sweeps.**
 
 ## 3. Users and roles
-- **A game** (GridGame.Unity today) records every turn and event without risk to play.
+- **A game** (Convergence.Game today) records every turn and event without risk to play.
 - **An analyst** (the owner) asks balance questions of real sessions.
 
 ## 4. Requirements
@@ -60,16 +60,15 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   `tools/update-unity-plugin.ps1`, carrying the T28 and T29 fixes. Acceptance: given the refreshed DLL, when an
   orphan sweep hits an inaccessible folder, then `Begin` logs and continues. Evidence: f1b83aa.
 #### F2.2 Consumer verification — M.TELE-T33 — MS-65
-- **M.TELE-T34** — MS-65, blocked on GG-T2261 (Telemetry needs the renamed path before it can battle-test it) and
-  an owner-only step (an interactive Unity Editor session). As the owner, one GridGame.Unity editor battle with the
-  refreshed plugin leaves a `.ndjson` under `R:\Telemetry\GridGameGaiden` that `TelemetryReader.Flatten` reads.
-- **M.TELE-T36** — MS-65, blocked on GridGame.Unity's own rename (GG-T2260/GG-T2261, both still open): there is no
-  Convergence name yet to point these references at. As the maintainer, Telemetry's references to GridGame.Unity
-  follow its rename to the Convergence names (related to GG-T2261).
-- **Membrane** — M.TELE-T47 — MS-65. After references follow the Convergence rename (T36), one GridGame.Unity
-  editor battle against the refreshed plugin (T34) writes a Flatten-readable `.ndjson` under GridGameGaiden,
-  proving the feature end to end.
-- **Membrane (epic)** — M.TELE-T46 — MS-65. The refreshed plugin (F2.1) is loaded by GridGame (F2.2) so one real
+- **M.TELE-T34** — MS-65, waiting on an owner-only step (an interactive Unity Editor session). As the owner, one
+  Convergence.Game editor battle with the refreshed plugin leaves a `.ndjson` under `R:\Telemetry\Convergence` that
+  `TelemetryReader.Flatten` reads.
+- **M.TELE-T36** — built. As the maintainer, Telemetry's references to the game follow its rename: repo
+  Convergence.Game, telemetry game id and folder `Convergence` (related to GG-T2261).
+- **Membrane** — M.TELE-T47 — MS-65. After references follow the Convergence rename (T36), one Convergence.Game
+  editor battle against the refreshed plugin (T34) writes a Flatten-readable `.ndjson` under
+  `R:\Telemetry\Convergence`, proving the feature end to end.
+- **Membrane (epic)** — M.TELE-T46 — MS-65. The refreshed plugin (F2.1) is loaded by Convergence (F2.2) so one real
   battle writes Flatten-readable `.ndjson`, proving Unity telemetry end to end.
 
 ## 5. Non-functional requirements
@@ -78,7 +77,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 
 ## 6. Interfaces and dependencies
 Platform concerns it uses (`docs/ECOSYSTEM.md`): none; it depends on no other MindAttic repo. Its Unity package ships beside the engine kits (Unity.Shared).
-- Consumer: GridGame.Unity, through a `file:` package path and the plugin DLL.
+- Consumer: Convergence.Game, through a `file:` package path and the plugin DLL.
 
 ## 7. Release sequence
 1. **MS-65 — MindAttic.Telemetry 1.0: Unity at parity** (active): E2. Reaching it finishes the product.

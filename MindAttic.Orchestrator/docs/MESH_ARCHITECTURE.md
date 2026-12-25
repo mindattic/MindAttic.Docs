@@ -985,9 +985,8 @@ Legion panel between named options (2026-12-14); the owner signs it off by appro
   second SAN URI, `mindattic-mesh://<meshId>/keeper/<email>`) and the roster; nothing the joiner sends can say it. A code or
   join that says neither "the owner's own" nor a member is refused. Every node refuses a roster whose `Keeper` isn't the one in
   that member's signed certificate, or that gives a kept node another role, so an issuer from before keepers can't drop it. A
-  machine name or key already in the mesh keeps its keeper until it is revoked. Until M.ORCH-T5004 mints `member-node`, a link to
-  or from a kept node carries only the roster, the health and the hub's `store.*`, and no peer key is traded with one, because
-  every other channel serves its peer as the owner.
+  machine name or key already in the mesh keeps its keeper until it is revoked. No peer key is traded with a
+  kept node; what a link to or from one carries is part 4's `member-node` scope.
 
 **2. Which work it takes: its org's repos, enforced by the database.**
 - The kept node's SQL login `mesh_<machine>` goes in role `mesh_member_node`, not the data-rights role of b. A new schema
@@ -1025,8 +1024,23 @@ Legion panel between named options (2026-12-14); the owner signs it off by appro
   member-viewer keyboard gap of c applies.
 - CLIs on repos outside the org are the keeper's personal ones: never written to the shared store (`mesh_ui_state`,
   presence, agents, term activity) and never sent on a peer link. Only lent logins appear in its `mesh_logins` rows.
+- *Built (M.ORCH-T5006).* `KeptNode` is the one filter, asked on the node before anything reaches the shared store, the hub or a
+  link: agents, logins, account readings, burn, presence, chats and every shared UI edit. A CLI goes out only when its folder is a
+  repo `RepoOrgs` maps to the keeper's org, the default org named like any other (`orgs repo <repo> <default org>`); an unmapped
+  repo, unreadable orgs or an unreadable certificate let nothing out. Its agent row leaves out a login that isn't lent. What stays
+  shows on the node itself (`MeshUiReplica.Saved.Own`), and so do its notices and any setting that isn't a number or a yes or no.
+  No login is lent until M.ORCH-T5005, which plugs into `KeptNode.Lent` and `KeptNode.Lending`. Every node's sidebar lists a kept
+  machine with its keeper, from the signed roster, and whether lending is on.
 - On owner nodes a `member-node` caller gets what `term_grants` gives its keeper, and is refused start-CLI, deploy and
   file transfer.
+- *Built (M.ORCH-T5004).* [GATEWAY_SCOPES.md](contracts/GATEWAY_SCOPES.md) has every channel, route and method's answer.
+  `MemberNodeScope` lists what such a link carries, and both ends refuse the rest. `MemberNodes` works out the keeper from the
+  certificate and the signed roster on every call and at every check of an open stream, and refuses when it can't; a peer key or token
+  is refused to and from a kept node whenever it was made. A CLI shows only when it is shared and `KeptNode`'s rule puts it in the
+  keeper's org. The keeper types into the kept node from the node itself. From one of the owner's machines they need a grant like
+  anyone else, since a link proves the machine and not who sits at it: `orchestrator gateway grant node:<machine> interact --for 1h`,
+  run on the kept node. The hub's calls that list every machine's CLIs or write any shared UI key are refused to a kept node, so its
+  shared UI state doesn't reach the hub until M.ORCH-T5708.
 - *Rejected:* the owner watching and typing into every CLI on it as on his own machines. It is someone else's computer.
 
 **5. Updates and remote control: by the keeper's consent.**
@@ -1034,6 +1048,17 @@ Legion panel between named options (2026-12-14); the owner signs it off by appro
   node. Deploy fan-out skips it and reports it as waiting for its keeper.
 - It shows its keeper an update prompt, or applies the update under its own `MemberAutoUpdate` setting. Until it updates,
   version skew (summary 11) leaves it watching but not claiming.
+- *Built (M.ORCH-T5007), refusals.* `NodeOwnership` says whose machine this is, from its own certificate and roster; one that can't say
+  refuses like a kept one, and one with no certificate or no keeper in it is the owner's. A kept node's deploy and file receivers, its
+  gateway's routes that start something (`GatewayApp.StartingRoutes`) and `update-node-app.ps1` over SSH refuse whoever asks. `mesh deploy`
+  lists it as skipped, waiting for its keeper.
+- *Built (M.ORCH-T5007), updates.* `mesh deploy` on an issuer signs a notice of each version (`UpdateNotice`: app, version, full
+  commit), and the roster channel's `hello` carries it from node to node, so a kept link needs no channel more. The kept node checks the
+  signature, and that the signer is still an issuer, when it takes the notice, when it shows it, when the keeper accepts it and once more
+  in the process that installs it (`MemberUpdates`, `node update --accepted`). What is installed is that commit, built there once
+  `update-node-app.ps1` has found it on origin/main. A newer notice makes an older yes void; a no lasts until the next version; a
+  notice of a build this machine already has or is past is not shown. `MemberAutoUpdate` (off, machine-local) has the daemon accept
+  each new version once.
 - This narrows "CLI runs where its UI is" (M.ORCH-T4891) to the strict case: on a kept node nothing starts but what its
   own window starts.
 

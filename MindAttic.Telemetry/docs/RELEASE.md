@@ -10,20 +10,20 @@ Unity recorder, and a reader that flattens sessions for analysis.
 
 ## 2. The milestone: MindAttic.Telemetry 1.0 <a id="milestone"></a>
 - **Milestone:** MS-65, "MindAttic.Telemetry 1.0: Unity at parity"
-- **Published means:** the Unity package `com.mindattic.telemetry` consumed by GridGame.Unity through its `file:`
+- **Published means:** the Unity package `com.mindattic.telemetry` consumed by Convergence.Game through its `file:`
   path (a finished internal library).
 - **The natural stopping point:** the core is hardened (T17, T18, T28, T29), but the Unity plugin DLL was last
   rebuilt before T28 and T29, so the one real consumer runs stale code. Refreshing the plugin and proving one
-  GridGame session reads back completes the library.
+  Convergence session reads back completes the library.
 
 ## 3. Done when (acceptance checks)
 1. build — `MindAttic.Telemetry.slnx` builds clean on main.
-2. signoff — a GridGame.Unity session written with the refreshed plugin reads back with `TelemetryReader.Flatten`.
+2. signoff — a Convergence.Game session written with the refreshed plugin reads back with `TelemetryReader.Flatten`.
 
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 900 | M.TELE-T30 Unity plugin parity | Unity runs the current core, proven in GridGame | M.TELE-T31 Plugin refresh (990: M.TELE-T32), M.TELE-T33 Consumer verification (980: M.TELE-T34) |
+| 900 | M.TELE-T30 Unity plugin parity | Unity runs the current core, proven in Convergence | M.TELE-T31 Plugin refresh (990: M.TELE-T32), M.TELE-T33 Consumer verification (980: M.TELE-T34) |
 
 One epic only: the core is done; parity in the consumer is the whole remaining gap.
 

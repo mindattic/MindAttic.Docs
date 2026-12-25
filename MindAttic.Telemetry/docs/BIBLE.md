@@ -62,12 +62,12 @@ Inherits `MindAttic.HouseRules.md` by reference.
    DLL is refreshed from it.
 
 ## 6. Verified state <a id="M.TELE-§6"></a>
-- GridGame.Unity consumes the Unity package through a `file:` path and the plugin DLL.
+- Convergence.Game consumes the Unity package through a `file:` path and the plugin DLL.
 - Hardening: 86076a4, bb9829c, 69c0ad6 (M.TELE-T28), 72c4c9e (M.TELE-T29). The plugin DLL was last
   refreshed in bb9829c, before T28 and T29.
 
 ## 7. Active frontier <a id="M.TELE-§7"></a>
-See `docs/RELEASE.md`: Unity plugin parity and one verified GridGame session.
+See `docs/RELEASE.md`: Unity plugin parity and one verified Convergence session.
 
 ## 8. Quality bar <a id="M.TELE-§8"></a>
 A change is done when the solution builds, NUnit covers it, the Unity plugin carries it and the README

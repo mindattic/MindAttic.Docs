@@ -3,9 +3,9 @@
 Raw, replayable turn/event telemetry for MindAttic games: every move, every state change, every "this
 happened" moment, written as one append-only session per run — so later you can ask real questions of
 real play (what's the right heal-to-damage ratio, how does monster damage trade against timeline
-pushback, where do players actually lose) instead of guessing. Extracted and genericized from
-GridGameGaiden's own battle recorder, which was already tuning real balance decisions from this data
-before this repo existed.
+pushback, where do players actually lose) instead of guessing. Extracted and genericized from the
+battle recorder of Convergence (then named GridGameGaiden), which was already tuning real balance
+decisions from this data before this repo existed.
 
 ```text
  your game                           MindAttic.Telemetry                        R:\Telemetry\
@@ -31,7 +31,7 @@ The complete product, built and planned, is specified in [docs/SPEC.md](docs/SPE
 Everything is one **session**: a single append-only NDJSON (newline-delimited JSON) file, one record per
 line. `Begin` writes a `SessionStart` line (game id, build/content version, seed, tags). Every
 `RecordTurn` (a full before/command/accepted/events/after rules-engine turn — the shape any
-event-sourced rules engine already produces; GridGameGaiden's `BattleEngine.Apply` is the reference
+event-sourced rules engine already produces; Convergence's `BattleEngine.Apply` is the reference
 case) and every `RecordEvent` (a lightweight named moment — a new game, a shop purchase, a level-up,
 anything that isn't a full turn) appends one more line and flushes immediately. `FinishAsync` writes a
 `SessionEnd` line with the game's own outcome payload and renames the file from `.ndjson.tmp` to
@@ -58,7 +58,7 @@ using MindAttic.Telemetry;
 using MindAttic.Telemetry.Unity;
 
 // when a battle/level/run starts:
-TelemetryUnity.Begin("GridGameGaiden", seed: setup.Seed, contentVersion: Application.version,
+TelemetryUnity.Begin("Convergence", seed: setup.Seed, contentVersion: Application.version,
     tags: new TelemetryData { ["stage"] = stageId, ["source"] = "player" });
 
 // after every command your rules engine applies:
@@ -111,11 +111,15 @@ Every line is one JSON object: `{"seq": N, "kind": "...", "atUtc": "...", "name"
 ## Output
 
 ```
-R:\Telemetry\GridGameGaiden\2026-10-11_20261011-201734-a3f9\
-  20261011-201734-a3f9.ndjson
+R:\Telemetry\Convergence\2026-12-20_20261220-072443-3597\
+  20261220-072443-3597.ndjson
 ```
 
 Falls back to `Documents\MindAttic\Telemetry\...` if the configured output drive doesn't exist.
+
+Convergence recorded as `GridGameGaiden`, then `GridGame`, before its rename to `Convergence` on
+2026-11-29. Those sessions stay in `R:\Telemetry\GridGameGaiden\` and `R:\Telemetry\GridGame\`;
+`TelemetryReader` takes a file path, so it reads them the same way.
 
 ## Limits worth knowing
 

@@ -1,6 +1,6 @@
 # Claudia
 
-Build your own Claude-powered voice assistant in an afternoon: a Raspberry Pi Zero 2 WH, a hardware wake-word module, a USB mic and a USB speaker, about $101 in parts. No soldering, no Alexa account, no subscription.
+Build your own Claude-powered voice assistant in an afternoon: a Raspberry Pi Zero 2 WH, a hardware wake-word module, a USB mic and a USB speaker, about $98 in parts. No soldering, no Alexa account, no subscription.
 
 ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-Zero%202%20WH-C51A4A) ![Claude API](https://img.shields.io/badge/LLM-Claude%20API-D97757) ![Raspberry Pi OS 64-bit](https://img.shields.io/badge/OS-Raspberry%20Pi%20OS%2064--bit-A22846) ![Bash and PowerShell](https://img.shields.io/badge/scripts-Bash%20and%20PowerShell-4EAA25) ![Status build guide](https://img.shields.io/badge/status-build%20guide-yellow)
 
@@ -31,7 +31,7 @@ Version 2.0.0. Try it: order the parts below, flash Raspberry Pi OS, then run th
 
 ## Parts list
 
-Prices are approximate USD retail as of 2026-06-09; the OTG hub and USB speaker were added and priced on 2026-10-24. These tables are static: they are written by hand from [config/parts.json](../config/parts.json) and updated by hand when the catalog changes. Check current prices before you order. Buy links follow the catalog's priority order (Amazon, then official store, then reputable sellers).
+Prices are approximate USD retail before shipping and tax, checked on sellers' own pages on 2026-12-25. Rows marked † were not re-checked then (no seller page showing their price could be read) and still show the 2026-06-09 price. Amazon pages could not be read either, so a price may differ from what its Amazon buy link shows. These tables are static: they are written by hand from [config/parts.json](../config/parts.json) and updated by hand when the catalog changes. Check current prices before you order. Buy links follow the catalog's priority order (Amazon, then official store, then reputable sellers).
 
 ### Core parts
 
@@ -40,13 +40,13 @@ Required for every build.
 | Part | Qty | Unit price | Buy |
 | --- | --- | --- | --- |
 | Raspberry Pi Zero 2 WH | 1 | $20 | [amazon.com](https://www.amazon.com/s?k=raspberry+pi+zero+2+wh+headers&i=electronics&s=price-asc-rank) |
-| microSD card, 32 GB Class 10 (SanDisk Ultra) | 1 | $9 | [amazon.com](https://www.amazon.com/s?k=sandisk+ultra+32gb+microsd&i=electronics&s=price-asc-rank) |
+| microSD card, 32 GB Class 10 (SanDisk Ultra) | 1 | $9 † | [amazon.com](https://www.amazon.com/s?k=sandisk+ultra+32gb+microsd&i=electronics&s=price-asc-rank) |
 | Official Raspberry Pi 12.5W micro-USB power supply (5V/2.5A) | 1 | $9 | [amazon.com](https://www.amazon.com/s?k=official+raspberry+pi+power+supply+12.5W+micro+usb&s=price-asc-rank) |
-| micro-USB OTG hub, 3-4 port, USB-only (no Ethernet) | 1 | $10 | [amazon.com](https://www.amazon.com/s?k=micro+usb+otg+hub+4+port&i=electronics&s=price-asc-rank) |
+| micro-USB OTG hub, 3-4 port, USB-only (no Ethernet) | 1 | $6 | [amazon.com](https://www.amazon.com/s?k=micro+usb+otg+hub+4+port&i=electronics&s=price-asc-rank) |
 | Adafruit Mini External USB Stereo Speaker (3369) | 1 | $13 | [adafruit.com](https://www.adafruit.com/product/3369) |
-| Hiwonder WonderEcho voice module (I2C wake-word frontend) | 1 | $24 | [amazon.com](https://www.amazon.com/dp/B0F7RR983M) |
+| Hiwonder WonderEcho voice module (I2C wake-word frontend) | 1 | $24 † | [amazon.com](https://www.amazon.com/dp/B0F7RR983M) |
 | ELEGOO 120pcs Dupont Jumper Wire Kit (M-F / M-M / F-F) | 1 | $7 | [amazon.com](https://www.amazon.com/dp/B01EV70C78) |
-| **Core total** | | **$92** | |
+| **Core total** | | **$88** | |
 
 ### Conversation microphone
 
@@ -54,10 +54,10 @@ Required: pick one. The WonderEcho only handles the wake word; it never streams 
 
 | Part | Qty | Unit price | Buy |
 | --- | --- | --- | --- |
-| SunFounder USB 2.0 Mini Microphone (default) | 1 | $9 | [amazon.com](https://www.amazon.com/SunFounder-Microphone-Raspberry-Recognition-Software/dp/B01KLRBHGM) |
-| Seeed reSpeaker XVF3800 USB 4-Mic Array (far-field upgrade) | 1 | $51 | [amazon.com](https://www.amazon.com/ReSpeaker-Microphone-Cancellation-Far-Field-Assistants/dp/B0FKGFXQQ5) |
+| SunFounder USB 2.0 Mini Microphone (default) | 1 | $10 | [amazon.com](https://www.amazon.com/SunFounder-Microphone-Raspberry-Recognition-Software/dp/B01KLRBHGM) |
+| Seeed reSpeaker XVF3800 USB 4-Mic Array (far-field upgrade) | 1 | $55 | [amazon.com](https://www.amazon.com/ReSpeaker-Microphone-Cancellation-Far-Field-Assistants/dp/B0FKGFXQQ5) |
 
-Default build total, core plus the SunFounder mic: **$101**. With the reSpeaker array instead: **$143**.
+Default build total, core plus the SunFounder mic: **$98**. With the reSpeaker array instead: **$143**.
 
 ### Optional battery
 
@@ -71,8 +71,8 @@ Pick one if you want voice control of a lamp or appliance without a cloud round 
 
 | Part | Qty | Unit price | Buy |
 | --- | --- | --- | --- |
-| TP-Link Kasa HS103 / KP125M smart plug (local control via python-kasa) | 1 | $10 | [amazon.com](https://www.amazon.com/s?k=tp-link+kasa+hs103+smart+plug&s=price-asc-rank) |
-| Shelly Plug US (local HTTP / MQTT, no cloud required) | 1 | $20 | [amazon.com](https://www.amazon.com/s?k=shelly+plug+us+gen4&s=price-asc-rank) |
+| TP-Link Kasa HS103 / KP125M smart plug (local control via python-kasa) | 1 | $10 † | [amazon.com](https://www.amazon.com/s?k=tp-link+kasa+hs103+smart+plug&s=price-asc-rank) |
+| Shelly Plug US (local HTTP / MQTT, no cloud required) | 1 | $20 † | [amazon.com](https://www.amazon.com/s?k=shelly+plug+us+gen4&s=price-asc-rank) |
 | Sonoff S31 (re-flashable with Tasmota for local MQTT control) | 1 | $10 | [amazon.com](https://www.amazon.com/s?k=sonoff+s31&s=price-asc-rank) |
 
 ### Part photos
@@ -93,7 +93,7 @@ All part photos are in [config/images](../config/images).
 - Four female-to-female jumper wires to link the WonderEcho to the Pi. The WonderEcho includes no cable; the Dupont kit above covers it.
 - A multimeter, if you have one, for a 30-second safety check on the WonderEcho before wiring (see Assemble).
 - The smart plugs above are US plugs. Kasa, Shelly and Sonoff also sell EU, UK and AU variants that speak the same local API.
-- Stock check: the Pi Zero 2 WH is supply-constrained. If every US retailer is out of stock, [rpilocator.com](https://rpilocator.com) tracks live availability across official resellers.
+- Stock check: the Pi Zero 2 WH is supply-constrained; on 2026-12-25 Adafruit, SparkFun and PiShop all showed it out of stock. If every US retailer is out of stock, [rpilocator.com](https://rpilocator.com) tracks live availability across official resellers.
 
 ## Quick start
 
