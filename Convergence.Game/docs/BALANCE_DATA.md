@@ -204,6 +204,8 @@ after the report is built.
 | `xpEach` | `BattleReport.XpEach`. |
 | `items` | Object of item id to count granted. |
 | `wellRested` | Whether the party fought Well Rested. |
+| `comboXpPct`, `comboGoldPct` | The combo bonus a win paid, in percent (`BattleReport.ComboBonus`, GG-T3407); 0 when none. |
+| `comboXp`, `comboGold` | The XP each and the gold that bonus added; already inside `xpEach` and `goldPaid`. |
 
 ### shop.purchase
 
@@ -270,6 +272,18 @@ One event per rest. Called from `Checkpoints.Rest` (camp and settlement; `MakeCa
 | `wellRested` | True when the rest granted Well Rested (an Inn night). |
 | `relocked` | Entries locked again (`Checkpoints.RelockCount` before the rest). |
 | `ate` | Whether the party ate (a camp meal or the Inn's). |
+
+### profile.apply
+
+One event per loadout profile put on (GG-T3396). Called from `LoadoutProfiles.Apply`.
+
+| Field | Meaning |
+|---|---|
+| `hero` | Class id. |
+| `kind` | `Recommended`, `LastUsed`, `Save1` or `Save2`. |
+| `by` | `player`, or `camp` when `CampRoutine` matched a save's name to the next stage. |
+| `skipped` | Entries left out. |
+| `reasons` | Count per `ProfileSkipReason` (`Missing`, `Broken`, `WornElsewhere`, `CannotWear`, `NotLearned`). |
 
 ### wipe
 

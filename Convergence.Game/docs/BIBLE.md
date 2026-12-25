@@ -2033,6 +2033,32 @@ tap slot ──▶ GetSlotStatus ≠ Ready ─▶ banner reason (no state change
 
 Invariant: while the event player is busy (`BattleScreen.Busy`) no command can be committed (`CanCommand`), so two uses can never overlap. A 20 s playback watchdog resyncs the view if an animation ever stalls.
 
+### 5.5 Targeting patterns
+
+*Added 2026-12-24, GG-T3382.* The catalogue that replaces the enums above. No ability names a pattern yet, so nothing plays differently; GG-T3383 moves the abilities over and deletes `TargetShape` and `TargetMode`.
+
+`Resources/Content/patterns.json` lists `TargetPattern { Id, Anchor, Shape, Size, Range, Filter, Picks }`; an ability names one by id (`AbilityDef.Pattern`).
+
+| Anchor | What is picked | Shapes it takes |
+|---|---|---|
+| None | nothing | AllEnemies, AllAllies |
+| Caster | nothing; the caster's tile | Single, Square, Diamond, Cross, Ring, Plus, Row, Column |
+| Tile, Unit | a tile, or a unit, within `Range` (0 = anywhere) | the Caster ones and Wall |
+| Direction | one of the 4 tiles beside the caster | the Tile ones, AdjacentRow (up or down), AdjacentColumn (left or right), LineToEdge |
+| AdjacentSide | one of the same 4 tiles, as a side to face | Single |
+
+The shapes shared with §5.1 cover the same tiles, with `Size` for the radius. New ones:
+- **Ring(r)**: Chebyshev distance of exactly r, the rim of a Square.
+- **AdjacentRow / AdjacentColumn**: the whole row or column beside the caster.
+- **LineToEdge**: from the tile beside the caster to the board edge. It stops before a wall or other blocking tile and runs through units.
+
+`TargetPatterns.Anchors(state, caster, pattern)` gives the tiles that can be picked and `Affected(state, caster, pattern, anchor)` the tiles a pick covers; both only read the state.
+- With EnemyOnly or AllyOnly, a picked tile must catch such a unit.
+- With EmptyOnly, the picked tile must have no unit, trap or wall.
+- With Any, every tile in reach can be picked.
+
+`Picks` above 1 (up to 6) needs a Unit anchor and a Single shape. `ContentLoader.Validate` rejects an anchor its shape can't take, a number out of range or unused, and an unknown pattern id. *(Tests: `TargetPatternTests`, one drawn board per catalogue entry.)*
+
 ---
 
 ## 6. The Spell Dispatcher
@@ -5729,6 +5755,18 @@ Owner 2026-12-10: "each character can eventually become your own custom class th
 - **Menus, results and dialogue show it** (GG-T3756). Anything that means an owned hero reads `HeroNames.Short`; a dialogue speaker shows the custom name over an authored one and keeps its portrait. Sentences written for a class ("the {hero} equips it") go through `HeroNames.Say`, which drops the article before a custom name. A custom name stays on one line and scrolls (`HeroNameUi.Fit`). The class name stays where the class itself is meant: Codex, Bestiary, Summon Circle, character select, hero rumours, hiring, guests and joins, "only for" and "can't cast", and story lines that say it aloud.
 - **Switched off for now:** `Features.HeroRename` is false, so the Status tab shows none of this, until a build with it on has been checked (GG-T3756). Every screen already shows the name.
 - *(Tests: `HeroNamesTests`.)*
+
+### 25.6.9 Loadout profiles (rules GG-T3396, picker GG-T3397)
+
+A hero goes back to a whole setup, the four worn gear slots and the four-slot bar, in one step (`Meta/Heroes/LoadoutProfiles.cs`).
+
+- **Four per hero:** Recommended, Last used, and two saves with an optional name (16 characters, cleaned like a hero's). `HeroSave.Profiles` stores ids only; an older save lacks it.
+- **Recommended** is worked out, never stored: the gear worn now, and the class's default loadout with its other known actives in the slots left.
+- **Last used** is written for each hero fielded when a battle is built (`BattleFactory.Build`).
+- **Applying** never takes gear off another hero. It lists what it left out: gear missing, broken, on another hero or not wearable, an item with none in the bag, an ability not known. A skipped or empty entry leaves its slot as it was.
+- **The camp routine** applies a save whose name contains "armor", "armour" or "agile" when the party knows such a foe on the next campaign stage.
+- **No screen yet:** the picker is GG-T3397.
+- *(Tests: `LoadoutProfileTests`.)*
 
 ### 25.7 Shared Camp utilities
 
