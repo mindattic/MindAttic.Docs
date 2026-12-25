@@ -2,6 +2,8 @@
   href: 'BIBLE.md'
 - name: 'Code ledger: MindAttic.Tickets'
   href: 'CODE_LEDGER.md'
+- name: 'Electron port: callers, windows and ids'
+  href: 'ELECTRON-PORT.md'
 - name: 'MindAttic.Tickets — Release charter'
   href: 'RELEASE.md'
 - name: 'MindAttic.Tickets — Product specification'

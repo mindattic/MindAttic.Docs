@@ -42,6 +42,8 @@
   items:
     - name: 'CLI launch contract (M.ORCH-T3316)'
       href: 'contracts/CLI_LAUNCH.md'
+    - name: 'Gateway scopes'
+      href: 'contracts/GATEWAY_SCOPES.md'
     - name: 'Contract: the hub store API'
       href: 'contracts/HUB_STORE.md'
     - name: 'Contract: the MindAttic mesh transport wire'

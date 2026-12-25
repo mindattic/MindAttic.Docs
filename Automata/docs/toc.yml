@@ -1,5 +1,7 @@
 - name: 'Automata — Project Bible'
   href: 'BIBLE.md'
+- name: 'Electron port: callers, windows and ids'
+  href: 'ELECTRON-PORT.md'
 - name: 'Automata — Release charter'
   href: 'RELEASE.md'
 - name: 'Automata — Product specification'

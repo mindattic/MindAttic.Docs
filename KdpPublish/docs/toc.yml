@@ -1,5 +1,7 @@
 - name: 'KdpPublish — Project Bible'
   href: 'BIBLE.md'
+- name: 'KdpPublish: WPF to Electron parity record'
+  href: 'electron-parity.md'
 - name: 'KdpPublish: Electron port, callers and inventory'
   href: 'ELECTRON-PORT.md'
 - name: 'KdpPublish — Release charter'

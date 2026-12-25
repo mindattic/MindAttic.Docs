@@ -149,9 +149,16 @@ the Run value starts the daemon at logon, and `EnsureDaemon` starts the exe dire
 owner is the daemon's own systemd unit or launchd agent. A headless node (`orchestrator node run`) is its own supervisor: it
 starts and restarts both the daemon and the gateway, so neither `GatewaySupervisor` nor `DaemonWatch` acts there.
 
-**What nothing covers.** If the daemon and the gateway both die with no SideBar window open, the daemon comes back only if the
-job's own "restart on failure" acts, else at the next logon or when SideBar opens. Whether Task Scheduler counts a killed
-daemon as a failure hasn't been checked here.
+**What nothing covers.** If the daemon and the gateway both die with no SideBar window open, the daemon comes back at the next
+logon or when SideBar opens. The job's own "restart on failure" doesn't help: Task Scheduler didn't restart a killed program
+in two and a half minutes with a one-minute interval (measured on a throwaway task, 2026-12-25, M.ORCH-T5696).
+
+**What the job's daemon starts.** Task Scheduler puts the daemon in a Windows job object that forbids breaking away. What must
+outlive the daemon (each CliHost, the gateway) goes through `Breakaway.Start`, which then creates it as a child of the user's
+shell, outside that job (`ShellParent`, M.ORCH-T5696). So their parent process is Explorer, and ending the task leaves them
+running. If no shell can be used, the process starts inside the job and the log warns, category `Breakaway` (a CliHost's own
+start warns in its `terms\<id>.log`). An elevated CLI is such a case if its host starts inside the job, because the shell isn't
+elevated. The daemon stays the task's own program, so the task shows Running while it runs.
 
 The job runs at Task Scheduler's below-normal priority, which every CLI would inherit, so the daemon first puts itself back at
 normal (`NormalPriority`).
@@ -177,7 +184,7 @@ normal (`NormalPriority`).
 | Which CLIs are parked, and what resumes each | the same daemon thread parks them and wakes them for new work (`Foreman/ForemanParking.cs`, M.ORCH-T5558; only with the mode `on` and `ForemanParkAfterMinutes` above 0, its default); UiHost resumes one on a click | `terms\<id>.parked` beside the session registry (`Sessions/ParkedClis.cs`), this machine's own; what woke one in the `foreman-parking` state row | the sidebar row, `orchestrator foreman` | none |
 | Tickets | the Tickets library | `Tickets.db`, SQL `MindAttic.Tickets` | the `tickets` CLI and library; the bus `ticket` kind | none (the daemon only commits its dumps, section 3a) |
 | The project roster: projects, tab colours, aliases, agent providers | engine (`Sessions/ProjectRoster.cs`) | `%LOCALAPPDATA%\MindAttic\MindAttic.Orchestrator\agent-settings.json` (seeded once from the Launcher's, M.ORCH-T3441) | read in-process by UiHost and the CLI | Launcher's own `settings.json` (M.LNCH-T262) |
-| Messages to the owner: alerts, Needs-you, nags, reminders, Psst texts, what's new in the owner inbox | engine (`Reminders/OwnerMessages.cs`, M.ORCH-T4998); `Notifier`, `PsstClient` and `PsstAlerts` are its transports, and nothing else sends through them | the `owner-messages` state row, this machine's own: what went out within the repeat window, and what quiet hours hold | in process: the daemon's `Alert` and `Owner.Text`, `ReminderSender`, and the CLI's `disk-cleanup` and `settings --notify` test. UiHost sends none; one it ever needs goes through the same class. One rule: an urgent message always goes at once; any other isn't repeated within `OwnerDedupeMinutes` (0, off, by default) and is held during `OwnerQuietHours` (none by default), then sent as one message by the daemon's tick. A reminder set for a time goes at that time | gateway token renewal reminders, which `psst remind` schedules and sends itself (`Sessions/GatewayTokenReminders.cs`, M.ORCH-T5694) |
+| Messages to the owner: alerts, Needs-you, nags, reminders, Psst texts, what's new in the owner inbox | engine (`Reminders/OwnerMessages.cs`, M.ORCH-T4998); `Notifier`, `PsstClient` and `PsstAlerts` are its transports, and nothing else sends through them | the `owner-messages` state row, this machine's own: what went out within the repeat window, and what quiet hours hold | in process: the daemon's `Alert` and `Owner.Text`, `ReminderSender`, and the CLI's `disk-cleanup` and `settings --notify` test. UiHost sends none; one it ever needs goes through the same class. One rule: an urgent message always goes at once; any other isn't repeated within `OwnerDedupeMinutes` (0, off, by default) and is held during `OwnerQuietHours` (none by default), then sent as one message by the daemon's tick. A reminder set for a time goes at that time. Minting a member's gateway token (`orchestrator gateway token`) puts its renewal reminders in the `reminders` state row (`Reminders/GatewayTokenReminders.cs`, M.ORCH-T5694), in place of that member's pending ones | none in code. Renewal reminders scheduled with `psst remind` before M.ORCH-T5694 stay Psst's until the daemon holding the reminders lease takes them over: each goes into the `reminders` row first, then Psst's job is cancelled. One Psst can't cancel is said in the daemon's log and tried again, and may come twice; one due within minutes and not yet taken over is left to Psst. No other Psst reminder is touched |
 | Settings | Vault | the `Orchestrator` AppId's settings | Vault.Desktop, `orchestrator settings`; in SideBar, the sidebar's settings cog lists them through `cmd.settings.list` (every setting `cmd.settings.set` takes, with its section, kind, value, default, range, choices and help, M.ORCH-T5131) and saves through `cmd.settings.set` | none |
 | A window's selected CLI and open modal | that window (UiHost, per client) | in memory | none; never replicated (M.ORCH-T3756) | none |
 
@@ -213,7 +220,7 @@ boundary.
 | Tangle | What runs in the loop today | Boundary | Ticket |
 |---|---|---|---|
 | Repo gates | nothing since M.ORCH-T4995: the mainline suite, branch builds and merges, feature gate, milestone checks, release gate and audit run in `GateRunner` | one gate runner with its own lease, status row and thread, off the pacing loop (section 3b) | M.ORCH-T4995, done |
-| Machine care | RAM and pagefile watch, the SQL Server memory cap, disk watch and cleanup, temp and extraction pruning, the resource-ledger sweep, health probes and health rows | one machine-care service whose readings the daemon, UiHost and the mesh read | M.ORCH-T4996 |
+| Machine care | nothing since M.ORCH-T4996: RAM and pagefile watch, the SQL Server memory cap, disk watch and cleanup, temp and extraction pruning, the resource-ledger sweep, health probes and health rows run in `MachineCare` | one machine-care service with its own timer and lease, whose readings the daemon, UiHost and the mesh read (section 3c) | M.ORCH-T4996, done |
 | Starting other processes | the gateway (`GatewaySupervisor`), fallback viewers (off since M.ORCH-T5116: under choice B a CLI's own Windows Terminal window, opened from the sidebar, replaces the life raft), hook repair (`EnsureHooks`), relaunches (`TermRelaunch`) | one starter and one restarter per process, in section 1b; anything else asks the owner | M.ORCH-T4999 |
 | Claims | `/allocate` claims in the `claims` row, the ticket's `working` field and `mesh_claims`, kept in step by the loop | one claim authority | M.ORCH-T2547 |
 | The app bus | the status pipe and its inbox live and die with the daemon process; logins and running CLIs are not on it yet | the bus carries logins and CLIs, so no other app scans for them | M.ORCH-T4978, M.ORCH-T4979 |
@@ -254,6 +261,30 @@ gate never delays pacing, wakes or the bus. The daemon's tick only hands it the 
   throws is said in the daemon's log and the others still run.
 - **What may start** is as before: `MainTestsEnabled` (suites, bisects and the feature gate), `RemoteBranchBuilds` and
   `AuditEveryHours`, read afresh each pass; no suite or build starts while memory is short or the disk is under its floor.
+
+## 3c. Machine care: one reading of the machine
+
+The machine's housekeeping runs in `MachineCare` (`Core/MachineCare*.cs`, M.ORCH-T4996), inside the daemon process on a timer of its own
+(`MachineCareSeconds`, 15), so none of it is a step of the pacing tick. Each look starts the jobs that are due, each on its own task and never
+twice at once, so one that hangs or fails holds up no other. It is said in the log once, after `MachineCareStuckMinutes` (10) when it hangs.
+
+| Job | When | Which daemon |
+|---|---|---|
+| The RAM guard's and the disk floor's judgments, the drives, the disk watch and self-cleanup, the SQL Server keeper | every look | every one: they guard the machine, and the lease is a row in the database they keep alive |
+| Machine health, what an agent costs, the health lines and the hub's links probe | `HealthSampleSeconds` | every one; only the lease holder learns agent costs |
+| The SQL Server memory cap (never under 4096 MB) | when `SqlServerMaxMemoryMb` changes | the `machine-care` lease holder |
+| The pagefile check | `PagefileCheckHours` | the lease holder |
+| Ended sessions' temp folders and the resource-ledger sweep | `SessionTempPruneMinutes` | the lease holder |
+| The probe CLIs | `HealthProbeMachineSeconds`, `HealthProbeLinksSeconds` | the lease holder |
+| Health rows, and once per process the old builds' unpacked files | `HealthSampleSeconds` | the machine's own daemon process, never one run inside a CLI |
+
+**The readings** (`MachineCareReadings`): RAM, volumes, the RAM guard's level, the disk hold, machine health, and how each job stands. The
+daemon and the mesh rows it publishes read them in the process; UiHost reads the machine-local `machine-care` state row, which only the lease
+holder writes. Each reading has its own time. One older than `MachineCareStaleSeconds` (60) is not used, and its reader measures for itself.
+The repo gates (section 3b) are handed nothing until RAM and disk space have each been judged once.
+
+**Not on it:** `MemoryGuard.Shared` and `DiskGuard.Shared` still judge in each process that starts work, as before. Old-log pruning, the process
+reaper and the old side-by-side versions are still in the pacing loop.
 
 ## 4. Duplicated between the Launcher and the engine
 

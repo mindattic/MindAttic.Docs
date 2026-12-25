@@ -245,7 +245,7 @@ and the context grows to offer:
 - **`name`:** a name learned for an address. A name provider in the renderer reads them.
 - **`alert`:** see section 8.
 
-**What outlives a capture** (baselines, known devices, usage) goes in one `node:sqlite` database, `analysis.sqlite` in
+**What outlives a capture** (baselines, known devices) goes in one `node:sqlite` database, `analysis.sqlite` in
 the user-data folder, which only the worker opens. Each analyzer's tables start with its name. Electron 45.4.1 includes
 `node:sqlite`, so this adds no second native module. Packet contents are never stored there.
 
@@ -283,6 +283,50 @@ app/
 | Device identity | Main holds the current scan as `report.current`. A name provider reads that state (RN-T146). Main also sends the hosts to the worker when it is ready and when they change | State built, the rest planned |
 
 Every page and pane follows the accessibility layer (`src/renderer/a11y/index.ts`, RN-LAW-6).
+
+### Usage without a capture
+
+`src/main/usage/` measures this PC's traffic from Windows' own counters (RN-T162). It runs in main and needs no capture.
+
+- **`adapterCounters`** is the app's one reader. `read()` gives every adapter's 64-bit totals, and `offPeriods(since)`
+  when the PC was off or asleep, from the System event log. One hidden PowerShell answers every request. It ends after
+  90 seconds without one, so reading each second starts no new process and slow polling keeps none.
+- **`usageLedger`** is pure. `measure` compares two readings, and `record` adds the result to a local day. Traffic it
+  can't place on one day is kept as a span of days. A counter that restarted, and time nobody measured, are marked and
+  never filled in.
+- **The files** are `usage-ledger.json` and `data-cap.json` in the user-data folder, not `analysis.sqlite`, because the
+  worker isn't part of this. `jsonFile` replaces a file in one step and keeps a damaged one under another name.
+- **Only hardware adapters count toward the cap** unless the user chooses otherwise, because VPN and virtual adapters
+  carry traffic that a hardware adapter counts too.
+- **The status bar's speed** (RN-T160, `features/throughput-meter/`) asks the same reader every `intervalMs`, only while a
+  window can be seen. `src/main/throughputRates.ts` turns the totals into speeds: an adapter that appears, returns or
+  restarts its counters begins again, with no spike. Alt+R reads the speed out; nothing else speaks it. Its settings are
+  in `throughput.json`.
+
+- **Hours** (RN-T164) are in the same ledger under `hours`, kept from `hours.since` on for `keepHourWeeks` weeks. An older
+  ledger loads as it is, and its earlier days get no hours. A reading comes just after every hour, and traffic between
+  two readings is divided over the hours by time. From a stretch longer than `hourToleranceMinutes` that crosses an hour
+  it goes to the day's `unplaced` instead. A day's hours and `unplaced` add up to that day in `days`. Hours are as the
+  clock shows them: the one that repeats when summer time ends is one entry, and the one that is skipped has none.
+  `usageHeatmap` adds them up by day of the week for the Usage heatmap page (`features/usage-heatmap/`).
+
+### Gateway and ISP monitor
+
+`src/main/gatewayMonitor/` and `features/gateway-monitor/` ping the gateway, the first ISP hop and the resolver (RN-T208).
+It is off until the user turns it on, and needs no capture and no administrator.
+
+- **`pinger`** keeps one hidden PowerShell while the monitor is on, so a ping starts no process. It uses .NET's `Ping`, which
+  is Windows' own ICMP call. One 32-byte ping goes to each target per round, and rounds are at least 5 seconds apart.
+- **`path`** picks the gateway of a hardware adapter (a VPN's is listed, never pinged) and says what the resolver is. The trace
+  sends one ping at a time from hop 2 on, until a hop outside the private ranges says who it is. Where the resolver can't
+  show the way out it is addressed to 192.0.2.1 or 2001:db8::1, which nobody has. A new trace is made when the network
+  changes, when the hop goes quiet, and before an ISP outage is logged that no other target can confirm.
+- **`judge`** is pure and decides what failed. A target that never replied can't fail, a reply from further on clears the nearer
+  parts, and a loss behind a nearer loss isn't counted. `unclear` is logged when no target in between can tell.
+- **`monitor`** runs the rounds. Sleep, a closed app, a turned-off adapter and a PC without a connection are pauses in
+  the history, not outages.
+- **The files** are `gateway-monitor.json` (settings; the rarer ones can only be changed there) and
+  `gateway-monitor-history.json`: rounds of the last hour, sums of 5 minutes for `keepDays`, outages and pauses.
 
 ## 9. Safety canon
 

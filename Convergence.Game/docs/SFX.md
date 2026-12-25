@@ -83,7 +83,7 @@ at runtime, synthesized by `tools/sfx_src/combo_rank_synth.py`, see the battle t
 | `battle.order.regroup` | `battle-whoosh-00` (shared) | Audio |
 | `battle.pickup` | `battle-pickup-00` | Audio, BattleScreen.Bounty, BattleScreen.CutIns, BattleScreen.Fx ... |
 | `battle.pincer` | `battle-pincer-00`..`-03` (4) | Audio, BattleScreen.Playback.Move |
-| `battle.powerup` | `battle-powerup-00`..`-03` (4) | AbilitiesTab, Audio, BattleScreen.Choir, BattleScreen.Combo ... |
+| `battle.powerup` | `battle-powerup-00`..`-03` (4) | PassivesPage, Audio, BattleScreen.Choir, BattleScreen.Combo ... |
 | `battle.resist` | `battle-resist-00`..`-01` (2, synthesized by `tools/sfx_src/weakness_synth.py`) | BattleScreen.Playback.Combat, HitLabRoom (GG-T3404) |
 | `battle.reveal` | `battle-reveal-00` (synthesized, same script) | BattleScreen.Hud, HitLabRoom (GG-T3404) |
 | `battle.revive` | `battle-revive-00`..`-02` (3) | BattleScreen.Playback.Waves |
@@ -143,14 +143,14 @@ at runtime, synthesized by `tools/sfx_src/combo_rank_synth.py`, see the battle t
 | `ui.click` | `ui-click-00`..`-04` (5) | ArtPreview, Audio, BattleScreen.InfoModal, BattleScreen.Input ... |
 | `ui.confirm` | `ui-confirm-00`..`-02` (3) | BattleScreen, BattleScreen.TapMove, CreditsScreen, DialogueScreen ... |
 | `ui.diamond` | `ui-diamond-00` | AetheristScreen, BattleScreen.Combo, DiamondStoreScreen, SeasonPassScreen ... |
-| `ui.equip` | `ui-equip-00`..`-02` (3) | EquipTab, PioneerCardScreen, WardrobeScreen |
+| `ui.equip` | `ui-equip-00`..`-02` (3) | EquipTab, EquipSlotPage, EquipItemPage, PioneerCardScreen, WardrobeScreen |
 | `ui.error` | `ui-error-00` | AetheristScreen, Audio, BattleScreen, BattleScreen.AbilitySheet ... |
 | `ui.hex.add` | `ui-hex-add-00`..`-02` (3) | none (SkillHexScreen removed, GG-T3634) |
 | `ui.hex.buy` | `ui-hex-buy-00`..`-01` (2) | none (SkillHexScreen removed, GG-T3634) |
 | `ui.menu.close` | `ui-menu-close-00`..`-02` (3) | Ui.Overlays, BattleScreen (pause menu) |
 | `ui.menu.open` | `ui-menu-open-00`..`-02` (3) | Ui.Overlays, BattleScreen (pause menu) |
 | `ui.press` | `ui-press-00` | MercenaryScreens, Ui |
-| `ui.select` | `ui-select-00`..`-04` (5) | AbilitiesTab.Tree, BattleScreen, BattleScreen.AbilitySheet, BattleScreen.Input ... |
+| `ui.select` | `ui-select-00`..`-04` (5) | ArrangePage, BattleScreen, BattleScreen.AbilitySheet, BattleScreen.Input ... |
 
 ## New cues (GG-T465)
 

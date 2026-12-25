@@ -68,7 +68,9 @@ Losing an issuer node is handled by revoking its issuer certificate from another
 
 **Node certificate profile.** Subject `CN=<machine>`, SAN URI `mindattic-mesh://<meshId>/node/<NodeId>`, EKU server and
 client auth, key usage digital signature, basic constraints CA false, serial 16 random bytes. `meshId` is the first 16
-hex characters of SHA-256 over the root's SubjectPublicKeyInfo, so two meshes never accept each other's nodes.
+hex characters of SHA-256 over the root's SubjectPublicKeyInfo, so two meshes never accept each other's nodes. A member's own
+machine (M.ORCH-T5002, MESH_ARCHITECTURE.md l) has a second SAN URI, `mindattic-mesh://<meshId>/keeper/<email>`; a certificate
+with none is the owner's own machine, and one whose keeper can't be read is refused.
 
 **Renewal.** A node asks any issuer over an existing link for a new certificate on the same key when two thirds of its
 lifetime has passed. A node off longer than its certificate's life re-joins with a code. The key itself does not
@@ -111,7 +113,7 @@ of the certificate chain the issuer's gateway presents, as in step 4.
 
 | Command | Runs on | What it does |
 | --- | --- | --- |
-| `orchestrator mesh invite [--found]` | issuer | Makes a one-time code, live `MeshJoinCodeMinutes` and burned after `MeshJoinCodeAttempts` wrong tries, and shows it once. A node holding the mesh root but no issuer certificate makes its issuer first (its key DPAPI-sealed); `--found` founds a mesh here when there is neither. Exit 1 when the node can't issue. |
+| `orchestrator mesh invite [--found] [--member <who>]` | issuer | With `--member`, the code is for that member's own machine, which joins as kept by them and can never issue codes or be a rendezvous (M.ORCH-T5002); the approval prompt starts with whose machine it is. Makes a one-time code, live `MeshJoinCodeMinutes` and burned after `MeshJoinCodeAttempts` wrong tries, and shows it once. A node holding the mesh root but no issuer certificate makes its issuer first (its key DPAPI-sealed); `--found` founds a mesh here when there is neither. Exit 1 when the node can't issue. |
 | `orchestrator mesh join <code> [--via <host>\|rendezvous]` | joiner | Makes or loads the node key, submits its CSR with the joiner MAC, checks the issuer MAC, then asks every few seconds until a person answers. On approval it validates the certificate against the chain and root it was sent and keeps them with the peers. `--via rendezvous`, or no `--via` when `MeshRendezvous` is set, goes through the rendezvous's join mailbox (M.ORCH-T4498). With no `--via` and no `MeshRendezvous`, it finds the issuer on the LAN (M.ORCH-T5183). Exit 0 joined, 1 bad input, 2 refused or the issuer couldn't be trusted, 3 no answer. |
 | `orchestrator mesh approve [<key>] [--refuse]` | issuer | With no key, lists the joins waiting: machine, Windows user, OS, source address and key (the first 8 characters of its NodeId). With a key, signs its node certificate for `MeshNodeCertDays` (or refuses it). Exit 1 when the node can't issue, 2 when the join isn't waiting. |
 
@@ -350,6 +352,10 @@ kind and metadata; the receiver checks the peer is allowed that kind and either 
 | `deploy` | one per deploy | a build manifest (files, sizes, hashes, vN) then its files over file-transfer chunks; applied only through `run.ps1` and its busy gate | issuer nodes only | low |
 | `db-tunnel` | one per SQL connection | TCP bytes to SQL Server's loopback port on mindattic-01 | the rendezvous node only accepts it; every member may open it | normal |
 
+"Every member" and "peer scope" above mean the owner's machines. A link with a member's own (kept) machine on either end has scope
+`member-node` and carries only `roster`, `rpc`, `term-stream` and `gateway`, each cut down to what `MemberNodeScope` lists;
+both ends refuse the rest (M.ORCH-T5004, [GATEWAY_SCOPES.md](../contracts/GATEWAY_SCOPES.md)).
+
 Every handler is the existing Gateway or Core logic with the authenticated NodeId (and its machine name from the roster)
 in place of the peer token, so the ACL and sharing rules do not fork. Flow control is per stream (QUIC's own, or the mux's
 credit window of 256 KB), so a big file never stalls a keystroke. Non-idempotent rpc calls carry a request id that the
@@ -395,7 +401,10 @@ with `path`, `size` and `sha256`), drops the empty `.partial` folder, and instal
 it (`orchestrator node update --app --commit --staged <folder>` here: update-node-app.ps1 -Staged and run.ps1 -Staged,
 which checks every file against the manifest again and keeps the busy gate and CliHost survival, T3799, T3815) and
 answers with its exit code within `MeshDeployTimeoutMinutes`. Only members the roster names as issuers may open `deploy`
-(`DeployChannel.FromIssuers`). `ShipOrFallbackAsync` takes today's path when there is no link or the peer refuses the
+(`DeployChannel.FromIssuers`). A member's own machine takes no build and no file from anyone (M.ORCH-T5007): both receivers ask
+`NodeOwnership.Here()`, whose machine this one's own signed certificate and roster say it is, before anything is written and
+again before the build is applied or the file kept. One that can't say refuses too; one with no certificate, or one from
+before keepers, is the owner's. A refused build isn't tried again over SSH. `ShipOrFallbackAsync` takes today's path when there is no link or the peer refuses the
 channel. The daemon passes these five settings to the Gateway as `--mesh-file-chunk-kb`, `--mesh-file-max-mb`,
 `--mesh-file-stall-seconds`, `--mesh-deploy-max-mb` and `--mesh-deploy-timeout-minutes` (T3814); `orchestrator mesh
 deploy` choosing the channel needs a route from the CLI to the Gateway's link manager (follow-up).
