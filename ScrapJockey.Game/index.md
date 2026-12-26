@@ -22,21 +22,32 @@ The design brief is [docs/design-brief.md](docs/design-brief.md).
 You see your machine's two fists, held up in a guard. Each hand throws three punches; the lead (left) hand's straight is the jab,
 the rear (right) hand's is the cross.
 
-The pad has two ways to punch. Pick one with **PAD PUNCHES** on the title or pause menu; it's remembered.
+It's best with a controller. The keyboard has the same layout: WASD is the left stick, the arrows are the right one, left Ctrl is L1 and Space is R1.
+
+Your feet look after themselves. Both machines come in, give ground and circle by their own programs; you have the hands, the blocks and the dodges.
+
+On a pad those are three layers that never share a button. **Punch:** flick a stick, one for each hand, or use the buttons. **Dodge:** hold R1 and flick
+either stick. **Block:** hold L1 and push either stick, each for its own hand; how far you push is how deep the block is.
 
 | Left / right hand | Keyboard | Pad: buttons | Pad: sticks |
 | --- | --- | --- | --- |
-| Jab / cross | W / I | D-up / Triangle | flick the left / right stick up |
-| Hook | R / U | D-left / Circle | flick it sideways |
-| Uppercut to the body | S / K | D-down / Cross (X) | flick it down |
-| Block (hold) | A / L high, D / J low | L2 / R2, that side's stick for height | L2 / R2, that side's stick for height |
-| Lean (a quick slip); the other way from a lean rolls under | Q / E | L1 / R1 | L1 / R1 |
-| Footwork | arrows | left stick | D-pad |
-| Crouch | Space | right stick down (up stands tall) | Cross (Triangle stands tall) |
-| Weight onto the lead / rear foot | Z / X | right stick left / right | Square / Circle |
+| Jab / cross | W / up | D-up / Triangle | flick the left / right stick up |
+| Hook | A / right | D-left / Circle | flick it outward |
+| Uppercut to the body | S / down | D-down / Cross (X) | flick it down |
+| Block (hold) | hold left Ctrl with that hand's keys: up high, down low, deeper the longer. Ctrl alone covers up lightly with both | L2 / R2, that side's stick for height | hold L1 and push: up high, down low. L1 alone covers up lightly with both |
+| Hold the phone: a quick block, glove to the ear, that comes back by itself | D / left | D-right / Square | flick it inward |
+| Dodge; the other way from a dodge rolls under | hold Space, press left / right | | hold R1, flick left / right |
+| Duck | hold Space and down | | hold R1, hold a stick down |
+| Step back | hold Space, press up | | hold R1, flick up |
+| Weight onto the lead / rear foot | Z / X | | |
 
 The table uses PlayStation names. The game itself uses the names on the pad you have: on an Xbox pad the triggers are LT / RT, the shoulders LB / RB,
 Triangle is Y, Circle is B, Square is X and Cross is A.
+
+**Every control can be changed**, for the keyboard and the pad: press Enter on the CONTROLS screen, or pick CONTROLS in a pause menu. Pick an action and press the new
+key or button; if it's taken, the two swap. Dodging left or right, ducking, stepping back and blocking with one hand can each have one button of their own, so nothing
+needs two at once. **BLOCK AND DODGE** can stay on from one press to the next instead of being held, and the sticks can be swapped. Esc and Start always pause and the
+menus keep their own keys. It's all remembered, and PUT THEM ALL BACK undoes it.
 
 Enter confirms and Esc / P (Options on a pad) pauses. Other keys: M sound, C scanlines,
 V full-resolution view, F fullscreen. The pad rumbles with the hits.
@@ -192,8 +203,8 @@ the line a punch was thrown at also dodges it.
 
 ### Reading a punch
 
-Every robot telegraphs before it swings: the fist moves to a wind-up pose, turns light blue, flickers and
-chirps. Blue is always a fist that's coming; a red flash is damage. The pose tells you which punch is coming:
+Every robot telegraphs before it swings: the fist moves to a wind-up pose, glows red and throbs, and
+chirps. A glow with a halo round it is always a fist that's coming; damage is only ever a quick flash. The pose tells you which punch is coming:
 
 - **Jab:** the fist is pulled straight back. Block high on that side, or lean or duck.
 - **Hook:** the fist is swung wide. Block high on that side, or duck or roll under it. A lean
@@ -205,7 +216,7 @@ chirps. Blue is always a fist that's coming; a red flash is damage. The pose tel
 **Leaning is a timed dodge.** A lean is quick and comes back by itself, however long the button is held: your head is off the line for about a quarter
 of a second. Lean too early or too late and you take the punch. It costs your hands nothing, so you can punch all the way through it.
 
-**Lean, go under, hook.** Lean left and then right (LB, RB) and you go under the punch and come up outside it, wound all the way. The right hook from
+**Lean, go under, hook.** Dodge left and then right (on a pad, hold R1 and flick left, then right) and you go under the punch and come up outside it, wound all the way. The right hook from
 there is the hardest single punch in the game, and a guard doesn't soften it. Right then left does the same for the left hook. It's worth one hook, thrown
 within most of a second.
 
@@ -325,7 +336,8 @@ It saves as you go, apart from the circuit. Leave in the middle of a scene and t
 and as a caption under the clock. In the story each pair has a stake in the fighters they know. Turn them off with **ANNOUNCERS** on the title or the pause menu. What they say is in
 `tools/ringside/lines.txt`; `tools/ringside/speak.py` speaks it with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) on your own machine.
 
-**The Well** is a drained water tank with benches all the way up. How full they are goes by the matter: a few dozen for a quarrel over soup, everybody for a ship's future.
+**The Well** is a drained water tank with benches all the way up. How full they are goes by the matter: five people standing in the pit for a quarrel over soup, everybody for a ship's future. A heavy hit goes
+through them: some leap up cheering, some are thrown back in their seats and some lean in and jeer, each in their own time, more of them the harder it was.
 
 How the campaign plays from end to end is in [docs/campaign-playthrough.md](docs/campaign-playthrough.md). The people and facts are in [docs/story-bible.md](docs/story-bible.md), and every word said is in `Assets/Scripts/Story/StoryScript.cs` and `StorySeason.cs`.
 
@@ -352,6 +364,16 @@ randomise from the parts you own, put back stock, fit left and right separately,
 for each place further up. Before the bell there's **the slate**, with three side bets chalked on it: one likely, one fair and one long, such as three uppercuts
 landed inside a minute. Take any, or none. They cost 5, 8 and 12 if they lose, which comes out of the purse, so a bout never costs you more than it pays. The ones
 you took are under your battery during the bout.
+
+**Hold the phone.** Flick a stick inward and that glove goes tight to your temple and ear, elbow on the ribs, as if there were a receiver in it, then comes back
+by itself. It stops a hook on that side like a full block. A straight only meets a partial one, and an uppercut comes up between the hands.
+
+**Catch and counter.** Catch a hook on the phone and its arm is round your glove for a moment. A punch thrown in the next 0.9 seconds hits half as hard again
+and counts as a combination for the purse. The free hand's straight is the one that fits. The gym has a drill for it.
+
+**Combinations pay.** Every named combination you land raises a multiplier, shown at the bottom right as it grows, and the purse is multiplied by it at the end:
+a purse of 100 at X1.04 pays 104. A one-two adds 0.01, a jab, cross, left hook 0.025 and the fundamentals 0.08. The same one again adds half, then a third, so it
+pays to know several. It stops at X1.50.
 
 **Repairs.** The more you're hit, the more dents, 5 to 27 a bout, on whatever was hit: head, body, and always some on the arms. A dent costs 1 scrap to repair. A part
 can take 25 dents, and does less of its job with each; a Scrapper dented all over is 12% down. Repair one part by choosing the one that's fitted, or everything
@@ -495,3 +517,7 @@ Every robot is built from the same slots, and any of them can come off another r
 lower torso, pelvis, and on each side a shoulder, biceps, triceps, forearm, fist, thigh, knee, shin, ankle and foot,
 plus Bulwark's face plate. A part brings its proportions with it: the upper torso sets where the shoulders and neck sit,
 the pelvis how wide the hips are, and the legs how tall the robot stands. It still fights like its base fighter, unless it was given other moves in the workshop or Robot Studio.
+
+## Attributions
+
+The coaches, guides and tools behind the game are credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md), and in the game under **CREDITS** on the title.
