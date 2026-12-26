@@ -11,7 +11,7 @@ configuration, requirements, or how to set it up locally, on Azure, or on Hetzne
 
 <ul class="ma-hub-stats">
 <li><span class="n">93</span><span class="l">repos</span></li>
-<li><span class="n">1075</span><span class="l">pages</span></li>
+<li><span class="n">1076</span><span class="l">pages</span></li>
 <li><span class="n">7</span><span class="l">categories</span></li>
 <li><span class="n">24</span><span class="l">private, excluded</span></li>
 </ul>
@@ -462,12 +462,11 @@ never gets a public docs site. This page is generated: edit `tools/build-hub.ps1
 
 <div class="ma-hub-category ma-hub-other">
 
-## Not in the hub yet <span class="ma-hub-count">2</span>
+## Not in the hub yet <span class="ma-hub-count">1</span>
 
 <p>Public and tagged <code>wip</code>, but nothing could be published: each is retried on every build.</p>
 
 <ul>
-<li>QuickRead: no README.md and no published docs/</li>
 <li>SendToYouTube: no README.md and no published docs/</li>
 </ul>
 </div>
