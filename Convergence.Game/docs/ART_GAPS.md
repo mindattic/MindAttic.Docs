@@ -137,7 +137,7 @@ prompts are dropped, and `commander-00.png`/`commander-male-00.png` are removed 
 ### 1.6 The war council: advisor portraits (GG-T2234)
 
 The caravan's vendors are the story's fixed cast (BIBLE §25.0.1.2, design page `docs/design/war-council/`). Each is
-seen on every visit, full size behind the vendor menu (DESIGN_SYSTEM §3.1), and as a 200-px tile beside every line
+seen on every visit, full size behind the vendor menu (DESIGN_SYSTEM §3.1), and as a thumbnail tile beside every line
 they speak (§3.2). Today each speaks over a hero's art (`dialogues.json` speakers), so the face that tells the story
 is also a recruit on the battlefield. Design page with every prompt and file name: `docs/design/advisor-portraits/`.
 
@@ -305,7 +305,7 @@ so it draws as the mannequin in battle, on the inspect card, in the Bestiary and
 
 ## 4. Optional: a painted app icon
 
-The shipped icon (GG-T486) is the Somnolith and the Moon on a night sky, made by `Convergence.Studio/tools/make_app_icon.py`
+The shipped icon (GG-T486) is the Somnolith itself (the bare rock, GG-T3854), in every style and size (GG-T3857), made by `tools/app_icon.py`
 into `Assets/Convergence/AppIcon/` and set on every build by `ConvergenceBuild.ApplyAppIcons`. For a painted replacement,
 generate at 1024×1024 or larger with the subject in the centre 66% (Android adaptive foreground):
 `square app icon, a stylized white porcelain knight's helm split by a crimson pincer of two blades, huge pale moon
