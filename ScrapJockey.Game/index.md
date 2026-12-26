@@ -38,6 +38,9 @@ The pad has two ways to punch. Pick one with **PAD PUNCHES** on the title or pau
 Enter confirms and Esc / P (Options on a pad) pauses. Other keys: M sound, C scanlines,
 V full-resolution view, F fullscreen. The pad rumbles with the hits.
 
+**SOUND** on the title, the pause menu, a story scene's menu and an online bout's menu has four sliders: master, sound effects (the crowd too), music, and
+voices (the announcers, and the ticks of the story's speakers). Up and down picks one, left and right moves it, or drag it. All start at 100% and are remembered.
+
 New to it? **GYM** on the title teaches each punch, balance, combinations and defence in twelve short lessons.
 
 ### The dance: defend, read the gap, answer
@@ -48,10 +51,13 @@ the punch that fits beside them.
 
 | It throws | Block it and it leaves | Slip or duck it and it leaves |
 | --- | --- | --- |
-| Jab | its face: jab or cross | the temple on that side: hook over the arm |
-| Hook | the ribs on that side: uppercut | the far temple: hook |
-| Uppercut | the temple on that side: hook | its chin: either uppercut |
-| Body blow | the temple on that side: hook | its face: jab or cross |
+| Jab | its face: jab or cross; or the ribs on that side: uppercut | the temple on that side: hook over the arm |
+| Hook | the ribs on that side: uppercut; or its face: jab or cross | the far temple: hook |
+| Uppercut | the ribs on that side: uppercut; or its face: jab or cross | its chin: either uppercut |
+| Body blow | its face: jab or cross; or the ribs on that side: uppercut | its face: jab or cross |
+
+**The arm in the way.** A punch you block leaves the arm that threw it hanging out there for a second. Block one from the left and the
+cross goes over it, or the left uppercut goes under it. The left hook doesn't: that arm is in the way, and you lose half the gap finding out.
 
 Land the punch that fits and the robot moves, which opens the next gap:
 
@@ -142,8 +148,10 @@ Under each fighter's armour is a **battery**, and both of you live by the same r
 
 ### Punch drunk
 
-Each hit you take breaks up the reception. The more punishment you carry, the more the armour loses its outlines and
-clean shading, until the picture is coarse, dithered 16-bit pixels. It clears as the last hits wear off and between rounds.
+Each hit you take breaks up the reception for a moment. Below 50% health the armour starts to lose its outlines and
+clean shading, more with every hit, until the picture is coarse, dithered 16-bit pixels. It clears as the last hits wear off and between rounds.
+
+Damage wears off by itself while the round runs, painfully slowly: about 12% of a full bar in a minute, for both Scrappers.
 
 ### Power is stance
 
