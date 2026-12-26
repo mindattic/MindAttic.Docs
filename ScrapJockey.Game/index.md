@@ -148,6 +148,9 @@ Under each fighter's armour is a **battery**, and both of you live by the same r
 
 ### Punch drunk
 
+**The line to your machine gets worse with its health.** Static comes in with the first damage and thickens all the way down. Under 15% the picture itself
+breaks up: blocks of it stick in the wrong place and lines smear across. The next good punch may cut you off.
+
 Each hit you take breaks up the reception for a moment. Below 50% health the armour starts to lose its outlines and
 clean shading, more with every hit, until the picture is coarse, dithered 16-bit pixels. It clears as the last hits wear off and between rounds.
 
@@ -186,8 +189,8 @@ the line a punch was thrown at also dodges it.
 
 ### Reading a punch
 
-Every robot telegraphs before it swings: the fist moves to a wind-up pose, flickers bright and
-chirps. The pose tells you which punch is coming:
+Every robot telegraphs before it swings: the fist moves to a wind-up pose, turns light blue, flickers and
+chirps. Blue is always a fist that's coming; a red flash is damage. The pose tells you which punch is coming:
 
 - **Jab:** the fist is pulled straight back. Block high on that side, or lean or duck.
 - **Hook:** the fist is swung wide. Block high on that side, or duck or roll under it. A lean
