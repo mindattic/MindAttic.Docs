@@ -29,11 +29,14 @@ The pad has two ways to punch. Pick one with **PAD PUNCHES** on the title or pau
 | Jab / cross | W / I | D-up / Triangle | flick the left / right stick up |
 | Hook | R / U | D-left / Circle | flick it sideways |
 | Uppercut to the body | S / K | D-down / Cross (X) | flick it down |
-| Block (hold) | A / L high, D / J low | L2 / R2 (crouched: low) | L2 / R2 (crouched: low) |
-| Lean (hold); the other way from a lean rolls under | Q / E | L1 / R1 | L1 / R1 |
+| Block (hold) | A / L high, D / J low | L2 / R2, that side's stick for height | L2 / R2, that side's stick for height |
+| Lean (a quick slip); the other way from a lean rolls under | Q / E | L1 / R1 | L1 / R1 |
 | Footwork | arrows | left stick | D-pad |
 | Crouch | Space | right stick down (up stands tall) | Cross (Triangle stands tall) |
 | Weight onto the lead / rear foot | Z / X | right stick left / right | Square / Circle |
+
+The table uses PlayStation names. The game itself uses the names on the pad you have: on an Xbox pad the triggers are LT / RT, the shoulders LB / RB,
+Triangle is Y, Circle is B, Square is X and Cross is A.
 
 Enter confirms and Esc / P (Options on a pad) pauses. Other keys: M sound, C scanlines,
 V full-resolution view, F fullscreen. The pad rumbles with the hits.
@@ -199,7 +202,21 @@ chirps. Blue is always a fist that's coming; a red flash is damage. The pose tel
   costs half again.
 - **Body blow:** the fist is cocked low. Block low on that side, or lean.
 
-A blocked punch still does a little damage to you (12%).
+**Leaning is a timed dodge.** A lean is quick and comes back by itself, however long the button is held: your head is off the line for about a quarter
+of a second. Lean too early or too late and you take the punch. It costs your hands nothing, so you can punch all the way through it.
+
+**Lean, go under, hook.** Lean left and then right (LB, RB) and you go under the punch and come up outside it, wound all the way. The right hook from
+there is the hardest single punch in the game, and a guard doesn't soften it. Right then left does the same for the left hook. It's worth one hook, thrown
+within most of a second.
+
+**Two kinds of block.** Fists at home in the ready position are a passive one: they take about a fifth off a jab or hook to that side of the face. A fist that's
+out on a punch isn't there to do it. The trigger is the active one.
+
+**How deep to block.** How far the trigger is down is how strong the block is. All the way in, 12% of the punch still gets through; barely
+in, about half. But a hand has to come out of its block before it can punch, about a quarter of a second from all the way in and a third of that from a
+third in. Each hand is on its own: bury the left behind a full block, keep the right only a little way in, and the right is ready to answer. On the
+keyboard a block goes deeper the longer the key is held. While a trigger is down, the stick on that side moves the block between ribs and brow.
+A block also jars the Scrapper that threw: it is a little slower for about a second.
 
 ### Hitting back
 
@@ -207,6 +224,8 @@ A blocked punch still does a little damage to you (12%).
   the other one. Most robots learn: if you keep hitting one height, they move their guard to it.
   A hook comes round the side of a high guard (it lands softened), and an uppercut to the body
   comes up under it.
+- **Knocked aside.** Some straights are swept away instead of blocked. That fist is out of place and can't do anything until it's home, but the arm
+  that swept it has left its guard: for three quarters of a second your other hand's straight goes right in. Jab swept, throw the cross.
 - A punch that lands early in a wind-up is a **counter**. It does 1.6x damage and knocks the
   attack away. Late in the wind-up the punch is committed: your hit lands, but so does theirs.
 - Blocks and evasions charge the **Rush** meter. When it's full, your next punch becomes a
